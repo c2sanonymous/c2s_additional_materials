@@ -1,0 +1,36 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1)) implies bfunc4(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v2"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 immediately follows the grpid recorded in v1"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently high"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the product of the speed recorded in v1 and the ratio of the circular difference between the direction recorded in v2 and the direction recorded in v1 to the difference between the timestamp recorded in v2 and the timestamp recorded in v1 does not exceed a certain reasonable upper bound"
+    }
+  ]
+}

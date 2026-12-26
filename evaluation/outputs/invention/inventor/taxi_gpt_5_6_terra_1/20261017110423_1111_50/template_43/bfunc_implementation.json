@@ -1,0 +1,25 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v3.carid == v4.carid && v2.grpid - v1.grpid == NTHRESHOLD4 && v3.grpid - v2.grpid == NTHRESHOLD4 && v4.grpid - v3.grpid == NTHRESHOLD4"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp && v3.timestamp < v4.timestamp"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v4.timestamp - v1.timestamp <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "v1.speed <= NTHRESHOLD2 && v2.speed <= NTHRESHOLD2 && v3.speed <= NTHRESHOLD2 && v4.speed <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2))))) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v4.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v4.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v1.longitude) ÷ 2), 2))))) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v3.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v2.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v3.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v2.longitude) ÷ 2), 2))))) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2))))) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v4.latitude - v3.latitude) ÷ 2), 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v3.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v4.latitude - v3.latitude) ÷ 2), 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v3.longitude) ÷ 2), 2))))) <= NTHRESHOLD3"
+    }
+  ],
+  "reason": null
+}

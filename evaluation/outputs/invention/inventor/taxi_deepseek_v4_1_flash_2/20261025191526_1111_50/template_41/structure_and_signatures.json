@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the id recorded in v1 equals the id recorded in v2"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid, grpid, timestamp, longitude, latitude, speed, and direction recorded in v1 equal those recorded in v2 respectively"
+    }
+  ]
+}

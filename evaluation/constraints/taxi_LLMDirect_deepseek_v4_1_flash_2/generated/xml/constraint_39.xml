@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 that belong to the same taxi (v1.carid = v2.carid), if v2.grpid is at least two greater than v1.grpid, v2.timestamp > v1.timestamp, the elapsed time v2.timestamp - v1.timestamp is within a certain stationary-observation duration, both v1.speed and v2.speed are below a certain near-zero speed threshold, and every context v3 of that taxi with v1.grpid < v3.grpid < v2.grpid also has v3.speed below that same near-zero speed threshold, then the haversine distance between the GPS position recorded in v1 and the GPS position recorded in v2 is below a certain maximum allowable stationary GPS drift distance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <and>
+            <bfunc id="3"/>
+            <bfunc id="4"/>
+          </and>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

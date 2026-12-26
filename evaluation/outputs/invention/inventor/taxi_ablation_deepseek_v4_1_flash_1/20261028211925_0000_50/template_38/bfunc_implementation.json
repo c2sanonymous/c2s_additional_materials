@@ -1,0 +1,20 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1 && v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "(6371 × 2 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) >= NTHRESHOLD3"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "v1.speed >= NTHRESHOLD4 || v2.speed >= NTHRESHOLD4"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Among three consecutive contexts of the same taxi, a speed spike at the middle context should not coincide with a significant heading change between the first and third contexts.",
+    "goal": "Detect anomalous speed readings where a taxi appears to accelerate sharply at a moment when its heading is changing significantly, which contradicts the physical reality that vehicles slow down when turning.",
+    "design_rationale": "In real driving, a vehicle that is changing direction between two flanking records would typically be decelerating through the turn, not experiencing a speed spike at the middle point. A simultaneous speed spike and heading change across three consecutive contexts suggests a GPS or sensor anomaly rather than genuine vehicle behavior. Using three consecutive contexts (rather than two) captures the temporal shape of the event: a localized speed outlier bracketed by consistent heading-shift evidence."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that the carid of v1 equals the carid of v2, the carid of v2 equals the carid of v3, the grpid of v2 equals the grpid of v1 plus one, the grpid of v3 equals the grpid of v2 plus one, the speed recorded in v2 exceeds the speed recorded in v1 by at least a certain significant margin, and the speed recorded in v2 exceeds the speed recorded in v3 by at least a certain significant margin, the minimum angular difference between the direction recorded in v1 and the direction recorded in v3 does not exceed a certain moderate upper bound."
+}

@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have equal carid values, v2.grpid equals v1.grpid plus two, v2.timestamp is later than v1.timestamp by a sufficiently short interval, and v1.speed is sufficiently high."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the recorded positions is at least the maximum of zero and the initial speed multiplied by elapsed time minus one half of a plausible upper bound on acceleration magnitude multiplied by elapsed time squared minus an allowance for GPS position error. Convert v1.speed from kilometers per hour to meters per second; measure elapsed time in seconds, acceleration in meters per second squared, and distance and the allowance in meters."
+    }
+  ]
+}

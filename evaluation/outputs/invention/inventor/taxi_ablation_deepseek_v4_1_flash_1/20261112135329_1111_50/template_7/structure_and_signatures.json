@@ -1,0 +1,45 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and bfunc4(v1, v2))) implies bfunc5(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 is within a certain short time range"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance computed from the latitude and longitude of v1 and v2 does not exceed a certain small upper bound"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain small upper bound"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain upper bound"
+    }
+  ]
+}

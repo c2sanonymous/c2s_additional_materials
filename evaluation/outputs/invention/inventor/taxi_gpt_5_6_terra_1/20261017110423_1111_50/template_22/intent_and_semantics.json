@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that a taxi is not a large speed outlier when several nearby, contemporaneous taxis travelling in nearly the same direction are all moving slowly.",
+    "goal": "Detect implausible speed measurements or anomalous driving-state records by using the collective traffic state observed from multiple vehicles.",
+    "design_rationale": "A group of nearby taxis aligned in the same travel direction is likely experiencing the same road and traffic conditions. When several such taxis are moving slowly, one taxi reporting a substantially higher speed is unlikely unless its record is erroneous or its reported location, direction, or speed is inconsistent with the surrounding traffic flow."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if v1, v2, v3, and v4 belong to four different vehicles, v2, v3, and v4 are each within the same short time period as v1, the geographic location of each of v2, v3, and v4 is within a certain local traffic range of the geographic location of v1, the smallest circular angular difference between the direction of v1 and the direction of each of v2, v3, and v4 is within a small tolerance, and the speeds of v2, v3, and v4 are all sufficiently low, then the speed of v1 is not significantly higher than the average speed of v2, v3, and v4."
+}

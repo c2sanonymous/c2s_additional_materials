@@ -1,0 +1,268 @@
+{
+  "constraint_id": 3,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 109.77125525474548,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 5.85781016596593,
+      "structure_and_signatures": 9.991357791004702,
+      "symbolic_implementations": 22.604922583093867,
+      "symbol_instantiations": 70.55711974995211
+    },
+    "request_elapsed_seconds": 109.0112102900166,
+    "unattributed_elapsed_seconds": 0.760044964728877,
+    "token_usage": {
+      "input": {
+        "total_tokens": 187843,
+        "details": {
+          "cached_tokens": 4864
+        }
+      },
+      "output": {
+        "total_tokens": 5260,
+        "details": {
+          "reasoning_tokens": 4543
+        }
+      },
+      "total_tokens": 193103
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1723
+          },
+          "output": {
+            "total_tokens": 179
+          },
+          "total_tokens": 1902
+        },
+        "elapsed_seconds": 5.85781016596593,
+        "raw_usage": {
+          "input_tokens": 1723,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 179,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1902
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3066
+          },
+          "output": {
+            "total_tokens": 356,
+            "details": {
+              "reasoning_tokens": 144
+            }
+          },
+          "total_tokens": 3422
+        },
+        "elapsed_seconds": 9.991357791004702,
+        "raw_usage": {
+          "input_tokens": 3066,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 356,
+          "output_tokens_details": {
+            "reasoning_tokens": 144
+          },
+          "total_tokens": 3422
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5301
+          },
+          "output": {
+            "total_tokens": 1074,
+            "details": {
+              "reasoning_tokens": 775
+            }
+          },
+          "total_tokens": 6375
+        },
+        "elapsed_seconds": 22.604922583093867,
+        "raw_usage": {
+          "input_tokens": 5301,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1074,
+          "output_tokens_details": {
+            "reasoning_tokens": 775
+          },
+          "total_tokens": 6375
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 177753,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 3651,
+            "details": {
+              "reasoning_tokens": 3624
+            }
+          },
+          "total_tokens": 181404
+        },
+        "elapsed_seconds": 70.55711974995211,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 177753,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 4864
+          },
+          "output_tokens": 3651,
+          "output_tokens_details": {
+            "reasoning_tokens": 3624
+          },
+          "total_tokens": 181404
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The position change between consecutive driving contexts of the same taxi must be consistent with the elapsed time and the taxi's reported speeds.",
+      "goal": "Detect GPS jumps, timestamp errors, or implausible speed readings that produce an unrealistic movement distance between successive records.",
+      "design_rationale": "A taxi can travel only a limited distance during the time between consecutive reports. Comparing the GPS displacement with the elapsed time and reported speeds identifies transitions that are physically inconsistent even when each individual context appears plausible."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, and the timestamp of v2 is later than the timestamp of v1, then the geographic distance between their recorded locations does not exceed a certain tolerance above the distance plausibly traveled during the elapsed time according to their reported speeds.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 within that taxi's context sequence",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp of v2 is later than the timestamp of v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic distance between the recorded locations of v1 and v2 does not exceed a certain tolerance above the distance plausibly traveled during their elapsed time according to their reported speeds",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= ((v1.speed + v2.speed) ÷ 2) × ((v2.timestamp - v1.timestamp) ÷ 3600) + NTHRESHOLD1",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 1.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The position change between consecutive driving contexts of the same taxi must be consistent with the elapsed time and the taxi's reported speeds.",
+      "goal": "Detect GPS jumps, timestamp errors, or implausible speed readings that produce an unrealistic movement distance between successive records.",
+      "design_rationale": "A taxi can travel only a limited distance during the time between consecutive reports. Comparing the GPS displacement with the elapsed time and reported speeds identifies transitions that are physically inconsistent even when each individual context appears plausible."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, and the timestamp of v2 is later than the timestamp of v1, then the geographic distance between their recorded locations does not exceed a certain tolerance above the distance plausibly traveled during the elapsed time according to their reported speeds.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 within that taxi's context sequence",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp of v2 is later than the timestamp of v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic distance between the recorded locations of v1 and v2 does not exceed a certain tolerance above the distance plausibly traveled during their elapsed time according to their reported speeds",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= ((v1.speed + v2.speed) ÷ 2) × ((v2.timestamp - v1.timestamp) ÷ 3600) + 1.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

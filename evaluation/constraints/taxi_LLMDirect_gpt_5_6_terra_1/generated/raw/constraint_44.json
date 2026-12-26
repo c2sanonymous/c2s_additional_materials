@@ -1,0 +1,289 @@
+{
+  "constraint_id": 44,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 58.31571006774902,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 13.172117541078478,
+      "structure_and_signatures": 9.041158417006955,
+      "symbolic_implementations": 18.292103209067136,
+      "symbol_instantiations": 14.860793041996658
+    },
+    "request_elapsed_seconds": 55.36617220914923,
+    "unattributed_elapsed_seconds": 2.949537858599797,
+    "token_usage": {
+      "input": {
+        "total_tokens": 201007,
+        "details": {
+          "cached_tokens": 18688
+        }
+      },
+      "output": {
+        "total_tokens": 2145,
+        "details": {
+          "reasoning_tokens": 1512
+        }
+      },
+      "total_tokens": 203152
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5067
+          },
+          "output": {
+            "total_tokens": 576,
+            "details": {
+              "reasoning_tokens": 381
+            }
+          },
+          "total_tokens": 5643
+        },
+        "elapsed_seconds": 13.172117541078478,
+        "raw_usage": {
+          "input_tokens": 5067,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 576,
+          "output_tokens_details": {
+            "reasoning_tokens": 381
+          },
+          "total_tokens": 5643
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6424,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 346,
+            "details": {
+              "reasoning_tokens": 132
+            }
+          },
+          "total_tokens": 6770
+        },
+        "elapsed_seconds": 9.041158417006955,
+        "raw_usage": {
+          "input_tokens": 6424,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 4864
+          },
+          "output_tokens": 346,
+          "output_tokens_details": {
+            "reasoning_tokens": 132
+          },
+          "total_tokens": 6770
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8661,
+            "details": {
+              "cached_tokens": 5888
+            }
+          },
+          "output": {
+            "total_tokens": 638,
+            "details": {
+              "reasoning_tokens": 483
+            }
+          },
+          "total_tokens": 9299
+        },
+        "elapsed_seconds": 18.292103209067136,
+        "raw_usage": {
+          "input_tokens": 8661,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5888
+          },
+          "output_tokens": 638,
+          "output_tokens_details": {
+            "reasoning_tokens": 483
+          },
+          "total_tokens": 9299
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 180855,
+            "details": {
+              "cached_tokens": 7936
+            }
+          },
+          "output": {
+            "total_tokens": 585,
+            "details": {
+              "reasoning_tokens": 516
+            }
+          },
+          "total_tokens": 181440
+        },
+        "elapsed_seconds": 14.860793041996658,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 180855,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 7936
+          },
+          "output_tokens": 585,
+          "output_tokens_details": {
+            "reasoning_tokens": 516
+          },
+          "total_tokens": 181440
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Each consecutive movement transition of a taxi remains within the SmartCity taxi service area.",
+      "goal": "Detect consecutive GPS records whose implied movement leaves the permitted service area, indicating a location error, an invalid transition, or an out-of-scope taxi record.",
+      "design_rationale": "Although individual taxi locations may lie inside the service boundary, a transition between consecutive positions can imply an excursion outside the area. Checking the movement path preserves the geographic assumptions of SmartCity taxi operations while allowing a small boundary tolerance for GPS uncertainty."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, and the timestamp recorded in v2 is later than the timestamp recorded in v1, then the geographic movement path from the location recorded in v1 to the location recorded in v2 remains within the defined SmartCity taxi service area, allowing a certain small boundary tolerance.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 within that taxi's context sequence",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic movement path from the location recorded in v1 to the location recorded in v2 remains within the defined SmartCity taxi service area, allowing a certain small boundary tolerance",
+        "implementation": "v1.latitude >= NTHRESHOLD1 && v1.latitude <= NTHRESHOLD2 && v1.longitude >= NTHRESHOLD3 && v1.longitude <= NTHRESHOLD4 && v2.latitude >= NTHRESHOLD1 && v2.latitude <= NTHRESHOLD2 && v2.longitude >= NTHRESHOLD3 && v2.longitude <= NTHRESHOLD4",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 22.508
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 22.765
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 113.795
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 114.34
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "Each consecutive movement transition of a taxi remains within the SmartCity taxi service area.",
+      "goal": "Detect consecutive GPS records whose implied movement leaves the permitted service area, indicating a location error, an invalid transition, or an out-of-scope taxi record.",
+      "design_rationale": "Although individual taxi locations may lie inside the service boundary, a transition between consecutive positions can imply an excursion outside the area. Checking the movement path preserves the geographic assumptions of SmartCity taxi operations while allowing a small boundary tolerance for GPS uncertainty."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, and the timestamp recorded in v2 is later than the timestamp recorded in v1, then the geographic movement path from the location recorded in v1 to the location recorded in v2 remains within the defined SmartCity taxi service area, allowing a certain small boundary tolerance.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 within that taxi's context sequence",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic movement path from the location recorded in v1 to the location recorded in v2 remains within the defined SmartCity taxi service area, allowing a certain small boundary tolerance",
+        "implementation": "v1.latitude >= 22.508 && v1.latitude <= 22.765 && v1.longitude >= 113.795 && v1.longitude <= 114.34 && v2.latitude >= 22.508 && v2.latitude <= 22.765 && v2.longitude >= 113.795 && v2.longitude <= 114.34",
+        "restrictions": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The timestamp of each individual taxi driving context must be a valid, plausible Unix timestamp, i.e., positive and not set to an unreasonably distant future time.",
+    "goal": "Detect contexts with invalid timestamps that could indicate clock errors, synchronization issues, or data corruption, ensuring temporal consistency for downstream services like vehicle dispatching and route planning.",
+    "design_rationale": "In a smart city system, accurate timestamps are crucial for ordering events and analyzing driving states. A timestamp that is negative, zero, or far in the future is physically impossible and would disrupt temporal reasoning, so it must be flagged as an anomaly."
+  },
+  "semantics": "For any context v1, the timestamp recorded in v1 is positive and does not exceed a sufficiently large future bound."
+}

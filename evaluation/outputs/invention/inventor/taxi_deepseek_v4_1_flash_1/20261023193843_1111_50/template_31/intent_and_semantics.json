@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The heading change between two consecutive contexts of the same taxi is bounded when the geographic distance between them is effectively zero.",
+    "goal": "Detect physically implausible heading changes when the taxi has not moved between two consecutive records.",
+    "design_rationale": "If a taxi remains at the same location between two consecutive records, its direction should not change significantly. A large heading difference while the position is unchanged or barely changed is physically implausible and suggests a compass error, sensor noise, or GPS anomaly."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is the immediate successor of v1 (their grpid values differ by one), and the geographic distance between v1 and v2 computed from their longitude and latitude is below a certain threshold, then the minimal absolute angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain upper bound."
+}

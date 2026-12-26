@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Every taxi context has at least one other context from a different taxi that is approximately simultaneous.",
+    "goal": "Detect contexts that are temporally isolated, which may indicate data loss, timestamp errors, or an abnormal lack of concurrent taxi activity.",
+    "design_rationale": "In a smart city with a fleet of taxis, the system continuously receives driving states from many taxis. At any given moment, there should be other taxis reporting within a short time window. A context with no other taxi nearby in time is suspicious and may reflect a sensor or communication issue, or a time synchronization error."
+  },
+  "semantics": "For any context v1, there exists a context v2 such that v1 and v2 belong to different taxis and the absolute difference between the timestamp of v1 and the timestamp of v2 is within a sufficiently small time tolerance.",
+  "structure": "forall v1 in dataset (exists v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp of v1 and the timestamp of v2 is within a sufficiently small time tolerance",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

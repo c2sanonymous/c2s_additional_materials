@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "For a decelerating taxi, the displacement from a high-speed context to a later low-speed context within a few samples should still be roughly aligned with the earlier heading.",
+    "goal": "Detect GPS jumps or direction inconsistencies during braking over short non-consecutive spans of the same taxi.",
+    "design_rationale": "A taxi that is moving fast and then slows down over a short interval should not abruptly change its direction of travel; if the straight-line bearing from the earlier high-speed point to the later low-speed point deviates strongly from the earlier heading, the record is likely corrupted by GPS noise or a position/timestamp mismatch. This complements existing high-speed and low-to-high checks by covering the decelerating transition."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speed recorded in v1 is sufficiently high, the speed recorded in v2 is sufficiently low, and the spatial distance between the GPS locations of v1 and v2 exceeds a certain small positive bound, the circular absolute difference between the direction recorded in v1 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, and the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v1 is earlier than the timestamp of v2, and the elapsed time from v1 to v2 is positive and within a certain short interval",
+      "implementation": "v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently high",
+      "implementation": "v1.speed > NTHRESHOLD2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is sufficiently low",
+      "implementation": "v2.speed < NTHRESHOLD3",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS locations of v1 and v2 exceeds a certain small positive distance bound",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > NTHRESHOLD4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute difference between the direction recorded in v1 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound",
+      "implementation": "min(abs(v1.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))), abs(360 - abs(v1.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))))) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

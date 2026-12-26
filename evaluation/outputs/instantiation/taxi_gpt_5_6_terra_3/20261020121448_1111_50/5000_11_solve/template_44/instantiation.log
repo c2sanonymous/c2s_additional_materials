@@ -1,0 +1,58 @@
+======================== 20261020121448_1111_50/template_44 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261020121448_1111_50/template_44
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.003178834915161133 seconds
+Constructed ctx data in 4.76837158203125e-05 seconds
+Loaded data field types in 0.00022101402282714844 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 5 bfunc implementations
+    - processed comparison expressions for 3 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v3_timestamp → range [-999053004.3494614, 999012450.8522866]
+        - final range for threshold symbol 'NTHRESHOLD1': [-999053004.3494614, 999012450.8522866]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - field expression 0.277777777777778*v2_speed/(-v1_timestamp + v2_timestamp) → range [-1164891652.1948087, inf]
+        - final range for threshold symbol 'NTHRESHOLD2': [-1164891652.1948087, inf]
+    - computing range for threshold symbol 'NTHRESHOLD3' with 1 field expressions
+        - field expression 0.277777777777778*v2_speed/(-v2_timestamp + v3_timestamp) → range [-1165062216.9257674, inf]
+        - final range for threshold symbol 'NTHRESHOLD3': [-1165062216.9257674, inf]
+Approximate computed ranges for 3 threshold symbols in 1.17 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 5 bfunc implementations
+    - processed comparison expressions for 3 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v3_timestamp → range [-1000000000.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-1000000000.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - try to use level2b failed: Cannot convert complex to float
+        - field expression 0.277777777777778*v2_speed/(-v1_timestamp + v2_timestamp) → range [-inf, inf]
+        - meaningless range for threshold symbol 'NTHRESHOLD2': [-inf, inf]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD3' with 1 field expressions
+        - try to use level2b failed: Cannot convert complex to float
+        - field expression 0.277777777777778*v2_speed/(-v2_timestamp + v3_timestamp) → range [-inf, inf]
+        - meaningless range for threshold symbol 'NTHRESHOLD3': [-inf, inf]
+Theoretical computed ranges for 1 threshold symbols in 0.30 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-1000000000.0, 1000000000.0), '_N_THRESHOLD_2': (-1164891652.1948087, inf), '_N_THRESHOLD_3': (-1165062216.9257674, inf)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.002361297607421875 seconds
+Set solve data in 0.0022554397583007812 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 3, 1): ('and_8', 'and_9')
+Found Eformulas in 0.001077413558959961 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 939815.
+Solving process timeout in 3600.0 seconds
+********************************************* Solving process completes *********************************************
+======================= 20261020121448_1111_50/template_44 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 3602.51 seconds

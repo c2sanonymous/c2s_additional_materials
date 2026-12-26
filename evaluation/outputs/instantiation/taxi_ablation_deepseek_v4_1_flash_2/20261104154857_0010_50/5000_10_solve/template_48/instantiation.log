@@ -1,0 +1,38 @@
+======================================================= 20261104154857_0010_50/template_48 (5000_10_solve) instantiation starts =======================================================
+- scenario: taxi
+- template: 20261104154857_0010_50/template_48
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: disabled
+********************************************************************************** Preparation starts *********************************************************************************
+Decomposed template in 0.003542184829711914 seconds
+Constructed ctx data in 6.961822509765625e-05 seconds
+Loaded data field types in 0.00034928321838378906 seconds
+******************************************************************************** Preparation completes ********************************************************************************
+******************************************************************************** Solving process starts *******************************************************************************
+Parsed template in 0.0025565624237060547 seconds
+Set solve data in 0.0016925334930419922 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas: {}
+Found Eformulas in 0.0006420612335205078 seconds
+Constructed main constraint in 573.2313854694366 seconds
+Constructed symbol domain constraints in 0.21831035614013672 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 61
+        - (>=, _N_THRESHOLD_2): 3947
+        - (>=, _N_THRESHOLD_3): 21
+        - (>=, _N_THRESHOLD_4): 21
+    - symbol domains:
+        - _N_THRESHOLD_1: 61
+        - _N_THRESHOLD_2: 3948
+        - _N_THRESHOLD_3: 21
+        - _N_THRESHOLD_4: 22
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_3': Fraction(20, 1), '_N_THRESHOLD_2': Fraction(9006776672980757, 9007199254740992), '_N_THRESHOLD_4': Fraction(20, 1), '_N_THRESHOLD_1': Fraction(60, 1)}
+        - solved in 0.6823885440826416 seconds
+20261104154857_0010_50/template_48 (5000_10_solve) has 1 valid models
+****************************************************************************** Solving process completes ******************************************************************************
+====================================================== 20261104154857_0010_50/template_48 (5000_10_solve) instantiation completes =====================================================
+Total instantiation time: 574.18 seconds

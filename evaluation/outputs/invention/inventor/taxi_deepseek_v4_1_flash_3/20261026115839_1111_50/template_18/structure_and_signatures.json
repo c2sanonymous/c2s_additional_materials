@@ -1,0 +1,53 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (not (bfunc1(v1,v2) and bfunc2(v1,v2) and bfunc3(v1,v2) and bfunc4(v1,v2) and bfunc5(v1,v2) and bfunc6(v1,v2))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are within the same time period"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the distance between the GPS positions of v1 and v2 does not exceed a certain value"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the directions of v1 and v2 does not exceed a certain small value"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the projection of the vector from v1 to v2 onto v1's direction of motion is positive (i.e., v2 is located ahead of v1 along v1's direction)"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the instantaneous speed of v1 exceeds the instantaneous speed of v2 by a certain amount"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "Multiple contexts for the same taxi recorded at the same timestamp should describe a consistent driving state.",
+    "goal": "Detect contradictory simultaneous observations, such as duplicated records with substantially different positions, speeds, or travel directions.",
+    "design_rationale": "A taxi has a single physical location and driving state at any instant. Therefore, same-timestamp contexts for that taxi should be nearly identical; substantial disagreement indicates collector duplication, synchronization problems, or sensor corruption."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid and the same timestamp, then the haversine distance between their recorded longitude and latitude positions is sufficiently small, the absolute difference between their recorded speeds is sufficiently small, and the smallest absolute angular difference between their recorded directions, accounting for wraparound at 360 degrees, is within a small acceptable range.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies ((bfunc3(v1, v2) and bfunc4(v1, v2)) and bfunc5(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid and therefore belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same timestamp",
+      "implementation": "v1.timestamp == v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the longitude and latitude positions recorded in v1 and v2 is sufficiently small",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians((v2.latitude - v1.latitude) ÷ 2)) × sin(radians((v2.latitude - v1.latitude) ÷ 2)) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians((v2.longitude - v1.longitude) ÷ 2)) × sin(radians((v2.longitude - v1.longitude) ÷ 2))), sqrt(1 - (sin(radians((v2.latitude - v1.latitude) ÷ 2)) × sin(radians((v2.latitude - v1.latitude) ÷ 2)) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians((v2.longitude - v1.longitude) ÷ 2)) × sin(radians((v2.longitude - v1.longitude) ÷ 2))))) <= 0.01",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speeds recorded in v1 and v2 is sufficiently small",
+      "implementation": "abs(v1.speed - v2.speed) <= 0.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the smallest absolute angular difference between the directions recorded in v1 and v2, accounting for wraparound at 360 degrees, is within a small acceptable range",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= 0.0",
+      "restrictions": []
+    }
+  ]
+}

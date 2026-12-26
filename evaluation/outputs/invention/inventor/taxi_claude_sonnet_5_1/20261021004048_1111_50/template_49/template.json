@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "content": "The constraint checks that the change in acceleration (i.e., the jerk) computed from three consecutive contexts of the same taxi does not exceed a physically reasonable bound.",
+    "goal": "Detect abrupt, physically implausible changes in the rate of acceleration between consecutive driving intervals of the same taxi, which likely indicate speed-sensor noise, GPS glitches, or data corruption rather than genuine driving behavior.",
+    "design_rationale": "Real vehicles are subject to mechanical and physical limits (engine power, braking force, tire traction) that bound how quickly their acceleration itself can change over short time intervals. While existing constraints already bound the acceleration (speed change rate) between two consecutive contexts, they do not capture whether the acceleration profile itself is smooth across three successive contexts. A large discontinuity between the acceleration computed over one interval and the acceleration computed over the next interval of the same taxi suggests an anomalous or erroneous speed/timestamp reading rather than an actual abrupt driving maneuver."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that the carid of v1, the carid of v2, and the carid of v3 are all equal, the grpid of v2 equals the grpid of v1 plus one, the grpid of v3 equals the grpid of v2 plus one, the timestamp of v2 is strictly greater than the timestamp of v1, and the timestamp of v3 is strictly greater than the timestamp of v2, the absolute difference between the ratio of (the speed of v2 minus the speed of v1) to (the timestamp of v2 minus the timestamp of v1) and the ratio of (the speed of v3 minus the speed of v2) to (the timestamp of v3 minus the timestamp of v2) does not exceed a certain physically reasonable upper bound for the rate of change of acceleration of a taxi.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid of v1, the carid of v2, and the carid of v3 are all equal, the grpid of v2 equals the grpid of v1 plus one, the grpid of v3 equals the grpid of v2 plus one, the timestamp of v2 is strictly greater than the timestamp of v1, and the timestamp of v3 is strictly greater than the timestamp of v2",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1 && v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the ratio of (the speed of v2 minus the speed of v1) to (the timestamp of v2 minus the timestamp of v1) and the ratio of (the speed of v3 minus the speed of v2) to (the timestamp of v3 minus the timestamp of v2) does not exceed a certain physically reasonable upper bound for the rate of change of acceleration of a taxi",
+      "implementation": "abs((v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp) - (v3.speed - v2.speed) ÷ (v3.timestamp - v2.timestamp)) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

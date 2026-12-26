@@ -1,0 +1,29 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v2"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 immediately follows the grpid recorded in v1"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the longitude and latitude recorded in v2 and the geographic position obtained by projecting from the longitude and latitude recorded in v1 along the direction recorded in v1 for a distance equal to the speed recorded in v1 multiplied by the timestamp difference between v2 and v1, does not exceed a certain tolerance"
+    }
+  ]
+}

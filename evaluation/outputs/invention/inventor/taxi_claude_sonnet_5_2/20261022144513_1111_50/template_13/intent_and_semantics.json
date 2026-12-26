@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two consecutive contexts belonging to the same taxi, the average speed inferred from the GPS positions (via haversine distance over elapsed time) should be close to the average of the two recorded speedometer readings.",
+    "goal": "Cross-validate the GPS-derived motion of the vehicle against its self-reported speed to catch sensor faults, data corruption, or spoofed readings that would otherwise go unnoticed if only the speed field or only the position field were checked in isolation.",
+    "design_rationale": "In the SmartCity system, dispatching and route planning rely on both the taxi's reported speed and its GPS trajectory describing the same physical motion. If the displacement implied by two consecutive GPS fixes corresponds to a very different speed than what the vehicle's speedometer reports, this signals an inconsistency between the two data sources (e.g., a stuck speed sensor, a GPS glitch, or corrupted transmission) rather than genuine driving behavior, and such discrepancies should be flagged even when each field individually looks plausible."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 immediately follows the grpid recorded in v1, then the absolute difference between the speed implied by the haversine distance between the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 divided by the difference between the timestamp recorded in v2 and the timestamp recorded in v1, and the average of the speed recorded in v1 and the speed recorded in v2, does not exceed a certain tolerance."
+}

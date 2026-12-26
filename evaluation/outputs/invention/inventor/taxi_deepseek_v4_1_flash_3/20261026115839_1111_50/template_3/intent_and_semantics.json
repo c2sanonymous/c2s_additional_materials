@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The direction recorded in a taxi driving context must lie within a valid azimuth range whenever the taxi is moving at a non-negligible speed.",
+    "goal": "Detect contexts from moving taxis that contain invalid or out-of-range direction values, which may indicate sensor faults, calibration errors, or data corruption.",
+    "design_rationale": "Direction is only physically meaningful when a taxi is actually moving. When a taxi is stationary or moving negligibly, the direction sensor may report arbitrary or default values without indicating a fault. Therefore, the constraint conditionally enforces direction validity only for contexts with meaningful motion, reducing false positives while still flagging anomalous direction data during actual driving."
+  },
+  "semantics": "For any context v1, either the speed recorded in v1 is below a negligible threshold, or the direction recorded in v1 lies within a valid azimuth range from 0 degrees to 360 degrees."
+}

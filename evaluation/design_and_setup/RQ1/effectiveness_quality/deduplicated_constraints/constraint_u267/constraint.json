@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "Checks that when a taxi's speed readings indicate active driving at both the start and the end of two consecutive contexts, the taxi's GPS-reported position actually changes by a non-trivial amount between those two contexts.",
+    "goal": "Detect frozen or stuck GPS readings where the position sensor fails to update even though the vehicle is genuinely moving, as indicated by sustained nonzero speed.",
+    "design_rationale": "In taxi telematics systems, the speed sensor and the GPS module are typically independent data sources. A GPS malfunction can cause the reported longitude/latitude to remain effectively unchanged across consecutive samples even while the vehicle continues to report nonzero speed. Cross-checking that some positional displacement accompanies sustained nonzero speed helps surface this kind of sensor fault, which the existing direction-bearing alignment and average-speed-tolerance constraints do not directly capture, since those focus on the consistency of magnitude or heading rather than on whether any displacement occurred at all."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 equals the grpid recorded in v1 plus one and the speed recorded in v1 is significantly greater than zero and the speed recorded in v2 is significantly greater than zero, then the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is significantly greater than zero.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 equals the grpid recorded in v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is significantly greater than zero",
+      "implementation": "v1.speed > NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly greater than zero",
+      "implementation": "v2.speed > NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is significantly greater than zero",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) > NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference of v1.timestamp and v2.timestamp is within a certain small time threshold, the haversine distance between v1.longitude/v1.latitude and v2.longitude/v2.latitude is within a certain small distance threshold, and the absolute angular difference between v1.direction and v2.direction is within a certain small angle threshold, then the absolute difference between v1.speed and v2.speed does not exceed a certain speed threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <bfunc id="1"/>
+              <bfunc id="2"/>
+            </and>
+            <bfunc id="3"/>
+          </and>
+          <bfunc id="4"/>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

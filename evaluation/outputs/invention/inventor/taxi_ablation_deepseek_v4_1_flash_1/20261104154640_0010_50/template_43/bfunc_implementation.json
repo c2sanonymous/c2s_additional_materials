@@ -1,0 +1,24 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1 && v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v3.carid == v4.carid && v4.grpid == v3.grpid + 1 && v4.timestamp > v3.timestamp && (v4.timestamp - v3.timestamp) <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v1.carid != v3.carid && abs(v1.timestamp - v3.timestamp) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2))))) <= NTHRESHOLD4 && v1.speed > NTHRESHOLD5 && v3.speed > NTHRESHOLD5 && abs(v1.speed - v3.speed) <= NTHRESHOLD6 && min(abs(v1.direction - v3.direction), 360 - abs(v1.direction - v3.direction)) <= NTHRESHOLD7"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "abs(v2.timestamp - v4.timestamp) <= NTHRESHOLD8 && v2.speed > NTHRESHOLD9 && v4.speed > NTHRESHOLD9 && abs(v2.speed - v4.speed) <= NTHRESHOLD10 && min(abs(v2.direction - v4.direction), 360 - abs(v2.direction - v4.direction)) <= NTHRESHOLD11"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2))))) <= NTHRESHOLD12"
+    }
+  ]
+}

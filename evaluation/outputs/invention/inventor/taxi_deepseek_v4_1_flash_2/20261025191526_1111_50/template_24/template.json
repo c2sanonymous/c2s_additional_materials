@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The geographic position of each context is within the city boundary.",
+    "goal": "Detect contexts with GPS coordinates that fall outside the valid city area, indicating sensor errors, data corruption, or GPS anomalies.",
+    "design_rationale": "Taxis in the SmartCity system operate within a defined city area; any context outside the city boundary is physically invalid and should be flagged as an anomaly."
+  },
+  "semantics": "For any context v1, the geographic position (latitude and longitude) recorded in v1 lies within the city boundary.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the geographic position recorded in v1, i.e. its latitude and longitude pair, lies within the city boundary",
+      "implementation": "v1.latitude >= NTHRESHOLD1 && v1.latitude <= NTHRESHOLD2 && v1.longitude >= NTHRESHOLD3 && v1.longitude <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

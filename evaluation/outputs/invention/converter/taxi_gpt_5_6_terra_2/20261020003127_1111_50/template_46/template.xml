@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, v2.timestamp is greater than v1.timestamp, v2.timestamp minus v1.timestamp is within a certain short reporting window, v1.speed is sufficiently close to zero, v2.speed is sufficiently high, and the haversine distance from the position in v1 to the position in v2 is sufficiently large for an initial geodesic bearing to be reliable, the circular absolute difference between v2.direction and the initial geodesic bearing from the position in v1 to the position in v2 is within a certain heading tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <and>
+                <and>
+                  <bfunc id="1"/>
+                  <bfunc id="2"/>
+                </and>
+                <bfunc id="3"/>
+              </and>
+              <bfunc id="4"/>
+            </and>
+            <bfunc id="5"/>
+          </and>
+          <bfunc id="6"/>
+        </and>
+        <bfunc id="7"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Contexts that carry the same unique context identifier must represent the same taxi record and therefore have identical taxi, sequence, time, position, speed, and direction values.",
+    "goal": "Detect identifier collisions, corrupted duplicate records, or inconsistent retransmissions that could cause SmartCity services to associate conflicting driving states with one context id.",
+    "design_rationale": "The id field is defined as the unique identifier of a context. Reusing an id for differing driving-state data would make dispatching, route planning, and historical trajectory analysis unreliable because one record identity would ambiguously describe multiple observations."
+  },
+  "semantics": "For any two contexts v1 and v2 whose recorded ids are equal, the carids, grpids, timestamps, longitudes, latitudes, speeds, and directions recorded in v1 and v2 are respectively equal."
+}

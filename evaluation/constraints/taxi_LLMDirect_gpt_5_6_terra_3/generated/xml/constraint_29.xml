@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, the group number of v2 is exactly one greater than that of v1, the group number of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both timestamp intervals are sufficiently short, both haversine displacements between consecutive contexts are sufficiently large, and the absolute circular difference between the bearing from the position in v1 to the position in v2 and the bearing from the position in v2 to the position in v3 is within a certain angular tolerance, then the haversine distance between the positions in v1 and v3 is approximately equal to the sum of the haversine distances between v1 and v2 and between v2 and v3, within a certain tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <and>
+              <and>
+                <and>
+                  <and>
+                    <and>
+                      <bfunc id="1"/>
+                      <bfunc id="2"/>
+                    </and>
+                    <bfunc id="3"/>
+                  </and>
+                  <bfunc id="4"/>
+                </and>
+                <bfunc id="5"/>
+              </and>
+              <bfunc id="6"/>
+            </and>
+            <bfunc id="7"/>
+          </and>
+          <bfunc id="8"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

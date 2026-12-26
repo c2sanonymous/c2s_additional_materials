@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 3, v2.timestamp is greater than v1.timestamp, v2.timestamp minus v1.timestamp is within a sufficiently short duration relative to feasible taxi reversal behavior, the speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially, and the circular absolute difference between v1.direction and v2.direction is sufficiently small, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is greater than a configured tolerance for nearly unchanged GPS positions.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <bfunc id="1"/>
+              <bfunc id="2"/>
+            </and>
+            <bfunc id="3"/>
+          </and>
+          <bfunc id="4"/>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

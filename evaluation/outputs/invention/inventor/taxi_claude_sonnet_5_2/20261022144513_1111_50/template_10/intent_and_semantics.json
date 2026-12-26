@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For two consecutive contexts belonging to the same taxi (identified by matching carid and immediately following grpid), the rate of change of speed between the two contexts, computed as the absolute speed difference divided by the elapsed time, does not exceed a reasonable upper bound.",
+    "goal": "Detect physically implausible acceleration or deceleration between consecutive driving-state records of the same taxi, which likely indicate speed sensor faults, GPS glitches, or data transmission errors rather than genuine vehicle behavior.",
+    "design_rationale": "A taxi's engine and braking system impose a physical limit on how quickly its speed can change. If the recorded speed of a taxi jumps or drops by an amount that is too large for the elapsed time between two consecutive readings, the underlying cause is almost certainly a faulty sensor reading or corrupted record rather than an actual sudden acceleration or braking event, so bounding this rate of change helps flag anomalous records."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2 and the grpid recorded in v2 immediately follows the grpid recorded in v1, then the ratio of the absolute difference between the speed recorded in v2 and the speed recorded in v1 to the difference between the timestamp recorded in v2 and the timestamp recorded in v1 does not exceed a certain reasonable upper bound."
+}

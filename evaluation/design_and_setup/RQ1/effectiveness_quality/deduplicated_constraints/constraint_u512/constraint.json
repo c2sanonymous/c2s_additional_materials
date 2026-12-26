@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "If a taxi transitions from a high-speed driving state to a nearly stopped state between two consecutive records, its GPS position must have moved by at least a small detectable distance.",
+    "goal": "Detect sensor inconsistencies where speed readings imply a moving vehicle but consecutive GPS positions indicate that no movement occurred.",
+    "design_rationale": "A vehicle cannot be traveling at a high speed at one sample and then be reported at almost the same GPS position in the next sample without having moved at least a small distance during the intervening positive time interval. Such cases suggest either an erroneous speed reading or an erroneous location reading."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, are consecutive records of that taxi (v2.grpid = v1.grpid + 1), v2.timestamp > v1.timestamp, v1.speed is above a certain high-speed threshold, and v2.speed is below a certain near-zero threshold, then the haversine distance between the GPS position (longitude, latitude) recorded in v1 and the GPS position (longitude, latitude) recorded in v2 is greater than a certain minimum displacement threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and (bfunc2(v1, v2) and (bfunc3(v1, v2) and (bfunc4(v1, v2) and bfunc5(v1, v2))))) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid (belong to the same taxi)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid = v1.grpid + 1 (v1 and v2 are consecutive records of the same taxi)",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is above a certain high-speed threshold",
+      "implementation": "v1.speed > 60.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.speed is below a certain near-zero speed threshold",
+      "implementation": "v2.speed < 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS positions (longitude, latitude) recorded in v1 and v2 is greater than a certain minimum displacement threshold",
+      "implementation": "(6371.0 × 2 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > 0.005",
+      "restrictions": []
+    }
+  ]
+}

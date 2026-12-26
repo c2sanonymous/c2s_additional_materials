@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The change in estimated longitudinal acceleration across two successive non-consecutive reporting spans of the same taxi is bounded.",
+    "goal": "Detect implausibly abrupt changes between acceleration and braking behavior that can indicate corrupted speed readings or inconsistent timestamps.",
+    "design_rationale": "Although a taxi can accelerate or brake over short periods, its acceleration cannot switch by an unlimited amount instantaneously. Estimating acceleration over two adjacent spans whose endpoints are separated by two grpid values checks dynamic consistency over multiple collected contexts while reducing sensitivity to individual-report noise."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus 2, v3.grpid equals v2.grpid plus 2, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, and v3.timestamp minus v1.timestamp is within a certain short time window, the absolute difference between the average speed-change rate from v1 to v2 and the average speed-change rate from v2 to v3, divided by the temporal separation between the midpoints of those two spans, does not exceed a certain physically plausible upper bound for taxi longitudinal jerk, allowing tolerance for speed-measurement noise."
+}

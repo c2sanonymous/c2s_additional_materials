@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the grpid of v3 is exactly one greater than the grpid of v2, the timestamp of v1 is earlier than the timestamp of v2 and the timestamp of v2 is earlier than the timestamp of v3, both elapsed times from v1 to v2 and from v2 to v3 are positive and within a certain short interval, and the speeds recorded in v1, v2, and v3 are all sufficiently high, the absolute difference between the signed turn rate from v1 to v2, computed as the signed circular difference from the direction recorded in v1 to the direction recorded in v2 divided by the elapsed time from v1 to v2, and the signed turn rate from v2 to v3, computed similarly using the directions recorded in v2 and v3 and the elapsed time from v2 to v3, after converting angular and time units consistently, does not exceed a certain maximum plausible yaw-acceleration bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that when two consecutive contexts of the same taxi show a heading change large enough to constitute a near-reversal of direction (minimum angular difference between the two recorded directions approaching 180°), both reported speeds are below a sufficiently low threshold.",
+    "goal": "Detect physically implausible combinations of a near-reversal in heading and significant speed, which signal GPS anomalies, erroneous heading data, or sensor faults rather than real vehicle maneuvers.",
+    "design_rationale": "In urban taxi operation a vehicle can only reverse its direction of travel — whether via a U-turn, a turnaround in a parking area, or backing up — when it is moving slowly or has effectively stopped. A near-180° change in heading between two consecutive records while either record shows non-trivial speed is physically impossible on any real road; such a pattern therefore strongly indicates a GPS coordinate jump or a corrupted heading reading, which the SmartCity system should flag to prevent incorrect dispatching or route-planning decisions."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, and the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 exceeds a certain large threshold, both the speed recorded in v1 and the speed recorded in v2 do not exceed a certain sufficiently low threshold."
+}

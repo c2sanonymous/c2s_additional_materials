@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Bound the speed recorded at the middle of three consecutive taxi contexts using the net displacement across the full interval and a plausible acceleration bound.",
+    "goal": "Detect a middle speed reading that is inconsistent with the taxi's observed positions and physically plausible motion.",
+    "design_rationale": "A taxi moving quickly at the middle of a short interval cannot have an arbitrarily small net displacement across that interval unless its velocity changes sufficiently rapidly. An acceleration bound accounts for changes in both speed and direction, while a GPS error allowance reduces false alarms from position noise."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if their carid values are equal, the grpid of v2 is exactly one greater than that of v1, the grpid of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, the elapsed time from v1 to v3 is sufficiently short, the speed in v2 is nonnegative, and all three positions have valid latitude and longitude values within a sufficiently small area for a local east-north projection, then the speed in v2, converted to meters per second and multiplied by the elapsed time from v1 to v3, does not exceed the magnitude of the projected displacement from v1 to v3 plus one half of a plausible upper bound on acceleration magnitude multiplied by the sum of the squared elapsed times from v1 to v2 and from v2 to v3, plus an allowance for GPS and projection error. Elapsed times are measured in seconds, acceleration in meters per second squared, and displacement and the allowance in meters."
+}

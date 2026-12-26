@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Any two contexts from different taxis that are spatially close within the same time period and have significantly different headings should not both report high instantaneous speeds.",
+    "goal": "Detect anomalies where two nearby vehicles traveling in divergent directions are both moving at high speed, which is physically implausible in urban traffic and may indicate sensor errors or GPS spoofing.",
+    "design_rationale": "In urban environments, vehicles in close proximity with large heading differences are typically at intersections or turning, where at least one vehicle must be slow or stopped. Thus, simultaneous high speeds for both vehicles are inconsistent with normal driving dynamics and can signal faulty data in one or both contexts."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that v1 and v2 belong to different taxis, v1 and v2 are within the same time period (their timestamps differ by no more than a certain value), their GPS positions are spatially close (the distance between them does not exceed a certain value), their directions differ significantly (the absolute angular difference between their directions exceeds a certain threshold), and both v1 and v2 have sufficiently high speeds (their instantaneous speeds exceed a certain high-speed threshold)."
+}

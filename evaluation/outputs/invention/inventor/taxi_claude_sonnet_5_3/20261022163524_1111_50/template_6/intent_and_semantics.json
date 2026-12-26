@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The GPS coordinates recorded in a single taxi context are not simultaneously the degenerate null-island point, i.e., latitude and longitude are not both exactly zero at the same time.",
+    "goal": "Detect contexts where the GPS module failed to acquire a valid fix and defaulted to the (0,0) coordinate, which is a well-known sentinel pattern in GPS data rather than a true location.",
+    "design_rationale": "In the SmartCity scenario, taxis operate within an urban area far from the equator-prime-meridian intersection (0 latitude, 0 longitude). A context reporting exactly (0,0) does not represent a physically plausible taxi position; instead it typically signals that the onboard GPS receiver lost signal or had not yet initialized and reported its default/error value. This differs from the existing range-based validity checks, which only confirm that latitude and longitude individually fall within legal geodetic bounds (and 0,0 trivially satisfies those bounds). Explicitly flagging the simultaneous zero-zero case catches this specific, common sensor failure mode that range checks alone cannot detect."
+  },
+  "semantics": "For any context v1, it is not the case that the latitude recorded in v1 is exactly zero and the longitude recorded in v1 is exactly zero."
+}

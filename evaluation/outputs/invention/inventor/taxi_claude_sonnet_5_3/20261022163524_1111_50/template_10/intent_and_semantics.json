@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two contexts that belong to the same taxi and are consecutive records of that taxi, the ratio of the absolute difference between their recorded speeds to the time elapsed between them does not exceed a certain upper bound.",
+    "goal": "Detect physically implausible speed transitions between consecutive driving state reports, which may indicate sensor malfunction, data corruption, or erroneous speed readings.",
+    "design_rationale": "A taxi's speed is constrained by the physical limits of its engine power, braking system, and road conditions, so its speed cannot change arbitrarily fast between two closely spaced observations. An implied acceleration or deceleration that exceeds what any real vehicle can achieve signals a data quality issue rather than genuine driving behavior, which is valuable for the SmartCity system to flag before using the data for dispatching or route planning."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same vehicle and the grpid recorded in v2 equals the grpid recorded in v1 plus one, then the ratio of the absolute difference between the speed recorded in v2 and the speed recorded in v1 to the timestamp difference between v2 and v1 does not exceed a certain upper bound."
+}

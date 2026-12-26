@@ -1,0 +1,23 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi; v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1); v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1); the timestamp gaps from v1 to v2 and from v2 to v3 are both positive and within a certain short time range; and the speeds recorded in v1 and v2 are both sufficiently high."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The absolute angular difference, accounting for circular wrap-around, between the bearing computed from the latitude and longitude of v1 to those of v2 and the bearing computed from the latitude and longitude of v2 to those of v3 does not exceed a certain small upper bound."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+from math import *
+from typing import Any
+
+def bfunc_1(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    """v1, v2, and v3 are contexts of the same taxi, with v2 being the context immediately following v1 (grpid difference 1) and v3 being the context immediately following v2 (grpid difference 1)."""
+    return (var_bindings["v1"]["carid"] == var_bindings["v2"]["carid"]) and ((var_bindings["v2"]["carid"] == var_bindings["v3"]["carid"]) and ((var_bindings["v2"]["grpid"] - var_bindings["v1"]["grpid"] == 1) and (var_bindings["v3"]["grpid"] - var_bindings["v2"]["grpid"] == 1)))
+
+def bfunc_2(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    """The timestamps are ordered v1.timestamp < v2.timestamp < v3.timestamp, and the time differences v2.timestamp - v1.timestamp and v3.timestamp - v2.timestamp are positive and sufficiently small."""
+    return (var_bindings["v1"]["timestamp"] < var_bindings["v2"]["timestamp"]) and ((var_bindings["v2"]["timestamp"] < var_bindings["v3"]["timestamp"]) and ((var_bindings["v2"]["timestamp"] - var_bindings["v1"]["timestamp"] <= 60.0) and (var_bindings["v3"]["timestamp"] - var_bindings["v2"]["timestamp"] <= 60.0)))
+
+def bfunc_3(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    """The average speed between x and y, computed as haversine distance between their GPS locations divided by the time difference |y.timestamp - x.timestamp|, is sufficiently high."""
+    return 6371.0 * 2 * asin(sqrt(sin(radians(var_bindings["v2"]["latitude"] - var_bindings["v1"]["latitude"]) / 2) * sin(radians(var_bindings["v2"]["latitude"] - var_bindings["v1"]["latitude"]) / 2) + cos(radians(var_bindings["v1"]["latitude"])) * cos(radians(var_bindings["v2"]["latitude"])) * sin(radians(var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"]) / 2) * sin(radians(var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"]) / 2))) / (var_bindings["v2"]["timestamp"] - var_bindings["v1"]["timestamp"]) >= 50.0
+
+def bfunc_4(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    """The absolute angular difference between the bearing angle from v1's GPS location to v2's GPS location and the bearing angle from v2's GPS location to v3's GPS location does not exceed a certain angular threshold."""
+    return abs(degrees(atan2(sin(atan2(sin(radians(var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"])) * cos(radians(var_bindings["v2"]["latitude"])), cos(radians(var_bindings["v1"]["latitude"])) * sin(radians(var_bindings["v2"]["latitude"])) - sin(radians(var_bindings["v1"]["latitude"])) * cos(radians(var_bindings["v2"]["latitude"])) * cos(radians(var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"]))) - atan2(sin(radians(var_bindings["v3"]["longitude"] - var_bindings["v2"]["longitude"])) * cos(radians(var_bindings["v3"]["latitude"])), cos(radians(var_bindings["v2"]["latitude"])) * sin(radians(var_bindings["v3"]["latitude"])) - sin(radians(var_bindings["v2"]["latitude"])) * cos(radians(var_bindings["v3"]["latitude"])) * cos(radians(var_bindings["v3"]["longitude"] - var_bindings["v2"]["longitude"])))), cos(atan2(sin(radians(var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"])) * cos(radians(var_bindings["v2"]["latitude"])), cos(radians(var_bindings["v1"]["latitude"])) * sin(radians(var_bindings["v2"]["latitude"])) - sin(radians(var_bindings["v1"]["latitude"])) * cos(radians(var_bindings["v2"]["latitude"])) * cos(radians(var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"]))) - atan2(sin(radians(var_bindings["v3"]["longitude"] - var_bindings["v2"]["longitude"])) * cos(radians(var_bindings["v3"]["latitude"])), cos(radians(var_bindings["v2"]["latitude"])) * sin(radians(var_bindings["v3"]["latitude"])) - sin(radians(var_bindings["v2"]["latitude"])) * cos(radians(var_bindings["v3"]["latitude"])) * cos(radians(var_bindings["v3"]["longitude"] - var_bindings["v2"]["longitude"]))))))) <= 60.0
+

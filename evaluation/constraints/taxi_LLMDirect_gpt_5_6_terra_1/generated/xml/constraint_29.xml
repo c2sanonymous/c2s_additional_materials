@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, and the timestamp recorded in v2 is later than the timestamp recorded in v1, then the magnitude of the difference between the velocity vector derived from the speed and direction recorded in v1 and the velocity vector derived from the speed and direction recorded in v2, divided by the elapsed time between their timestamps, does not exceed a certain upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <bfunc id="3"/>
+          </and>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

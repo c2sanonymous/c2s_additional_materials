@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1.carid = v2.carid, v2.grpid = v1.grpid + 1, v2.timestamp is greater than v1.timestamp, v1.speed is above a certain low-speed threshold, v2.speed is below a certain near-zero speed threshold, and the haversine distance between the GPS position (longitude, latitude) of v1 and the GPS position (longitude, latitude) of v2 is greater than zero, then the smaller angular difference between v1.direction and the azimuth from v1's GPS position to v2's GPS position does not exceed a certain angular threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <and>
+            <bfunc id="3"/>
+            <bfunc id="4"/>
+          </and>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

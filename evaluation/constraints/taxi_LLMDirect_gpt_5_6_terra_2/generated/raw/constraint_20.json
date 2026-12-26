@@ -1,0 +1,1109 @@
+{
+  "constraint_id": 20,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 7,
+    "generation_seconds": 644.1338827610016,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 82.44917774992064,
+      "structure_and_signatures": 80.41454195906408,
+      "symbolic_implementations": 107.67664495902136,
+      "symbol_instantiations": 251.8903845420573
+    },
+    "request_elapsed_seconds": 522.4307492100634,
+    "unattributed_elapsed_seconds": 121.70313355093822,
+    "token_usage": {
+      "input": {
+        "total_tokens": 207807,
+        "details": {
+          "cached_tokens": 2816
+        }
+      },
+      "output": {
+        "total_tokens": 8062,
+        "details": {
+          "reasoning_tokens": 7143
+        }
+      },
+      "total_tokens": 215869
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3111
+          },
+          "output": {
+            "total_tokens": 1627,
+            "details": {
+              "reasoning_tokens": 1420
+            }
+          },
+          "total_tokens": 4738
+        },
+        "elapsed_seconds": 82.44917774992064,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_0e51f6aedc3fa06e016a9d6663103087d0b4d44f20623f4788": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2952,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2952,
+                "output_tokens": 0
+              },
+              "rs_0e51f6aedc3fa06e016a9d666cbe9887d0b8a4be25c934d4d2": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_0e51f6aedc3fa06e016a9d6683eed087d088ab5e7da8dae4fe": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_0e51f6aedc3fa06e016a9d669a08b487d094804b9bd8ef7504": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 386
+              },
+              "msg_0e51f6aedc3fa06e016a9d66aa6cd087d0a0a002d8886733c1": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 207
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 207
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 3111,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1627,
+          "output_tokens_details": {
+            "reasoning_tokens": 1420
+          },
+          "total_tokens": 4738
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4480,
+            "details": {
+              "cached_tokens": 2816
+            }
+          },
+          "output": {
+            "total_tokens": 450,
+            "details": {
+              "reasoning_tokens": 197
+            }
+          },
+          "total_tokens": 4930
+        },
+        "elapsed_seconds": 36.04819554206915,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_0d448ea8fa8fc3b7016a9d66b6570087d0bea2c0964599f82b": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 2659,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 2659,
+                    "input_tokens": 2952,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2952,
+                "output_tokens": 0
+              },
+              "msg_0d448ea8fa8fc3b7016a9d66b6572887d0ad37e3a00d70bbfe": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 207,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 207,
+                "output_tokens": 0
+              },
+              "msg_0d448ea8fa8fc3b7016a9d66b6574487d0a575511bd164ff28": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "rs_0d448ea8fa8fc3b7016a9d66caf31887d0a8ffd574eb512695": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 197
+              },
+              "msg_0d448ea8fa8fc3b7016a9d66d1fad487d0a64669dcb8e6f09f": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 253
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 253
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 157,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 4480,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2816
+          },
+          "output_tokens": 450,
+          "output_tokens_details": {
+            "reasoning_tokens": 197
+          },
+          "total_tokens": 4930
+        },
+        "error": "The structure is not valid under the required grammar: Unexpected end-of-input. Expected one of: \n\t* AND\n\t* OR\n\t* IMPLIES\n\t* RPAR\n"
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5103
+          },
+          "output": {
+            "total_tokens": 2234,
+            "details": {
+              "reasoning_tokens": 2025
+            }
+          },
+          "total_tokens": 7337
+        },
+        "elapsed_seconds": 44.36634641699493,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_06b00d5cf011df1d016a9d66db87e087d2b56749d9873330f6": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2952,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2952,
+                "output_tokens": 0
+              },
+              "msg_06b00d5cf011df1d016a9d66db87f887d29fedf220581a870c": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 207,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 207,
+                "output_tokens": 0
+              },
+              "msg_06b00d5cf011df1d016a9d66db880487d2a66d7462dd4b7ca4": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_06b00d5cf011df1d016a9d66db881487d2823892efc30eef62": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 253,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 253,
+                "output_tokens": 0
+              },
+              "msg_06b00d5cf011df1d016a9d66db882087d288a545becbc399c0": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 370,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 370,
+                "output_tokens": 0
+              },
+              "msg_06b00d5cf011df1d016a9d6700e54887d2897529c0907dab7e": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 209
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 209
+              },
+              "rs_06b00d5cf011df1d016a9d66dc6a9087d2896b77b725bc3493": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_06b00d5cf011df1d016a9d66e5bd3887d2b23d73bba0b0e861": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_06b00d5cf011df1d016a9d66ef0fbc87d291a0a16ebc0ad7a5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_06b00d5cf011df1d016a9d66f8621887d28f20ddaa814232e0": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 473
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 5103,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 2234,
+          "output_tokens_details": {
+            "reasoning_tokens": 2025
+          },
+          "total_tokens": 7337
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7335
+          },
+          "output": {
+            "total_tokens": 365,
+            "details": {
+              "reasoning_tokens": 244
+            }
+          },
+          "total_tokens": 7700
+        },
+        "elapsed_seconds": 98.40078029199503,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_02cdde8ee6c1cda4016a9d674134e487d19ff3864289a2a35d": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2952,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2952,
+                "output_tokens": 0
+              },
+              "msg_02cdde8ee6c1cda4016a9d674134fc87d1902f490f7432a540": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 207,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 207,
+                "output_tokens": 0
+              },
+              "msg_02cdde8ee6c1cda4016a9d6741350c87d188fdce38823a32eb": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_02cdde8ee6c1cda4016a9d6741351887d183fe8ab586dc56b1": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 253,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 253,
+                "output_tokens": 0
+              },
+              "msg_02cdde8ee6c1cda4016a9d6741352887d1938f72a63bb23575": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 370,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 370,
+                "output_tokens": 0
+              },
+              "msg_02cdde8ee6c1cda4016a9d6741353887d19482158ecef5e8f1": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 209,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 209,
+                "output_tokens": 0
+              },
+              "msg_02cdde8ee6c1cda4016a9d6741354c87d1b516a0b8b192989c": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2023,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2023,
+                "output_tokens": 0
+              },
+              "msg_02cdde8ee6c1cda4016a9d67638b6c87d1995b77d59e8a67a8": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 121
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 121
+              },
+              "rs_02cdde8ee6c1cda4016a9d67575a0887d1bddf007c809e6ab5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 244
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 7335,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 365,
+          "output_tokens_details": {
+            "reasoning_tokens": 244
+          },
+          "total_tokens": 7700
+        },
+        "error": "The bfunc ids in the implementation list do not match the signature list."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbolic_implementations",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7705
+          },
+          "output": {
+            "total_tokens": 253,
+            "details": {
+              "reasoning_tokens": 151
+            }
+          },
+          "total_tokens": 7958
+        },
+        "elapsed_seconds": 9.275864667026326,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_06065de3ffc15f6c016a9d676a441887d093e0e199b2263467": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2952,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2952,
+                "output_tokens": 0
+              },
+              "msg_06065de3ffc15f6c016a9d676a442c87d09c0c3ee8ee2e5fe5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 207,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 207,
+                "output_tokens": 0
+              },
+              "msg_06065de3ffc15f6c016a9d676a444087d0917993a9655fb814": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_06065de3ffc15f6c016a9d676a445087d0b6d7291f11925007": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 253,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 253,
+                "output_tokens": 0
+              },
+              "msg_06065de3ffc15f6c016a9d676a446087d082b9f9364c431114": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 370,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 370,
+                "output_tokens": 0
+              },
+              "msg_06065de3ffc15f6c016a9d676a447087d0880fbc6061f74993": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 209,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 209,
+                "output_tokens": 0
+              },
+              "msg_06065de3ffc15f6c016a9d676a448087d0bf379ab80a4cc48a": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2023,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2023,
+                "output_tokens": 0
+              },
+              "msg_06065de3ffc15f6c016a9d676a448c87d09d97437a7819feb4": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 121,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 121,
+                "output_tokens": 0
+              },
+              "msg_06065de3ffc15f6c016a9d676a449c87d0ab3e2f6eb5e5bfbd": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 249,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 249,
+                "output_tokens": 0
+              },
+              "msg_06065de3ffc15f6c016a9d676ea3bc87d099c1a52217dea997": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 102
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 102
+              },
+              "rs_06065de3ffc15f6c016a9d676b145487d0a5d74864c74bcde7": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 151
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 7705,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 253,
+          "output_tokens_details": {
+            "reasoning_tokens": 151
+          },
+          "total_tokens": 7958
+        }
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "http_524",
+        "token_usage": {},
+        "elapsed_seconds": 127.19819899997674,
+        "data_rows_requested": 5042,
+        "transport_retry": 1,
+        "retry_delay_seconds": 120,
+        "error": "Lemon API HTTP 524: <!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n\n<title>XXXXXX | 524: A timeout occurred</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/main.css\" />\n</head>\n<body>\n<div id=\"cf-wrapper\">\n    <div id=\"cf-error-details\" class=\"p-0\">\n        <header class=\"mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8\">\n            <h1 class=\"inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2\">\n                <span class=\"inline-block\">A timeout occurred</span>\n                <span class=\"code-label\">Error code 524</span>\n            </h1>\n            <div>\n                Visit <a href=\"https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_524&utm_campaign=XXXXXX\" target=\"_blank\" rel=\"noopener noreferrer\">cloudflare.com</a> for more information.\n            </div>\n            <div class=\"mt-3\">2026-09-06 13:17:35 UTC</div>\n        </header>\n        <div class=\"my-8 bg-gradient-gray\">\n            <div class=\"w-240 lg:w-full mx-auto\">\n                <div class=\"clearfix md:px-8\">\n                    <div id=\"cf-browser-status\" class=\" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center\">\n  <div class=\"relative mb-10 md:m-0\">\n    \n    <span class=\"cf-icon-browser block md:hidden h-20 bg-center bg-no-repeat\"></span>\n    <span class=\"cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4\"></span>\n    \n  </div>\n  <span class=\"md:block w-full truncate\">You</span>\n  <h3 class=\"md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3\">\n  \n    Browser\n  \n  </h3>\n  \n  <span class=\"leading-1.3 text-2xl text-green-success\">Working</span>\n  \n</div>\n                    <div id=\"cf-cloudflare-status\" class=\" relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center\">\n  <div class=\"relative mb-10 md:m-0\">\n    <a href=\"https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_524&#38;utm_campaign=XXXXXX\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <span class=\"cf-icon-cloud block md:hidden h-20 bg-center bg-no-repeat\"></span>\n    <span class=\"cf-icon-ok w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4\"></span>\n    </a>\n  </div>\n  <span class=\"md:block w-full truncate\">Portland</span>\n  <h3 class=\"md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3\">\n  <a href=\"https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_524&utm_campaign=XXXXXX\" target=\"_blank\" rel=\"noopener noreferrer\">\n    Cloudflare\n  </a>\n  </h3>\n  \n  <span class=\"leading-1.3 text-2xl text-green-success\">Working</span>\n  \n</div>\n                    <div id=\"cf-host-status\" class=\"cf-error-source relative w-1/3 md:w-full py-15 md:p-0 md:py-8 md:text-left md:border-solid md:border-0 md:border-b md:border-gray-400 overflow-hidden float-left md:float-none text-center\">\n  <div class=\"relative mb-10 md:m-0\">\n    \n    <span class=\"cf-icon-server block md:hidden h-20 bg-center bg-no-repeat\"></span>\n    <span class=\"cf-icon-error w-12 h-12 absolute left-1/2 md:left-auto md:right-0 md:top-0 -ml-6 -bottom-4\"></span>\n    \n  </div>\n  <span class=\"md:block w-full truncate\">XXXXXX</span>\n  <h3 class=\"md:inline-block mt-3 md:mt-0 text-2xl text-gray-600 font-light leading-1.3\">\n  \n    Host\n  \n  </h3>\n  \n  <span class=\"leading-1.3 text-2xl text-red-error\">Error</span>\n  \n</div>\n                </div>\n            </div>\n        </div>\n\n        <div class=\"w-240 lg:w-full mx-auto mb-8 lg:px-8\">\n            <div class=\"clearfix\">\n                <div class=\"w-1/2 md:w-full float-left pr-6 md:pb-10 md:pr-0 leading-relaxed\">\n                    <h2 class=\"text-3xl font-normal leading-1.3 mb-4\">What happened?</h2>\n                    <p class=\"mb-2\">The origin web server timed out responding to this request.</p><p>The likely cause is an overloaded background task, database or application, stressing the resources on the host web server.</p>\n                </div>\n                <div class=\"w-1/2 md:w-full float-left leading-relaxed\">\n                    <h2 class=\"text-3xl font-normal leading-1.3 mb-4\">What can I do?</h2>\n                    \n              <h3 class=\"text-15 font-semibold mb-2\">If you're a visitor of this website:</h3>\n              <p class=\"mb-6\">Please try again in a few minutes.</p>\n\n              <h3 class=\"text-15 font-semibold mb-2\">If you're the owner of this website:</h3>\n              <p>Please refer to the <a rel=\"noopener noreferrer\" href=\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/\">Error 524</a> article:</p>\n              <ul class=\"ml-4\">\n                <li>Contact your hosting provider; check for long-running processes or an overloaded web server.</li>\n                <li>Use status polling of large HTTP processes to avoid this error.</li>\n                <li>Run the long-running scripts on a <a rel=\"noopener noreferrer\" href=\"https://developers.cloudflare.com/dns/proxy-status/#dns-only-records\">grey-clouded subdomain</a>.</li>\n                <li>Enterprise customers can <a rel=\"noopener noreferrer\" href=\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/#resolution-on-cloudflare\">increase the timeout setting</a> globally or for specific requests using Cache Rules.</li>\n              </ul>\n                </div>\n            </div>\n        </div>\n\n        <div class=\"cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300\">\n    <p class=\"text-13\">\n      <span class=\"cf-footer-item sm:block sm:mb-1\">Cloudflare Ray ID: <strong class=\"font-semibold\">XXXXXX</strong></span>\n      <span class=\"cf-footer-separator sm:hidden\">&bull;</span>\n      <span id=\"cf-footer-item-ip\" class=\"cf-footer-item hidden sm:block sm:mb-1\">\n        Your IP:\n        <button type=\"button\" id=\"cf-footer-ip-reveal\" class=\"cf-footer-ip-reveal-btn\">Click to reveal</button>\n        <span class=\"hidden\" id=\"cf-footer-ip\">XXXXXX</span>\n        <span class=\"cf-footer-separator sm:hidden\">&bull;</span>\n      </span>\n      <span class=\"cf-footer-item sm:block sm:mb-1\"><span>Performance &amp; security by</span> <a rel=\"noopener noreferrer\" href=\"https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_524&#38;utm_campaign=XXXXXX\" id=\"brand_link\" target=\"_blank\">Cloudflare</a></span>\n      \n    </p>\n    <script>(function(){function d(){var b=a.getElementById(\"cf-footer-item-ip\"),c=a.getElementById(\"cf-footer-ip-reveal\");b&&\"classList\"in b&&(b.classList.remove(\"hidden\"),c.addEventListener(\"click\",function(){c.classList.add(\"hidden\");a.getElementById(\"cf-footer-ip\").classList.remove(\"hidden\")}))}var a=document;document.addEventListener&&a.addEventListener(\"DOMContentLoaded\",d)})();</script>\n  </div><!-- /.error-footer -->\n\n    </div>\n</div>\n</body>\n</html>"
+      },
+      {
+        "request_index": 7,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 180073
+          },
+          "output": {
+            "total_tokens": 3133,
+            "details": {
+              "reasoning_tokens": 3106
+            }
+          },
+          "total_tokens": 183206
+        },
+        "elapsed_seconds": 124.69218554208055,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_0603bc4be83ed302016a9d686c425487d1869865bdcbc020e8": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2952,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2952,
+                "output_tokens": 0
+              },
+              "msg_0603bc4be83ed302016a9d686c426c87d1adff0040d357d169": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 207,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 207,
+                "output_tokens": 0
+              },
+              "msg_0603bc4be83ed302016a9d686c427c87d1ae51cf7fc99d4d83": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_0603bc4be83ed302016a9d686c428c87d1a36de0af37484672": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 253,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 253,
+                "output_tokens": 0
+              },
+              "msg_0603bc4be83ed302016a9d686c429887d1b6be584e840d5e5c": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 370,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 370,
+                "output_tokens": 0
+              },
+              "msg_0603bc4be83ed302016a9d686c42a887d1b8e9a8a3a5213824": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 209,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 209,
+                "output_tokens": 0
+              },
+              "msg_0603bc4be83ed302016a9d686c42b887d1b660db6ce59afe32": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2023,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2023,
+                "output_tokens": 0
+              },
+              "msg_0603bc4be83ed302016a9d686c42c487d182f648e607705788": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 121,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 121,
+                "output_tokens": 0
+              },
+              "msg_0603bc4be83ed302016a9d686c42d087d18a3b4483146322ad": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 249,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 249,
+                "output_tokens": 0
+              },
+              "msg_0603bc4be83ed302016a9d686c42e087d1a9dc1436731d2831": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 102,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 102,
+                "output_tokens": 0
+              },
+              "msg_0603bc4be83ed302016a9d686c42ec87d19033f66c088471dd": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 171970,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 171970,
+                "output_tokens": 0
+              },
+              "rs_0603bc4be83ed302016a9d686d9af487d1969dc4d89032f808": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_0603bc4be83ed302016a9d6881f84887d1be22f5a4147ba334": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_0603bc4be83ed302016a9d689637b887d1a18d471cc32172b5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_0603bc4be83ed302016a9d68a8b90887d1a7274002ac1e9795": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_0603bc4be83ed302016a9d68bd66d887d189c22880fc4ae638": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_0603bc4be83ed302016a9d68cffebc87d18fdfc020f60d890a": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "msg_0603bc4be83ed302016a9d68e3a6a087d195d7ba82356e86b2": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 27
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 27
+              }
+            },
+            "request_fields": {
+              "tools": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 296,
+                "output_tokens": 0
+              },
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 180073,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 3133,
+          "output_tokens_details": {
+            "reasoning_tokens": 3106
+          },
+          "total_tokens": 183206
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The speed change rate across nonconsecutive contexts of the same taxi remains within a physically plausible acceleration bound.",
+      "goal": "Detect anomalous speed transitions across reporting gaps that may indicate missing records, timestamp errors, or inconsistent sensor measurements.",
+      "design_rationale": "A taxi cannot change its speed arbitrarily quickly, even when one or more intermediate driving-state contexts are absent. Checking the speed difference relative to the elapsed time across nonconsecutive records complements checks on immediate updates and helps identify implausible trajectory data over longer gaps."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by more than one, v2 occurs after v1 in time, and the elapsed time between their timestamps is positive, then the absolute difference between the speeds recorded in v1 and v2 divided by the elapsed time between their timestamps does not exceed a certain physically plausible acceleration threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the grpid of v2 is greater than the grpid of v1 by more than one",
+        "implementation": "v2.grpid - v1.grpid > 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 occurs after v1 in time",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the speeds recorded in v1 and v2 divided by the elapsed time between their timestamps does not exceed a certain physically plausible acceleration threshold",
+        "implementation": "abs(v1.speed - v2.speed) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 20.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The speed change rate across nonconsecutive contexts of the same taxi remains within a physically plausible acceleration bound.",
+      "goal": "Detect anomalous speed transitions across reporting gaps that may indicate missing records, timestamp errors, or inconsistent sensor measurements.",
+      "design_rationale": "A taxi cannot change its speed arbitrarily quickly, even when one or more intermediate driving-state contexts are absent. Checking the speed difference relative to the elapsed time across nonconsecutive records complements checks on immediate updates and helps identify implausible trajectory data over longer gaps."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by more than one, v2 occurs after v1 in time, and the elapsed time between their timestamps is positive, then the absolute difference between the speeds recorded in v1 and v2 divided by the elapsed time between their timestamps does not exceed a certain physically plausible acceleration threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the grpid of v2 is greater than the grpid of v1 by more than one",
+        "implementation": "v2.grpid - v1.grpid > 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 occurs after v1 in time",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the speeds recorded in v1 and v2 divided by the elapsed time between their timestamps does not exceed a certain physically plausible acceleration threshold",
+        "implementation": "abs(v1.speed - v2.speed) ÷ (v2.timestamp - v1.timestamp) <= 20.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

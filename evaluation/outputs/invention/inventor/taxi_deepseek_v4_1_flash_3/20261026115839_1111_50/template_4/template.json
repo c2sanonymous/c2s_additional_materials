@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "For each taxi driving context, the GPS position is not exactly the sentinel coordinate (0, 0).",
+    "goal": "Detect contexts where the recorded latitude and longitude are both exactly zero, which typically indicates a missing, invalid, or placeholder GPS fix rather than a real taxi location.",
+    "design_rationale": "In the SmartCity taxi monitoring scenario, taxis operate within a city and should not report a valid position at the intersection of the equator and the prime meridian. The (0, 0) coordinate is commonly used as a null or sentinel value by GPS modules when a fix is unavailable, so such contexts are physically implausible and should be flagged as anomalies."
+  },
+  "semantics": "For any context v1, it is not the case that both the latitude recorded in v1 is exactly zero and the longitude recorded in v1 is exactly zero.",
+  "structure": "forall v1 in dataset (not bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The latitude recorded in v1 is exactly zero and the longitude recorded in v1 is exactly zero.",
+      "implementation": "v1.latitude == 0 && v1.longitude == 0",
+      "restrictions": []
+    }
+  ]
+}

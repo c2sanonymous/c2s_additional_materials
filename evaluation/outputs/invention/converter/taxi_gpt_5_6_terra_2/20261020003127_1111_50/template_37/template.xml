@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 4 and v2.timestamp is greater than v1.timestamp, the difference between v2.timestamp and v1.timestamp divided by 4 lies within a certain configured feasible range for the mean reporting interval of SmartCity taxi collectors.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The speed of a taxi remains sufficiently high in every intermediate context between two non-consecutive high-speed contexts that are only a few samples apart.",
+    "goal": "Detect transient speed drops or erroneous low-speed readings inside a short interval during which the taxi is otherwise traveling at high speed.",
+    "design_rationale": "A taxi cannot decelerate to a very low speed and then re-accelerate to a high speed within a short 2-to-4-sample window without exceeding physically plausible acceleration limits. Such a dip is more likely caused by sensor noise, data corruption, or an incorrectly associated record than by real driving behavior."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, v3 belongs to the same taxi, and the grpid of v3 lies strictly between the grpids of v1 and v2, the speed recorded in v3 is also sufficiently high (exceeds a certain high speed bound)."
+}

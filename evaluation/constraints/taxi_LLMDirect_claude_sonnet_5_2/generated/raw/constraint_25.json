@@ -1,0 +1,265 @@
+{
+  "constraint_id": 25,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 98.02119398117065,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 41.30132041685283,
+      "structure_and_signatures": 8.713259916985407,
+      "symbolic_implementations": 11.465416957857087,
+      "symbol_instantiations": 34.58573125000112
+    },
+    "request_elapsed_seconds": 96.06572854169644,
+    "unattributed_elapsed_seconds": 1.9554654394742101,
+    "token_usage": {
+      "input": {
+        "total_tokens": 8,
+        "details": {
+          "cache_creation_input_tokens": 206494,
+          "cache_read_input_tokens": 22045
+        }
+      },
+      "output": {
+        "total_tokens": 4321
+      },
+      "total_tokens": 4329
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 4776
+            }
+          },
+          "output": {
+            "total_tokens": 2103
+          },
+          "total_tokens": 2105
+        },
+        "elapsed_seconds": 41.30132041685283,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4776,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4776,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2103,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 1855
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 1971,
+              "cache_read_input_tokens": 4776
+            }
+          },
+          "output": {
+            "total_tokens": 291
+          },
+          "total_tokens": 293
+        },
+        "elapsed_seconds": 8.713259916985407,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1971,
+          "cache_read_input_tokens": 4776,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1971,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 291,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 3775,
+              "cache_read_input_tokens": 6747
+            }
+          },
+          "output": {
+            "total_tokens": 529
+          },
+          "total_tokens": 531
+        },
+        "elapsed_seconds": 11.465416957857087,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3775,
+          "cache_read_input_tokens": 6747,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3775,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 529,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 195972,
+              "cache_read_input_tokens": 10522
+            }
+          },
+          "output": {
+            "total_tokens": 1398
+          },
+          "total_tokens": 1400
+        },
+        "elapsed_seconds": 34.58573125000112,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 195972,
+          "cache_read_input_tokens": 10522,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 195972,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1398,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 1293
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Two contexts from different vehicles that occur within a short time window must maintain a minimum spatial separation.",
+      "goal": "Detect GPS errors, duplicate vehicle identifiers, or data corruption that cause two distinct taxis to report nearly identical locations at the same time.",
+      "design_rationale": "Different physical vehicles cannot occupy the same spatial location simultaneously; if two taxis report positions closer than a minimum safe distance within a narrow time window, it indicates either a GPS malfunction, incorrect vehicle identification, or corrupted data records."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to different vehicles and the absolute difference between their timestamps is below a certain threshold, then the spatial distance between the GPS locations of v1 and v2 exceeds a certain lower bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to different vehicles",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the timestamps of v1 and v2 is below a certain threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 exceeds a certain lower bound",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 5.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.01
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "Two contexts from different vehicles that occur within a short time window must maintain a minimum spatial separation.",
+      "goal": "Detect GPS errors, duplicate vehicle identifiers, or data corruption that cause two distinct taxis to report nearly identical locations at the same time.",
+      "design_rationale": "Different physical vehicles cannot occupy the same spatial location simultaneously; if two taxis report positions closer than a minimum safe distance within a narrow time window, it indicates either a GPS malfunction, incorrect vehicle identification, or corrupted data records."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to different vehicles and the absolute difference between their timestamps is below a certain threshold, then the spatial distance between the GPS locations of v1 and v2 exceeds a certain lower bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to different vehicles",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the timestamps of v1 and v2 is below a certain threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= 5.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 exceeds a certain lower bound",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > 0.01",
+        "restrictions": []
+      }
+    ]
+  }
+}

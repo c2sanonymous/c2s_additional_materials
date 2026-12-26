@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 exceeds a certain large threshold indicating a significant reversal of heading, and both the speed recorded in v1 and the speed recorded in v2 exceed a certain moderate threshold, the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

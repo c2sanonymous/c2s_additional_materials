@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2's grpid equals v1's grpid plus one, v3's grpid is between v2's grpid plus two and v2's grpid plus four, the timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are positive and within a certain short time window, the speeds recorded in v1, v2, and v3 are sufficiently high, and the geographic positions of v1, v2, and v3 are pairwise distinct, the smaller angular difference between the bearing computed from v1's and v2's longitudes and latitudes and the bearing computed from v2's and v3's longitudes and latitudes does not exceed a certain angular bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

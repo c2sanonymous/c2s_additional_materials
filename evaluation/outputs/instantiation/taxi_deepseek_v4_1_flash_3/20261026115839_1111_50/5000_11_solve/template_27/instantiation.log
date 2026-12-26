@@ -1,0 +1,65 @@
+======================== 20261026115839_1111_50/template_27 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261026115839_1111_50/template_27
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.002093076705932617 seconds
+Constructed ctx data in 4.458427429199219e-05 seconds
+Loaded data field types in 0.00023174285888671875 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 2 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-999907891.3342117, 999357584.5920657]
+        - final range for threshold symbol 'NTHRESHOLD1': [-999907891.3342117, 999357584.5920657]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - field expression Min(360.0 - Mod(1.0*Abs(v1_direction - v2_direction), 360.0), Mod(1.0*Abs(v1_direction - v2_direction), 360.0))/(-v1_timestamp + v2_timestamp) → range [-3018898006.864377, inf]
+        - final range for threshold symbol 'NTHRESHOLD2': [-3018898006.864377, inf]
+Approximate computed ranges for 2 threshold symbols in 0.87 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 2 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-1000000000.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-1000000000.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - try to use level1_calculus_analysis failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - try to use level2a failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - try to use level2b failed: Cannot convert complex to float
+        - field expression Min(360.0 - Mod(1.0*Abs(v1_direction - v2_direction), 360.0), Mod(1.0*Abs(v1_direction - v2_direction), 360.0))/(-v1_timestamp + v2_timestamp) → range [-inf, inf]
+        - meaningless range for threshold symbol 'NTHRESHOLD2': [-inf, inf]
+Theoretical computed ranges for 1 threshold symbols in 0.12 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-1000000000.0, 1000000000.0), '_N_THRESHOLD_2': (-3018898006.864377, inf)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.0017528533935546875 seconds
+Set solve data in 0.0014510154724121094 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 2, 1): ('and_3', 'bfunc_2_c1')
+Found Eformulas in 0.0010135173797607422 seconds
+Constructed main constraint in 68.8943681716919 seconds
+Constructed VE constraints in 2.029550790786743 seconds
+Constructed symbol domain constraints in 0.06806135177612305 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 288
+        - (>=, _N_THRESHOLD_2): 704
+    - symbol domains:
+        - _N_THRESHOLD_1: 289
+        - _N_THRESHOLD_2: 705
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_1': Fraction(5999999, 1000000), '_N_THRESHOLD_2': Fraction(0, 1)}
+        - objective value: 14 out of 17
+        - solved in 19.857484340667725 seconds
+20261026115839_1111_50/template_27 (5000_11_solve) has 1 valid models
+********************************************* Solving process completes *********************************************
+======================= 20261026115839_1111_50/template_27 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 91.91 seconds

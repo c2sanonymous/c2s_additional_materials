@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "For a stationary taxi, the cumulative displacement over two consecutive short sampling intervals remains within a small drift bound.",
+    "goal": "Detect GPS sensor jumps or position noise accumulation that would cause a taxi reporting near-zero speed to appear to drift over multiple samples.",
+    "design_rationale": "A taxi that is stationary or moving at near-zero speed should not change its position appreciably over a few seconds. While per-interval constraints limit each consecutive displacement, a triple constraint additionally ensures that the position did not drift cumulatively between the first and third samples, which could otherwise hide faulty GPS readings or data corruption in the SmartCity system."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if v1.carid = v2.carid and v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v1.timestamp < v2.timestamp < v3.timestamp, v2.timestamp - v1.timestamp and v3.timestamp - v2.timestamp are each less than a certain small sampling time difference, and v1.speed, v2.speed, and v3.speed are all below a certain near-zero speed threshold, then the haversine distance between the GPS position (longitude, latitude) recorded in v1 and the GPS position (longitude, latitude) recorded in v3 is less than a certain maximum stationary drift distance threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1,v2) and bfunc2(v1,v2) and bfunc3(v1,v2) and bfunc4(v1,v2)) implies bfunc5(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (v1.carid = v2.carid)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the record of v2 occurs after that of v1 (v2.timestamp > v1.timestamp)",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the elapsed time from v1 to v2 is within a certain small time tolerance",
+      "implementation": "(v2.timestamp - v1.timestamp) <= 60.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are not consecutive contexts of the same taxi (v2.grpid > v1.grpid + 1)",
+      "implementation": "v2.grpid > (v1.grpid + 1)",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between v2.speed and v1.speed does not exceed a certain small speed difference threshold",
+      "implementation": "abs(v2.speed - v1.speed) <= 105.0",
+      "restrictions": []
+    }
+  ]
+}

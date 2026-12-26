@@ -1,0 +1,32 @@
+{
+  "intent": {
+    "content": "The grpid sequence within each taxi must not contain gaps: between any two contexts of the same taxi whose grpid values differ by more than one, an intermediate-grpid context must exist.",
+    "goal": "Detect missing contexts in a taxi's recorded sequence, which would otherwise make trajectory reconstruction and sequence-based reasoning unreliable.",
+    "design_rationale": "The schema defines grpid as a continuous sequence number within each taxi. A jump of more than one therefore indicates that one or more intermediate records are absent, even if the remaining records are individually valid. Checking for an intermediate context directly enforces sequence completeness without making assumptions about the taxi's physical motion between records."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the grpid value of v2 is greater than the grpid value of v1 by more than 1, then there exists a context v3 such that v3 belongs to the same taxi and the grpid value of v3 is strictly greater than the grpid value of v1 and strictly less than the grpid value of v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (exists v3 in dataset (bfunc2(v1, v2, v3)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and the grpid value of v2 is greater than the grpid value of v1 by more than 1",
+      "implementation": "v1.carid == v2.carid && v2.grpid > v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v3 belongs to the same taxi as v1 and v2, and the grpid value of v3 is strictly greater than the grpid value of v1 and strictly less than the grpid value of v2",
+      "implementation": "v3.carid == v1.carid && v3.grpid > v1.grpid && v3.grpid < v2.grpid",
+      "restrictions": []
+    }
+  ]
+}

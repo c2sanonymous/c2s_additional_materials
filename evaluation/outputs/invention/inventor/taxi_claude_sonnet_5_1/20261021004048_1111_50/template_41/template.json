@@ -1,0 +1,47 @@
+{
+  "intent": {
+    "content": "Among three consecutive contexts of the same taxi, a speed spike at the middle context should not coincide with a significant heading change between the first and third contexts.",
+    "goal": "Detect anomalous speed readings where a taxi appears to accelerate sharply at a moment when its heading is changing significantly, which contradicts the physical reality that vehicles slow down when turning.",
+    "design_rationale": "In real driving, a vehicle that is changing direction between two flanking records would typically be decelerating through the turn, not experiencing a speed spike at the middle point. A simultaneous speed spike and heading change across three consecutive contexts suggests a GPS or sensor anomaly rather than genuine vehicle behavior. Using three consecutive contexts (rather than two) captures the temporal shape of the event: a localized speed outlier bracketed by consistent heading-shift evidence."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that the carid of v1 equals the carid of v2, the carid of v2 equals the carid of v3, the grpid of v2 equals the grpid of v1 plus one, the grpid of v3 equals the grpid of v2 plus one, the speed recorded in v2 exceeds the speed recorded in v1 by at least a certain significant margin, and the speed recorded in v2 exceeds the speed recorded in v3 by at least a certain significant margin, the minimum angular difference between the direction recorded in v1 and the direction recorded in v3 does not exceed a certain moderate upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) implies bfunc3(v1, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi and are three consecutive contexts of that taxi (the carid of v1 equals the carid of v2 and the carid of v3, the grpid of v2 equals the grpid of v1 plus one, and the grpid of v3 equals the grpid of v2 plus one)",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speed recorded in v2 exceeds the speed recorded in v1 by at least a certain significant margin, and the speed recorded in v2 exceeds the speed recorded in v3 by at least a certain significant margin",
+      "implementation": "(v2.speed - v1.speed) >= NTHRESHOLD1 && (v2.speed - v3.speed) >= NTHRESHOLD1",
+      "restrictions": [
+        "20 <= NTHRESHOLD1 <= 40"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the minimum angular difference between the direction recorded in v1 and the direction recorded in v3 does not exceed a certain moderate upper bound",
+      "implementation": "min(abs(v1.direction - v3.direction), 360 - abs(v1.direction - v3.direction)) <= NTHRESHOLD1",
+      "restrictions": [
+        "20 <= NTHRESHOLD1 <= 40"
+      ]
+    }
+  ]
+}

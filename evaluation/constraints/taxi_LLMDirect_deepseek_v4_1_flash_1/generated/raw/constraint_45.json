@@ -1,0 +1,594 @@
+{
+  "constraint_id": 45,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 645.2949697971344,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 182.5177638749592,
+      "structure_and_signatures": 258.2705310417805,
+      "symbolic_implementations": 88.7300699588377,
+      "symbol_instantiations": 112.73204475012608
+    },
+    "request_elapsed_seconds": 642.2504096257035,
+    "unattributed_elapsed_seconds": 3.0445601714309305,
+    "token_usage": {
+      "input": {
+        "total_tokens": 222769,
+        "details": {
+          "cached_tokens": 34816
+        }
+      },
+      "output": {
+        "total_tokens": 78797,
+        "details": {
+          "reasoning_tokens": 76904
+        }
+      },
+      "total_tokens": 301566
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6972
+          },
+          "output": {
+            "total_tokens": 20055,
+            "details": {
+              "reasoning_tokens": 19681
+            }
+          },
+          "total_tokens": 27027
+        },
+        "elapsed_seconds": 182.5177638749592,
+        "raw_usage": {
+          "input_tokens": [
+            6972
+          ],
+          "output_tokens": [
+            20055
+          ],
+          "total_tokens": [
+            27027
+          ],
+          "prompt_tokens": [
+            6972
+          ],
+          "completion_tokens": [
+            20055
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 19681
+            }
+          ],
+          "time": [
+            180.4915384168271
+          ]
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8554,
+            "details": {
+              "cached_tokens": 6144
+            }
+          },
+          "output": {
+            "total_tokens": 17825,
+            "details": {
+              "reasoning_tokens": 17314
+            }
+          },
+          "total_tokens": 26379
+        },
+        "elapsed_seconds": 143.6000177077949,
+        "raw_usage": {
+          "input_tokens": [
+            6972,
+            8554
+          ],
+          "output_tokens": [
+            20055,
+            17825
+          ],
+          "total_tokens": [
+            27027,
+            26379
+          ],
+          "prompt_tokens": [
+            6972,
+            8554
+          ],
+          "completion_tokens": [
+            20055,
+            17825
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 6144
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 19681
+            },
+            {
+              "reasoning_tokens": 17314
+            }
+          ],
+          "time": [
+            180.4915384168271,
+            141.60803670901805
+          ]
+        },
+        "error": "The structure is not valid under the required grammar: No terminal matches ')' in the current parser context, at line 1 col 242\n\n2,v3,v4)) implies bfunc6(v1,v2,v3,v4)))))\n                                        ^\nExpected one of: \n\t* AND\n\t* OR\n\t* IMPLIES\n"
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9470,
+            "details": {
+              "cached_tokens": 8192
+            }
+          },
+          "output": {
+            "total_tokens": 15112,
+            "details": {
+              "reasoning_tokens": 14606
+            }
+          },
+          "total_tokens": 24582
+        },
+        "elapsed_seconds": 114.67051333398558,
+        "raw_usage": {
+          "input_tokens": [
+            6972,
+            8554,
+            9470
+          ],
+          "output_tokens": [
+            20055,
+            17825,
+            15112
+          ],
+          "total_tokens": [
+            27027,
+            26379,
+            24582
+          ],
+          "prompt_tokens": [
+            6972,
+            8554,
+            9470
+          ],
+          "completion_tokens": [
+            20055,
+            17825,
+            15112
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 8192
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 19681
+            },
+            {
+              "reasoning_tokens": 17314
+            },
+            {
+              "reasoning_tokens": 14606
+            }
+          ],
+          "time": [
+            180.4915384168271,
+            141.60803670901805,
+            112.3388457079418
+          ]
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 12295,
+            "details": {
+              "cached_tokens": 8192
+            }
+          },
+          "output": {
+            "total_tokens": 12495,
+            "details": {
+              "reasoning_tokens": 12042
+            }
+          },
+          "total_tokens": 24790
+        },
+        "elapsed_seconds": 88.7300699588377,
+        "raw_usage": {
+          "input_tokens": [
+            6972,
+            8554,
+            9470,
+            12295
+          ],
+          "output_tokens": [
+            20055,
+            17825,
+            15112,
+            12495
+          ],
+          "total_tokens": [
+            27027,
+            26379,
+            24582,
+            24790
+          ],
+          "prompt_tokens": [
+            6972,
+            8554,
+            9470,
+            12295
+          ],
+          "completion_tokens": [
+            20055,
+            17825,
+            15112,
+            12495
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 8192
+            },
+            {
+              "cached_tokens": 8192
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 19681
+            },
+            {
+              "reasoning_tokens": 17314
+            },
+            {
+              "reasoning_tokens": 14606
+            },
+            {
+              "reasoning_tokens": 12042
+            }
+          ],
+          "time": [
+            180.4915384168271,
+            141.60803670901805,
+            112.3388457079418,
+            86.01479541696608
+          ]
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 185478,
+            "details": {
+              "cached_tokens": 12288
+            }
+          },
+          "output": {
+            "total_tokens": 13310,
+            "details": {
+              "reasoning_tokens": 13261
+            }
+          },
+          "total_tokens": 198788
+        },
+        "elapsed_seconds": 112.73204475012608,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            6972,
+            8554,
+            9470,
+            12295,
+            185478
+          ],
+          "output_tokens": [
+            20055,
+            17825,
+            15112,
+            12495,
+            13310
+          ],
+          "total_tokens": [
+            27027,
+            26379,
+            24582,
+            24790,
+            198788
+          ],
+          "prompt_tokens": [
+            6972,
+            8554,
+            9470,
+            12295,
+            185478
+          ],
+          "completion_tokens": [
+            20055,
+            17825,
+            15112,
+            12495,
+            13310
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 8192
+            },
+            {
+              "cached_tokens": 8192
+            },
+            {
+              "cached_tokens": 12288
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 19681
+            },
+            {
+              "reasoning_tokens": 17314
+            },
+            {
+              "reasoning_tokens": 14606
+            },
+            {
+              "reasoning_tokens": 12042
+            },
+            {
+              "reasoning_tokens": 13261
+            }
+          ],
+          "time": [
+            180.4915384168271,
+            141.60803670901805,
+            112.3388457079418,
+            86.01479541696608,
+            109.91419008304365
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The yaw rate of a taxi should change smoothly over consecutive short sampling intervals.",
+      "goal": "Detect erratic steering or sensor faults that produce abrupt jumps in the rate of heading change between successive intervals.",
+      "design_rationale": "In normal city driving, a taxi's heading rate cannot change instantaneously; over a few consecutive short time intervals, the rate at which the turn rate changes should remain bounded. A violation indicates either a physically implausible maneuver or noisy GPS/direction readings."
+    },
+    "semantics": "For any four contexts v1, v2, v3, and v4, if v1.carid equals v2.carid, v2.carid equals v3.carid, v3.carid equals v4.carid, v2.grpid equals v1.grpid + 1, v3.grpid equals v2.grpid + 1, v4.grpid equals v3.grpid + 1, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, v4.timestamp is greater than v3.timestamp, the durations between v2.timestamp and v1.timestamp, between v3.timestamp and v2.timestamp, and between v4.timestamp and v3.timestamp are all sufficiently small, and both v2.speed and v3.speed are sufficiently high, then the absolute difference between the rate of change of the signed turn rate from the first interval to the second interval and the rate of change of the signed turn rate from the second interval to the third interval does not exceed a certain threshold, where the signed turn rate of an interval is the signed circular angular difference between the directions at the interval endpoints divided by the interval duration.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((bfunc1(v1,v2,v3,v4) and bfunc2(v1,v2,v3,v4) and bfunc3(v1,v2,v3,v4) and bfunc4(v1,v2,v3,v4) and bfunc5(v1,v2,v3,v4)) implies bfunc6(v1,v2,v3,v4)))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "v1, v2, v3, and v4 belong to the same taxi (their carid fields are equal).",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v3.carid == v4.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "v1, v2, v3, and v4 are consecutive records of that taxi: v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, and v4.grpid = v3.grpid + 1.",
+        "implementation": "v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1 && v4.grpid == v3.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "The timestamps are strictly increasing: v2.timestamp > v1.timestamp, v3.timestamp > v2.timestamp, and v4.timestamp > v3.timestamp.",
+        "implementation": "v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp && v4.timestamp > v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "The durations between v1 and v2, between v2 and v3, and between v3 and v4 are all sufficiently small.",
+        "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v3.timestamp - v2.timestamp <= NTHRESHOLD1 && v4.timestamp - v3.timestamp <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "Both v2.speed and v3.speed are sufficiently high.",
+        "implementation": "v2.speed >= NTHRESHOLD2 && v3.speed >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "The absolute difference between the rate of change of the signed turn rate from the first interval to the second interval and the rate of change of the signed turn rate from the second interval to the third interval does not exceed a certain threshold, where the signed turn rate of an interval is the signed circular angular difference between the directions at the interval endpoints divided by the interval duration.",
+        "implementation": "abs((atan2(sin(radians(v3.direction - v2.direction)), cos(radians(v3.direction - v2.direction))) ÷ (v3.timestamp - v2.timestamp) - atan2(sin(radians(v2.direction - v1.direction)), cos(radians(v2.direction - v1.direction))) ÷ (v2.timestamp - v1.timestamp)) ÷ (v3.timestamp - v1.timestamp) - (atan2(sin(radians(v4.direction - v3.direction)), cos(radians(v4.direction - v3.direction))) ÷ (v4.timestamp - v3.timestamp) - atan2(sin(radians(v3.direction - v2.direction)), cos(radians(v3.direction - v2.direction))) ÷ (v3.timestamp - v2.timestamp)) ÷ (v4.timestamp - v2.timestamp)) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 61.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 50.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 0.1
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The yaw rate of a taxi should change smoothly over consecutive short sampling intervals.",
+      "goal": "Detect erratic steering or sensor faults that produce abrupt jumps in the rate of heading change between successive intervals.",
+      "design_rationale": "In normal city driving, a taxi's heading rate cannot change instantaneously; over a few consecutive short time intervals, the rate at which the turn rate changes should remain bounded. A violation indicates either a physically implausible maneuver or noisy GPS/direction readings."
+    },
+    "semantics": "For any four contexts v1, v2, v3, and v4, if v1.carid equals v2.carid, v2.carid equals v3.carid, v3.carid equals v4.carid, v2.grpid equals v1.grpid + 1, v3.grpid equals v2.grpid + 1, v4.grpid equals v3.grpid + 1, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, v4.timestamp is greater than v3.timestamp, the durations between v2.timestamp and v1.timestamp, between v3.timestamp and v2.timestamp, and between v4.timestamp and v3.timestamp are all sufficiently small, and both v2.speed and v3.speed are sufficiently high, then the absolute difference between the rate of change of the signed turn rate from the first interval to the second interval and the rate of change of the signed turn rate from the second interval to the third interval does not exceed a certain threshold, where the signed turn rate of an interval is the signed circular angular difference between the directions at the interval endpoints divided by the interval duration.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((bfunc1(v1,v2,v3,v4) and bfunc2(v1,v2,v3,v4) and bfunc3(v1,v2,v3,v4) and bfunc4(v1,v2,v3,v4) and bfunc5(v1,v2,v3,v4)) implies bfunc6(v1,v2,v3,v4)))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "v1, v2, v3, and v4 belong to the same taxi (their carid fields are equal).",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v3.carid == v4.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "v1, v2, v3, and v4 are consecutive records of that taxi: v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, and v4.grpid = v3.grpid + 1.",
+        "implementation": "v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1 && v4.grpid == v3.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "The timestamps are strictly increasing: v2.timestamp > v1.timestamp, v3.timestamp > v2.timestamp, and v4.timestamp > v3.timestamp.",
+        "implementation": "v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp && v4.timestamp > v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "The durations between v1 and v2, between v2 and v3, and between v3 and v4 are all sufficiently small.",
+        "implementation": "v2.timestamp - v1.timestamp <= 61.0 && v3.timestamp - v2.timestamp <= 61.0 && v4.timestamp - v3.timestamp <= 61.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "Both v2.speed and v3.speed are sufficiently high.",
+        "implementation": "v2.speed >= 50.0 && v3.speed >= 50.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "The absolute difference between the rate of change of the signed turn rate from the first interval to the second interval and the rate of change of the signed turn rate from the second interval to the third interval does not exceed a certain threshold, where the signed turn rate of an interval is the signed circular angular difference between the directions at the interval endpoints divided by the interval duration.",
+        "implementation": "abs((atan2(sin(radians(v3.direction - v2.direction)), cos(radians(v3.direction - v2.direction))) ÷ (v3.timestamp - v2.timestamp) - atan2(sin(radians(v2.direction - v1.direction)), cos(radians(v2.direction - v1.direction))) ÷ (v2.timestamp - v1.timestamp)) ÷ (v3.timestamp - v1.timestamp) - (atan2(sin(radians(v4.direction - v3.direction)), cos(radians(v4.direction - v3.direction))) ÷ (v4.timestamp - v3.timestamp) - atan2(sin(radians(v3.direction - v2.direction)), cos(radians(v3.direction - v2.direction))) ÷ (v3.timestamp - v2.timestamp)) ÷ (v4.timestamp - v2.timestamp)) <= 0.1",
+        "restrictions": []
+      }
+    ]
+  }
+}

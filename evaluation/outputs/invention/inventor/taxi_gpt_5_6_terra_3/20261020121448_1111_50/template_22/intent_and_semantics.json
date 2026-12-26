@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check whether two different taxis reported at the same time are extremely close while traveling at substantial speeds in nearly opposite directions.",
+    "goal": "Flag potential collision situations or inconsistent position and heading reports for further investigation.",
+    "design_rationale": "Near-overlap between fast-moving taxis with opposing headings is unusual in an at-grade road environment. A proximity threshold calibrated to vehicle dimensions and GPS uncertainty can make this a useful screening rule, although parallel lanes, positioning error, or vertically separated roads can produce legitimate exceptions."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values differ, their timestamps are equal, both recorded speeds are sufficiently high, and the smaller circular difference between their recorded directions is sufficiently close to 180 degrees, then the haversine distance between their recorded positions exceeds a certain proximity threshold calibrated to vehicle dimensions and GPS uncertainty."
+}

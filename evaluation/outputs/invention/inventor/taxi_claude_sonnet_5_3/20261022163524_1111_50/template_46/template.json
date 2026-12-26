@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "This constraint checks that the global ordering of context ids, which reflects the order in which the SmartCity system ingests and stores contexts arriving from any taxi in the fleet, is broadly consistent with the chronological ordering of the timestamps recorded in those contexts, even when the two contexts originate from different taxis.",
+    "goal": "Detect systemic data ingestion or clock synchronization anomalies where a context assigned an earlier id (i.e., processed sooner by the system) carries a timestamp that is substantially later than the timestamp of a context assigned a later id, which would indicate out-of-order arrival, severe clock drift, or corrupted timestamp data at the system level.",
+    "design_rationale": "The id field is a monotonically increasing identifier reflecting the sequential order in which the SmartCity system receives and records contexts from the entire taxi fleet, not just a single vehicle. Under normal fleet-wide operation, the system ingests events roughly in the chronological order they occur, since collectors transmit data close to real time. Minor reordering due to network jitter across different taxis is expected and should be tolerated, but it is implausible for a context recorded earlier in the system's ingestion sequence to describe an event that happened substantially later in time than an event recorded afterward; such a case points to a data integrity problem rather than normal network variability."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the id recorded in v1 is less than the id recorded in v2, then the timestamp recorded in v1 is not significantly greater than the timestamp recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the id recorded in v1 is less than the id recorded in v2",
+      "implementation": "v1.id < v2.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 is not significantly greater than the timestamp recorded in v2",
+      "implementation": "v1.timestamp - v2.timestamp <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

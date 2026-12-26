@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The geographic displacement between two consecutive contexts for the same taxi must be compatible with the elapsed time and the taxis' recorded speeds.",
+    "goal": "Detect GPS position jumps, swapped locations, or inconsistent driving-state records that would imply a taxi traveled substantially farther than its speed readings and reporting interval allow.",
+    "design_rationale": "A taxi's consecutive records identify its trajectory through the shared carid and continuous grpid sequence. Although GPS measurements and instantaneous speed readings contain normal uncertainty, the distance between consecutive positions should remain physically plausible relative to the time elapsed and the speeds reported at those records."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, the haversine distance between the longitude-latitude positions recorded in v1 and v2 does not exceed a distance that is physically plausible for the difference between v2.timestamp and v1.timestamp and the speeds recorded in v1 and v2, allowing a certain tolerance for GPS and speed-measurement error.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the longitude-latitude positions in v1 and v2 does not exceed a distance physically plausible for the difference between v2.timestamp and v1.timestamp and the speeds recorded in v1 and v2, allowing a certain tolerance for GPS and speed-measurement error",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)),sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= (((v1.speed + v2.speed) ÷ 2 + NTHRESHOLD1) × ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) + NTHRESHOLD2)",
+      "restrictions": []
+    }
+  ]
+}

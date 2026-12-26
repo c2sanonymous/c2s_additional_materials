@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that the net change in a taxi's reported heading across two contexts separated by three group positions is compatible with its reported speed and elapsed time.",
+    "goal": "Detect implausible combinations of high speed, rapid directional change, and short elapsed time that would imply excessive lateral acceleration for a taxi.",
+    "design_rationale": "A taxi moving quickly cannot sustain an arbitrarily rapid change in heading without exceeding practical tire-road grip and vehicle-handling limits. Comparing contexts separated by three group positions broadens validation beyond adjacent reports while retaining a short enough span for an endpoint-based lateral-acceleration estimate to be meaningful."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 3, v2.timestamp is greater than v1.timestamp, v2.timestamp minus v1.timestamp is within a certain short time window, and the speeds recorded in v1 and v2 are both sufficiently high, the product of the average of v1.speed and v2.speed and the circular absolute difference between v1.direction and v2.direction, converted to radians and divided by v2.timestamp minus v1.timestamp, does not exceed a certain physically plausible upper bound for taxi lateral acceleration, allowing tolerance for speed and direction measurement error."
+}

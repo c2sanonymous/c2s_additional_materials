@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The time interval between consecutive contexts of the same taxi is positive and does not exceed a maximum threshold.",
+    "goal": "Detect missing data or irregular reporting intervals in a taxi's context sequence.",
+    "design_rationale": "Taxis are expected to report their driving states at regular intervals. A large gap between consecutive records indicates missing data or communication delays, which can degrade the quality of services like dispatching and route planning. A positive interval ensures timestamps are strictly increasing with the sequence."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and v2's grpid equals v1's grpid plus one, v2's timestamp is greater than v1's timestamp and the difference between v2's timestamp and v1's timestamp does not exceed a certain maximum time gap.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and v2 is the context immediately following v1, i.e., v2's grpid equals v1's grpid plus one",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2's timestamp is greater than v1's timestamp and the difference between v2's timestamp and v1's timestamp does not exceed a certain maximum time gap",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

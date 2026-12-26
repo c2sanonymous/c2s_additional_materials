@@ -1,0 +1,310 @@
+{
+  "constraint_id": 4,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 54.45952010154724,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 8.800076582934707,
+      "structure_and_signatures": 9.029372041113675,
+      "symbolic_implementations": 10.015364541905,
+      "symbol_instantiations": 25.887083834037185
+    },
+    "request_elapsed_seconds": 53.73189699999057,
+    "unattributed_elapsed_seconds": 0.7276231015566736,
+    "token_usage": {
+      "input": {
+        "details": {
+          "cache_creation_input_tokens": 1894,
+          "cache_read_input_tokens": 76891
+        },
+        "total_tokens": 214193
+      },
+      "output": {
+        "total_tokens": 632
+      },
+      "total_tokens": 214825
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "details": {
+              "cache_creation_input_tokens": 1884
+            }
+          },
+          "output": {
+            "total_tokens": 233
+          },
+          "total_tokens": 233
+        },
+        "elapsed_seconds": 8.800076582934707,
+        "raw_usage": {
+          "cache_creation_input_tokens": 1884,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 0,
+          "kiro_actual_input_tokens": 8103,
+          "kiro_billable_input_tokens": 1884,
+          "kiro_excluded_input_tokens": 6219,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 1671,
+          "kiro_total_ms": 4840,
+          "kiro_upstream_response_ms": 1670,
+          "output_tokens": 233,
+          "kiro_credits": 0.05286192824212272,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1884
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 557,
+            "details": {
+              "cache_read_input_tokens": 2722
+            }
+          },
+          "output": {
+            "total_tokens": 203
+          },
+          "total_tokens": 760
+        },
+        "elapsed_seconds": 9.029372041113675,
+        "raw_usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2722,
+          "input_tokens": 557,
+          "kiro_actual_input_tokens": 10251,
+          "kiro_billable_input_tokens": 3279,
+          "kiro_excluded_input_tokens": 6972,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 1778,
+          "kiro_total_ms": 3763,
+          "kiro_upstream_response_ms": 1778,
+          "output_tokens": 203,
+          "kiro_credits": 0.07313005189054725
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 788,
+            "details": {
+              "cache_read_input_tokens": 4841
+            }
+          },
+          "output": {
+            "total_tokens": 108
+          },
+          "total_tokens": 896
+        },
+        "elapsed_seconds": 10.015364541905,
+        "raw_usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4841,
+          "input_tokens": 788,
+          "kiro_actual_input_tokens": 13950,
+          "kiro_billable_input_tokens": 5629,
+          "kiro_excluded_input_tokens": 8321,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 2898,
+          "kiro_total_ms": 4207,
+          "kiro_upstream_response_ms": 2897,
+          "output_tokens": 108,
+          "kiro_credits": 0.0689222655721393
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 14154,
+            "details": {
+              "cache_read_input_tokens": 69107
+            }
+          },
+          "output": {
+            "total_tokens": 29
+          },
+          "total_tokens": 14183
+        },
+        "elapsed_seconds": 14.895272749941796,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 69107,
+          "input_tokens": 14154,
+          "kiro_actual_input_tokens": 181539,
+          "kiro_billable_input_tokens": 83261,
+          "kiro_excluded_input_tokens": 98278,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 7005,
+          "kiro_total_ms": 7007,
+          "kiro_upstream_response_ms": 6993,
+          "output_tokens": 29,
+          "kiro_credits": 0.3124724107296849
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2'], got ['NTHRESHOLD1']."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 198694,
+            "details": {
+              "cache_creation_input_tokens": 10,
+              "cache_read_input_tokens": 221
+            }
+          },
+          "output": {
+            "total_tokens": 59
+          },
+          "total_tokens": 198753
+        },
+        "elapsed_seconds": 10.991811084095389,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 10,
+          "cache_read_input_tokens": 221,
+          "input_tokens": 198694,
+          "output_tokens": 59
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi is moving at high speed, consecutive contexts of the same vehicle should maintain directional consistency.",
+      "goal": "Detect erratic direction changes at high speeds that indicate GPS sensor errors or data corruption.",
+      "design_rationale": "Taxis traveling at high speeds cannot make abrupt large-angle turns due to physical constraints; significant direction changes at high speed suggest GPS signal instability, coordinate system errors, or timestamp misalignment rather than legitimate driving behavior."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is sufficiently high, then the absolute difference in direction between v1 and v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently high",
+        "implementation": "v1.speed >= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference in direction between v1 and v2 does not exceed a certain threshold",
+        "implementation": "abs(v1.direction - v2.direction) <= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 1.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi is moving at high speed, consecutive contexts of the same vehicle should maintain directional consistency.",
+      "goal": "Detect erratic direction changes at high speeds that indicate GPS sensor errors or data corruption.",
+      "design_rationale": "Taxis traveling at high speeds cannot make abrupt large-angle turns due to physical constraints; significant direction changes at high speed suggest GPS signal instability, coordinate system errors, or timestamp misalignment rather than legitimate driving behavior."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is sufficiently high, then the absolute difference in direction between v1 and v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently high",
+        "implementation": "v1.speed >= 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference in direction between v1 and v2 does not exceed a certain threshold",
+        "implementation": "abs(v1.direction - v2.direction) <= 1.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

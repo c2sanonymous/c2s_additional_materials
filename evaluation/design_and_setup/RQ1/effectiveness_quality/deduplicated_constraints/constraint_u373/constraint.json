@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The geographic displacement between two consecutive contexts of the same taxi does not imply an average travel speed that is substantially greater than the speeds recorded in those contexts and a physically reasonable acceleration allowance.",
+    "goal": "Detect implausible positional jumps between consecutive taxi records that may result from GPS errors, corrupted coordinates, or mismatched timestamps.",
+    "design_rationale": "A taxi may accelerate between observations, so the allowed displacement should account for both endpoint speed readings and a reasonable allowance for speed variation rather than requiring constant speed. However, a consecutive pair should not imply travel at a speed far beyond what the taxi could physically attain in the recorded time interval."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 is exactly one greater than the grpid recorded in v1, the geographic displacement computed from the longitude and latitude recorded in v1 and v2 divided by the timestamp difference between v2 and v1 does not exceed the greater of the speeds recorded in v1 and v2 by more than a physically reasonable allowance for acceleration and positioning uncertainty.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid recorded in v1 equals the carid recorded in v2.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid recorded in v2 is exactly one greater than the grpid recorded in v1.",
+      "implementation": "v2.grpid - v1.grpid == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic displacement computed from the longitude and latitude recorded in v1 and v2, divided by the timestamp difference between v2 and v1, does not exceed the greater of the speeds recorded in v1 and v2 by more than a physically reasonable allowance for acceleration and positioning uncertainty.",
+      "implementation": "6371.0 × 2 × sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)) <= (max(v1.speed, v2.speed) + NTHRESHOLD1) × (v2.timestamp - v1.timestamp)",
+      "restrictions": []
+    }
+  ]
+}

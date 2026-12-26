@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "Two contexts from different taxis that are temporally and spatially close and whose reported speeds indicate both are moving should have approximately aligned heading directions.",
+    "goal": "Detect anomalous direction readings in dense traffic scenarios where nearby moving taxis are expected to be traveling along the same road orientation or in the same traffic stream.",
+    "design_rationale": "In an urban SmartCity environment, taxis that are within a short time and small geographic distance of each other are usually driving on the same road corridor or in the same lane. Large heading mismatches under such conditions suggest sensor errors, GPS noise, or misreported direction data, which could compromise smart services such as dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is within a certain small time difference, the haversine distance between the GPS positions (longitude, latitude) recorded in v1 and v2 is within a certain small distance threshold, and both v1.speed and v2.speed are above a certain moving-speed threshold, then the smaller angular difference between v1.direction and v2.direction, measured in degrees and restricted to [0, 180], does not exceed a certain heading alignment threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid is not equal to v2.carid",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between v1.timestamp and v2.timestamp is within a certain small time difference",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS positions (longitude, latitude) recorded in v1 and v2 is within a certain small distance threshold",
+      "implementation": "6371.0 × 2 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))) <= 0.1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both v1.speed and v2.speed are above a certain moving-speed threshold",
+      "implementation": "v1.speed > 5.0 && v2.speed > 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the smaller angular difference between v1.direction and v2.direction does not exceed a certain heading alignment threshold",
+      "implementation": "min(abs(v1.direction - v2.direction) % 360, 360 - abs(v1.direction - v2.direction) % 360) <= 45.0",
+      "restrictions": []
+    }
+  ]
+}

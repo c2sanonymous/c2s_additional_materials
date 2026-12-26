@@ -1,0 +1,29 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (bfunc2(v1, v2) and bfunc3(v1, v2))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have equal carid values, v2.grpid equals v1.grpid plus three, the elapsed time v2.timestamp minus v1.timestamp is positive and within a sufficiently short interval, and both recorded speeds are nonnegative."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The difference v2.speed minus v1.speed, converted from kilometers per hour to meters per second, does not exceed a plausible upper bound on acceleration in meters per second squared multiplied by the elapsed time in seconds."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The difference v1.speed minus v2.speed, converted from kilometers per hour to meters per second, does not exceed a plausible upper bound on deceleration in meters per second squared multiplied by the elapsed time in seconds."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that the elapsed time between consecutive contexts identified by the same carid and successive grpid values does not exceed a reasonable maximum reporting interval.",
+    "goal": "Detect missing, delayed, or improperly sequenced taxi driving-state reports that would make dispatching and route-planning decisions rely on stale vehicle information.",
+    "design_rationale": "SmartCity services require regularly refreshed taxi locations and driving states. Although timestamps must increase between consecutive records, an excessively long interval can indicate a collector outage, transmission failure, or data-ingestion problem and reduces the reliability of real-time fleet monitoring."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid of v1 equals the carid of v2 and the grpid of v2 is exactly one greater than the grpid of v1, the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain maximum reporting interval."
+}

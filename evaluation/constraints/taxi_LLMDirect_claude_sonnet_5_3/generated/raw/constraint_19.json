@@ -1,0 +1,302 @@
+{
+  "constraint_id": 19,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 61.90629196166992,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 10.221279292134568,
+      "structure_and_signatures": 9.100422875024378,
+      "symbolic_implementations": 8.364106375025585,
+      "symbol_instantiations": 32.5369236250408
+    },
+    "request_elapsed_seconds": 60.22273216722533,
+    "unattributed_elapsed_seconds": 1.6835597944445908,
+    "token_usage": {
+      "input": {
+        "total_tokens": 35707,
+        "details": {
+          "cache_creation_input_tokens": 4420,
+          "cache_read_input_tokens": 144181
+        }
+      },
+      "output": {
+        "total_tokens": 640
+      },
+      "total_tokens": 36347
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3049,
+            "details": {
+              "cache_creation_input_tokens": 10,
+              "cache_read_input_tokens": 221
+            }
+          },
+          "output": {
+            "total_tokens": 215
+          },
+          "total_tokens": 3264
+        },
+        "elapsed_seconds": 10.221279292134568,
+        "raw_usage": {
+          "cache_creation_input_tokens": 10,
+          "cache_read_input_tokens": 221,
+          "input_tokens": 3049,
+          "output_tokens": 215
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "details": {
+              "cache_creation_input_tokens": 4400
+            }
+          },
+          "output": {
+            "total_tokens": 200
+          },
+          "total_tokens": 200
+        },
+        "elapsed_seconds": 9.100422875024378,
+        "raw_usage": {
+          "cache_creation_input_tokens": 4400,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 0,
+          "kiro_actual_input_tokens": 11653,
+          "kiro_billable_input_tokens": 4400,
+          "kiro_excluded_input_tokens": 7253,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 1729,
+          "kiro_total_ms": 3850,
+          "kiro_upstream_response_ms": 1728,
+          "output_tokens": 200,
+          "kiro_credits": 0.07761537527363183,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4400
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7284,
+            "details": {
+              "cache_creation_input_tokens": 10,
+              "cache_read_input_tokens": 221
+            }
+          },
+          "output": {
+            "total_tokens": 151
+          },
+          "total_tokens": 7435
+        },
+        "elapsed_seconds": 8.364106375025585,
+        "raw_usage": {
+          "cache_creation_input_tokens": 10,
+          "cache_read_input_tokens": 221,
+          "input_tokens": 7284,
+          "output_tokens": 151
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 10969,
+            "details": {
+              "cache_read_input_tokens": 73411
+            }
+          },
+          "output": {
+            "total_tokens": 29
+          },
+          "total_tokens": 10998
+        },
+        "elapsed_seconds": 13.269489416852593,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 73411,
+          "input_tokens": 10969,
+          "kiro_actual_input_tokens": 181539,
+          "kiro_billable_input_tokens": 84380,
+          "kiro_excluded_input_tokens": 97159,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 4326,
+          "kiro_total_ms": 5421,
+          "kiro_upstream_response_ms": 4325,
+          "output_tokens": 29,
+          "kiro_credits": 0.5875116644610282
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2'], got ['NTHRESHOLD1']."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 14405,
+            "details": {
+              "cache_read_input_tokens": 70328
+            }
+          },
+          "output": {
+            "total_tokens": 45
+          },
+          "total_tokens": 14450
+        },
+        "elapsed_seconds": 19.267434208188206,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 70328,
+          "input_tokens": 14405,
+          "kiro_actual_input_tokens": 180967,
+          "kiro_billable_input_tokens": 84733,
+          "kiro_excluded_input_tokens": 96234,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 5099,
+          "kiro_total_ms": 5372,
+          "kiro_upstream_response_ms": 5098,
+          "output_tokens": 45,
+          "kiro_credits": 0.58916887880597
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "For consecutive contexts of the same vehicle traveling at low speeds, the direction values should remain stable or undefined, not exhibit large variations.",
+      "goal": "Detect erratic direction readings when a taxi is moving slowly or stationary, which typically indicate noisy sensor data or compass calibration errors.",
+      "design_rationale": "At low speeds, the directional heading of a vehicle becomes less reliable due to GPS noise and sensor limitations; legitimate directional changes require sufficient movement. Large direction changes at very low speeds are physically implausible and suggest faulty sensor readings rather than actual vehicle behavior."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is sufficiently low, then the absolute difference in direction between v1 and v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently low",
+        "implementation": "v1.speed <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference in direction between v1 and v2 does not exceed a certain threshold",
+        "implementation": "abs(v1.direction - v2.direction) <= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 50.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 30.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "For consecutive contexts of the same vehicle traveling at low speeds, the direction values should remain stable or undefined, not exhibit large variations.",
+      "goal": "Detect erratic direction readings when a taxi is moving slowly or stationary, which typically indicate noisy sensor data or compass calibration errors.",
+      "design_rationale": "At low speeds, the directional heading of a vehicle becomes less reliable due to GPS noise and sensor limitations; legitimate directional changes require sufficient movement. Large direction changes at very low speeds are physically implausible and suggest faulty sensor readings rather than actual vehicle behavior."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is sufficiently low, then the absolute difference in direction between v1 and v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently low",
+        "implementation": "v1.speed <= 50.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference in direction between v1 and v2 does not exceed a certain threshold",
+        "implementation": "abs(v1.direction - v2.direction) <= 30.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

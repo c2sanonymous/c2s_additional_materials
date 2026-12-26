@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any context v1, it is not the case that v1's instantaneous speed exceeds a certain high-speed threshold and there does not exist a context v2 such that v1 and v2 belong to different taxis, v1 and v2 are within the same time period (their timestamps differ by no more than a certain value), the distance between their GPS positions does not exceed a certain value, and the absolute angular difference between their directions does not exceed a certain value.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <implies>
+      <bfunc id="1"/>
+      <exists var="v2" in="ctx1">
+        <and>
+          <and>
+            <and>
+              <bfunc id="2"/>
+              <bfunc id="3"/>
+            </and>
+            <bfunc id="4"/>
+          </and>
+          <bfunc id="5"/>
+        </and>
+      </exists>
+    </implies>
+  </forall>
+</formula>

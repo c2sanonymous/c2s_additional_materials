@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "The absolute difference between the directions of two consecutive contexts of the same vehicle is bounded when the time difference between them is significantly small.",
+    "goal": "Detect physically impossible heading changes within a short time interval for the same taxi.",
+    "design_rationale": "A taxi cannot change its heading abruptly in a very short time due to physical constraints such as steering limits and inertia. Therefore, if the time gap between two consecutive contexts is small, the direction difference must also be small. This constraint helps identify sensor errors or timestamp inconsistencies."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid = v2.carid and v2.grpid = v1.grpid + 1, and the difference between the timestamps of v2 and v1 is significantly small, then the absolute difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle (v1.carid = v2.carid)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are consecutive contexts of that vehicle (v2.grpid = v1.grpid + 1)",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference between the timestamp of v2 and the timestamp of v1 is significantly small (short time gap between the consecutive records)",
+      "implementation": "abs(v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain upper bound (considering angular wrap-around if needed)",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

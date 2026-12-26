@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if the id recorded in v1 equals the id recorded in v2, then the carid recorded in v1 equals the carid recorded in v2, and the grpid recorded in v1 equals the grpid recorded in v2, and the timestamp recorded in v1 equals the timestamp recorded in v2.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <and>
+          <and>
+            <bfunc id="2"/>
+            <bfunc id="3"/>
+          </and>
+          <bfunc id="4"/>
+        </and>
+      </implies>
+    </forall>
+  </forall>
+</formula>

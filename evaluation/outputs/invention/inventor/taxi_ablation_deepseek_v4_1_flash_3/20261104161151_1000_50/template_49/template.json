@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "GPS displacement between successive observations of one taxi should imply a plausible travel speed.",
+    "goal": "Flag neighboring taxi records whose positions change too rapidly for their recorded time gap.",
+    "design_rationale": "Comparing the geographic distance with the observation interval checks movement independently of the taxi's reported speed field."
+  },
+  "semantics": "For every pair of contexts from the same taxi whose grpid values differ by exactly one, the Haversine distance between their positions divided by the difference between the timestamp of v2 and that of v1, expressed in hours, does not exceed a learnable speed bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The two contexts are observations of the same taxi.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "Their grpid values differ by one.",
+      "implementation": "abs(v1.grpid - v2.grpid) == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The Haversine distance divided by their timestamp difference in hours is bounded.",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) ÷ ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

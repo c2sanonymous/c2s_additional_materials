@@ -1,0 +1,82 @@
+{
+  "intent": {
+    "content": "In dense local traffic, no vehicle should be moving at an excessively high speed. Specifically, if a context has at least two other contexts from different taxis that are within the same time period and spatially close, then its instantaneous speed should not exceed a certain high-speed threshold.",
+    "goal": "Detect speed outliers in dense traffic areas where high speed is implausible due to surrounding vehicles, indicating potential sensor error or dangerous driving.",
+    "design_rationale": "In an urban taxi fleet, the presence of multiple nearby vehicles at the same time suggests a congested or shared road environment. Under such collective conditions, a vehicle's speed should be constrained by traffic density. A record showing high speed while surrounded by other vehicles likely reflects a GPS/speed sensor fault or a misinterpreted context."
+  },
+  "semantics": "For any context v1, it is not the case that there exist contexts v2 and v3 such that v1, v2, and v3 are pairwise distinct contexts, the carid of v1, v2, and v3 are pairwise different, v1 and v2 are within the same time period (their timestamps differ by no more than a certain value), v1 and v3 are within the same time period, the distance between v1 and v2 does not exceed a certain value, the distance between v1 and v3 does not exceed a certain value, and the instantaneous speed of v1 exceeds a certain high-speed threshold.",
+  "structure": "forall v1 in dataset (not exists v2 in dataset (exists v3 in dataset (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2) and bfunc4(v1, v3) and bfunc5(v1, v2) and bfunc6(v1, v3) and bfunc7(v1))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 are pairwise distinct contexts",
+      "implementation": "v1.id != v2.id && v2.id != v3.id && v1.id != v3.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid of v1, v2, and v3 are pairwise different",
+      "implementation": "v1.carid != v2.carid && v2.carid != v3.carid && v1.carid != v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are within the same time period (their timestamps differ by no more than a certain value)",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v1 and v3 are within the same time period (their timestamps differ by no more than a certain value)",
+      "implementation": "abs(v1.timestamp - v3.timestamp) <= NTHRESHOLD2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the distance between v1 and v2 does not exceed a certain value",
+      "implementation": "pow(abs(v1.latitude - v2.latitude), 2) + pow(abs(v1.longitude - v2.longitude), 2) <= NTHRESHOLD3",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the distance between v1 and v3 does not exceed a certain value",
+      "implementation": "pow(abs(v1.latitude - v3.latitude), 2) + pow(abs(v1.longitude - v3.longitude), 2) <= NTHRESHOLD4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the instantaneous speed of v1 exceeds a certain high-speed threshold",
+      "implementation": "v1.speed > NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

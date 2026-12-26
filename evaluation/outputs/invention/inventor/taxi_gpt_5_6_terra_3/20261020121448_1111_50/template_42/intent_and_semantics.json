@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that a taxi's sequence number identifies at most one context.",
+    "goal": "Detect conflicting or duplicated sequence assignments that could make a taxi's driving history ambiguous.",
+    "design_rationale": "The group number orders contexts within each taxi. Assigning the same number to distinct contexts for that taxi makes their place in the sequence ambiguous, although different taxis may use the same group number."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal and their grpid values are equal, then their id values are equal."
+}

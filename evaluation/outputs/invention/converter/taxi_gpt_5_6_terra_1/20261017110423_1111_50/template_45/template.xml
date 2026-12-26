@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, where the three contexts belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the grpid of v3 is exactly one greater than the grpid of v2, the timestamps are strictly increasing, the speeds recorded in all three contexts are sufficiently high, the smallest circular angular difference between the directions of v1 and v2 and between the directions of v2 and v3 is within a small tolerance, and the elapsed time from v1 to v3 is within a short observation window, the geographic distance from v1 to v3 is not substantially smaller than the sum of the geographic distances from v1 to v2 and from v2 to v3, after allowing for positional measurement uncertainty.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="3"/>
+                <bfunc id="4"/>
+              </and>
+            </and>
+          </and>
+          <bfunc id="5"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

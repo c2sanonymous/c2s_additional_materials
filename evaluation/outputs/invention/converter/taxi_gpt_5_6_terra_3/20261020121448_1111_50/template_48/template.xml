@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if their carid values are equal, the grpid of v2 is exactly one greater than that of v1, the grpid of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both elapsed intervals are within a configured short-time range, all three speeds are sufficiently high, and all three directions are valid, then the magnitude of the difference between the estimated acceleration vectors over the two intervals does not exceed a plausible upper bound on the rate of change of acceleration magnitude multiplied by the time between the intervals' midpoints, plus an allowance for measurement error. Each velocity vector is computed from the context's speed and direction, with speed converted to meters per second and direction measured clockwise from true north. Each estimated acceleration vector is the difference between the endpoint velocity vectors divided by the interval's elapsed time in seconds. The midpoint separation is half the elapsed time from v1 to v3; the rate-of-change bound is measured in meters per second cubed and the error allowance in meters per second squared.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <bfunc id="3"/>
+            </and>
+          </and>
+          <bfunc id="4"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

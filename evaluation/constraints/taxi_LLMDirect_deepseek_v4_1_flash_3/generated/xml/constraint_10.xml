@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid = v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v3.timestamp is later than v2.timestamp, v2.timestamp is later than v1.timestamp, and the differences between consecutive timestamps are positive and sufficiently small, then the absolute difference between the acceleration estimated from v1.speed and v2.speed over the corresponding time difference and the acceleration estimated from v2.speed and v3.speed over the corresponding time difference, divided by the time interval between the two acceleration estimates, does not exceed a certain jerk threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <and>
+                <bfunc id="1"/>
+                <bfunc id="2"/>
+              </and>
+              <bfunc id="3"/>
+            </and>
+            <bfunc id="4"/>
+          </and>
+          <bfunc id="5"/>
+        </and>
+        <bfunc id="6"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

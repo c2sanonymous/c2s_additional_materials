@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Three consecutive high-speed contexts of the same taxi with short sampling intervals should produce smoothly changing heading directions over their GPS-derived trajectory segments.",
+    "goal": "Detect a single erroneous GPS position that makes the taxi trajectory zigzag abruptly even though the taxi is recorded as moving fast and the contexts are close in time.",
+    "design_rationale": "For a fast-moving taxi sampled at short intervals, the direction from one GPS point to the next should not change drastically over consecutive steps. Comparing the bearing of the first segment with the bearing of the second segment captures geometric trajectory consistency and can reveal a bad GPS point that pairwise speed or recorded-direction checks might miss."
+  },
+  "semantics": "For any three contexts v1, v2 and v3 such that v1, v2 and v3 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the grpid of v3 is exactly one greater than the grpid of v2, the time gaps from v1 to v2 and from v2 to v3 are positive and each is within its own short time limit, each recorded speed exceeds its respective high-speed threshold, and the GPS locations of v1, v2 and v3 are pairwise distinct, the circular absolute difference between the bearing from the GPS location of v1 to the GPS location of v2 and the bearing from the GPS location of v2 to the GPS location of v3 does not exceed a certain angular bound."
+}

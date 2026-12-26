@@ -1,0 +1,43 @@
+{
+  "intent": {
+    "content": "The turn rate (change in direction per unit time) between two temporally close contexts of the same taxi is bounded.",
+    "goal": "Detect physically implausible rapid changes in heading within a short time window for the same taxi, which may indicate sensor errors or GPS glitches.",
+    "design_rationale": "A vehicle has a maximum angular velocity due to steering limits and physical constraints. Even at low speeds, the turn rate cannot exceed a certain limit. This constraint helps identify anomalies where the direction changes too quickly between two close timestamps, ensuring data quality for vehicle state monitoring."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi (i.e., carid of v1 equals carid of v2) and the absolute difference between their timestamps is positive and within a certain small range, then the absolute angular difference between the directions recorded in v1 and v2 divided by the absolute difference between their timestamps does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (i.e., carid of v1 equals carid of v2)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 is positive and within a certain small range",
+      "implementation": "abs(v1.timestamp - v2.timestamp) > 0 && abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the directions recorded in v1 and v2 divided by the absolute difference between their timestamps does not exceed a certain upper bound",
+      "implementation": "v1.timestamp == v2.timestamp || (min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) ÷ abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD2)",
+      "restrictions": []
+    }
+  ]
+}

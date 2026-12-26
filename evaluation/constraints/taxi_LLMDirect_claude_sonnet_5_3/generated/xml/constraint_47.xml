@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if they belong to the same vehicle and v1, v2, v3 are consecutive records of that vehicle in sequence, and the speed in v1 is sufficiently high and the speed in v2 is sufficiently high, and the haversine distance between the GPS locations of v1 and v2 is sufficiently large and the haversine distance between the GPS locations of v2 and v3 is sufficiently large, then the absolute difference between the direction in v2 and the bearing computed from v1 to v2 does not exceed a certain threshold and the absolute difference between the direction in v2 and the bearing computed from v2 to v3 does not exceed a certain threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <and>
+              <and>
+                <bfunc id="1"/>
+                <bfunc id="2"/>
+              </and>
+              <and>
+                <bfunc id="3"/>
+                <bfunc id="4"/>
+              </and>
+            </and>
+            <and>
+              <bfunc id="5"/>
+              <bfunc id="6"/>
+            </and>
+          </and>
+          <and>
+            <bfunc id="7"/>
+            <bfunc id="8"/>
+          </and>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

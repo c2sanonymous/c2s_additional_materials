@@ -1,0 +1,39 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2) and bfunc3(v2, v3)) implies bfunc4(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1, the carid recorded in v2, and the carid recorded in v3 are all the same"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 immediately follows the grpid recorded in v1"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2",
+        "v3"
+      ],
+      "semantics": "the grpid recorded in v3 immediately follows the grpid recorded in v2"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the timestamp difference between v2 and v1 and the timestamp difference between v3 and v2 does not exceed a certain reasonable upper bound"
+    }
+  ]
+}

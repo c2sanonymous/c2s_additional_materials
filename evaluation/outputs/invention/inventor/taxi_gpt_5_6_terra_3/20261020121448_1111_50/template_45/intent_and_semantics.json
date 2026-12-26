@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Bound the total GPS displacement across two consecutive intervals using the taxi's initial speed and a plausible acceleration limit.",
+    "goal": "Detect implausible intermediate position jumps that could be hidden when only the first and last positions are compared.",
+    "design_rationale": "The sum of the two observed displacement lengths approximates part of the taxi's traveled path. Over a short interval, that path length is limited by the initial speed and a plausible rate of speed increase, with an allowance for GPS error at all three positions."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if their carid values are equal, the grpid of v2 is exactly one greater than that of v1, the grpid of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, the elapsed time from v1 to v3 is sufficiently short, the speed in v1 is nonnegative, and all three positions have valid latitude and longitude values, then the sum of the haversine distances from v1 to v2 and from v2 to v3 does not exceed the initial speed multiplied by the elapsed time from v1 to v3, plus one half of a plausible upper bound on acceleration multiplied by the square of that elapsed time, plus an allowance for GPS position error across the three readings. The initial speed is converted to meters per second, elapsed time is measured in seconds, acceleration in meters per second squared, and distances and the allowance in meters."
+}

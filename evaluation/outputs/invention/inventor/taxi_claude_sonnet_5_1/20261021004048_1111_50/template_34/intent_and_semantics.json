@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that the total elapsed time between two non-consecutive contexts of the same taxi, where the grpid difference lies between 2 and 4 inclusive, does not exceed a reasonable upper bound reflecting the maximum expected cumulative duration across multiple data-collection intervals.",
+    "goal": "Detect accumulated timestamp anomalies or data inconsistencies across non-consecutive context pairs of the same taxi, complementing the per-interval bound already enforced on consecutive pairs.",
+    "design_rationale": "Because grpid increments by exactly 1 between consecutive contexts of the same taxi, a grpid difference of k implies exactly k successive collection intervals have elapsed. The consecutive-context constraint already bounds each individual interval, but checking non-consecutive pairs independently provides an additional validation layer: if timestamps are systematically inflated or intermediate records are corrupted in a way that keeps each consecutive gap individually within bounds, the cumulative discrepancy over 2–4 steps may still exceed what is physically plausible for a taxi collector and can only be caught by this broader span check."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, and the timestamp of v2 is strictly greater than the timestamp of v1, the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain upper bound for the maximum expected total elapsed time across multiple consecutive data-collection intervals of the taxi."
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that no two contexts belonging to two different taxis report a spatial position that is essentially identical while their timestamps are also essentially identical, i.e., two distinct vehicles should not appear to occupy the same physical location at the same moment in time.",
+    "goal": "Detect data anomalies such as duplicate or mis-assigned taxi identifiers, GPS spoofing/stuck readings, or clock synchronization errors that cause two physically distinct vehicles to be recorded as co-located at the same instant.",
+    "design_rationale": "In the real world, two solid objects such as taxis cannot occupy the same point in space at the same time; this is a basic physical exclusion principle. If the SmartCity system's collected contexts show two different carids reporting near-identical longitude/latitude at near-identical timestamps, this strongly suggests a sensor, transmission, or identity-assignment fault rather than a genuine traffic event, so this cross-vehicle spatio-temporal check is valuable for flagging such anomalies."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2, then the spatial distance between the position (longitude and latitude) recorded in v1 and the position (longitude and latitude) recorded in v2 is not sufficiently close to zero."
+}

@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, it is not the case that v1 and v3 belong to the same taxi, v2 and v4 belong to the same taxi, v1 and v2 belong to different taxis, v3 and v4 belong to different taxis, v1 and v2 are within the same time period, v3 and v4 are within the same time period, v3 occurs later than v1, v4 occurs later than v2, the distance between v1 and v2 does not exceed a certain value, the distance between v3 and v4 does not exceed a certain value, the absolute angular difference between the directions of v1 and v2 does not exceed a certain small value, the absolute angular difference between the directions of v3 and v4 does not exceed a certain small value, the projection of the vector from v1 to v2 onto the direction of v1 is positive, and the projection of the vector from v4 to v3 onto the direction of v4 is positive.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <not>
+            <and>
+              <bfunc id="1"/>
+              <and>
+                <bfunc id="2"/>
+                <and>
+                  <bfunc id="3"/>
+                  <and>
+                    <bfunc id="4"/>
+                    <and>
+                      <bfunc id="5"/>
+                      <and>
+                        <bfunc id="6"/>
+                        <and>
+                          <bfunc id="7"/>
+                          <and>
+                            <bfunc id="8"/>
+                            <and>
+                              <bfunc id="9"/>
+                              <and>
+                                <bfunc id="10"/>
+                                <and>
+                                  <bfunc id="11"/>
+                                  <and>
+                                    <bfunc id="12"/>
+                                    <and>
+                                      <bfunc id="13"/>
+                                      <bfunc id="14"/>
+                                    </and>
+                                  </and>
+                                </and>
+                              </and>
+                            </and>
+                          </and>
+                        </and>
+                      </and>
+                    </and>
+                  </and>
+                </and>
+              </and>
+            </and>
+          </not>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

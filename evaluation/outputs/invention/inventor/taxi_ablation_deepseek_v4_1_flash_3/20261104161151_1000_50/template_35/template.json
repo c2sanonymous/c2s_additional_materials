@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The timestamp and group index recorded in an individual context should remain within a bounded difference.",
+    "goal": "Identify taxi contexts with an unusually large gap between their time and group identifiers.",
+    "design_rationale": "Comparing the two recorded identifiers is intended to reveal inconsistent timing or sequence numbering."
+  },
+  "semantics": "For every context v1, the absolute difference between v1.timestamp and v1.grpid must not exceed a selected bound.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The difference between the timestamp value of v1 and its grpid value lies within a certain reasonable range.",
+      "implementation": "abs(v1.timestamp - v1.grpid) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

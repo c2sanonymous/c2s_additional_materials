@@ -1,0 +1,25 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v2.grpid == v1.grpid + 1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v2.timestamp > v1.timestamp"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "v1.speed >= NTHRESHOLD1 && v2.speed >= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "(v2.timestamp > v1.timestamp) && (sqrt(pow((v2.speed ÷ 3.6) × sin(radians(v2.direction)) - (v1.speed ÷ 3.6) × sin(radians(v1.direction)), 2) + pow((v2.speed ÷ 3.6) × cos(radians(v2.direction)) - (v1.speed ÷ 3.6) × cos(radians(v1.direction)), 2)) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD2)"
+    }
+  ],
+  "reason": null
+}

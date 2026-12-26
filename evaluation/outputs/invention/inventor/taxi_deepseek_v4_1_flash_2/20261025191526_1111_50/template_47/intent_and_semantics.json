@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The global ordering of contexts by their unique id should be consistent with their chronological ordering by timestamp; if one context has an earlier timestamp than another, it must also have a smaller id.",
+    "goal": "Detect out-of-order data delivery, clock skew, or timestamp corruption that causes the recorded sequence order to disagree with the actual measurement times.",
+    "design_rationale": "In the SmartCity system, contexts are collected from many taxis and assigned unique ids in the order they are received. Since timestamps represent the actual measurement times, the id order should mirror the timestamp order. A violation indicates that a context was received out of order or its timestamp is incorrect, which can disrupt downstream analysis such as vehicle dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2, if the timestamp recorded in v1 is earlier than the timestamp recorded in v2, then the id recorded in v1 is less than the id recorded in v2."
+}

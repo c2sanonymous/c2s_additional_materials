@@ -1,0 +1,37 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle (v1.carid = v2.carid)"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the next context of v1 in that vehicle's context sequence (v2.grpid = v1.grpid + 1)"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference between the timestamp recorded in v2 and the timestamp recorded in v1 is significantly small"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the average speed computed as the haversine distance between the geographic position of v1 (given by v1.longitude and v1.latitude) and the geographic position of v2 (given by v2.longitude and v2.latitude) divided by the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain factor times the maximum of the speed recorded in v1 and the speed recorded in v2"
+    }
+  ]
+}

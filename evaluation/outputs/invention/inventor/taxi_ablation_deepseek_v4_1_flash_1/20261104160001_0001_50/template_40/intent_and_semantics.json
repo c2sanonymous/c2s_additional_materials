@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Each context's timestamp lies within a plausible operating time interval for the SmartCity system.",
+    "goal": "Detect records whose timestamps are zero, placeholder values, or implausibly far in the past or future, indicating clock synchronization errors, sensor initialization failures, or corrupted data.",
+    "design_rationale": "Taxi driving states are collected during actual SmartCity operation, so a valid UNIX timestamp must fall within the system's deployment epoch. A timestamp outside this plausible interval cannot correspond to a valid live driving state, even if other fields such as position and speed appear reasonable."
+  },
+  "semantics": "For any context v1, the timestamp recorded in v1 is greater than or equal to a certain plausible lower bound and less than or equal to a certain plausible upper bound that together delimit the SmartCity system's valid operating period."
+}

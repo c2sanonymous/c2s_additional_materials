@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The timestamp recorded in each taxi driving context is a valid, positive UNIX timestamp that falls within a reasonable operational period of the SmartCity system.",
+    "goal": "Detect contexts with timestamps that are non-positive or fall far outside the expected operational timeframe, which may indicate clock synchronization failures, GPS sensor resets, or data transmission errors.",
+    "design_rationale": "In a SmartCity system that relies on real-time taxi monitoring for vehicle dispatching and route planning, timestamps are essential for temporal ordering and event correlation. A non-positive timestamp represents a time before the Unix epoch and is physically impossible for a modern deployed system. A timestamp far outside the operational period suggests a malfunction in the collector or data pipeline. Such invalid timestamps would corrupt any time-dependent analysis and should be flagged as anomalies."
+  },
+  "semantics": "For any context v1, the timestamp recorded in v1 is greater than zero and falls within a reasonable operational timeframe.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The timestamp of context v1 is greater than zero and falls within a reasonable operational timeframe, meaning it is not before a certain sufficiently early lower bound and not after a certain sufficiently late upper bound that together define the expected deployment period of the SmartCity system.",
+      "implementation": "v1.timestamp > 0 && v1.timestamp >= NTHRESHOLD1 && v1.timestamp <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

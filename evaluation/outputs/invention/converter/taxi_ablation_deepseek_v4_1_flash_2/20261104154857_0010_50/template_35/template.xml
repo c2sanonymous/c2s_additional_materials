@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid equals v1's grpid plus one, the timestamp difference between v2 and v1 is positive and within a certain short time window, both the speed recorded in v1 and the speed recorded in v2 are sufficiently high, and the geographic positions of v1 and v2 are distinct, the smaller angular difference between the direction recorded in v1 and the direction recorded in v2, divided by the haversine distance computed from v1's and v2's longitudes and latitudes, does not exceed a certain maximum curvature bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

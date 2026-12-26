@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 is consecutive to v1, v3 is consecutive to v2, the timestamps are strictly increasing from v1 to v2 to v3, the speeds recorded in all three contexts are sufficiently high, and the geographic distances from v1 to v2 and from v2 to v3 are sufficiently substantial, then the absolute difference between the signed circular change in reported direction from v1 to v2 and the signed circular change between the geographic bearing from v1 to v2 and the geographic bearing from v2 to v3 is within a certain tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="3"/>
+                <and>
+                  <bfunc id="4"/>
+                  <and>
+                    <bfunc id="5"/>
+                    <bfunc id="6"/>
+                  </and>
+                </and>
+              </and>
+            </and>
+          </and>
+          <bfunc id="7"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

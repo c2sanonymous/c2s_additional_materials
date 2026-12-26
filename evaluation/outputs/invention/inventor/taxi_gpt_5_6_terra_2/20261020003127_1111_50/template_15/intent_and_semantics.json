@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that two consecutive records for the same taxi show a non-negligible geographic displacement when both records report a sufficiently high and similar speed with closely aligned directions.",
+    "goal": "Detect inconsistent consecutive taxi states in which a taxi is apparently moving steadily at high speed but its reported GPS position remains implausibly unchanged or nearly unchanged.",
+    "design_rationale": "A taxi that is recorded at high speed in two adjacent reports and whose heading remains nearly constant would ordinarily travel a measurable distance during the elapsed time. A near-zero position change under these conditions can indicate a frozen GPS position, mismatched sensor data, or an erroneous speed reading. Requiring similar speeds and aligned directions makes the constraint conservative and reduces false positives during stopping, acceleration, or sharp maneuvers."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, where the speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially, and where the circular absolute difference between the directions recorded in v1 and v2 is sufficiently small, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is not less than a conservative minimum distance derived from the elapsed time between v1.timestamp and v2.timestamp and the recorded speeds, allowing tolerance for GPS-position error and short transient changes in motion."
+}

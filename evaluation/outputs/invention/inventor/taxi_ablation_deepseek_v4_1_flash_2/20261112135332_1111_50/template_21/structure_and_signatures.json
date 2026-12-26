@@ -1,0 +1,32 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) implies bfunc3(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi, v2's grpid equals v1's grpid plus one, and v3's grpid equals v2's grpid plus one"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "both timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are positive and within a certain short time window"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the two consecutive time intervals (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) does not exceed a certain maximum sampling jitter bound"
+    }
+  ]
+}

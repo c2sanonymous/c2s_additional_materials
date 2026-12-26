@@ -1,0 +1,43 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v2) implies bfunc5(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the next context of v1 in that vehicle's context sequence"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is significantly high"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly high"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the geographic position of v1 (given by v1.longitude and v1.latitude) and the geographic position of v2 (given by v2.longitude and v2.latitude) is at least a certain lower bound proportional to the difference between the timestamp of v2 and the timestamp of v1"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 has the immediately subsequent grpid after v1, v3 has the immediately subsequent grpid after v2, v2 occurs after v1 in time, v3 occurs after v2 in time, the speeds recorded in all three contexts are sufficiently greater than zero, the speeds across the three contexts are not significantly different, and the geographic bearings from the position in v1 to the position in v2 and from the position in v2 to the position in v3 are within a small angular range of each other, then the haversine distance from the position in v1 to the position in v3 is within a certain tolerance of the sum of the haversine distances from v1 to v2 and from v2 to v3.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="3"/>
+                <and>
+                  <bfunc id="4"/>
+                  <and>
+                    <bfunc id="5"/>
+                    <and>
+                      <bfunc id="6"/>
+                      <bfunc id="7"/>
+                    </and>
+                  </and>
+                </and>
+              </and>
+            </and>
+          </and>
+          <bfunc id="8"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

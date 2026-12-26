@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that the displacement between consecutive observations of the same taxi is consistent with the distance estimated from their recorded speeds when the interval is short and their headings are similar.",
+    "goal": "Detect discrepancies between GPS positions and reported speeds that could impair route planning or dispatching.",
+    "design_rationale": "Over a sufficiently short interval with substantial speeds and similar endpoint headings, a taxi's displacement should generally be close to the distance estimated from its endpoint speeds. A tolerance accommodates GPS error, speed variation and modest changes in the route between observations."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid, the grpid of v2 is exactly one greater than the grpid of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, both recorded speeds are sufficiently high, and the smaller circular difference between their recorded directions is sufficiently small, then the absolute difference between the haversine distance from v1's position to v2's position and the distance estimated by multiplying their average recorded speed by the elapsed time, with units converted consistently, is within a certain tolerance."
+}

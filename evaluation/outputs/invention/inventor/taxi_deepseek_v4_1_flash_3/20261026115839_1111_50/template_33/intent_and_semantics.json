@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that the average time interval between successive contexts within a non-consecutive span of the same taxi is bounded by a lower and upper limit.",
+    "goal": "To detect anomalies in the taxi's data collection frequency, such as missing contexts (too large average interval) or duplicated/burst contexts (too small average interval), across non-consecutive contexts.",
+    "design_rationale": "In the SmartCity system, each taxi's collector is expected to sample driving states at a roughly regular rate. The sequence number grpid reflects the order of contexts within the same taxi. By comparing the timestamp difference and the grpid difference between two non-consecutive contexts, we can validate that the sampling interval is consistent without needing to inspect intermediate contexts. This helps ensure timestamp integrity and sequence continuity for reliable vehicle dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid, v2.grpid - v1.grpid ≥ 2, and v2.timestamp - v1.timestamp is positive, the average time between successive contexts in the span, computed as (v2.timestamp - v1.timestamp) / (v2.grpid - v1.grpid), is not less than a certain lower bound and not greater than a certain upper bound."
+}

@@ -1,0 +1,53 @@
+======================== 20261022144513_1111_50/template_19 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261022144513_1111_50/template_19
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.0015895366668701172 seconds
+Constructed ctx data in 4.696846008300781e-05 seconds
+Loaded data field types in 0.0002396106719970703 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - failed to compute range for field expression -v1_id + v2_id: No range info for field id (from field symbol v2_id)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD1'
+Approximate computed ranges for 0 threshold symbols in 0.04 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - failed to compute range for field expression -v1_id + v2_id: No range info for field id (from field symbol v2_id)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD1'
+Theoretical computed ranges for 0 threshold symbols in 0.04 seconds
+Symbol basic ranges: {}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.0013651847839355469 seconds
+Set solve data in 0.0014700889587402344 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+Found Eformulas in 0.0004949569702148438 seconds
+Constructed main constraint in 43.80773091316223 seconds
+Constructed VE constraints in 1.3113021850585938e-05 seconds
+Constructed symbol domain constraints in 0.028455734252929688 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 234
+    - symbol domains:
+        - _N_THRESHOLD_1: 235
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_1': Fraction(1406, 1)}
+        - objective value: 0 out of 0
+        - solved in 0.005923271179199219 seconds
+20261022144513_1111_50/template_19 (5000_11_solve) has 1 valid models
+********************************************* Solving process completes *********************************************
+======================= 20261022144513_1111_50/template_19 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 43.97 seconds

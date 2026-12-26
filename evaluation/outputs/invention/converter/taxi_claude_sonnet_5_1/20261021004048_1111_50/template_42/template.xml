@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 such that the carid of v1, the carid of v2, and the carid of v3 are all equal, the grpid of v2 equals the grpid of v1 plus one, the grpid of v3 equals the grpid of v2 plus one, the timestamp of v2 is strictly greater than the timestamp of v1, the timestamp of v3 is strictly greater than the timestamp of v2, the speed recorded in v2 exceeds a certain sufficiently low threshold indicating the vehicle is in motion, and the speed recorded in v3 exceeds a certain sufficiently low threshold indicating the vehicle is in motion, the absolute difference between the ratio of the minimum angular difference between the direction of v2 and the direction of v1 to the difference between the timestamp of v2 and the timestamp of v1, and the ratio of the minimum angular difference between the direction of v3 and the direction of v2 to the difference between the timestamp of v3 and the timestamp of v2, does not exceed a certain physically reasonable upper bound for the rate of change of turning rate of a taxi.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <and>
+              <bfunc id="1"/>
+              <bfunc id="2"/>
+            </and>
+            <bfunc id="3"/>
+          </and>
+          <bfunc id="4"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

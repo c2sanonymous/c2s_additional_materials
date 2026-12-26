@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The recorded direction of a taxi remains stable between two consecutive contexts when the taxi is essentially stationary.",
+    "goal": "Detect sensor or GPS heading anomalies that occur while a taxi is stopped or moving extremely slowly.",
+    "design_rationale": "A vehicle that is essentially stationary should not change its azimuth significantly over a short sampling interval; large heading changes under near-zero speed are more likely to be collector noise or data corruption than real driving behavior. This is distinct from high-speed heading-rate limits and from constraints on low-speed movement distance."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the very next observation after v1 in that taxi's sequence, the timestamp of v2 is later than the timestamp of v1 by a positive amount within a certain short time range, and the speeds recorded in v1 and v2 are both sufficiently low to indicate that the taxi is essentially stationary, the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain small upper bound."
+}

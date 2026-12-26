@@ -1,0 +1,63 @@
+======================== 20261020003127_1111_50/template_49 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261020003127_1111_50/template_49
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.003047943115234375 seconds
+Constructed ctx data in 4.482269287109375e-05 seconds
+Loaded data field types in 0.0002453327178955078 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 4 bfunc implementations
+    - processed comparison expressions for 3 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v3_timestamp → range [-999700225.0131483, 999807838.5626605]
+        - final range for threshold symbol 'NTHRESHOLD1': [-999700225.0131483, 999807838.5626605]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 3 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - field expression v3_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+    - computing range for threshold symbol 'NTHRESHOLD3' with 1 field expressions
+        - field expression Abs((-atan2(-sin(pi*(v2_direction/180 - v3_direction/180)), cos(pi*(v2_direction/180 - v3_direction/180)))/(v2_timestamp - v3_timestamp) + atan2(-sin(pi*(v1_direction/180 - v2_direction/180)), cos(pi*(v1_direction/180 - v2_direction/180)))/(v1_timestamp - v2_timestamp))/(0.5*v1_timestamp - 0.5*v3_timestamp)) → range [7.436824711245064e-22, 2480.139296975713]
+        - final range for threshold symbol 'NTHRESHOLD3': [7.436824711245064e-22, 2480.139296975713]
+Approximate computed ranges for 3 threshold symbols in 1.49 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 4 bfunc implementations
+    - processed comparison expressions for 3 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v3_timestamp → range [-1000000000.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-1000000000.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 3 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - field expression v3_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD3' with 1 field expressions
+        - try to use level2a failed: multiple generators [atan2(-sin(pi*v1_direction/180 - pi*v2_direction/180), cos(pi*v1_direction/180 - pi*v2_direction/180)), atan2(-sin(pi*v2_direction/180 - pi*v3_direction/180), cos(pi*v2_direction/180 - pi*v3_direction/180))]
+No algorithms are implemented to solve equation -atan2(-sin(pi*(v2_direction/180 - v3_direction/180)), cos(pi*(v2_direction/180 - v3_direction/180)))/(v2_timestamp - v3_timestamp) + atan2(-sin(pi*(v1_direction/180 - v2_direction/180)), cos(pi*(v1_direction/180 - v2_direction/180)))/(v1_timestamp - v2_timestamp)
+        - try to use level2b failed: Cannot convert complex to float
+        - field expression Abs((-atan2(-sin(pi*(v2_direction/180 - v3_direction/180)), cos(pi*(v2_direction/180 - v3_direction/180)))/(v2_timestamp - v3_timestamp) + atan2(-sin(pi*(v1_direction/180 - v2_direction/180)), cos(pi*(v1_direction/180 - v2_direction/180)))/(v1_timestamp - v2_timestamp))/(0.5*v1_timestamp - 0.5*v3_timestamp)) → range [-inf, inf]
+        - meaningless range for threshold symbol 'NTHRESHOLD3': [-inf, inf]
+Theoretical computed ranges for 2 threshold symbols in 10.98 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-1000000000.0, 1000000000.0), '_N_THRESHOLD_2': (0.0, 250.0), '_N_THRESHOLD_3': (7.436824711245064e-22, 2480.139296975713)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.002844572067260742 seconds
+Set solve data in 0.002210378646850586 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 3, 1): ('and_9', 'bfunc_4_c1')
+Found Eformulas in 0.0010118484497070312 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 670555.
+Solving process timeout in 3600.0 seconds
+********************************************* Solving process completes *********************************************
+======================= 20261020003127_1111_50/template_49 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 3613.49 seconds

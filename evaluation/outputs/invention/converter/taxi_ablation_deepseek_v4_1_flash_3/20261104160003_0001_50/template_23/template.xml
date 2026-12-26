@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, the circular absolute difference between the directions recorded in v1 and v2 divided by the haversine distance between the GPS locations of v1 and v2, after converting angular and distance units consistently, does not exceed a certain maximum plausible turn-curvature bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </and>
+        <bfunc id="3"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,163 @@
+{
+  "intent": {
+    "content": "The constraint checks that two taxis traveling in the same direction and remaining spatially close over two time instants do not swap their leader-follower order. Specifically, if at an earlier time one taxi is behind the other along the direction of travel, then at a later time, while they are still close and aligned, the previously behind taxi must not be ahead of the other.",
+    "goal": "Prevent unsafe overtaking or order reversal between nearby vehicles moving in the same direction, which could indicate dangerous driving, sensor error, or miscoordination in dense traffic.",
+    "design_rationale": "In urban traffic, vehicles traveling in the same direction and within a short distance are expected to maintain their relative order; a swap while they remain close suggests a risky lane change or overtaking maneuver. This constraint captures spatio-temporal interactions across different vehicles and uses temporal ordering within the same vehicle to detect such anomalies."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, it is not the case that v1 and v3 belong to the same taxi, v2 and v4 belong to the same taxi, v1 and v2 belong to different taxis, v3 and v4 belong to different taxis, v1 and v2 are within the same time period, v3 and v4 are within the same time period, v3 occurs later than v1, v4 occurs later than v2, the distance between v1 and v2 does not exceed a certain value, the distance between v3 and v4 does not exceed a certain value, the absolute angular difference between the directions of v1 and v2 does not exceed a certain small value, the absolute angular difference between the directions of v3 and v4 does not exceed a certain small value, the projection of the vector from v1 to v2 onto the direction of v1 is positive, and the projection of the vector from v4 to v3 onto the direction of v4 is positive.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (not (bfunc1(v1, v3) and bfunc2(v2, v4) and bfunc3(v1, v2) and bfunc4(v3, v4) and bfunc5(v1, v2) and bfunc6(v3, v4) and bfunc7(v1, v3) and bfunc8(v2, v4) and bfunc9(v1, v2) and bfunc10(v3, v4) and bfunc11(v1, v2) and bfunc12(v3, v4) and bfunc13(v1, v2) and bfunc14(v4, v3))))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v1 and v3 belong to the same taxi",
+      "implementation": "v1.carid == v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "v2 and v4 belong to the same taxi",
+      "implementation": "v2.carid == v4.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3 and v4 belong to different taxis",
+      "implementation": "v3.carid != v4.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are within the same time period (their timestamps differ by no more than a certain value)",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3 and v4 are within the same time period (their timestamps differ by no more than a certain value)",
+      "implementation": "abs(v3.timestamp - v4.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v3 occurs later than v1",
+      "implementation": "v3.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "v4 occurs later than v2",
+      "implementation": "v4.timestamp > v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc9",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the distance between v1 and v2 does not exceed a certain value",
+      "implementation": "pow(v1.latitude - v2.latitude, 2) + pow(v1.longitude - v2.longitude, 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 0.01"
+      ]
+    },
+    {
+      "id": "bfunc10",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "the distance between v3 and v4 does not exceed a certain value",
+      "implementation": "pow(v3.latitude - v4.latitude, 2) + pow(v3.longitude - v4.longitude, 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 0.01"
+      ]
+    },
+    {
+      "id": "bfunc11",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the directions of v1 and v2 does not exceed a certain small value",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc12",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "the absolute angular difference between the directions of v3 and v4 does not exceed a certain small value",
+      "implementation": "min(abs(v3.direction - v4.direction), 360 - abs(v3.direction - v4.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc13",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the projection of the vector from v1 to v2 onto the direction of v1 is positive",
+      "implementation": "(v2.latitude - v1.latitude) × cos(radians(v1.direction)) + (v2.longitude - v1.longitude) × cos(radians(v1.latitude)) × sin(radians(v1.direction)) > 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc14",
+      "parameters": [
+        "v4",
+        "v3"
+      ],
+      "semantics": "the projection of the vector from v4 to v3 onto the direction of v4 is positive",
+      "implementation": "(v3.latitude - v4.latitude) × cos(radians(v4.direction)) + (v3.longitude - v4.longitude) × cos(radians(v4.latitude)) × sin(radians(v4.direction)) > 0",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v3.carid == v4.carid && v4.grpid == v3.grpid + 1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v1.carid != v3.carid"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "v1.timestamp == v3.timestamp && v2.timestamp == v4.timestamp && v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "(6371000 × acos(max(-1, min(1, (sin(radians(v1.latitude)) × sin(radians(v2.latitude))) + (cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))))) <= NTHRESHOLD2 && (6371000 × acos(max(-1, min(1, (sin(radians(v1.latitude)) × sin(radians(v3.latitude))) + (cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × cos(radians(v3.longitude - v1.longitude))))))) <= NTHRESHOLD2 && (6371000 × acos(max(-1, min(1, (sin(radians(v1.latitude)) × sin(radians(v4.latitude))) + (cos(radians(v1.latitude)) × cos(radians(v4.latitude)) × cos(radians(v4.longitude - v1.longitude))))))) <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc6",
+      "implementation": "v1.speed >= 0 && v3.speed >= 0"
+    },
+    {
+      "id": "bfunc7",
+      "implementation": "sqrt(pow((6371000 × cos(radians(v1.latitude)) × (atan2(sin(radians(v4.longitude - v3.longitude)), cos(radians(v4.longitude - v3.longitude))) - atan2(sin(radians(v2.longitude - v1.longitude)), cos(radians(v2.longitude - v1.longitude))))) - ((((v3.speed ÷ 3.6) × sin(radians(v3.direction))) - ((v1.speed ÷ 3.6) × sin(radians(v1.direction)))) × (v2.timestamp - v1.timestamp)), 2) + pow((6371000 × (radians(v4.latitude - v3.latitude) - radians(v2.latitude - v1.latitude))) - ((((v3.speed ÷ 3.6) × cos(radians(v3.direction))) - ((v1.speed ÷ 3.6) × cos(radians(v1.direction)))) × (v2.timestamp - v1.timestamp)), 2)) <= (0.5 × NTHRESHOLD3 × (v2.timestamp - v1.timestamp) × (v2.timestamp - v1.timestamp)) + NTHRESHOLD4"
+    }
+  ],
+  "reason": null
+}

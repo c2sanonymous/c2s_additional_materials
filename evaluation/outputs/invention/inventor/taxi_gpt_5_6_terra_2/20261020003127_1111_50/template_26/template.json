@@ -1,0 +1,91 @@
+{
+  "intent": {
+    "content": "Detect dangerously short closing headways between two different taxis traveling in the same direction, where the trailing taxi is moving substantially faster than the taxi directly ahead.",
+    "goal": "Identify potentially unsafe following configurations that SmartCity traffic-monitoring and dispatch services may need to flag for safety analysis or operational intervention.",
+    "design_rationale": "When two nearby taxis are aligned with the same travel direction and one taxi is located ahead of the other, a substantially faster trailing taxi must retain enough distance to avoid an imminent rear-end conflict. The available positions, timestamps, speeds, and directions allow this closing-time relationship to be assessed across contexts from different taxis."
+  },
+  "semantics": "For any two contexts v1 and v2, where v1.carid and v2.carid are different, v1.timestamp and v2.timestamp are within the same sufficiently short time period, the haversine distance from the position in v1 to the position in v2 is sufficiently large for an initial geodesic bearing to be reliable, v1.speed and v2.speed are both sufficiently high, v1.speed is sufficiently higher than v2.speed, and the circular absolute differences between the initial geodesic bearing from v1's position to v2's position and each of v1.direction and v2.direction are within a small heading tolerance, the haversine distance between their positions divided by v1.speed minus v2.speed is no less than a configured minimum safe closing-time headway.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) and bfunc6(v1, v2) implies bfunc7(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid and v2.carid are different",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.timestamp and v2.timestamp are within the same sufficiently short time period",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance from the position recorded in v1 to the position recorded in v2 is sufficiently large for the initial geodesic bearing from v1 to v2 to be reliable",
+      "implementation": "6371 × 2 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) >= NTHRESHOLD2",
+      "restrictions": [
+        "0.02 <= NTHRESHOLD2 <= 0.2"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed and v2.speed are both sufficiently high",
+      "implementation": "v1.speed >= NTHRESHOLD3 && v2.speed >= NTHRESHOLD3",
+      "restrictions": [
+        "20 <= NTHRESHOLD3 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is sufficiently higher than v2.speed",
+      "implementation": "v1.speed - v2.speed >= NTHRESHOLD4",
+      "restrictions": [
+        "10 <= NTHRESHOLD4 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute difference between the initial geodesic bearing from v1's position to v2's position and v1.direction is within a small heading tolerance, and the circular absolute difference between that bearing and v2.direction is within the same small heading tolerance",
+      "implementation": "abs(((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) - v1.direction + 180) % 360) - 180) <= NTHRESHOLD5 && abs(((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) - v2.direction + 180) % 360) - 180) <= NTHRESHOLD5",
+      "restrictions": [
+        "0 <= NTHRESHOLD5 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the positions recorded in v1 and v2 divided by v1.speed minus v2.speed is no less than a configured minimum safe closing-time headway",
+      "implementation": "(6371 × 2 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) ÷ (v1.speed - v2.speed) >= NTHRESHOLD6",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "v1.speed > NTHRESHOLD2 && v2.speed > NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "v3.carid == v1.carid"
+    },
+    {
+      "id": "bfunc6",
+      "implementation": "v3.grpid > min(v1.grpid, v2.grpid) && v3.grpid < max(v1.grpid, v2.grpid)"
+    },
+    {
+      "id": "bfunc7",
+      "implementation": "v3.speed > NTHRESHOLD2"
+    }
+  ]
+}

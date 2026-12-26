@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, and both the speed recorded in v1 and the speed recorded in v2 are below a certain sufficiently low threshold, the haversine distance computed from the longitude and latitude of v1 and the longitude and latitude of v2 does not exceed a certain small upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <bfunc id="3"/>
+          </and>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

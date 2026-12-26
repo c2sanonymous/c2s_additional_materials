@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Check that sequence numbers and timestamps agree in order across non-consecutive contexts from the same taxi.",
+    "goal": "Detect timestamp reversals or duplicate timestamps that could distort the reconstructed driving history.",
+    "design_rationale": "A taxi's sequence numbers represent the order in which its driving states were collected. Comparing contexts two to four sequence positions apart checks temporal ordering across a short span without requiring intermediate contexts to be present."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal and the grpid of v2 is between two and four greater than the grpid of v1, inclusive, then the timestamp of v2 is strictly greater than the timestamp of v1.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have equal carid values, and v2.grpid minus v1.grpid is between 2 and 4 inclusive.",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is strictly greater than the timestamp of v1.",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    }
+  ]
+}

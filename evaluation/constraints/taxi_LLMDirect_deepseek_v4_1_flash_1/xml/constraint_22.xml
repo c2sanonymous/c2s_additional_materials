@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid + 1, v2.timestamp is greater than v1.timestamp, v1.speed is sufficiently low, and v2.speed is sufficiently high compared to v1.speed, then the geographic distance between the position recorded in v1 and the position recorded in v2 is at least a certain lower bound, namely the distance required to accelerate from v1.speed to v2.speed under a maximum plausible acceleration threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <and>
+                <bfunc id="4"/>
+                <bfunc id="5"/>
+              </and>
+            </and>
+          </and>
+        </and>
+        <bfunc id="6"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

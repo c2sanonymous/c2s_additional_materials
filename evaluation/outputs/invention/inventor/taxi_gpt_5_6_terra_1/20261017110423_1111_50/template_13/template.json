@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "Checks that two consecutive records for the same taxi do not report sustained high speed and nearly unchanged heading while showing an implausibly small geographic displacement.",
+    "goal": "Detect inconsistent combinations of speed, direction, timestamps, and GPS positions that may indicate a frozen or erroneous location report.",
+    "design_rationale": "A taxi that is moving at sufficiently high speed over a reporting interval and maintains approximately the same heading should make meaningful progress in that direction. Very little displacement under these conditions is unlikely during normal city driving and can undermine dispatching and route-planning decisions."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid of v1 equals the carid of v2, the grpid of v2 is exactly one greater than the grpid of v1, the speeds recorded in v1 and v2 are both sufficiently high, and the smallest circular angular difference between the directions recorded in v1 and v2 is within a small tolerance, then the geographic displacement from the longitude and latitude of v1 to those of v2 is not significantly lower than the distance reasonably expected from the recorded speeds and the timestamp difference between v1 and v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid of v1 equals the carid of v2, identifying v1 and v2 as contexts from the same taxi.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid of v2 is exactly one greater than the grpid of v1, identifying v2 as the context consecutive to v1 in that taxi's context sequence.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in both v1 and v2 are sufficiently high.",
+      "implementation": "v1.speed > NTHRESHOLD1 && v2.speed > NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smallest circular angular difference between the directions recorded in v1 and v2 is within a small tolerance.",
+      "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic displacement computed from the longitudes and latitudes of v1 and v2 is not significantly lower than the distance reasonably expected from their recorded speeds and the timestamp difference between v1 and v2.",
+      "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) >= NTHRESHOLD3 × ((v1.speed + v2.speed) ÷ 2) × ((v2.timestamp - v1.timestamp) ÷ (60 × 60))",
+      "restrictions": []
+    }
+  ]
+}

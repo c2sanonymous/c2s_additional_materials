@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, v2.grpid equals v1.grpid plus three, v2.timestamp is later than v1.timestamp by a sufficiently short interval, and both recorded speeds are nonnegative."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the recorded positions is at most the average of the two recorded speeds multiplied by elapsed time, plus one quarter of a plausible upper bound on the magnitude of the taxi's speed-change rate multiplied by the square of elapsed time, plus an allowance for GPS position error. Convert speeds to meters per second; use seconds for elapsed time, meters per second squared for the speed-change bound, and meters for distance and the error allowance."
+    }
+  ]
+}

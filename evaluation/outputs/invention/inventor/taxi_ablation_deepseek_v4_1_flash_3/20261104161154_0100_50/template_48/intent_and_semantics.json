@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The turn curvature implied by two non-consecutive contexts of the same taxi at high speed is bounded.",
+    "goal": "Detect GPS or heading anomalies that would imply an unrealistically sharp turn over the distance traveled by a taxi.",
+    "design_rationale": "A taxi moving at high speed over a short multi-sample interval cannot change heading by an excessive amount per unit of path distance; such a value indicates inconsistent direction or position readings rather than a physically possible maneuver. Using distance rather than elapsed time captures roadway curvature and complements acceleration and turn-rate checks."
+  },
+  "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, the circular absolute difference between the directions recorded in v1 and v2 divided by the haversine distance between the GPS locations of v1 and v2, after converting angular and distance units consistently, does not exceed a certain maximum plausible turn-curvature bound."
+}

@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "content": "The constraint checks that the acceleration of a taxi, computed as the rate of speed change between two consecutive contexts, does not change abruptly when compared to the acceleration computed from the next consecutive pair of contexts for the same taxi. In other words, it bounds the jerk (the change in acceleration) across three consecutive contexts of the same taxi.",
+    "goal": "Detect physically implausible fluctuations in a taxi's acceleration pattern over short consecutive time segments, which may indicate GPS noise, sensor glitches, or corrupted speed readings rather than genuine vehicle dynamics.",
+    "design_rationale": "A real vehicle's acceleration is constrained by its engine power, braking capability, and road conditions, so the rate at which acceleration itself changes (jerk) cannot be arbitrarily large over short consecutive intervals. Checking three consecutive contexts captures second-order dynamics that a simple pairwise speed-change bound (already covered by existing constraints) cannot reveal, since two separate small accelerations could still represent an unrealistic jerk if they occur in rapid succession with opposite effects."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if the carid recorded in v1 is the same as the carid recorded in v2, and the carid recorded in v2 is the same as the carid recorded in v3, and the grpid recorded in v2 immediately follows the grpid recorded in v1, and the grpid recorded in v3 immediately follows the grpid recorded in v2, then the absolute difference between the ratio of the speed difference between v2 and v1 to the timestamp difference between v2 and v1, and the ratio of the speed difference between v3 and v2 to the timestamp difference between v3 and v2, does not exceed a certain reasonable upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1, v2, and v3 are all the same, the grpid recorded in v2 immediately follows (is exactly one greater than) the grpid recorded in v1, and the grpid recorded in v3 immediately follows (is exactly one greater than) the grpid recorded in v2",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the ratio of (the speed recorded in v2 minus the speed recorded in v1) to (the timestamp recorded in v2 minus the timestamp recorded in v1) and the ratio of (the speed recorded in v3 minus the speed recorded in v2) to (the timestamp recorded in v3 minus the timestamp recorded in v2) does not exceed a certain reasonable upper bound",
+      "implementation": "abs((v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp) - (v3.speed - v2.speed) ÷ (v3.timestamp - v2.timestamp)) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

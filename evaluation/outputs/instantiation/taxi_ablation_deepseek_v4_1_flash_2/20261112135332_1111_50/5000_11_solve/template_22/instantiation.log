@@ -1,0 +1,61 @@
+======================================================= 20261112135332_1111_50/template_22 (5000_11_solve) instantiation starts =======================================================
+- scenario: taxi
+- template: 20261112135332_1111_50/template_22
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+********************************************************************************** Preparation starts *********************************************************************************
+Decomposed template in 0.0031943321228027344 seconds
+Constructed ctx data in 7.152557373046875e-05 seconds
+Loaded data field types in 0.0003516674041748047 seconds
+******************************************************************************** Preparation completes ********************************************************************************
+************************************************************************* Symbol basic ranges computing starts ************************************************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - failed to compute range for field expression (-v1_timestamp + v2_timestamp)/(-v1_grpid + v2_grpid): No range info for field grpid (from field symbol v2_grpid)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD1'
+    - computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - failed to compute range for field expression (-v1_timestamp + v2_timestamp)/(-v1_grpid + v2_grpid): No range info for field grpid (from field symbol v2_grpid)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD2'
+Approximate computed ranges for 0 threshold symbols in 0.08 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - failed to compute range for field expression (-v1_timestamp + v2_timestamp)/(-v1_grpid + v2_grpid): No range info for field grpid (from field symbol v2_grpid)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD1'
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - failed to compute range for field expression (-v1_timestamp + v2_timestamp)/(-v1_grpid + v2_grpid): No range info for field grpid (from field symbol v2_grpid)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD2'
+Theoretical computed ranges for 0 threshold symbols in 0.06 seconds
+Symbol basic ranges: {}
+*********************************************************************** Symbol basic ranges computing completes ***********************************************************************
+******************************************************************************** Solving process starts *******************************************************************************
+Parsed template in 0.0026226043701171875 seconds
+Set solve data in 0.0015397071838378906 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+Found Eformulas in 0.0017185211181640625 seconds
+Constructed main constraint in 61.52019953727722 seconds
+Constructed VE constraints in 1.2636184692382812e-05 seconds
+Constructed symbol domain constraints in 0.07612776756286621 seconds
+    - symbol inequalities:
+        - (<=, _N_THRESHOLD_1): 439
+        - (>=, _N_THRESHOLD_2): 439
+    - symbol domains:
+        - _N_THRESHOLD_1: 440
+        - _N_THRESHOLD_2: 440
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_2': Fraction(309, 1), '_N_THRESHOLD_1': Fraction(3, 1)}
+        - objective value: 0 out of 0
+        - solved in 0.031380414962768555 seconds
+20261112135332_1111_50/template_22 (5000_11_solve) has 1 valid models
+****************************************************************************** Solving process completes ******************************************************************************
+====================================================== 20261112135332_1111_50/template_22 (5000_11_solve) instantiation completes =====================================================
+Total instantiation time: 61.84 seconds

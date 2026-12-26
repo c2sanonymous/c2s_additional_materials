@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2's grpid equals v1's grpid plus one, v3's grpid equals v2's grpid plus one, both timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are positive and within a certain short time window, the speeds recorded in v1, v2, and v3 are sufficiently high, and the geographic positions of v1, v2, and v3 are distinct, the ratio of the sum of the haversine distances from v1 to v2 and from v2 to v3 to the haversine distance from v1 to v3 does not exceed a certain maximum path detour ratio.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <and>
+              <and>
+                <and>
+                  <bfunc id="1"/>
+                  <bfunc id="2"/>
+                </and>
+                <bfunc id="3"/>
+              </and>
+              <bfunc id="4"/>
+            </and>
+            <bfunc id="5"/>
+          </and>
+          <bfunc id="6"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

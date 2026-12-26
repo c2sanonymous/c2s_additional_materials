@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4 such that v1 and v2 are successive observations of one taxi and v3 and v4 are successive observations of a different taxi, with grpid increasing by one in each pair, the timestamp gaps from v1 to v2 and from v3 to v4 are both positive and within a certain short time range, the timestamp of v1 and the timestamp of v3 are within a certain very short time interval, the timestamp of v2 and the timestamp of v4 are within a certain very short time interval, the geographic distance computed from the latitude and longitude of v1 and v3 does not exceed a certain small upper bound, the speeds recorded in v1 and v3 are both sufficiently high and their absolute difference does not exceed a certain small upper bound, the circular wrap-around angular difference between the direction recorded in v1 and the direction recorded in v3 does not exceed a certain small upper bound, the speeds recorded in v2 and v4 are both sufficiently high and their absolute difference does not exceed a certain small upper bound, and the circular wrap-around angular difference between the direction recorded in v2 and the direction recorded in v4 does not exceed a certain small upper bound, the geographic distance computed from the latitude and longitude of v2 and v4 does not exceed a certain moderate upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <forall var="v4" in="ctx1">
+            <and>
+              <and>
+                <and>
+                  <bfunc id="1"/>
+                  <bfunc id="2"/>
+                </and>
+                <bfunc id="3"/>
+              </and>
+              <bfunc id="4"/>
+            </and>
+          </forall>
+          <bfunc id="5"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that the displacement between two non-consecutive records of the same taxi is consistent with their endpoint speeds and a plausible bound on speed change.",
+    "goal": "Detect position or speed measurements that imply implausible travel across multiple reporting intervals.",
+    "design_rationale": "A taxi can travel farther than its endpoint speeds alone suggest by accelerating between records, but that additional travel is limited by its physical acceleration and deceleration capabilities. Comparing records three sequence positions apart checks a wider span without assuming that the taxi follows a straight path or travels at a constant speed."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly three greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, and both recorded speeds are nonnegative, then the haversine distance between their recorded positions does not exceed their average recorded speed multiplied by the elapsed time, plus one quarter of a plausible upper bound on the magnitude of the taxi's speed-change rate multiplied by the square of the elapsed time, plus an allowance for GPS position error. Speeds are converted to meters per second, elapsed time is measured in seconds, the speed-change bound is measured in meters per second squared, and distance and the error allowance are measured in meters."
+}

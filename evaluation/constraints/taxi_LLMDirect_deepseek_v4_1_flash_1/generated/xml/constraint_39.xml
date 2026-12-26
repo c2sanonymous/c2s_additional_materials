@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid equals v2.carid and v2.carid equals v3.carid, v2.grpid equals v1.grpid + 1, v3.grpid equals v2.grpid + 1, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, the duration between v2.timestamp and v1.timestamp is sufficiently small, the duration between v3.timestamp and v2.timestamp is sufficiently small, and v2.speed is sufficiently high, then the circular absolute angular difference between v2.direction and the bearing of the displacement from the position recorded in v1 to the position recorded in v3 does not exceed a certain threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <bfunc id="1"/>
+              <bfunc id="2"/>
+            </and>
+            <bfunc id="3"/>
+          </and>
+          <and>
+            <bfunc id="4"/>
+            <and>
+              <bfunc id="5"/>
+              <bfunc id="6"/>
+            </and>
+          </and>
+        </and>
+        <bfunc id="7"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

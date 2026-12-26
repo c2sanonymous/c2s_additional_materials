@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1.carid = v2.carid, v2.grpid = v1.grpid + 1, v2.timestamp > v1.timestamp, v2.timestamp - v1.timestamp does not exceed a certain short duration threshold, and both v1.speed and v2.speed are above a certain high-speed threshold, then the speed computed by dividing the haversine distance between the GPS positions of v1 and v2 by (v2.timestamp - v1.timestamp) is at least a certain positive proportion of the smaller of v1.speed and v2.speed.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

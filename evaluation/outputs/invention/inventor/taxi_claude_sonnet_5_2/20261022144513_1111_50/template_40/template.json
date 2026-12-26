@@ -1,0 +1,35 @@
+{
+  "intent": {
+    "content": "Checks that when a taxi's heading between two non-consecutive contexts (within a bounded number of records) has changed by an amount close to a full reversal (approximately 180 degrees), the taxi's speed at the later context is low rather than high.",
+    "goal": "Detect physically implausible driving records where a taxi appears to reverse its direction of travel while still moving fast, which would indicate sensor glitches, GPS noise, or data corruption rather than a genuine driving maneuver.",
+    "design_rationale": "Real vehicles are limited by tire traction and passenger safety from executing a near-180-degree heading reversal while traveling at high speed; such a maneuver requires substantial deceleration first. By comparing two non-consecutive contexts within a bounded grpid range, this constraint captures that physical limit over a short span of the trajectory without making assumptions about every intermediate record, which is more robust to noise in any single intermediate reading."
+  },
+  "semantics": "For any two contexts v1 and v2 of the same taxi, if the grpid recorded in v2 exceeds the grpid recorded in v1 by an amount within a certain bounded range, and the circular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to one hundred eighty degrees, then the speed recorded in v2 is not sufficiently high.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, and the grpid of v2 exceeds the grpid of v1 by an amount within a certain bounded range, and the circular difference between the direction of v1 and the direction of v2 is sufficiently close to one hundred eighty degrees",
+      "implementation": "v1.carid == v2.carid && v2.grpid - v1.grpid >= NTHRESHOLD1 && v2.grpid - v1.grpid <= NTHRESHOLD2 && min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) >= NTHRESHOLD3",
+      "restrictions": [
+        "1<=NTHRESHOLD1<=3",
+        "3<=NTHRESHOLD2<=6",
+        "130<=NTHRESHOLD3<=170"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is not sufficiently high",
+      "implementation": "v2.speed <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

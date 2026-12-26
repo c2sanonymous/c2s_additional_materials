@@ -1,0 +1,67 @@
+{
+  "intent": {
+    "content": "When two different taxis are simultaneously close in space and time but heading in substantially different directions (indicating crossing or opposing paths), the combined magnitude of their speeds should be bounded.",
+    "goal": "Detect potentially dangerous close encounters where two nearby vehicles traveling in divergent directions are both moving fast, implying a high closing speed and elevated collision risk that the SmartCity system should flag for route planning and dispatching.",
+    "design_rationale": "In urban traffic, two vehicles at close range that are moving in substantially different directions (e.g., approaching an intersection from non-aligned roads, or traveling in opposing lanes) should not both be traveling at high speed, because their relative closing speed is roughly the sum of their individual speeds and the resulting collision risk would be severe. The sum of speeds is a conservative upper bound on the projected closing speed along the inter-vehicle axis, so bounding it under a large-heading-difference condition captures crossing-path safety. This is distinct from existing flow-coherence constraints that bound heading difference when both speeds are high: here the large heading difference is the trigger and the combined speed is the bounded quantity, modeling the SmartCity system's role in detecting hazardous proximity for dispatch and routing decisions."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 differs from the carid of v2, the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small temporal threshold, the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain small proximity threshold, and the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 exceeds a certain large threshold, the sum of the speed recorded in v1 and the speed recorded in v2 does not exceed a certain moderate upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 differs from the carid of v2 (they belong to different taxis)",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small temporal threshold",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the geographic coordinates (longitude, latitude) of v1 and v2 does not exceed a certain small proximity threshold",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 0.5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 exceeds a certain large threshold",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) > NTHRESHOLD3",
+      "restrictions": [
+        "90 <= NTHRESHOLD3 < 180"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the sum of the speed recorded in v1 and the speed recorded in v2 does not exceed a certain moderate upper bound",
+      "implementation": "v1.speed + v2.speed <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

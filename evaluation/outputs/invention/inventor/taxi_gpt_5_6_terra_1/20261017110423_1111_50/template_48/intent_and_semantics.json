@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that the reporting intervals across two successive transitions of the same taxi remain temporally consistent.",
+    "goal": "Detect irregular timestamp spacing that may indicate delayed transmission, duplicated buffering, clock errors, or malformed ordering in a taxi's context stream.",
+    "design_rationale": "Taxi collectors normally report driving states at a relatively stable cadence. Although some timing variation is expected, two adjacent reporting intervals for the same taxi should not differ excessively when the records are consecutive, so a large interval mismatch is a useful signal of data-collection or timestamp-quality problems."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, where the carid recorded in v1, v2, and v3 is equal, the grpid recorded in v2 is exactly one greater than that in v1, the grpid recorded in v3 is exactly one greater than that in v2, and the timestamps recorded in v1, v2, and v3 are strictly increasing, the absolute difference between the timestamp difference from v1 to v2 and the timestamp difference from v2 to v3 does not exceed a reasonable reporting-jitter tolerance."
+}

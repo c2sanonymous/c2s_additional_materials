@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The instantaneous speed of every taxi context is bounded by a maximum plausible speed for urban driving.",
+    "goal": "Detect contexts with unrealistically high speed readings that likely stem from sensor faults or GPS errors.",
+    "design_rationale": "Taxis in the SmartCity operate on city roads, where vehicle dynamics and traffic regulations impose a maximum feasible speed; any speed value beyond this cap is physically implausible and should be treated as an anomaly."
+  },
+  "semantics": "For any context v1, the speed value recorded in v1 does not exceed a certain maximum speed threshold.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed value recorded in v1 does not exceed a certain maximum speed threshold",
+      "implementation": "v1.speed <= 114.0",
+      "restrictions": []
+    }
+  ]
+}

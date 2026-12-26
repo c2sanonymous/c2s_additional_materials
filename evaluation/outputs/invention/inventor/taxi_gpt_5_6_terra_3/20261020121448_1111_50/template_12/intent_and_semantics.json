@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that, over a short interval, a moving taxi's direction is reasonably consistent with the bearing of its displacement between consecutive recorded positions.",
+    "goal": "Detect potential heading, position, or record-association errors that could undermine route planning and driving-state analysis.",
+    "design_rationale": "When a taxi travels a substantial distance over a short interval without a large change in recorded heading, its displacement bearing should generally be close to its recorded directions. Requiring sufficient displacement reduces sensitivity to GPS noise, while allowing angular tolerance accommodates normal turns and measurement error."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid, the grpid of v2 is exactly one greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, both recorded speeds are sufficiently high, the haversine distance between their recorded positions is sufficiently large, and the smaller circular difference between their recorded directions is sufficiently small, then the smaller circular difference between the initial bearing from v1's position to v2's position and each of the two recorded directions is within a certain tolerance."
+}

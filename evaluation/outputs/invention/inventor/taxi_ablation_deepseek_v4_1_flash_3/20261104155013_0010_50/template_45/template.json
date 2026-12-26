@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The timestamp of every taxi context is valid and falls within the plausible operational time window of the SmartCity taxi fleet.",
+    "goal": "Detect contexts with zero, negative, or otherwise out-of-range timestamps that could disturb chronological ordering and time-dependent smart-city services.",
+    "design_rationale": "SmartCity relies on timestamped driving states for sequence ordering, speed and acceleration checks, dispatching, and route planning. A UNIX timestamp that is non-positive or far outside the fleet's operating period cannot represent a valid live taxi observation and likely indicates missing, corrupted, or misconfigured sensor data."
+  },
+  "semantics": "For any context v1, the timestamp recorded in v1 is positive and lies within a certain plausible operational time range (not earlier than a certain minimum valid timestamp and not later than a certain maximum valid timestamp).",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the timestamp recorded in v1 is positive and lies within a certain plausible operational time range, i.e., it is not earlier than a certain minimum valid timestamp and not later than a certain maximum valid timestamp",
+      "implementation": "v1.timestamp > 0 && v1.timestamp >= NTHRESHOLD1 && v1.timestamp <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

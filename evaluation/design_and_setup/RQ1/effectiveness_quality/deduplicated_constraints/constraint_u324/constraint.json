@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Check that simultaneous position records for different taxis are not closer than a conservative minimum separation.",
+    "goal": "Flag potentially duplicated positions, taxi identifiers, or location measurements that imply a physical overlap.",
+    "design_rationale": "Distinct taxis occupy physical space even when stopped or traveling in the same direction. A conservative threshold adjusted for vehicle dimensions and GPS uncertainty can identify suspicious records without assuming similar speeds or headings. Violations are diagnostic flags rather than proof of an error, since GPS error and vertically separated roads can affect the interpretation."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values differ and their timestamps are equal, then the haversine distance between their recorded positions is at least a certain conservative minimum separation calibrated to vehicle dimensions and GPS position uncertainty.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid values of v1 and v2 differ.",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamps of v1 and v2 are equal.",
+      "implementation": "v1.timestamp == v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the positions recorded in v1 and v2 is at least a configured conservative minimum separation calibrated to vehicle dimensions and GPS position uncertainty.",
+      "implementation": "12742000 × asin(sqrt(min(1, max(0, pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) >= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

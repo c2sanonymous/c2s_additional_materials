@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if they belong to the same taxi, v2 is the consecutive context after v1 for that taxi, v2 has a later timestamp than v1, the timestamp interval between them is sufficiently short, both recorded speeds are sufficiently high, and the displacement between their GPS positions is sufficiently large, then the absolute circular difference between the bearing from the position in v1 to the position in v2 and the direction recorded in v1 is within a certain angular tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <and>
+                <and>
+                  <bfunc id="1"/>
+                  <bfunc id="2"/>
+                </and>
+                <bfunc id="3"/>
+              </and>
+              <bfunc id="4"/>
+            </and>
+            <bfunc id="5"/>
+          </and>
+          <bfunc id="6"/>
+        </and>
+        <bfunc id="7"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

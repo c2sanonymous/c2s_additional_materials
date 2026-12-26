@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1 and v2 have the same carid, v2.grpid equals v1.grpid plus 1, the speed reported in v1 is sufficiently low, and the time difference between v1.timestamp and v2.timestamp is positive and sufficiently small, then the geographic distance between v1's GPS location (longitude and latitude) and v2's GPS location does not exceed a certain small distance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <bfunc id="4"/>
+            </and>
+          </and>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

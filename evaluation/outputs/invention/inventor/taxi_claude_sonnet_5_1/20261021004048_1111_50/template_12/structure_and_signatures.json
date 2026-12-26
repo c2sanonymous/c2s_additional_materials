@@ -1,0 +1,44 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v2) implies bfunc5(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v2 equals the grpid of v1 plus one"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v2 is strictly greater than the timestamp of v1"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 exceeds a certain sufficiently low threshold indicating the vehicle is in motion"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the minimum angular difference between the direction recorded in v2 and the direction recorded in v1 (computed as the shorter arc between the two headings, lying in the range [0, 180] degrees) to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound for the turning rate of a road vehicle"
+    }
+  ]
+}

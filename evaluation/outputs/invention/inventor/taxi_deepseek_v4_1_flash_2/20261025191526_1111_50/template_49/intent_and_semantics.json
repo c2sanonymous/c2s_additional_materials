@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Between adjacent contexts of one vehicle, both heading and speed changes should remain within plausible limits.",
+    "goal": "Identify consecutive observations that jointly exhibit inconsistent direction and speed changes.",
+    "design_rationale": "Ordinary travel does not usually create extreme jumps in both heading and speed from one observation to the next."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are two consecutive contexts of that vehicle, then the absolute difference in direction angle between v1 and v2 should not exceed a certain reasonable upper bound for angle change, and the absolute difference in speed between v1 and v2 should not exceed a certain reasonable upper bound for speed change."
+}

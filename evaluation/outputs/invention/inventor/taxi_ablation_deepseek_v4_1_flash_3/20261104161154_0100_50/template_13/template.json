@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "For two contexts from different taxis that are approximately simultaneous, spatially close, and moving in similar directions, their recorded speeds should be comparable when both are significantly high.",
+    "goal": "Detect speed inconsistencies among nearby taxis traveling in the same direction, which may indicate sensor errors or GPS anomalies.",
+    "design_rationale": "Taxis in close spatial proximity at nearly the same time and with similar headings are likely in the same traffic stream; if both are moving at high speed, their instantaneous speeds should be similar. A large discrepancy is physically implausible and suggests a faulty speed reading or location/timestamp error."
+  },
+  "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to different taxis, the absolute difference between their timestamps does not exceed a sufficiently small time tolerance, the haversine distance between their GPS locations does not exceed a certain moderate proximity bound, the circular absolute difference between the directions recorded in v1 and v2 does not exceed a certain same-direction angular bound, and the speeds recorded in v1 and v2 are both significantly high, the absolute difference between the speeds recorded in v1 and v2 does not exceed a certain speed tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 does not exceed a sufficiently small time tolerance",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS locations of v1 and v2 does not exceed a certain moderate proximity bound",
+      "implementation": "6371.0 × 2 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0.1 <= NTHRESHOLD2 <= 2"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute difference between the directions recorded in v1 and v2 does not exceed a certain same-direction angular bound",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in v1 and v2 are both significantly high",
+      "implementation": "v1.speed > NTHRESHOLD4 && v2.speed > NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD4 >= 30"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speeds recorded in v1 and v2 does not exceed a certain speed tolerance",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

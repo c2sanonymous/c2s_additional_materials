@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Successive contexts of one taxi exhibit a limited difference between their recorded speeds.",
+    "goal": "Flag unusually large speed jumps across adjacent contexts of an individual taxi.",
+    "design_rationale": "An absolute speed-difference bound complements elapsed-time-normalized checks by limiting the size of a single sampling-step change even when sampling intervals vary."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal and the absolute difference between their grpid values is one, then the absolute difference between their recorded speeds does not exceed a certain upper bound."
+}

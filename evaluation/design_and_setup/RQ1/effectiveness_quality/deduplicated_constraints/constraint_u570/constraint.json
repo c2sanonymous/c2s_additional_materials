@@ -1,0 +1,91 @@
+{
+  "intent": {
+    "content": "Two taxis traveling in the same direction at high speed and side by side must maintain a minimum lateral separation.",
+    "goal": "Detect potentially unsafe lateral proximity or GPS anomalies involving two vehicles in adjacent lanes moving at high speed.",
+    "design_rationale": "For vehicles moving roughly parallel, when the line connecting them is nearly perpendicular to their common heading, any small lateral gap can indicate a side-collision risk or a location/sensor error. Because lateral clearance requirements become stricter at higher speeds, the threshold is designed to increase with the faster vehicle's speed."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold, the speed reported in v1 is sufficiently high, the speed reported in v2 is sufficiently high, the absolute angular difference between the direction reported in v1 and the direction reported in v2 is within a certain small angular tolerance, the absolute angular difference between the direction reported in v1 and the bearing angle calculated from the GPS location reported in v1 to the GPS location reported in v2 is close to a right angle, and the absolute angular difference between the direction reported in v2 and that same bearing angle is close to a right angle, then the haversine distance between the longitude and latitude reported in v1 and the longitude and latitude reported in v2 is larger than a certain lateral separation threshold, where that lateral separation threshold is larger when the higher of the speed reported in v1 and the speed reported in v2 is higher.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((((((bfunc1(v1,v2) and bfunc2(v1,v2)) and bfunc3(v1,v2)) and bfunc4(v1,v2)) and bfunc5(v1,v2)) and bfunc6(v1,v2)) and bfunc7(v1,v2)) implies bfunc8(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid is not equal to v2.carid",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed reported in v1 is sufficiently high",
+      "implementation": "v1.speed >= 40.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed reported in v2 is sufficiently high",
+      "implementation": "v2.speed >= 40.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the direction reported in v1 and the direction reported in v2 is within a certain small angular tolerance",
+      "implementation": "(180.0 - abs(180.0 - abs(v1.direction - v2.direction))) <= 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the direction reported in v1 and the bearing angle calculated from the GPS location reported in v1 to the GPS location reported in v2 is close to a right angle",
+      "implementation": "abs(180.0 - abs(180.0 - abs(v1.direction - degrees(atan2((sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude))), (cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))))) - 90.0) <= 10.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the direction reported in v2 and the bearing angle calculated from the GPS location reported in v1 to the GPS location reported in v2 is close to a right angle",
+      "implementation": "abs(180.0 - abs(180.0 - abs(v2.direction - degrees(atan2((sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude))), (cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))))) - 90.0) <= 10.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the longitude and latitude reported in v1 and the longitude and latitude reported in v2 is larger than a certain lateral separation threshold, where that threshold is larger when the higher of the speed reported in v1 and the speed reported in v2 is higher",
+      "implementation": "(2 × 6371.0 × asin(sqrt(((sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2)) + (cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))))) > 0.005 + 5e-05 × max(v1.speed, v2.speed)",
+      "restrictions": []
+    }
+  ]
+}

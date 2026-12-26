@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 from the same taxi, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is exactly three greater than the grpid recorded in v1, the timestamp recorded in v2 is later than the timestamp recorded in v1, the speeds recorded in both contexts are sufficiently high, the smallest circular angular difference between their recorded directions is within a moderate tolerance, and the geographic displacement between their recorded positions is sufficiently substantial, the smallest circular angular difference between the geographic bearing from the position recorded in v1 to the position recorded in v2 and the circular mean of the directions recorded in v1 and v2 does not exceed a reasonable directional-consistency tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Adjacent contexts belonging to one taxi satisfy an upper bound on the speed derived from their geographic separation and timestamp interval.",
+    "goal": "Flag adjacent taxi observations whose position-to-time ratio exceeds the allowed travel-speed bound.",
+    "design_rationale": "Combining geographic distance with the timestamp difference checks whether adjacent location readings imply an excessive travel speed, providing a cross-check of position and time fields."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal and the absolute difference between their grpid values is one, then the Haversine distance between their positions, in kilometres, divided by the timestamp of v2 minus that of v1, converted from seconds to hours, does not exceed a certain speed upper bound."
+}

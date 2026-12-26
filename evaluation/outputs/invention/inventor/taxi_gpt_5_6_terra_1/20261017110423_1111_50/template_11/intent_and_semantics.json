@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that the magnitude of the speed change between two consecutive contexts recorded for the same taxi is not excessively large relative to the elapsed time.",
+    "goal": "Detect implausible acceleration or braking transitions and identify potentially erroneous speed readings, timestamps, or context ordering.",
+    "design_rationale": "A taxi operating on city roads has finite acceleration and deceleration capabilities. Although each individual speed value may be valid, consecutive records for the same taxi should not indicate an unrealistically abrupt speed change over their recorded time interval."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid of v1 equals the carid of v2 and the grpid of v2 is exactly one greater than the grpid of v1, the absolute difference between the speeds recorded in v1 and v2 divided by the difference between the timestamps of v2 and v1 does not exceed a certain physically reasonable upper bound."
+}

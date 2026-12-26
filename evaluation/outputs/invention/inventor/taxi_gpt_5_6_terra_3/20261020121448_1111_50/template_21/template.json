@@ -1,0 +1,109 @@
+{
+  "intent": {
+    "content": "Check that two distinct taxis do not remain at nearly identical reported positions across two synchronized observations while moving a substantial distance.",
+    "goal": "Flag possible duplicated telemetry or persistent location errors that could distort fleet tracking and dispatch decisions.",
+    "design_rationale": "Distinct moving taxis cannot physically occupy the same space throughout a journey. Requiring substantial displacement and agreement at two observation times reduces the chance of flagging a brief coincidence, while a configurable proximity threshold can account for positioning uncertainty. The check is an anomaly indicator rather than proof of a data error, since correlated GPS errors are possible."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if v1 and v2 have the same carid, v3 and v4 have the same carid, the carid of v1 differs from that of v3, v2 has the next grpid after v1, v4 has the next grpid after v3, the timestamps of v1 and v3 are equal, the timestamps of v2 and v4 are equal and later than those of v1 and v3 by a sufficiently short interval, and the haversine distance between the positions in v1 and v2 is sufficiently large, then the haversine distance between the positions in v1 and v3 exceeds a certain proximity threshold, or the haversine distance between the positions in v2 and v4 exceeds that threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((bfunc1(v1, v2) and bfunc2(v3, v4) and bfunc3(v1, v3) and bfunc4(v1, v3) and bfunc5(v2, v4) and bfunc6(v1, v2) and bfunc7(v1, v2)) implies (bfunc8(v1, v3) or bfunc9(v2, v4))))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, and the grpid of v2 is exactly one greater than that of v1.",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3 and v4 have the same carid, and the grpid of v4 is exactly one greater than that of v3.",
+      "implementation": "v3.carid == v4.carid && v4.grpid == v3.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "The carid of v1 differs from the carid of v3.",
+      "implementation": "v1.carid != v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "The timestamps of v1 and v3 are equal.",
+      "implementation": "v1.timestamp == v3.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "The timestamps of v2 and v4 are equal.",
+      "implementation": "v2.timestamp == v4.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is later than the timestamp of v1 by a sufficiently short interval.",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the positions in v1 and v2 is sufficiently large.",
+      "implementation": "12742000 × asin(sqrt(min(1, max(0, pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) >= NTHRESHOLD2",
+      "restrictions": [
+        "100 <= NTHRESHOLD2 <= 500"
+      ]
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "The haversine distance between the positions in v1 and v3 exceeds a configured proximity threshold.",
+      "implementation": "12742000 × asin(sqrt(min(1, max(0, pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2))))) > NTHRESHOLD3",
+      "restrictions": [
+        "5 <= NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc9",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "The haversine distance between the positions in v2 and v4 exceeds the same configured proximity threshold used by bfunc8.",
+      "implementation": "12742000 × asin(sqrt(min(1, max(0, pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2))))) > NTHRESHOLD3",
+      "restrictions": [
+        "5 <= NTHRESHOLD3 <= 30"
+      ]
+    }
+  ]
+}

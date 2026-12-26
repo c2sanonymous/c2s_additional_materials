@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The rate of heading change per unit distance traveled between two consecutive contexts of the same vehicle does not exceed a certain upper bound.",
+    "goal": "Detect physically impossible sharp turns that would imply the vehicle exceeded its minimum turning radius, indicating GPS anomalies or sensor errors.",
+    "design_rationale": "Vehicles have a minimum turning radius determined by their steering geometry; heading cannot change arbitrarily per meter traveled. This constraint captures the physical limitation on turning curvature, complementing speed-based and time-based heading constraints."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle (v1.carid = v2.carid) and v2 is the next context of v1 in that vehicle's context sequence (v2.grpid = v1.grpid + 1), and the haversine distance between the geographic position of v1 (given by v1.longitude and v1.latitude) and the geographic position of v2 (given by v2.longitude and v2.latitude) is significantly large, then the ratio of the absolute angular difference between the direction recorded in v1 and the direction recorded in v2 to the haversine distance between v1 and v2 does not exceed a certain upper bound."
+}

@@ -1,0 +1,21 @@
+{
+  "intent": {
+    "content": "No two contexts from different taxis may carry exactly the same timestamped driving state, i.e., the same timestamp, latitude, longitude, speed, and direction values.",
+    "goal": "Detect duplicated, replayed, or misattributed taxi records in which one taxi's complete driving state has been copied to another taxi.",
+    "design_rationale": "In real fleet operation, two distinct taxis are virtually never at exactly the same location at exactly the same instant with exactly the same speed and heading. Such an exact match across different carid values is far more likely to indicate data duplication, sensor replay, or carid mislabeling than a genuine coincidence. This constraint is deliberately based on exact equality rather than proximity thresholds, so it complements existing spatial and temporal consistency checks without rejecting legitimately nearby taxis."
+  },
+  "semantics": "For any two contexts v1 and v2, either v1 and v2 belong to the same taxi, or at least one of the following holds: the timestamp recorded in v1 is not equal to the timestamp recorded in v2, the latitude recorded in v1 is not equal to the latitude recorded in v2, the longitude recorded in v1 is not equal to the longitude recorded in v2, the speed recorded in v1 is not equal to the speed recorded in v2, or the direction recorded in v1 is not equal to the direction recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (not bfunc1(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis, and the timestamp, latitude, longitude, speed, and direction recorded in v1 are all exactly equal to the corresponding values recorded in v2",
+      "implementation": "v1.carid != v2.carid && v1.timestamp == v2.timestamp && v1.latitude == v2.latitude && v1.longitude == v2.longitude && v1.speed == v2.speed && v1.direction == v2.direction",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The direction recorded in any context must be within the valid azimuth range of [0, 360) degrees.",
+    "goal": "Detect contexts with direction values outside the standard valid range, which may indicate sensor errors, data corruption, or transmission faults.",
+    "design_rationale": "Azimuth angles are defined modulo 360 degrees, with 0° representing true north and 360° being equivalent to 0°. Values outside this range are physically meaningless and should be flagged as anomalies to maintain data integrity in the SmartCity taxi monitoring system."
+  },
+  "semantics": "For any context v1, the direction recorded in v1 is greater than or equal to 0 degrees and less than 360 degrees."
+}

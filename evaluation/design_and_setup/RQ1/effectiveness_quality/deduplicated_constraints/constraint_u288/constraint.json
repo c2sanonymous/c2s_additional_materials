@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "For two consecutive contexts of the same vehicle where the vehicle has moved a significant distance, the direction recorded in the later context is consistent with the bearing of travel from the earlier position to the later position.",
+    "goal": "Detect inconsistencies between the recorded heading and the actual direction of travel, which indicate direction sensor errors or GPS anomalies that would corrupt downstream route-planning and dispatching services.",
+    "design_rationale": "The direction field represents the vehicle's azimuth heading at a given moment. When a taxi travels a meaningful distance between two consecutive reports, the bearing from the earlier position to the later position reflects the net direction of travel and should roughly align with the recorded heading at the later context. A large mismatch when the vehicle is clearly moving suggests the direction sensor or GPS receiver is malfunctioning. The significant-distance precondition excludes near-stationary cases where heading is unreliable and small GPS jitter could produce arbitrary bearings, avoiding false positives."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid of v1 equals the carid of v2, and the grpid of v2 equals the grpid of v1 plus one, and the haversine distance computed from the longitude and latitude of v1 and the longitude and latitude of v2 exceeds a certain lower bound, then the absolute angular difference between the direction recorded in v2 and the initial bearing from the position of v1 to the position of v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2 (they belong to the same vehicle)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v2 equals the grpid of v1 plus one (v2 is the immediate consecutive context after v1 for the same vehicle)",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude of v1 and the longitude and latitude of v2 exceeds a certain lower bound (the vehicle has moved a significant distance between the two contexts)",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > NTHRESHOLD1",
+      "restrictions": [
+        "0.05 <= NTHRESHOLD1 <= 0.5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the direction recorded in v2 and the initial bearing computed from the position of v1 to the position of v2 does not exceed a certain upper bound",
+      "implementation": "min(abs(v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360)), 360 - abs(v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360))) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

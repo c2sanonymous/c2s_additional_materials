@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "High-speed taxis from different vehicles that are near in time and moving along oblique directions (not parallel, not directly opposing, and not perpendicular) must maintain a spatial separation that grows with the higher speed.",
+    "goal": "Flag potential collision risks between taxis crossing each other's paths at shallow or oblique intersection angles.",
+    "design_rationale": "Existing right-angle crossing and head-on encounter constraints cover perpendicular and opposite headings, but oblique-angle crossings also cause dangerous near-misses. This constraint uses the GPS, timestamp, direction, and speed fields to ensure that such encounters preserve enough distance for the observed speeds."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold, the speed reported in v1 and the speed reported in v2 are both sufficiently high, and the absolute angular difference between the direction reported in v1 and the direction reported in v2 is in an oblique range, namely it is not close to parallel, not close to antiparallel, and not close to a right angle, then the haversine distance between the location (longitude and latitude) reported in v1 and the location (longitude and latitude) reported in v2 is larger than a certain oblique-crossing separation threshold; moreover, this separation threshold is larger when the higher of the two reported speeds is higher.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc0(v1, v2) and bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc0",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid is not equal to v2.carid (v1 and v2 belong to different vehicles)",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 0.5",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed reported in v1 is sufficiently high",
+      "implementation": "v1.speed >= 40.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed reported in v2 is sufficiently high",
+      "implementation": "v2.speed >= 40.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the direction reported in v1 and the direction reported in v2 is in an oblique range: it is not close to parallel (0 degrees), not close to antiparallel (180 degrees), and not close to a right angle (90 degrees)",
+      "implementation": "(180 - abs(180 - abs(v1.direction - v2.direction)) > 20.0) && (180 - abs(180 - abs(v1.direction - v2.direction)) < 180 - 20.0) && (abs((180 - abs(180 - abs(v1.direction - v2.direction))) - 90) > 20.0)",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS location (longitude and latitude) reported in v1 and the GPS location (longitude and latitude) reported in v2 is larger than a certain oblique-crossing separation threshold, and this threshold is larger when the higher of v1.speed and v2.speed is higher",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > 0.02 + 0.0005 × max(v1.speed, v2.speed)",
+      "restrictions": []
+    }
+  ]
+}

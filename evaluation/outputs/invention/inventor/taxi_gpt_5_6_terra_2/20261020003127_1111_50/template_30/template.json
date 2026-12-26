@@ -1,0 +1,87 @@
+{
+  "intent": {
+    "content": "Detect a rapid out-and-back spatial trajectory across three consecutive contexts of one taxi when the taxi does not show the substantial speed reduction normally needed to reverse course.",
+    "goal": "Identify likely GPS-position jumps, swapped locations, or inconsistent speed measurements that create an implausible high-speed reversal in the reported taxi trajectory.",
+    "design_rationale": "A taxi that travels a meaningful distance in one direction and then returns close to its original position within a short collection window must make a near reversal. Such a maneuver normally requires slowing substantially; high reported speeds throughout a geometrically opposite pair of movements are more likely caused by erroneous location or speed data than normal taxi driving."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus one, v3.grpid equals v2.grpid plus one, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, and v3.timestamp minus v1.timestamp is within a sufficiently short collection window, it is not the case that the haversine distances from v1 to v2 and from v2 to v3 are both sufficiently large for reliable movement bearings, the circular absolute difference between the initial geodesic bearing from v1 to v2 and the initial geodesic bearing from v2 to v3 is within a narrow tolerance of 180 degrees, the haversine distance from v1 to v3 is sufficiently small relative to both movement distances, and v1.speed, v2.speed, and v3.speed are all sufficiently high with v2.speed not substantially lower than both v1.speed and v3.speed.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3) and bfunc5(v1, v2, v3) implies not bfunc6(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 have the same carid; v2.grpid equals v1.grpid plus one; v3.grpid equals v2.grpid plus one; v2.timestamp is greater than v1.timestamp; v3.timestamp is greater than v2.timestamp; and v3.timestamp minus v1.timestamp is within a sufficiently short collection window",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1 && v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp && v3.timestamp - v1.timestamp <= NTHRESHOLD6",
+      "restrictions": [
+        "30 <= NTHRESHOLD6 <= 180"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the haversine distances from v1 to v2 and from v2 to v3 are both sufficiently large for reliable movement-bearing calculations",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) >= NTHRESHOLD1 && (6371.0 × 2 × atan2(sqrt(sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2)), sqrt(1 - (sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2))))) >= NTHRESHOLD1",
+      "restrictions": [
+        "0.02 <= NTHRESHOLD1 <= 0.2"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the circular absolute difference between the initial geodesic bearing from v1's position to v2's position and the initial geodesic bearing from v2's position to v3's position is within a narrow tolerance of 180 degrees",
+      "implementation": "abs(abs(((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) - degrees(atan2(sin(radians(v3.longitude - v2.longitude)) × cos(radians(v3.latitude)), cos(radians(v2.latitude)) × sin(radians(v3.latitude)) - sin(radians(v2.latitude)) × cos(radians(v3.latitude)) × cos(radians(v3.longitude - v2.longitude)))) + 540) % 360) - 180) - 180) <= NTHRESHOLD3",
+      "restrictions": [
+        "5 <= NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the haversine distance from v1's position to v3's position is sufficiently small relative to both the haversine distance from v1 to v2 and the haversine distance from v2 to v3",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v3.latitude - v1.latitude) ÷ 2) × sin(radians(v3.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v1.longitude) ÷ 2) × sin(radians(v3.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v3.latitude - v1.latitude) ÷ 2) × sin(radians(v3.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v1.longitude) ÷ 2) × sin(radians(v3.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2 × min(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))), 6371.0 × 2 × atan2(sqrt(sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2)), sqrt(1 - (sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2)))))",
+      "restrictions": [
+        "0.05 <= NTHRESHOLD2 <= 0.3"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speeds recorded in v1, v2, and v3 are all sufficiently high",
+      "implementation": "v1.speed >= NTHRESHOLD4 && v2.speed >= NTHRESHOLD4 && v3.speed >= NTHRESHOLD4",
+      "restrictions": [
+        "15 <= NTHRESHOLD4 <= 50"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v2.speed is not substantially lower than both v1.speed and v3.speed",
+      "implementation": "v2.speed >= v1.speed - NTHRESHOLD5 || v2.speed >= v3.speed - NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

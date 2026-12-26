@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "The spatial displacement between two temporally close contexts of the same taxi is bounded when the taxi is stationary or moving slowly.",
+    "goal": "Detect GPS jumps or drift for parked or very slow taxis by identifying cases where a low-speed taxi appears to have moved an implausibly large distance within a short time interval.",
+    "design_rationale": "A taxi with very low recorded speed cannot travel a large geographic distance between two close timestamps. A large displacement under these conditions indicates a GPS error, timestamp mismatch, or data corruption rather than actual vehicle movement."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the timestamp of v2 is greater than the timestamp of v1, the difference between the timestamps of v2 and v1 is within a certain range, and both the speed recorded in v1 and the speed recorded in v2 are sufficiently low (below a certain threshold), the geographic distance between v1 and v2 computed from their longitude and latitude does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v2 is greater than the timestamp of v1",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference between the timestamps of v2 and v1 is within a certain range",
+      "implementation": "abs(v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in v1 and v2 are both sufficiently low (below a certain threshold)",
+      "implementation": "v1.speed < NTHRESHOLD2 && v2.speed < NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between v1 and v2 computed from their longitude and latitude does not exceed a certain upper bound",
+      "implementation": "pow(v2.latitude - v1.latitude, 2) + pow(v2.longitude - v1.longitude, 2) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

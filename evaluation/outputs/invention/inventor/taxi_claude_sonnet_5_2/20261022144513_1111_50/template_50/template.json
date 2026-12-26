@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "The time interval between two consecutive contexts of one taxi is comparable to the time interval between two consecutive contexts of a different taxi.",
+    "goal": "Detect taxis whose reporting interval deviates substantially from the common sampling frequency used across the rest of the fleet, which may indicate a malfunctioning collector, a misconfigured device, or clock drift.",
+    "design_rationale": "In the SmartCity system, every taxi is equipped with the same type of collector, which is expected to transmit driving-state updates at a roughly uniform, system-wide sampling rate regardless of which vehicle it belongs to. Consequently, the elapsed time between two consecutive contexts of one taxi should be close to the elapsed time between two consecutive contexts of another taxi. A large discrepancy between these intervals suggests an anomaly in data collection or transmission for one of the taxis, rather than genuine physical variation, since the sampling behavior itself is not expected to depend on the particular vehicle."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 immediately follows the grpid recorded in v1, and the carid recorded in v3 is the same as the carid recorded in v4, and the grpid recorded in v4 immediately follows the grpid recorded in v3, and the carid recorded in v1 is different from the carid recorded in v3, then the absolute difference between the timestamp difference between v2 and v1 and the timestamp difference between v4 and v3 does not exceed a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((((bfunc1(v1, v2) and bfunc2(v3, v4)) and bfunc3(v1, v3)) implies bfunc4(v1, v2, v3, v4))))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and the grpid recorded in v2 immediately follows the grpid recorded in v1",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3 and v4 belong to the same taxi and the grpid recorded in v4 immediately follows the grpid recorded in v3",
+      "implementation": "v3.carid == v4.carid && v4.grpid == v3.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v3",
+      "implementation": "v1.carid != v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the absolute difference between the timestamp difference between v2 and v1 and the timestamp difference between v4 and v3 does not exceed a certain tolerance",
+      "implementation": "abs((v2.timestamp - v1.timestamp) - (v4.timestamp - v3.timestamp)) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

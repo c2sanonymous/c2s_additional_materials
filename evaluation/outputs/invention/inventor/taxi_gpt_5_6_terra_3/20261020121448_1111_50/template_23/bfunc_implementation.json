@@ -1,0 +1,33 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v3.carid == v4.carid && v4.grpid == v3.grpid + 1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v1.carid != v3.carid"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "v1.timestamp == v3.timestamp"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "v2.timestamp == v4.timestamp"
+    },
+    {
+      "id": "bfunc6",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc7",
+      "implementation": "6371000 × abs(2 × asin(sqrt(min(1, max(0, pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2))))) - 2 × asin(sqrt(min(1, max(0, pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2)))))) <= NTHRESHOLD2 × (v2.timestamp - v1.timestamp) + NTHRESHOLD3"
+    }
+  ],
+  "reason": null
+}

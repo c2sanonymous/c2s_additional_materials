@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For two consecutive contexts of the same taxi, when the recorded speed in both contexts is low (i.e., the vehicle is nearly stationary or idling), the reported direction (heading) should remain nearly unchanged between the two readings.",
+    "goal": "Detect anomalous or erratic heading readings that are not caused by actual vehicle turning, which would indicate GPS/compass sensor noise or data quality issues rather than genuine driving behavior.",
+    "design_rationale": "A taxi's heading can only meaningfully change when the vehicle is actually moving and turning. When consecutive speed readings are both low, the vehicle is effectively stationary or idling, so there is no physical basis for a large change in reported direction. GPS-derived heading estimates are known to be unreliable at low speed because the position fixes used to infer bearing are dominated by noise rather than real displacement. A large direction jump under these conditions therefore signals a sensor or data anomaly rather than real-world motion, making this a useful data-quality check distinct from the existing high-speed turning-rate and bearing-consistency constraints."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 immediately follows the grpid recorded in v1, and the speed recorded in v1 is not sufficiently high, and the speed recorded in v2 is not sufficiently high, then the circular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain tolerance."
+}

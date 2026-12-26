@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is sufficiently small, and the relative motion derived from v1.speed/v1.direction and v2.speed/v2.direction indicates that the distance between the positions recorded in v1 and v2 is decreasing, then the estimated time until the two vehicles would occupy the same position, assuming their velocity vectors remain constant, is at least a certain minimum time-to-collision threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <bfunc id="3"/>
+          </and>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 that belong to different vehicles, are within the same short time period, have sufficiently high speeds, are separated by a distance within a certain short car-following range, have recorded directions with a small circular angular difference, and for which the geographic bearing from v2 to v1 is within a small angular tolerance of the direction recorded in v2, the speed recorded in v2 is not significantly higher than the speed recorded in v1.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <and>
+                <bfunc id="4"/>
+                <and>
+                  <bfunc id="5"/>
+                  <bfunc id="6"/>
+                </and>
+              </and>
+            </and>
+          </and>
+        </and>
+        <bfunc id="7"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

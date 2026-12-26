@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that for two non-consecutive contexts of the same taxi within a short time window, if both instantaneous speeds are sufficiently high and the directions are sufficiently similar, then the average displacement speed between their positions is at least a certain lower bound.",
+    "goal": "Detect inconsistencies where a taxi reports high speed and stable heading but its GPS coordinates show little or no movement over a non-consecutive interval, indicating sensor faults, GPS errors, or data integrity issues.",
+    "design_rationale": "Instantaneous speed and direction are direct measurements, while displacement derived from longitude and latitude should be consistent with them over short spans. Using non-consecutive contexts allows checking across data gaps, but restricting to short time windows and similar headings avoids false positives caused by turns, stops, or detours between the two contexts."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid and v2.grpid - v1.grpid ≥ 2, whenever v2.timestamp - v1.timestamp is positive and within a certain time window, and v1.speed is sufficiently high and v2.speed is sufficiently high, and the smaller angular difference between v1.direction and v2.direction modulo 360 degrees is sufficiently small, the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) divided by v2.timestamp - v1.timestamp is at least a certain lower bound."
+}

@@ -1,0 +1,23 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi; the grpid of v2 is exactly one greater than the grpid of v1; the grpid of v3 is exactly one greater than the grpid of v2; the timestamp of v1 is earlier than the timestamp of v2 and the timestamp of v2 is earlier than the timestamp of v3; both elapsed times from v1 to v2 and from v2 to v3 are positive and within a certain short interval; and the speeds recorded in v1, v2, and v3 are all sufficiently high"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the signed turn rate from v1 to v2, computed as the signed circular difference from the direction recorded in v1 to the direction recorded in v2 divided by the elapsed time from v1 to v2, and the signed turn rate from v2 to v3, computed as the signed circular difference from the direction recorded in v2 to the direction recorded in v3 divided by the elapsed time from v2 to v3, after converting angular and time units consistently, does not exceed a certain maximum plausible yaw-acceleration bound"
+    }
+  ]
+}

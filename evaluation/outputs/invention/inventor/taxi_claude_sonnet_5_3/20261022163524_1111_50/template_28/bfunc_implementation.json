@@ -1,0 +1,45 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v4.carid == v1.carid"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v4.grpid == v1.grpid + 1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v2.carid != v1.carid"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "v3.carid != v1.carid"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "v2.carid != v3.carid"
+    },
+    {
+      "id": "bfunc6",
+      "implementation": "abs(v2.timestamp - v1.timestamp) <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc7",
+      "implementation": "abs(v3.timestamp - v1.timestamp) <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc8",
+      "implementation": "2 × 6371000 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))) <= NTHRESHOLD3"
+    },
+    {
+      "id": "bfunc9",
+      "implementation": "2 × 6371000 × asin(sqrt(sin(radians(v3.latitude - v1.latitude) ÷ 2) × sin(radians(v3.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v1.longitude) ÷ 2) × sin(radians(v3.longitude - v1.longitude) ÷ 2))) <= NTHRESHOLD4"
+    },
+    {
+      "id": "bfunc10",
+      "implementation": "v4.speed <= NTHRESHOLD5"
+    }
+  ],
+  "reason": null
+}

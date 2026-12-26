@@ -1,0 +1,573 @@
+{
+  "constraint_id": 10,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 428.5608310699463,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 33.98763983300887,
+      "structure_and_signatures": 98.68111258302815,
+      "symbolic_implementations": 192.82252974971198,
+      "symbol_instantiations": 101.67758145811968
+    },
+    "request_elapsed_seconds": 427.1688636238687,
+    "unattributed_elapsed_seconds": 1.391967446077615,
+    "token_usage": {
+      "input": {
+        "total_tokens": 199053,
+        "details": {
+          "cached_tokens": 10112
+        }
+      },
+      "output": {
+        "total_tokens": 52228,
+        "details": {
+          "reasoning_tokens": 51081
+        }
+      },
+      "total_tokens": 251281
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2796,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 3820,
+            "details": {
+              "reasoning_tokens": 3528
+            }
+          },
+          "total_tokens": 6616
+        },
+        "elapsed_seconds": 33.98763983300887,
+        "raw_usage": {
+          "input_tokens": [
+            2796
+          ],
+          "output_tokens": [
+            3820
+          ],
+          "total_tokens": [
+            6616
+          ],
+          "prompt_tokens": [
+            2796
+          ],
+          "completion_tokens": [
+            3820
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 3528
+            }
+          ],
+          "time": [
+            32.3963540000841
+          ]
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4099,
+            "details": {
+              "cached_tokens": 1024
+            }
+          },
+          "output": {
+            "total_tokens": 11341,
+            "details": {
+              "reasoning_tokens": 10954
+            }
+          },
+          "total_tokens": 15440
+        },
+        "elapsed_seconds": 98.68111258302815,
+        "raw_usage": {
+          "input_tokens": [
+            2796,
+            4099
+          ],
+          "output_tokens": [
+            3820,
+            11341
+          ],
+          "total_tokens": [
+            6616,
+            15440
+          ],
+          "prompt_tokens": [
+            2796,
+            4099
+          ],
+          "completion_tokens": [
+            3820,
+            11341
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 3528
+            },
+            {
+              "reasoning_tokens": 10954
+            }
+          ],
+          "time": [
+            32.3963540000841,
+            96.21405495796353
+          ]
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6487,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 12644,
+            "details": {
+              "reasoning_tokens": 12604
+            }
+          },
+          "total_tokens": 19131
+        },
+        "elapsed_seconds": 102.42301299981773,
+        "raw_usage": {
+          "input_tokens": [
+            2796,
+            4099,
+            6487
+          ],
+          "output_tokens": [
+            3820,
+            11341,
+            12644
+          ],
+          "total_tokens": [
+            6616,
+            15440,
+            19131
+          ],
+          "prompt_tokens": [
+            2796,
+            4099,
+            6487
+          ],
+          "completion_tokens": [
+            3820,
+            11341,
+            12644
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 3528
+            },
+            {
+              "reasoning_tokens": 10954
+            },
+            {
+              "reasoning_tokens": 12604
+            }
+          ],
+          "time": [
+            32.3963540000841,
+            96.21405495796353,
+            100.4124027909711
+          ]
+        },
+        "error": "The bfunc ids in the implementation list do not match the signature list."
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6574,
+            "details": {
+              "cached_tokens": 6400
+            }
+          },
+          "output": {
+            "total_tokens": 12946,
+            "details": {
+              "reasoning_tokens": 12577
+            }
+          },
+          "total_tokens": 19520
+        },
+        "elapsed_seconds": 90.39951674989425,
+        "raw_usage": {
+          "input_tokens": [
+            2796,
+            4099,
+            6487,
+            6574
+          ],
+          "output_tokens": [
+            3820,
+            11341,
+            12644,
+            12946
+          ],
+          "total_tokens": [
+            6616,
+            15440,
+            19131,
+            19520
+          ],
+          "prompt_tokens": [
+            2796,
+            4099,
+            6487,
+            6574
+          ],
+          "completion_tokens": [
+            3820,
+            11341,
+            12644,
+            12946
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 6400
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 3528
+            },
+            {
+              "reasoning_tokens": 10954
+            },
+            {
+              "reasoning_tokens": 12604
+            },
+            {
+              "reasoning_tokens": 12577
+            }
+          ],
+          "time": [
+            32.3963540000841,
+            96.21405495796353,
+            100.4124027909711,
+            88.50941529101692
+          ]
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 179097,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 11477,
+            "details": {
+              "reasoning_tokens": 11418
+            }
+          },
+          "total_tokens": 190574
+        },
+        "elapsed_seconds": 101.67758145811968,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            2796,
+            4099,
+            6487,
+            6574,
+            179097
+          ],
+          "output_tokens": [
+            3820,
+            11341,
+            12644,
+            12946,
+            11477
+          ],
+          "total_tokens": [
+            6616,
+            15440,
+            19131,
+            19520,
+            190574
+          ],
+          "prompt_tokens": [
+            2796,
+            4099,
+            6487,
+            6574,
+            179097
+          ],
+          "completion_tokens": [
+            3820,
+            11341,
+            12644,
+            12946,
+            11477
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 6400
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 3528
+            },
+            {
+              "reasoning_tokens": 10954
+            },
+            {
+              "reasoning_tokens": 12604
+            },
+            {
+              "reasoning_tokens": 12577
+            },
+            {
+              "reasoning_tokens": 11418
+            }
+          ],
+          "time": [
+            32.3963540000841,
+            96.21405495796353,
+            100.4124027909711,
+            88.50941529101692,
+            99.78772654221393
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The jerk (rate of change of acceleration) implied by speed and timestamp readings over three consecutive contexts of the same taxi does not exceed a physically plausible threshold.",
+      "goal": "Detect speed or timestamp anomalies that produce unrealistic abrupt changes in acceleration, which cannot be achieved by normal taxi motion.",
+      "design_rationale": "While existing constraints bound the acceleration between consecutive records, a taxi's acceleration cannot change arbitrarily fast; bounding the jerk over triplets of consecutive records catches implausible spikes or oscillations in speed readings that pairwise acceleration limits would miss."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1.carid = v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v3.timestamp is later than v2.timestamp, v2.timestamp is later than v1.timestamp, and the differences between consecutive timestamps are positive and sufficiently small, then the absolute difference between the acceleration estimated from v1.speed and v2.speed over the corresponding time difference and the acceleration estimated from v2.speed and v3.speed over the corresponding time difference, divided by the time interval between the two acceleration estimates, does not exceed a certain jerk threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 have the same carid",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.grpid equals v1.grpid plus 1, meaning they are consecutive records of the same taxi",
+        "implementation": "v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.timestamp is later than v1.timestamp",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the difference between v2.timestamp and v1.timestamp is positive and sufficiently small",
+        "implementation": "(v2.timestamp - v1.timestamp > 0) && (v2.timestamp - v1.timestamp <= NTHRESHOLD1)",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed reported in v2 is sufficiently high",
+        "implementation": "v2.speed >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the direction reported in v2 and the bearing angle calculated from v1's longitude and latitude to v2's longitude and latitude does not exceed a certain angular threshold",
+        "implementation": "min(abs(v2.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))) % 360, 360 - (abs(v2.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))) % 360)) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 2.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 10.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 45.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The jerk (rate of change of acceleration) implied by speed and timestamp readings over three consecutive contexts of the same taxi does not exceed a physically plausible threshold.",
+      "goal": "Detect speed or timestamp anomalies that produce unrealistic abrupt changes in acceleration, which cannot be achieved by normal taxi motion.",
+      "design_rationale": "While existing constraints bound the acceleration between consecutive records, a taxi's acceleration cannot change arbitrarily fast; bounding the jerk over triplets of consecutive records catches implausible spikes or oscillations in speed readings that pairwise acceleration limits would miss."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1.carid = v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v3.timestamp is later than v2.timestamp, v2.timestamp is later than v1.timestamp, and the differences between consecutive timestamps are positive and sufficiently small, then the absolute difference between the acceleration estimated from v1.speed and v2.speed over the corresponding time difference and the acceleration estimated from v2.speed and v3.speed over the corresponding time difference, divided by the time interval between the two acceleration estimates, does not exceed a certain jerk threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 have the same carid",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.grpid equals v1.grpid plus 1, meaning they are consecutive records of the same taxi",
+        "implementation": "v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.timestamp is later than v1.timestamp",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the difference between v2.timestamp and v1.timestamp is positive and sufficiently small",
+        "implementation": "(v2.timestamp - v1.timestamp > 0) && (v2.timestamp - v1.timestamp <= 2.0)",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed reported in v2 is sufficiently high",
+        "implementation": "v2.speed >= 10.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the direction reported in v2 and the bearing angle calculated from v1's longitude and latitude to v2's longitude and latitude does not exceed a certain angular threshold",
+        "implementation": "min(abs(v2.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))) % 360, 360 - (abs(v2.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))) % 360)) <= 45.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

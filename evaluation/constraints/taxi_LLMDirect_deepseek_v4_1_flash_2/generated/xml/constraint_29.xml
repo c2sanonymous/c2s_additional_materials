@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid = v2.carid, v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v1.timestamp < v2.timestamp < v3.timestamp, and v1.speed, v2.speed, and v3.speed are all above a certain moving-speed threshold, then the absolute difference between the smaller angular difference of the bearing from v1's GPS position to v2's GPS position and the bearing from v2's GPS position to v3's GPS position, and the smaller angular difference between v1.direction and v3.direction, does not exceed a certain angular-consistency threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <bfunc id="3"/>
+            </and>
+          </and>
+          <bfunc id="4"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,23 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2 and equals the carid recorded in v3, the grpid recorded in v2 equals the grpid recorded in v1 plus one, and the grpid recorded in v3 equals the grpid recorded in v2 plus one"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the haversine distance between the longitude and latitude recorded in v2 and the longitude and latitude obtained by linearly interpolating between the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3, using the fraction of elapsed time from v1 to v2 relative to the elapsed time from v1 to v3, does not exceed a certain upper bound"
+    }
+  ]
+}

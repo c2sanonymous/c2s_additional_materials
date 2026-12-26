@@ -1,0 +1,75 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1) and bfunc6(v2) and bfunc7(v1, v3) and bfunc8(v2, v4)) implies bfunc9(v3, v4)))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular angular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently small"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is significantly greater than zero"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly greater than zero"
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v3 equals the carid recorded in v1 and the grpid recorded in v3 equals the grpid recorded in v1 plus one"
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the carid recorded in v4 equals the carid recorded in v2 and the grpid recorded in v4 equals the grpid recorded in v2 plus one"
+    },
+    {
+      "id": "bfunc9",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v3 and the longitude and latitude recorded in v4 is sufficiently small"
+    }
+  ]
+}

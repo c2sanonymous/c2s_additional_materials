@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if the carid recorded in v1 equals the carid recorded in v2 and equals the carid recorded in v3, and the grpid recorded in v2 equals the grpid recorded in v1 plus one, and the grpid recorded in v3 equals the grpid recorded in v2 plus one, then the absolute difference between the turning rate computed as the circular angular difference between the direction recorded in v2 and the direction recorded in v1 divided by the timestamp difference between v2 and v1, and the turning rate computed as the circular angular difference between the direction recorded in v3 and the direction recorded in v2 divided by the timestamp difference between v3 and v2, does not exceed a certain upper bound representative of the maximum plausible angular jerk a taxi can exhibit across two consecutive sampling intervals.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

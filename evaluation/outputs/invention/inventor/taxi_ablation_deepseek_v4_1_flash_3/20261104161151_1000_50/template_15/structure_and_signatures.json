@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), the elapsed time from the timestamp of v1 to the timestamp of v2 is positive and within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The lateral acceleration implied by the two contexts, computed as the average of the two recorded speeds multiplied by the circular absolute difference between the directions recorded in v1 and v2 and divided by the elapsed time from v1 to v2, after converting speed and angular units consistently, does not exceed a certain maximum plausible lateral acceleration bound."
+    }
+  ]
+}

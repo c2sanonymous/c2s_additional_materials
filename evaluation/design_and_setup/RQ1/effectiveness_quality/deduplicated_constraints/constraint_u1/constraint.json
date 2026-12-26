@@ -1,0 +1,38 @@
+{
+  "intent": {
+    "content": "The constraint checks that the GPS location (latitude and longitude) recorded in a single taxi context falls within a valid and reasonable geographic coordinate range, and that it does not degenerate into a null/placeholder coordinate (i.e., both latitude and longitude being essentially zero at the same time).",
+    "goal": "Detect contexts whose location data is physically meaningless due to GPS module failure, default/error value substitution, or transmission corruption, so that downstream services such as dispatching and route planning do not act on false position information.",
+    "design_rationale": "GPS receivers commonly fall back to out-of-range values or the well-known (0,0) 'null island' placeholder when satellite fix is lost or data transmission is corrupted. Since latitude and longitude jointly describe a taxi's physical position, checking only numeric range is insufficient; the joint-zero case is a well-known failure signature that is technically 'in range' yet physically implausible for a taxi operating in a real city. Capturing both the range validity and the joint-zero degeneracy within a single context reflects a practically meaningful sensor-level sanity check distinct from speed/direction based constraints."
+  },
+  "semantics": "For any context v1, the latitude recorded in v1 lies within a valid and reasonable range for geographic latitude, and the longitude recorded in v1 lies within a valid and reasonable range for geographic longitude, and it is not the case that the latitude recorded in v1 is sufficiently close to zero and the longitude recorded in v1 is sufficiently close to zero.",
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1) and not bfunc3(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The latitude recorded in v1 lies within a valid and reasonable range for geographic latitude.",
+      "implementation": "v1.latitude >= NTHRESHOLD1 && v1.latitude <= NTHRESHOLD2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The longitude recorded in v1 lies within a valid and reasonable range for geographic longitude.",
+      "implementation": "v1.longitude >= NTHRESHOLD3 && v1.longitude <= NTHRESHOLD4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The latitude recorded in v1 is sufficiently close to zero and the longitude recorded in v1 is sufficiently close to zero.",
+      "implementation": "abs(v1.latitude) < NTHRESHOLD5 && abs(v1.longitude) < NTHRESHOLD6",
+      "restrictions": []
+    }
+  ]
+}

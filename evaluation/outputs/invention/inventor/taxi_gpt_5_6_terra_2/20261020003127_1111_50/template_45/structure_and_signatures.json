@@ -1,0 +1,32 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) implies bfunc3(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 have the same carid, v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, and v3.timestamp minus v1.timestamp is within a certain short collection window"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The sum of the haversine distance from v1's location to v2's location and the haversine distance from v2's location to v3's location does not exceed the conservative maximum distance a taxi can traverse at a configured maximum operational speed during v3.timestamp minus v1.timestamp, allowing a certain tolerance for GPS-position error"
+    }
+  ]
+}

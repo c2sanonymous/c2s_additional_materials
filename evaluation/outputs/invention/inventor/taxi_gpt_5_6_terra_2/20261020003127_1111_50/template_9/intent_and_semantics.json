@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that timestamps strictly increase between consecutive contexts belonging to the same taxi.",
+    "goal": "Detect out-of-order, duplicated-time, or incorrectly grouped driving-state records that would make temporal trajectory analysis unreliable.",
+    "design_rationale": "A taxi's contexts are ordered by continuously numbered grpid values, so the context whose grpid is one greater than another context for the same carid must represent a later observation. Strict temporal ordering is necessary for correctly calculating elapsed time, movement, acceleration, and route progression."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, v2.timestamp is greater than v1.timestamp."
+}

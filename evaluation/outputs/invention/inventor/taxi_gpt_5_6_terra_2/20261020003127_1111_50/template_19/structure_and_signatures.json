@@ -1,0 +1,53 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus one, so v1 and v2 are consecutive contexts in the context sequence for that taxi."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in both v1 and v2 are sufficiently high."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the longitude-latitude positions in v1 and v2 is sufficiently large for the initial geodesic bearing from v1 to v2 to be reliable."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The signed circular change in direction from v1.direction to v2.direction is appreciable and lies within a moderate turning range."
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The initial geodesic bearing from the position in v1 to the position in v2 lies within the circular angular arc swept by rotating v1.direction toward v2.direction according to their signed circular direction change, allowing a certain tolerance for GPS-position error and nonuniform turning motion."
+    }
+  ]
+}

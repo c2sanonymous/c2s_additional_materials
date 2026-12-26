@@ -1,0 +1,205 @@
+{
+  "success": true,
+  "total_time": 143.9704601764679,
+  "reimagine_rollback_count": 0,
+  "model": {
+    "provider": "lemon",
+    "model_id": "claude-sonnet-5",
+    "config": "lemon:claude-sonnet-5",
+    "output_mode": "json",
+    "reasoning_effort": "high",
+    "effective_reasoning_effort": "high"
+  },
+  "token_usage": {
+    "input": {
+      "total_tokens": 5157,
+      "details": {
+        "cache_creation_input_tokens": 32663,
+        "cache_read_input_tokens": 134086
+      }
+    },
+    "output": {
+      "total_tokens": 3925
+    },
+    "total_tokens": 9082
+  },
+  "llm_requests": [
+    {
+      "request_index": 1,
+      "response_model": "IntentAndSemantics",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 878,
+          "details": {
+            "cache_creation_input_tokens": 5562,
+            "cache_read_input_tokens": 22832
+          }
+        },
+        "output": {
+          "total_tokens": 3534
+        },
+        "total_tokens": 4412
+      },
+      "raw_usage": {
+        "cache_creation_input_tokens": 5562,
+        "cache_read_input_tokens": 22832,
+        "input_tokens": 878,
+        "output_tokens": 3534
+      }
+    },
+    {
+      "request_index": 2,
+      "response_model": "StructureAndSignatures",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 709,
+          "details": {
+            "cache_creation_input_tokens": 4494,
+            "cache_read_input_tokens": 18447
+          }
+        },
+        "output": {
+          "total_tokens": 234
+        },
+        "total_tokens": 943
+      },
+      "raw_usage": {
+        "cache_creation_input_tokens": 4494,
+        "cache_read_input_tokens": 18447,
+        "input_tokens": 709,
+        "output_tokens": 234
+      }
+    },
+    {
+      "request_index": 3,
+      "response_model": "BfuncImplementationWithCheck",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 861,
+          "details": {
+            "cache_creation_input_tokens": 5453,
+            "cache_read_input_tokens": 22387
+          }
+        },
+        "output": {
+          "total_tokens": 97
+        },
+        "total_tokens": 958
+      },
+      "raw_usage": {
+        "cache_creation_input_tokens": 5453,
+        "cache_read_input_tokens": 22387,
+        "input_tokens": 861,
+        "output_tokens": 97
+      }
+    },
+    {
+      "request_index": 4,
+      "response_model": "Units",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 876,
+          "details": {
+            "cache_creation_input_tokens": 5547,
+            "cache_read_input_tokens": 22771
+          }
+        },
+        "output": {
+          "total_tokens": 16
+        },
+        "total_tokens": 892
+      },
+      "raw_usage": {
+        "cache_creation_input_tokens": 5547,
+        "cache_read_input_tokens": 22771,
+        "input_tokens": 876,
+        "output_tokens": 16
+      }
+    },
+    {
+      "request_index": 5,
+      "response_model": "Units",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 902,
+          "details": {
+            "cache_creation_input_tokens": 5712,
+            "cache_read_input_tokens": 23449
+          }
+        },
+        "output": {
+          "total_tokens": 16
+        },
+        "total_tokens": 918
+      },
+      "raw_usage": {
+        "cache_creation_input_tokens": 5712,
+        "cache_read_input_tokens": 23449,
+        "input_tokens": 902,
+        "output_tokens": 16
+      }
+    },
+    {
+      "request_index": 6,
+      "response_model": "Units",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 931,
+          "details": {
+            "cache_creation_input_tokens": 5895,
+            "cache_read_input_tokens": 24200
+          }
+        },
+        "output": {
+          "total_tokens": 28
+        },
+        "total_tokens": 959
+      },
+      "raw_usage": {
+        "cache_creation_input_tokens": 5895,
+        "cache_read_input_tokens": 24200,
+        "input_tokens": 931,
+        "output_tokens": 28
+      }
+    }
+  ],
+  "reimagine_attempts": [
+    {
+      "attempt_number": 1,
+      "result": "success",
+      "duplicate_with": null,
+      "time_cost": 143.97014021873474,
+      "ias": {
+        "time_cost": 116.4062659740448,
+        "semantic_duplicate_count": 0,
+        "llm_call_count": 1
+      },
+      "rewrites": [
+        {
+          "attempt_number": 1,
+          "result": "success",
+          "time_cost": 27.493468046188354,
+          "sas_stats": {
+            "time_cost": 6.750056028366089,
+            "syntax_error_count": 0,
+            "semantic_error_count": 0,
+            "llm_call_count": 1
+          },
+          "impl_stats": {
+            "time_cost": 20.743297815322876,
+            "syntax_error_count": 0,
+            "consistency_error_count": 0,
+            "unit_error_count": 0,
+            "llm_call_count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

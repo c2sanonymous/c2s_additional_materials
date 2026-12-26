@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Vehicles observed nearby in time and traveling in similar directions should have a bounded speed difference.",
+    "goal": "Flag different-vehicle observations with similar headings and nearby timestamps but an extreme speed gap.",
+    "design_rationale": "Within a comparable time window, vehicles heading in similar directions are expected to have broadly comparable speeds rather than a very large discrepancy."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to different vehicles, their timestamps are close (the difference does not exceed a certain reasonable time interval), and the absolute difference between their travel direction angles lies within a certain reasonable angular range, then the absolute difference between their instantaneous speeds should not exceed a certain reasonable upper bound for speed difference."
+}

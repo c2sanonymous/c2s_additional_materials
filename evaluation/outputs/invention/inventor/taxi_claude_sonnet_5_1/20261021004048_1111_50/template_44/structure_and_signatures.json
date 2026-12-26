@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, and the difference between the timestamp of v2 and the timestamp of v1 is strictly greater than zero"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the absolute difference between the speed recorded in v2 and the speed recorded in v1 to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound for the average rate of speed change of a taxi"
+    }
+  ]
+}

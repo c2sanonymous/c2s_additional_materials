@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "When the time interval between two consecutive contexts of the same vehicle is significantly small, the average speed implied by their spatial displacement and time difference does not exceed a certain factor times the maximum of the instantaneous speeds recorded at the two contexts.",
+    "goal": "Detect implausible short-term displacements that would require the vehicle to travel faster than its reported maximum speed, indicating GPS jumps or speed sensor errors.",
+    "design_rationale": "In a SmartCity taxi monitoring system, consecutive contexts over a short interval should reflect continuous motion. If the computed average speed greatly exceeds the maximum of the two recorded speeds, it suggests a data anomaly (e.g., GPS drift, timestamp misalignment) that could disrupt vehicle dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid and v2.grpid = v1.grpid + 1, if the difference between the timestamp recorded in v2 and the timestamp recorded in v1 is significantly small, then the average speed computed as the haversine distance between the geographic position of v1 (given by v1.longitude and v1.latitude) and the geographic position of v2 (given by v2.longitude and v2.latitude) divided by the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain factor times the maximum of the speed recorded in v1 and the speed recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle (v1.carid = v2.carid)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the next context of v1 in that vehicle's context sequence (v2.grpid = v1.grpid + 1)",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference between the timestamp recorded in v2 and the timestamp recorded in v1 is significantly small",
+      "implementation": "abs(v2.timestamp - v1.timestamp) < NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the average speed computed as the haversine distance between the geographic position of v1 (given by v1.longitude and v1.latitude) and the geographic position of v2 (given by v2.longitude and v2.latitude) divided by the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain factor times the maximum of the speed recorded in v1 and the speed recorded in v2",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) ÷ ((v2.timestamp - v1.timestamp) ÷ 3600) <= NTHRESHOLD2 × max(v1.speed, v2.speed)",
+      "restrictions": []
+    }
+  ]
+}

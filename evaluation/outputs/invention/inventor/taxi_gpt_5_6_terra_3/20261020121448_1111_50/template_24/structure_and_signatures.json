@@ -1,0 +1,71 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((bfunc1(v1, v2) and bfunc2(v3, v4) and bfunc3(v1, v3) and bfunc4(v1, v3) and bfunc5(v2, v4) and bfunc6(v1, v2) and bfunc7(v1, v3)) implies bfunc8(v1, v2, v3, v4)))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, and v2's grpid is exactly one greater than v1's grpid."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3 and v4 have the same carid, and v4's grpid is exactly one greater than v3's grpid."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v1 and v3 have different carid values."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v1 and v3 have equal timestamps."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "v2 and v4 have equal timestamps."
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2's timestamp is later than v1's by a sufficiently short interval."
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "The recorded speeds in v1 and v3 are nonnegative."
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "The absolute difference between the haversine distances from v1 to v3 and from v2 to v4 is at most the sum of the speeds in v1 and v3 multiplied by the elapsed time from v1 to v2, plus a plausible upper bound on acceleration multiplied by the square of that elapsed time, plus an allowance for GPS position error. Speeds are converted to meters per second, time is in seconds, acceleration is in meters per second squared, and distances and the error allowance are in meters."
+    }
+  ]
+}

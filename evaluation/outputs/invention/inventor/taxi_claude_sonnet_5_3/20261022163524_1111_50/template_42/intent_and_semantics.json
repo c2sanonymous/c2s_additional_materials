@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "This constraint checks that when a taxi's speed is close to zero at two points separated by a small number of intervening samples (grpid difference between 2 and 4), the recorded direction does not change significantly between those two points.",
+    "goal": "Detect anomalous heading readings for an essentially stationary taxi across a short span of samples, which likely indicate sensor noise, a faulty heading computation, or data corruption rather than genuine vehicle reorientation.",
+    "design_rationale": "A taxi that remains essentially stationary (speed near zero) over several consecutive samples has no real motion to justify a substantial change in heading. Since heading is often derived from or correlated with the motion vector, a parked or idling vehicle should show a stable direction across a few samples; a large swing in direction under sustained near-zero speed suggests GPS jitter, an erroneous bearing recomputation from noisy positions, or a corrupted heading field, rather than an actual physical turn."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2, and the grpid recorded in v2 minus the grpid recorded in v1 is between 2 and 4 inclusive, and the speed recorded in v1 is sufficiently close to zero, and the speed recorded in v2 is sufficiently close to zero, then the circular angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain tolerance."
+}

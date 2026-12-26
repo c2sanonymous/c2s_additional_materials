@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Contexts from the same taxi that are recorded at the same time must not have conflicting geographic positions.",
+    "goal": "Detect impossible records where a taxi appears to be in two different places at the same instant, indicating GPS inconsistency or timestamp corruption.",
+    "design_rationale": "A single taxi cannot occupy two distinct GPS positions at the same physical time, so the same carid with matching timestamps and significantly different locations violates the kinematic constraints of the system and can corrupt trajectory analysis."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid = v2.carid and the absolute difference between v1.timestamp and v2.timestamp is within a certain time tolerance, then the haversine distance between the GPS location (longitude, latitude) in v1 and the GPS location (longitude, latitude) in v2 does not exceed a certain distance threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same taxi identifier",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference of the timestamps of v1 and v2 is within a certain time tolerance",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS positions (longitude and latitude) of v1 and v2 does not exceed a certain distance threshold",
+      "implementation": "6371.0 × 2 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))) <= 0.05",
+      "restrictions": []
+    }
+  ]
+}

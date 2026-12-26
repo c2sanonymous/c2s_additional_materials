@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, the time difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the speed reported in v1 is sufficiently high, then the haversine distance between the location reported in v2 and the location obtained by moving from the location reported in v1 at the speed reported in v1 in the direction reported in v1 for the duration of the time difference does not exceed a certain distance threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <and>
+                <bfunc id="1"/>
+                <bfunc id="2"/>
+              </and>
+              <bfunc id="3"/>
+            </and>
+            <bfunc id="4"/>
+          </and>
+          <bfunc id="5"/>
+        </and>
+        <bfunc id="6"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,64 @@
+========================= 20261026115839_1111_50/template_6 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261026115839_1111_50/template_6
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.0019845962524414062 seconds
+Constructed ctx data in 4.458427429199219e-05 seconds
+Loaded data field types in 0.0002346038818359375 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 4 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_speed + v2_speed → range [-250.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-250.0, 250.0]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - field expression Abs(v1_speed - v2_speed)/(-v1_timestamp + v2_timestamp) → range [-8356471828.505163, inf]
+        - final range for threshold symbol 'NTHRESHOLD2': [-8356471828.505163, inf]
+Approximate computed ranges for 2 threshold symbols in 0.84 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 4 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_speed + v2_speed → range [-250.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-250.0, 250.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - try to use level1_calculus_analysis failed: solving Abs(v1_speed - v2_speed) when the argument is not real or imaginary.
+        - try to use level2b failed: Cannot convert complex to float
+        - field expression Abs(v1_speed - v2_speed)/(-v1_timestamp + v2_timestamp) → range [-inf, inf]
+        - meaningless range for threshold symbol 'NTHRESHOLD2': [-inf, inf]
+Theoretical computed ranges for 1 threshold symbols in 0.08 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-250.0, 250.0), '_N_THRESHOLD_2': (-8356471828.505163, inf)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.0016529560089111328 seconds
+Set solve data in 0.0014567375183105469 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 2, 1): ('and_3', 'bfunc_4_c1')
+Found Eformulas in 0.0010271072387695312 seconds
+Constructed main constraint in 39.13618803024292 seconds
+Constructed VE constraints in 0.044476985931396484 seconds
+Constructed symbol domain constraints in 0.04252028465270996 seconds
+    - symbol inequalities:
+        - (<, _N_THRESHOLD_1): 56
+        - (>=, _N_THRESHOLD_2): 299
+    - symbol domains:
+        - _N_THRESHOLD_1: 57
+        - _N_THRESHOLD_2: 300
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_1': Fraction(75, 1), '_N_THRESHOLD_2': Fraction(33, 8)}
+        - objective value: 15 out of 17
+        - solved in 0.10652303695678711 seconds
+20261026115839_1111_50/template_6 (5000_11_solve) has 1 valid models
+********************************************* Solving process completes *********************************************
+======================= 20261026115839_1111_50/template_6 (5000_11_solve) instantiation completes =======================
+Total instantiation time: 40.31 seconds

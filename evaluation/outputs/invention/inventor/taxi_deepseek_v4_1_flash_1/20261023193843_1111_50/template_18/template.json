@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The instantaneous speed recorded in each context must be within a physically valid range.",
+    "goal": "Detect contexts with negative speed values or speeds exceeding a reasonable maximum for a city taxi, which may indicate sensor malfunctions, data corruption, or transmission errors.",
+    "design_rationale": "Speed is a scalar magnitude and therefore cannot be negative. In an urban environment, taxis are subject to speed limits and physical constraints, so an extremely high speed is implausible. Enforcing a valid range for speed helps maintain data quality and supports downstream services like route planning and dispatching."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is greater than or equal to zero and does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is greater than or equal to zero and does not exceed a certain upper bound",
+      "implementation": "v1.speed >= 0 && v1.speed <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

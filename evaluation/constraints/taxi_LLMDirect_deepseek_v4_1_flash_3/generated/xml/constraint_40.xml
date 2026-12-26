@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if v1.carid = v2.carid = v3.carid = v4.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v4.grpid = v3.grpid + 1, v2.timestamp is later than v1.timestamp, v3.timestamp is later than v2.timestamp, v4.timestamp is later than v3.timestamp, the time differences between consecutive timestamps are all positive and sufficiently small, and the speeds reported in v1, v2, v3, and v4 are all sufficiently high, then the absolute difference between the angular acceleration estimated from the directions and timestamps of v1, v2, and v3 and the angular acceleration estimated from the directions and timestamps of v2, v3, and v4, divided by the time between the centers of these two angular-acceleration intervals, does not exceed a certain maximum yaw-jerk threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <bfunc id="1"/>
+              <and>
+                <bfunc id="2"/>
+                <bfunc id="3"/>
+              </and>
+            </and>
+            <bfunc id="4"/>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

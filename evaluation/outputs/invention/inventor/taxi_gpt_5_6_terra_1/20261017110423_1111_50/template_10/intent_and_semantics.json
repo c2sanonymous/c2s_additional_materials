@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The travel direction implied by the geographic displacement between two consecutive contexts of the same taxi is broadly consistent with the recorded direction of the later context when the taxi is moving sufficiently fast and the displacement is sufficiently substantial.",
+    "goal": "Detect inconsistent position and heading observations that may indicate GPS errors, incorrect direction readings, or corrupted driving-state records.",
+    "design_rationale": "A moving taxi's heading should generally agree with the bearing from its earlier position to its later position over a consecutive observation interval. The constraint applies only when movement is clearly observable and speed is sufficiently high, because direction and displacement bearings are unreliable when the taxi is nearly stationary or the positional change is too small."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid of v1 equals the carid of v2, the grpid of v2 is exactly one greater than the grpid of v1, the speed recorded in v2 is sufficiently high, and the geographic displacement from the longitude and latitude of v1 to those of v2 is sufficiently substantial, then the smallest circular angular difference between the recorded direction of v2 and the geographic bearing from v1 to v2 is within a reasonable tolerance."
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that two contexts from different taxis, occurring within the same time period and spatially close with similar directions, do not exhibit a situation where the context behind is moving significantly faster than the context ahead.",
+    "goal": "To detect unsafe tailgating or speed anomalies among nearby vehicles moving in the same direction, which may indicate dangerous driving or faulty sensor readings.",
+    "design_rationale": "In urban traffic, vehicles in close proximity and moving in the same direction are typically part of the same traffic stream and should maintain safe following distances. If a trailing vehicle is close and moving much faster than the leading vehicle, it suggests a rear-end collision risk or a speed measurement error. This constraint leverages spatio-temporal relations across different taxis to flag such anomalies."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that v1 and v2 belong to different taxis, v1 and v2 are within the same time period, the distance between their GPS positions does not exceed a certain value, the absolute angular difference between their directions does not exceed a certain small value, the projection of the vector from v1 to v2 onto v1's direction of motion is positive (i.e., v2 is located ahead of v1 along v1's direction), and v1's instantaneous speed exceeds v2's instantaneous speed by a certain amount."
+}

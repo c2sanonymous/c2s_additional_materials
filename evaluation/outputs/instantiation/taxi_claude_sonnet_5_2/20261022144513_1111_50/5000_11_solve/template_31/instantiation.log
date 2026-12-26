@@ -1,0 +1,65 @@
+======================== 20261022144513_1111_50/template_31 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261022144513_1111_50/template_31
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.0016970634460449219 seconds
+Constructed ctx data in 3.933906555175781e-05 seconds
+Loaded data field types in 0.0002071857452392578 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 4 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression Abs(v1_direction - v2_direction) → range [0.0, 359.999999999]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 359.999999999]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - field expression Abs(v1_speed - v2_speed) → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+Approximate computed ranges for 2 threshold symbols in 0.30 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 4 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v1_direction) + I*im(v1_direction).
+        - field expression Abs(v1_direction - v2_direction) → range [0.0, 359.999999999]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 359.999999999]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v1_speed) + I*im(v1_speed).
+        - field expression Abs(v1_speed - v2_speed) → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+Theoretical computed ranges for 2 threshold symbols in 0.10 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (0.0, 359.999999999), '_N_THRESHOLD_2': (0.0, 250.0)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.0013301372528076172 seconds
+Set solve data in 0.001462697982788086 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+Found Eformulas in 0.0004863739013671875 seconds
+Constructed main constraint in 50.86941409111023 seconds
+Constructed VE constraints in 0.0008528232574462891 seconds
+Constructed symbol domain constraints in 0.007767915725708008 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 8
+        - (>=, _N_THRESHOLD_2): 82
+    - symbol domains:
+        - _N_THRESHOLD_1: 9
+        - _N_THRESHOLD_2: 83
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_2': Fraction(94, 1), '_N_THRESHOLD_1': Fraction(315, 1)}
+        - objective value: 8 out of 8
+        - solved in 0.0034406185150146484 seconds
+20261022144513_1111_50/template_31 (5000_11_solve) has 1 valid models
+********************************************* Solving process completes *********************************************
+======================= 20261022144513_1111_50/template_31 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 51.34 seconds

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, where v1.id equals v2.id, v1.carid equals v2.carid, v1.grpid equals v2.grpid, v1.timestamp equals v2.timestamp, v1.longitude equals v2.longitude, v1.latitude equals v2.latitude, v1.speed equals v2.speed, and v1.direction equals v2.direction.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,35 @@
+{
+  "intent": {
+    "content": "The geographic displacement over a short non-consecutive span for one taxi is consistent with sustained high speeds and nearly unchanged headings.",
+    "goal": "Detect position or speed records that imply an implausibly small amount of travel across two to four reporting steps.",
+    "design_rationale": "When a taxi reports sufficiently high speeds at two nearby non-consecutive contexts and its heading remains nearly unchanged, it should make measurable forward progress during the elapsed interval. A conservative lower bound accommodates speed variation, positioning error, and minor route deviations while helping identify inconsistent telemetry."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is greater than the grpid recorded in v1 by between two and four, the timestamp recorded in v2 is later than the timestamp recorded in v1, the elapsed time between them is within a short-to-moderate reporting window, the speeds recorded in v1 and v2 are both sufficiently high, and the smallest circular angular difference between their recorded directions is within a small tolerance, the geographic displacement between the locations recorded in v1 and v2 is not significantly lower than a conservative distance expected from the average of their recorded speeds and the elapsed time, after converting units consistently.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, the grpid of v2 exceeds the grpid of v1 by between two and four, the timestamp of v2 is later than that of v1, their elapsed time is within a short-to-moderate reporting window, both recorded speeds are sufficiently high, and the smallest circular angular difference between their recorded directions is within a small tolerance.",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2 && min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "60 <= NTHRESHOLD1 <= 300",
+        "30 <= NTHRESHOLD2 <= 80",
+        "5 <= NTHRESHOLD3 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic displacement between the positions recorded in v1 and v2 is not significantly lower than a conservative distance calculated from the average of their recorded speeds and their elapsed time, with units converted consistently.",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin((radians(v2.latitude) - radians(v1.latitude)) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin((radians(v2.longitude) - radians(v1.longitude)) ÷ 2), 2))) >= (((v1.speed + v2.speed) ÷ 2) × (v2.timestamp - v1.timestamp) ÷ 3600) - NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

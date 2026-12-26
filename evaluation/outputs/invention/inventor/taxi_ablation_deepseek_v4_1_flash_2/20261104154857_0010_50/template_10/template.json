@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "The speed change between two consecutive contexts of the same taxi, divided by the elapsed time, does not exceed a physically plausible acceleration bound.",
+    "goal": "Detect implausible acceleration or deceleration between consecutive records of a taxi, which may indicate sensor errors, timestamp errors, or GPS noise.",
+    "design_rationale": "A taxi has finite acceleration and braking capabilities. If the recorded speed changes too much over a very short time interval between consecutive contexts, the transition is physically unrealistic and should be flagged as a potential anomaly."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the context immediately following v1 (i.e., v2's grpid equals v1's grpid plus one), and the timestamp difference between v2 and v1 is positive and within a certain short time window, the absolute difference between the speed recorded in v2 and the speed recorded in v1, divided by the timestamp difference between v2 and v1, does not exceed a certain maximum acceleration bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the context immediately following v1 (i.e., v2's grpid equals v1's grpid plus one)",
+      "implementation": "v2.grpid == v1.grpid + 1 && v2.carid == v1.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp difference between v2 and v1 is positive and within a certain short time window",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speed recorded in v2 and the speed recorded in v1, divided by the timestamp difference between v2 and v1, does not exceed a certain maximum acceleration bound",
+      "implementation": "abs(v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

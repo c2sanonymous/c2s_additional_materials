@@ -1,0 +1,60 @@
+{
+  "intent": {
+    "content": "Check that changes in the estimated velocity-vector acceleration across three consecutive contexts of the same taxi remain bounded.",
+    "goal": "Detect abrupt inconsistencies in the combined speed and direction measurements that may not be apparent from speed changes alone.",
+    "design_rationale": "A taxi's acceleration vector normally changes continuously within practical limits. Comparing acceleration estimates from two adjacent intervals can reveal implausible fluctuations in direction or speed, while an error allowance accommodates measurement noise."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if their carid values are equal, the grpid of v2 is exactly one greater than that of v1, the grpid of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both elapsed intervals are within a configured short-time range, all three speeds are sufficiently high, and all three directions are valid, then the magnitude of the difference between the estimated acceleration vectors over the two intervals does not exceed a plausible upper bound on the rate of change of acceleration magnitude multiplied by the time between the intervals' midpoints, plus an allowance for measurement error. Each velocity vector is computed from the context's speed and direction, with speed converted to meters per second and direction measured clockwise from true north. Each estimated acceleration vector is the difference between the endpoint velocity vectors divided by the interval's elapsed time in seconds. The midpoint separation is half the elapsed time from v1 to v3; the rate-of-change bound is measured in meters per second cubed and the error allowance in meters per second squared.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3)) implies bfunc4(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The three carid values are equal, v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one.",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The timestamps are strictly increasing, and each of the elapsed intervals from v1 to v2 and from v2 to v3 is within a configured short-time range.",
+      "implementation": "v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp && v2.timestamp - v1.timestamp >= NTHRESHOLD1 && v2.timestamp - v1.timestamp <= NTHRESHOLD2 && v3.timestamp - v2.timestamp >= NTHRESHOLD1 && v3.timestamp - v2.timestamp <= NTHRESHOLD2",
+      "restrictions": [
+        "0.1 <= NTHRESHOLD1 <= 1",
+        "2 <= NTHRESHOLD2 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "All three recorded speeds are sufficiently high, and all three directions are valid, meaning each is at least 0 degrees and less than 360 degrees.",
+      "implementation": "v1.speed >= NTHRESHOLD3 && v2.speed >= NTHRESHOLD3 && v3.speed >= NTHRESHOLD3 && v1.direction >= 0 && v1.direction < 360 && v2.direction >= 0 && v2.direction < 360 && v3.direction >= 0 && v3.direction < 360",
+      "restrictions": [
+        "10 <= NTHRESHOLD3 <= 40"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The magnitude of the difference between the estimated acceleration vectors over the intervals v1 to v2 and v2 to v3 does not exceed a plausible upper bound on the rate of change of acceleration magnitude multiplied by the time between the intervals' midpoints, plus an allowance for measurement error. Compute each velocity vector from speed converted to meters per second and direction measured clockwise from true north. Compute each acceleration vector as the change in velocity vector divided by the interval duration in seconds. The midpoint separation is half the elapsed time from v1 to v3; the rate-of-change bound is in meters per second cubed and the error allowance is in meters per second squared.",
+      "implementation": "v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp && sqrt(pow(((v3.speed ÷ 3.6 × sin(radians(v3.direction)) - v2.speed ÷ 3.6 × sin(radians(v2.direction))) ÷ (v3.timestamp - v2.timestamp)) - ((v2.speed ÷ 3.6 × sin(radians(v2.direction)) - v1.speed ÷ 3.6 × sin(radians(v1.direction))) ÷ (v2.timestamp - v1.timestamp)), 2) + pow(((v3.speed ÷ 3.6 × cos(radians(v3.direction)) - v2.speed ÷ 3.6 × cos(radians(v2.direction))) ÷ (v3.timestamp - v2.timestamp)) - ((v2.speed ÷ 3.6 × cos(radians(v2.direction)) - v1.speed ÷ 3.6 × cos(radians(v1.direction))) ÷ (v2.timestamp - v1.timestamp)), 2)) <= NTHRESHOLD4 × ((v3.timestamp - v1.timestamp) ÷ 2) + NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

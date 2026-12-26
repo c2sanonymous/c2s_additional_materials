@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that two contexts from different taxis that occur at nearly the same time do not report the same or nearly the same geographic position.",
+    "goal": "Detect potential GPS errors, data duplication, or sensor malfunctions where distinct vehicles are mapped to the same location at the same time.",
+    "design_rationale": "In a real city, two different taxis cannot occupy the exact same point simultaneously. If their reported positions are identical or extremely close within a small time window, it is physically impossible and indicates a data quality issue rather than actual vehicle behavior."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid of v1 is not equal to the carid of v2 and the absolute difference between the timestamps of v1 and v2 is within a certain small time range, then the geographic distance between the positions recorded in v1 and v2 is greater than a certain minimum positive amount."
+}

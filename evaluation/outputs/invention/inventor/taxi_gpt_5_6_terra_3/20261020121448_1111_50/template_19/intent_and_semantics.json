@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check whether a taxi's displacement over a four-grpid gap is feasible within the elapsed time.",
+    "goal": "Detect large location jumps implied by same-taxi observations four sequence positions apart.",
+    "design_rationale": "A bounded multi-record interval extends trajectory continuity checks beyond adjacent samples. The distance traveled between these contexts should remain feasible under a plausible speed limit; otherwise locations, timestamps, or vehicle identity may be wrong."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid equals v2.carid, v2.grpid equals v1.grpid plus four, and v2.timestamp is greater than v1.timestamp, the haversine distance between the positions recorded in v1 and v2 divided by the difference between v2.timestamp and v1.timestamp does not exceed a sufficiently high plausible average travel speed for an urban taxi."
+}

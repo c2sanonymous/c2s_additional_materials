@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Check that two non-consecutive reports from the same taxi do not have the same context identifier.",
+    "goal": "Detect reused record identifiers that could cause driving states to be overwritten, deduplicated incorrectly, or misidentified.",
+    "design_rationale": "The context id is intended to identify each record uniquely. Reports separated by multiple sequence numbers represent distinct records, even if their measured driving states happen to be identical."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal and the grpid of v2 is exactly two greater than the grpid of v1, then their id values are different.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, and v2's grpid is exactly two greater than v1's grpid.",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The id values of v1 and v2 are different.",
+      "implementation": "v1.id != v2.id",
+      "restrictions": []
+    }
+  ]
+}

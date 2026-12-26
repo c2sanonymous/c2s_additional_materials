@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "GPS displacement between same-taxi contexts three grpid steps apart implies a bounded average travel speed.",
+    "goal": "Identify location jumps that require an implausible travel speed across a fixed three-step sampling interval.",
+    "design_rationale": "A fixed gap of three within-taxi sequence numbers provides a longer observation span than consecutive contexts; relating geographic separation to positive elapsed time tests location continuity without relying on the reported speed field."
+  },
+  "semantics": "For any two contexts v1 and v2, if they have the same carid, the grpid of v2 is exactly three greater than that of v1, and the timestamp of v2 is later than that of v1, then the average travel speed obtained from their haversine separation and elapsed time does not exceed a sufficiently high upper bound."
+}

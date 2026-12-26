@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Contexts sharing the same record identifier must describe the same taxi driving-state record, with identical taxi identity, sequence number, timestamp, position, speed, and direction.",
+    "goal": "Detect identifier collisions or unintended reuse of a context id across different taxi records.",
+    "design_rationale": "SmartCity services associate reported driving states with their record identifiers. Reusing an id for conflicting data can overwrite, merge, or misattribute taxi states, corrupting dispatching, route planning, and trajectory analysis."
+  },
+  "semantics": "For any two contexts v1 and v2, where v1.id equals v2.id, v1.carid equals v2.carid, v1.grpid equals v2.grpid, v1.timestamp equals v2.timestamp, v1.longitude equals v2.longitude, v1.latitude equals v2.latitude, v1.speed equals v2.speed, and v1.direction equals v2.direction.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The record identifiers of v1 and v2 are equal.",
+      "implementation": "v1.id == v2.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have equal carid, grpid, timestamp, longitude, latitude, speed, and direction values.",
+      "implementation": "v1.carid == v2.carid && v1.grpid == v2.grpid && v1.timestamp == v2.timestamp && v1.longitude == v2.longitude && v1.latitude == v2.latitude && v1.speed == v2.speed && v1.direction == v2.direction",
+      "restrictions": []
+    }
+  ]
+}

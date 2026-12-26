@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "Checks that when a taxi reports a speed close to zero at two consecutive timestamps, the GPS displacement (haversine distance) between those two positions remains small.",
+    "goal": "Detect GPS positioning anomalies or data corruption that cause an apparently stationary taxi to show a large, physically unjustified jump in location.",
+    "design_rationale": "When a taxi's recorded speed is near zero at both the start and end of a sampling interval, the vehicle is effectively parked, idling, or waiting for a passenger, so its true displacement should be minimal. A large displacement under this condition cannot be explained by actual motion and instead points to GPS drift, multipath error, or a corrupted location reading, which is exactly the kind of anomaly this scenario's monitoring system needs to flag before it affects dispatching or route planning decisions."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 equals the grpid recorded in v1 plus one and the speed recorded in v1 is significantly close to zero and the speed recorded in v2 is significantly close to zero, then the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 equals the grpid recorded in v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is significantly close to zero",
+      "implementation": "v1.speed < NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 3"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly close to zero",
+      "implementation": "v2.speed < NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 3"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 does not exceed a certain upper bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

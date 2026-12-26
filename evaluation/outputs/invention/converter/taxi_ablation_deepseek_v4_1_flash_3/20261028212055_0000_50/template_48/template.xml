@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, and either the speed recorded in v1 is sufficiently low and the speed recorded in v2 is sufficiently high, or the speed recorded in v1 is sufficiently high and the speed recorded in v2 is sufficiently low, the average speed computed as the haversine distance between the GPS locations of v1 and v2 divided by the elapsed time from v1 to v2, after converting distance and time units consistently, is not less than the smaller of the two recorded speeds by more than a certain tolerance and does not exceed the larger of the two recorded speeds by more than a certain tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <bfunc id="3"/>
+            </and>
+          </and>
+          <or>
+            <bfunc id="4"/>
+            <bfunc id="5"/>
+          </or>
+        </and>
+        <and>
+          <bfunc id="6"/>
+          <bfunc id="7"/>
+        </and>
+      </implies>
+    </forall>
+  </forall>
+</formula>

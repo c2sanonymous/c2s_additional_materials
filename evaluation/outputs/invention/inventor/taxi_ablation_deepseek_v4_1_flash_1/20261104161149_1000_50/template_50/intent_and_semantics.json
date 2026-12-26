@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For three simultaneous contexts from three different taxis, if the first is spatially close to the second and the second is spatially close to the third, then the first and third must also be within a moderate distance of each other.",
+    "goal": "Detect inconsistent cross-taxi spatial proximity records, such as a taxi appearing close to two other taxis that are themselves far apart, which likely indicates a GPS positioning error.",
+    "design_rationale": "Spatial proximity among vehicles observed at nearly the same time should be approximately transitive under normal GPS accuracy. A violation of this transitivity indicates that at least one of the three records is spatially inconsistent with the others, making the constraint useful for cleaning fleet trajectory data without relying on speed or heading."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to pairwise different taxis, the timestamps recorded in v1, v2, and v3 lie within a certain very short time interval, the geographic distance computed from the latitude and longitude of v1 and v2 does not exceed a certain small upper bound, and the geographic distance computed from the latitude and longitude of v2 and v3 does not exceed a certain small upper bound, the geographic distance computed from the latitude and longitude of v1 and v3 does not exceed a certain moderate upper bound."
+}

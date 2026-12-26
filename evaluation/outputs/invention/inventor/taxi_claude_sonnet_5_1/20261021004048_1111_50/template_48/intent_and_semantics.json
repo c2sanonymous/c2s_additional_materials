@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that for any two contexts belonging to the same taxi, if one context has a larger sequence number (grpid) than the other, then its recorded timestamp must also be later than the other's timestamp.",
+    "goal": "Detect contexts whose sequence numbering is inconsistent with their actual timestamp order, which would indicate out-of-order transmission, duplicate or misassigned records, clock skew, or other data corruption in the collector.",
+    "design_rationale": "The grpid field is explicitly defined as a continuously increasing index within each taxi's context stream, reflecting the chronological order in which the taxi's driving states were generated. Since this numbering is meant to mirror real time progression, any pair of contexts from the same taxi where a higher grpid does not correspond to a later timestamp violates the fundamental temporal-ordering guarantee of the data collection process and should be flagged as an anomaly."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, and the grpid of v2 is strictly greater than the grpid of v1, the timestamp of v2 is strictly greater than the timestamp of v1."
+}

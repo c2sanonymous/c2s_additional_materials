@@ -1,0 +1,77 @@
+{
+  "intent": {
+    "content": "Detect pairs of contexts from different taxis that report nearly identical timestamps, locations, speeds, and travel directions.",
+    "goal": "Identify duplicated, copied, or incorrectly associated sensor records that could distort SmartCity traffic analysis, dispatching, and route planning.",
+    "design_rationale": "Two distinct taxis may occasionally be close, but their complete instantaneous measurements should not be nearly identical at the same moment and location, especially within the precision of the reporting system. A simultaneous near-duplicate across different taxi identifiers is therefore a useful indicator of data duplication or vehicle-identity corruption."
+  },
+  "semantics": "For any two contexts v1 and v2 with different context ids and different carids, it is not the case that their timestamp difference is within a very small synchronization tolerance, the geographic distance between their recorded positions is within the positional resolution of the collectors, the absolute difference between their recorded speeds is within a small measurement tolerance, and the smallest circular angular difference between their recorded directions is within a small angular tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) implies (not (((bfunc3(v1, v2) and bfunc4(v1, v2)) and bfunc5(v1, v2)) and bfunc6(v1, v2))))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The ids of v1 and v2 are different.",
+      "implementation": "v1.id != v2.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carids of v1 and v2 are different.",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute timestamp difference between v1 and v2 is within a very small synchronization tolerance.",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic distance between the positions recorded in v1 and v2 is within the positional resolution of the collectors.",
+      "implementation": "pow(abs(v1.latitude - v2.latitude), 2) + pow(abs(v1.longitude - v2.longitude), 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 0.000001"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the speeds recorded in v1 and v2 is within a small measurement tolerance.",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD3",
+      "restrictions": [
+        "NTHRESHOLD3 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smallest circular angular difference between the directions recorded in v1 and v2 is within a small angular tolerance.",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

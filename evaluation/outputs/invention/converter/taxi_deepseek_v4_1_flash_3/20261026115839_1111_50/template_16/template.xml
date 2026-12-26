@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, it is not the case that v1 and v2 belong to different taxis, v1 and v2 are within the same time period (their timestamps differ by no more than a certain value), their GPS positions are spatially close (the distance between them does not exceed a certain value), their directions differ significantly (the absolute angular difference between their directions exceeds a certain threshold), and both v1 and v2 have sufficiently high speeds (their instantaneous speeds exceed a certain high-speed threshold).
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <not>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <and>
+                <bfunc id="4"/>
+                <and>
+                  <bfunc id="5"/>
+                  <bfunc id="6"/>
+                </and>
+              </and>
+            </and>
+          </and>
+        </and>
+      </not>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The taxi identifier (carid) recorded in each context must be a non-empty string.",
+    "goal": "Detect contexts with missing or empty taxi identifiers, which can break grouping, dispatching, and route planning in the SmartCity system.",
+    "design_rationale": "Every driving state context must be associated with a specific taxi. An empty carid indicates data loss or corruption in the collector or transmission, and prevents the SmartCity system from correctly attributing the record to a taxi."
+  },
+  "semantics": "For any context v1, the carid recorded in v1 is a non-empty string."
+}

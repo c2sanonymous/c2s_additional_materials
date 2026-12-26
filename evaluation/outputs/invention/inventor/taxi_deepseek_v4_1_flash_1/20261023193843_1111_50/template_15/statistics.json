@@ -1,0 +1,228 @@
+{
+  "success": true,
+  "total_time": 67.91282296180725,
+  "reimagine_rollback_count": 0,
+  "model": {
+    "provider": "ds",
+    "model_id": "deepseek-flash",
+    "config": "ds:deepseek-flash",
+    "output_mode": "json",
+    "reasoning_effort": "high",
+    "effective_reasoning_effort": "high"
+  },
+  "token_usage": {
+    "input": {
+      "total_tokens": 19934,
+      "details": {
+        "cached_tokens": 3584
+      }
+    },
+    "output": {
+      "total_tokens": 12512,
+      "details": {
+        "reasoning_tokens": 12044
+      }
+    },
+    "total_tokens": 32446
+  },
+  "llm_requests": [
+    {
+      "request_index": 1,
+      "response_model": "IntentAndSemantics",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 4156,
+          "details": {
+            "cached_tokens": 1152
+          }
+        },
+        "output": {
+          "total_tokens": 11499,
+          "details": {
+            "reasoning_tokens": 11283
+          }
+        },
+        "total_tokens": 15655
+      },
+      "raw_usage": {
+        "input_tokens": [
+          4156
+        ],
+        "output_tokens": [
+          11499
+        ],
+        "total_tokens": [
+          15655
+        ],
+        "prompt_tokens": [
+          4156
+        ],
+        "completion_tokens": [
+          11499
+        ],
+        "prompt_tokens_details": [
+          {
+            "cached_tokens": 1152
+          }
+        ],
+        "completion_tokens_details": [
+          {
+            "reasoning_tokens": 11283
+          }
+        ],
+        "time": [
+          53.813865083269775
+        ]
+      }
+    },
+    {
+      "request_index": 2,
+      "response_model": "StructureAndSignatures",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 6371,
+          "details": {
+            "cached_tokens": 1280
+          }
+        },
+        "output": {
+          "total_tokens": 527,
+          "details": {
+            "reasoning_tokens": 339
+          }
+        },
+        "total_tokens": 6898
+      },
+      "raw_usage": {
+        "input_tokens": [
+          0,
+          6371
+        ],
+        "output_tokens": [
+          0,
+          527
+        ],
+        "total_tokens": [
+          0,
+          6898
+        ],
+        "prompt_tokens": [
+          0,
+          6371
+        ],
+        "completion_tokens": [
+          0,
+          527
+        ],
+        "prompt_tokens_details": [
+          {
+            "cached_tokens": 1280
+          }
+        ],
+        "completion_tokens_details": [
+          {
+            "reasoning_tokens": 339
+          }
+        ],
+        "time": [
+          2.0147203751839697
+        ]
+      }
+    },
+    {
+      "request_index": 3,
+      "response_model": "BfuncImplementationWithCheck",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 9407,
+          "details": {
+            "cached_tokens": 1152
+          }
+        },
+        "output": {
+          "total_tokens": 486,
+          "details": {
+            "reasoning_tokens": 422
+          }
+        },
+        "total_tokens": 9893
+      },
+      "raw_usage": {
+        "input_tokens": [
+          0,
+          0,
+          9407
+        ],
+        "output_tokens": [
+          0,
+          0,
+          486
+        ],
+        "total_tokens": [
+          0,
+          0,
+          9893
+        ],
+        "prompt_tokens": [
+          0,
+          0,
+          9407
+        ],
+        "completion_tokens": [
+          0,
+          0,
+          486
+        ],
+        "prompt_tokens_details": [
+          {
+            "cached_tokens": 1152
+          }
+        ],
+        "completion_tokens_details": [
+          {
+            "reasoning_tokens": 422
+          }
+        ],
+        "time": [
+          2.4906971249729395
+        ]
+      }
+    }
+  ],
+  "reimagine_attempts": [
+    {
+      "attempt_number": 1,
+      "result": "success",
+      "duplicate_with": null,
+      "time_cost": 67.91191816329956,
+      "ias": {
+        "time_cost": 58.61404800415039,
+        "semantic_duplicate_count": 0,
+        "llm_call_count": 1
+      },
+      "rewrites": [
+        {
+          "attempt_number": 1,
+          "result": "success",
+          "time_cost": 9.235496997833252,
+          "sas_stats": {
+            "time_cost": 3.5080130100250244,
+            "syntax_error_count": 0,
+            "semantic_error_count": 0,
+            "llm_call_count": 1
+          },
+          "impl_stats": {
+            "time_cost": 5.727421045303345,
+            "syntax_error_count": 0,
+            "consistency_error_count": 0,
+            "unit_error_count": 0,
+            "llm_call_count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

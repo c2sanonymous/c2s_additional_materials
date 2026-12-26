@@ -1,0 +1,51 @@
+{
+  "intent": {
+    "content": "For two consecutive contexts of the same vehicle, the magnitude of the speed difference divided by the time interval between them does not exceed a physically reasonable upper bound for vehicle acceleration or deceleration.",
+    "goal": "Detect impossible instantaneous speed changes between consecutive records of the same taxi, which would indicate sensor faults, data corruption, or GPS spoofing.",
+    "design_rationale": "Real vehicles are subject to physical limits on both acceleration and braking. Even under emergency conditions, an urban taxi cannot change speed at a rate exceeding a certain threshold. A recorded speed jump that implies an acceleration or deceleration beyond this physical limit signals a sensor anomaly or recording error rather than actual vehicle behavior. This constraint is distinct from the existing average-speed-over-displacement check: it targets sudden spikes or drops in the reported instantaneous speed field itself, which can occur even when the GPS positions appear locally plausible."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, and the timestamp of v2 is strictly greater than the timestamp of v1, the ratio of the absolute difference between the speed recorded in v2 and the speed recorded in v1 to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2 (both contexts belong to the same vehicle)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v2 equals the grpid of v1 plus one (v2 is the immediate next context after v1 in that vehicle's sequence)",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v2 is strictly greater than the timestamp of v1 (ensures a positive time denominator for the rate computation)",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the absolute difference between the speed recorded in v2 and the speed recorded in v1 to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound on vehicle acceleration and deceleration",
+      "implementation": "abs(v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

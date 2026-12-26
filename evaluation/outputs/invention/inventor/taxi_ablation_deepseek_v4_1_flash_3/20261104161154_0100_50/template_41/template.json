@@ -1,0 +1,36 @@
+{
+  "intent": {
+    "content": "The change in signed turn rate between two consecutive sampling intervals of the same taxi is bounded when the taxi is moving at high speed.",
+    "goal": "Detect abrupt, physically implausible changes in steering or yaw rate that may indicate heading-sensor noise, GPS errors, or corrupted direction readings.",
+    "design_rationale": "At high speed, a taxi cannot arbitrarily change its rate of heading change over a very short time. Comparing the signed turn rates of two adjacent intervals using three consecutive contexts captures turn-direction reversals and suppresses isolated heading outliers better than pairwise heading checks alone."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the grpid of v3 is exactly one greater than the grpid of v2, the timestamp of v1 is earlier than the timestamp of v2 and the timestamp of v2 is earlier than the timestamp of v3, both elapsed times from v1 to v2 and from v2 to v3 are positive and within a certain short interval, and the speeds recorded in v1, v2, and v3 are all sufficiently high, the absolute difference between the signed turn rate from v1 to v2, computed as the signed circular difference from the direction recorded in v1 to the direction recorded in v2 divided by the elapsed time from v1 to v2, and the signed turn rate from v2 to v3, computed similarly using the directions recorded in v2 and v3 and the elapsed time from v2 to v3, after converting angular and time units consistently, does not exceed a certain maximum plausible yaw-acceleration bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi; the grpid of v2 is exactly one greater than the grpid of v1; the grpid of v3 is exactly one greater than the grpid of v2; the timestamp of v1 is earlier than the timestamp of v2 and the timestamp of v2 is earlier than the timestamp of v3; both elapsed times from v1 to v2 and from v2 to v3 are positive and within a certain short interval; and the speeds recorded in v1, v2, and v3 are all sufficiently high",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1 && v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp && (v2.timestamp - v1.timestamp) > 0 && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1 && (v3.timestamp - v2.timestamp) > 0 && (v3.timestamp - v2.timestamp) <= NTHRESHOLD1 && v1.speed > NTHRESHOLD2 && v2.speed > NTHRESHOLD2 && v3.speed > NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD1 <= 10",
+        "NTHRESHOLD2 >= 30"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the signed turn rate from v1 to v2, computed as the signed circular difference from the direction recorded in v1 to the direction recorded in v2 divided by the elapsed time from v1 to v2, and the signed turn rate from v2 to v3, computed as the signed circular difference from the direction recorded in v2 to the direction recorded in v3 divided by the elapsed time from v2 to v3, after converting angular and time units consistently, does not exceed a certain maximum plausible yaw-acceleration bound",
+      "implementation": "abs((degrees(atan2(sin(radians(v2.direction - v1.direction)), cos(radians(v2.direction - v1.direction)))) ÷ (v2.timestamp - v1.timestamp)) - (degrees(atan2(sin(radians(v3.direction - v2.direction)), cos(radians(v3.direction - v2.direction)))) ÷ (v3.timestamp - v2.timestamp))) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

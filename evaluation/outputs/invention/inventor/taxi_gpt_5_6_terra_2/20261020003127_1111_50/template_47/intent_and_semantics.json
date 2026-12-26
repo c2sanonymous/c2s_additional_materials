@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The net geographic displacement across a short three-record span of one taxi must not remain nearly unchanged when both endpoint contexts report sustained high speed and nearly the same heading.",
+    "goal": "Detect frozen or repeated GPS positions, or inconsistent speed records, that make a taxi appear stationary over several reports despite reporting fast, steady travel.",
+    "design_rationale": "A taxi traveling at high speed with little change in speed or direction over a duration too short to perform a reversal should produce a measurable net displacement. Requiring this across a non-consecutive span can reveal anomalies that may not be evident from a single adjacent pair."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 3, v2.timestamp is greater than v1.timestamp, v2.timestamp minus v1.timestamp is within a sufficiently short duration relative to feasible taxi reversal behavior, the speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially, and the circular absolute difference between v1.direction and v2.direction is sufficiently small, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is greater than a configured tolerance for nearly unchanged GPS positions."
+}

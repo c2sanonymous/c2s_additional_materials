@@ -1,0 +1,55 @@
+{
+  "intent": {
+    "content": "The constraint checks that, for three consecutive contexts of the same taxi (with consecutive grpid values and increasing timestamps, and both the second and third contexts indicating the vehicle is actually moving), the change between the turning rate observed over the first segment (v1 to v2) and the turning rate observed over the second segment (v2 to v3) is bounded.",
+    "goal": "Detect physically implausible abrupt changes in a taxi's turning behavior, such as sudden jumps between turning rates that would correspond to an unrealistic angular acceleration, which typically indicate GPS noise, heading sensor glitches, or corrupted direction readings rather than genuine driving maneuvers.",
+    "design_rationale": "A real vehicle's steering dynamics are continuous: the rate at which its heading changes (turning rate) cannot jump arbitrarily between two immediately successive short intervals, since this would require an unrealistic instantaneous change in lateral acceleration. While an existing constraint already bounds the turning rate over a single consecutive pair of contexts, it does not capture how that turning rate itself evolves across three successive contexts. Examining three consecutive contexts of the same taxi allows the second-order behavior of heading (analogous to angular acceleration) to be checked, complementing the first-order turning-rate bound and the existing speed-jerk bound with an angular counterpart tailored to this scenario."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that the carid of v1, the carid of v2, and the carid of v3 are all equal, the grpid of v2 equals the grpid of v1 plus one, the grpid of v3 equals the grpid of v2 plus one, the timestamp of v2 is strictly greater than the timestamp of v1, the timestamp of v3 is strictly greater than the timestamp of v2, the speed recorded in v2 exceeds a certain sufficiently low threshold indicating the vehicle is in motion, and the speed recorded in v3 exceeds a certain sufficiently low threshold indicating the vehicle is in motion, the absolute difference between the ratio of the minimum angular difference between the direction of v2 and the direction of v1 to the difference between the timestamp of v2 and the timestamp of v1, and the ratio of the minimum angular difference between the direction of v3 and the direction of v2 to the difference between the timestamp of v3 and the timestamp of v2, does not exceed a certain physically reasonable upper bound for the rate of change of turning rate of a taxi.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (((bfunc1(v1, v2, v3) and bfunc2(v2)) and bfunc3(v3)) implies bfunc4(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi (equal carid), the grpid of v2 equals the grpid of v1 plus one, the grpid of v3 equals the grpid of v2 plus one, the timestamp of v2 is strictly greater than the timestamp of v1, and the timestamp of v3 is strictly greater than the timestamp of v2",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1 && v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 exceeds a certain sufficiently low threshold indicating the vehicle is in motion",
+      "implementation": "v2.speed > NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v3"
+      ],
+      "semantics": "the speed recorded in v3 exceeds a certain sufficiently low threshold indicating the vehicle is in motion",
+      "implementation": "v3.speed > NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the ratio of the minimum angular difference between the direction of v2 and the direction of v1 to the difference between the timestamp of v2 and the timestamp of v1, and the ratio of the minimum angular difference between the direction of v3 and the direction of v2 to the difference between the timestamp of v3 and the timestamp of v2, does not exceed a certain physically reasonable upper bound for the rate of change of turning rate of a taxi",
+      "implementation": "abs(((180 - abs(abs(v2.direction - v1.direction) - 180)) ÷ (v2.timestamp - v1.timestamp)) - ((180 - abs(abs(v3.direction - v2.direction) - 180)) ÷ (v3.timestamp - v2.timestamp))) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

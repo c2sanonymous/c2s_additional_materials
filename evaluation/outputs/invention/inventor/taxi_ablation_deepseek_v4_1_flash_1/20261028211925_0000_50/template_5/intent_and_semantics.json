@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The time intervals between successive contexts of the same taxi are approximately equal, indicating a stable sampling cadence.",
+    "goal": "Detect irregular sampling or timestamp anomalies, such as missing records, delayed transmissions, or inconsistent timestamping, within a taxi's context stream.",
+    "design_rationale": "Each taxi's onboard collector should report contexts at a stable cadence. Comparing two adjacent inter-context time gaps for the same taxi directly exposes jitter or data loss without requiring external timing information, while avoiding assumptions about the exact sampling period."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), and v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1), the absolute difference between the time gap from v1 to v2 and the time gap from v2 to v3 does not exceed a certain small upper bound."
+}

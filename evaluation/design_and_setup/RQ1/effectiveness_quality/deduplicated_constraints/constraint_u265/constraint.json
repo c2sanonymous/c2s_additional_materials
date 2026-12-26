@@ -1,0 +1,63 @@
+{
+  "intent": {
+    "content": "The constraint checks that when two consecutive contexts of the same taxi both report a significantly high speed, the geographic displacement between them over the elapsed time is consistent with that high speed, i.e., the implied average speed is not too low.",
+    "goal": "To detect GPS anomalies or speed sensor errors where a taxi reports high speed but its position barely changes, or where the timestamp difference is large but the taxi did not move accordingly.",
+    "design_rationale": "In the SmartCity taxi monitoring system, speed and location are independent sensor readings. A high speed reading should be accompanied by a corresponding displacement over the elapsed time. If both consecutive speed readings are high but the haversine distance is too small, it indicates a possible GPS drift, signal loss, or data corruption, which could mislead dispatching and route planning. This constraint complements existing low-speed constraints by enforcing a lower bound on displacement for high-speed states."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same vehicle (v1.carid = v2.carid) and v2 is the next context of v1 in that vehicle's context sequence (v2.grpid = v1.grpid + 1), and the speed recorded in v1 is significantly high and the speed recorded in v2 is significantly high, then the haversine distance between the geographic position of v1 (given by v1.longitude and v1.latitude) and the geographic position of v2 (given by v2.longitude and v2.latitude) is at least a certain lower bound proportional to the difference between the timestamp of v2 and the timestamp of v1.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the next context of v1 in that vehicle's context sequence",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is significantly high",
+      "implementation": "v1.speed > NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly high",
+      "implementation": "v2.speed > NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 60"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the geographic position of v1 (given by v1.longitude and v1.latitude) and the geographic position of v2 (given by v2.longitude and v2.latitude) is at least a certain lower bound proportional to the difference between the timestamp of v2 and the timestamp of v1",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) >= NTHRESHOLD3 × (v2.timestamp - v1.timestamp)",
+      "restrictions": []
+    }
+  ]
+}

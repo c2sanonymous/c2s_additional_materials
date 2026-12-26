@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For every pair of consecutive contexts belonging to the same taxi, the later context's timestamp must be strictly greater than the earlier one's, and the time gap between them must not exceed a certain upper bound.",
+    "goal": "Ensure that each taxi's context sequence is temporally ordered and that consecutive records are not separated by excessively long gaps, so that the SmartCity system can reliably reconstruct driving states for services such as vehicle dispatching and route planning.",
+    "design_rationale": "Taxis are expected to report driving states periodically. A non-increasing timestamp or an excessively large time gap between consecutive records of the same taxi indicates out-of-order, duplicated, or missing data, which would corrupt downstream trajectory analysis and service decisions."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid and v2.grpid = v1.grpid + 1, the timestamp recorded in v2 is greater than the timestamp recorded in v1, and the difference between the timestamp recorded in v2 and the timestamp recorded in v1 does not exceed a certain upper bound."
+}

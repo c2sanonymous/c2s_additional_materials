@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if the carid recorded in v1 is different from the carid recorded in v2, and the carid recorded in v3 equals the carid recorded in v1 and the grpid recorded in v3 equals the grpid recorded in v1 plus one, and the carid recorded in v4 equals the carid recorded in v2 and the grpid recorded in v4 equals the grpid recorded in v2 plus one, and the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small, then the ratio of the absolute difference between the haversine distance computed from the longitude and latitude recorded in v3 and v4 and the haversine distance computed from the longitude and latitude recorded in v1 and v2, to the average of the timestamp difference between v3 and v1 and the timestamp difference between v4 and v2, does not exceed the sum of the average of the speed recorded in v1 and the speed recorded in v3, and the average of the speed recorded in v2 and the speed recorded in v4.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <bfunc id="1"/>
+              <and>
+                <bfunc id="2"/>
+                <and>
+                  <bfunc id="3"/>
+                  <bfunc id="4"/>
+                </and>
+              </and>
+            </and>
+            <bfunc id="5"/>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

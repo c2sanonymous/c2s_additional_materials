@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "A short-lived high-speed spike between two low-speed contexts of the same taxi is bounded.",
+    "goal": "Detect implausible acceleration-deceleration spikes in a taxi's speed recordings over two very short consecutive sampling intervals.",
+    "design_rationale": "A taxi cannot rapidly accelerate to a high speed and then decelerate back to a low speed within two very short sampling intervals. Such a spike is therefore more likely to be a sensor error, GPS jump, or speed miscalculation than a real driving behavior, so the middle speed should not exceed a moderate upper bound when both surrounding speeds are low."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp gaps from v1 to v2 and from v2 to v3 are both positive and within a certain short time range, and the speeds recorded in v1 and v3 are both sufficiently low, the speed recorded in v2 does not exceed a certain moderate upper bound."
+}

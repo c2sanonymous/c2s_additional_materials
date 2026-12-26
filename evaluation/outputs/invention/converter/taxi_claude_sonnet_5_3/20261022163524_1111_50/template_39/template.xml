@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1 and v2 belong to the same vehicle and the grpid recorded in v2 minus the grpid recorded in v1 is between 2 and 4 inclusive, then the product of the speed recorded in v2 and the ratio of the circular angular difference between the direction recorded in v2 and the direction recorded in v1 to the timestamp difference between v2 and v1 does not exceed a certain upper bound representative of the maximum sustained average centripetal acceleration achievable by a taxi over multiple sampling intervals.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

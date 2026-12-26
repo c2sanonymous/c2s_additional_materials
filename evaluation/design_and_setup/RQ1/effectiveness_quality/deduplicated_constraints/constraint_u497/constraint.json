@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Individual speed readings must not be negative.",
+    "goal": "Detect contexts with negative speed values, which indicate sensor errors or data corruption.",
+    "design_rationale": "Speed is a scalar magnitude representing the taxi's rate of motion; a negative value is physically impossible. Since SmartCity relies on these driving states for dispatching and route planning, any negative speed should be flagged as invalid data."
+  },
+  "semantics": "For any context v1, the speed reported in v1 is greater than or equal to zero.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "v1's speed is greater than or equal to zero",
+      "implementation": "v1.speed >= 0",
+      "restrictions": []
+    }
+  ]
+}

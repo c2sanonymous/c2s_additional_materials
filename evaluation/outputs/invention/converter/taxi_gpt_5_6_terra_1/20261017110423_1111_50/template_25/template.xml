@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if the carids of v1 and v2 are different, their timestamps are within the same short time period, the speeds recorded in v1 and v2 are both sufficiently high, the geographic bearing from the position of v1 to the position of v2 is within a small angular tolerance of the direction recorded in v1, and the geographic bearing from the position of v2 to the position of v1 is within a small angular tolerance of the direction recorded in v2, then the geographic distance between their positions is not less than a minimum safe separation distance for mutually approaching taxis.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <and>
+                <bfunc id="1"/>
+                <bfunc id="2"/>
+              </and>
+              <bfunc id="3"/>
+            </and>
+            <bfunc id="4"/>
+          </and>
+          <bfunc id="5"/>
+        </and>
+        <bfunc id="6"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

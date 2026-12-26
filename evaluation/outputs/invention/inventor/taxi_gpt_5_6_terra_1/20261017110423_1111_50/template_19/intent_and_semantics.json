@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The combined longitudinal and turning-related acceleration implied by two consecutive high-speed contexts of the same taxi remains within a physically reasonable total-acceleration bound.",
+    "goal": "Detect consecutive taxi records whose simultaneous speed change and heading change would require more total acceleration than a taxi can physically produce.",
+    "design_rationale": "A taxi has a finite tire-road grip and power capability that must be shared between accelerating or braking and turning. Separate limits on speed-change rate and turning-related acceleration may each be satisfied while their combination is still physically infeasible, indicating erroneous speed, direction, or timestamp data."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is exactly one greater than the grpid recorded in v1, and the speeds recorded in v1 and v2 are both sufficiently high, the square root of the sum of the squared longitudinal acceleration computed from the speed difference and timestamp difference and the squared turning-related acceleration computed from the average speed, the smallest circular angular difference between their recorded directions, and the timestamp difference does not exceed a physically reasonable total-acceleration upper bound."
+}

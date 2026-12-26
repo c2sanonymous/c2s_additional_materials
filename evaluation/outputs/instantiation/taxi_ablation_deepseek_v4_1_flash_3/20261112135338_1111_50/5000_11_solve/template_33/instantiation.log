@@ -1,0 +1,54 @@
+======================================================= 20261112135338_1111_50/template_33 (5000_11_solve) instantiation starts =======================================================
+- scenario: taxi
+- template: 20261112135338_1111_50/template_33
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+********************************************************************************** Preparation starts *********************************************************************************
+Decomposed template in 0.0044553279876708984 seconds
+Constructed ctx data in 6.437301635742188e-05 seconds
+Loaded data field types in 0.000324249267578125 seconds
+******************************************************************************** Preparation completes ********************************************************************************
+************************************************************************* Symbol basic ranges computing starts ************************************************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 7 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-998826203.2640718, 999467076.9145994]
+        - final range for threshold symbol 'NTHRESHOLD1': [-998826203.2640718, 999467076.9145994]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 3 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [1.4210854715202004e-14, 250.0]
+        - field expression v3_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [1.4210854715202004e-14, 250.0]
+Approximate computed ranges for 2 threshold symbols in 0.27 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 7 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-1000000000.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-1000000000.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 3 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - field expression v3_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+Theoretical computed ranges for 2 threshold symbols in 0.08 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-1000000000.0, 1000000000.0), '_N_THRESHOLD_2': (0.0, 250.0)}
+*********************************************************************** Symbol basic ranges computing completes ***********************************************************************
+******************************************************************************** Solving process starts *******************************************************************************
+Parsed template in 0.0036551952362060547 seconds
+Set solve data in 0.002217531204223633 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 3, 1): ('and_9', 'bfunc_7_c1')
+Found Eformulas in 0.0010728836059570312 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 652037.
+Solving process timeout in 3600.0 seconds
+****************************************************************************** Solving process completes ******************************************************************************
+====================================================== 20261112135338_1111_50/template_33 (5000_11_solve) instantiation completes =====================================================
+Total instantiation time: 3601.38 seconds

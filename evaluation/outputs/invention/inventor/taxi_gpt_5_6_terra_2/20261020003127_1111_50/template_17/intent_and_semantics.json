@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that consecutive contexts for the same taxi are not timestamped closer together than the SmartCity collector's configured minimum feasible reporting interval.",
+    "goal": "Detect duplicate, excessively frequent, or incorrectly timestamped driving-state reports that cannot be produced by the expected taxi telemetry collection process.",
+    "design_rationale": "Each taxi collector has a practical lower limit on how frequently it can measure, timestamp, and transmit distinct driving states. Consecutive records that are implausibly close in time can indicate duplicated contexts, timestamp-resolution errors, or collector malfunctions, even when their timestamps remain strictly increasing."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, the difference between v2.timestamp and v1.timestamp is no less than a certain configured minimum feasible reporting interval for SmartCity taxi collectors."
+}

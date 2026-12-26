@@ -1,0 +1,274 @@
+{
+  "constraint_id": 5,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 83.58256578445435,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 16.86549666710198,
+      "structure_and_signatures": 7.361994083039463,
+      "symbolic_implementations": 6.676377291092649,
+      "symbol_instantiations": 51.47196854185313
+    },
+    "request_elapsed_seconds": 82.37583658308722,
+    "unattributed_elapsed_seconds": 1.206729201367125,
+    "token_usage": {
+      "input": {
+        "total_tokens": 188015,
+        "details": {
+          "cached_tokens": 7680
+        }
+      },
+      "output": {
+        "total_tokens": 3578,
+        "details": {
+          "reasoning_tokens": 3096
+        }
+      },
+      "total_tokens": 191593
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1894
+          },
+          "output": {
+            "total_tokens": 526,
+            "details": {
+              "reasoning_tokens": 355
+            }
+          },
+          "total_tokens": 2420
+        },
+        "elapsed_seconds": 16.86549666710198,
+        "raw_usage": {
+          "input_tokens": 1894,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 526,
+          "output_tokens_details": {
+            "reasoning_tokens": 355
+          },
+          "total_tokens": 2420
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3227
+          },
+          "output": {
+            "total_tokens": 266,
+            "details": {
+              "reasoning_tokens": 69
+            }
+          },
+          "total_tokens": 3493
+        },
+        "elapsed_seconds": 7.361994083039463,
+        "raw_usage": {
+          "input_tokens": 3227,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 266,
+          "output_tokens_details": {
+            "reasoning_tokens": 69
+          },
+          "total_tokens": 3493
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5447,
+            "details": {
+              "cached_tokens": 2816
+            }
+          },
+          "output": {
+            "total_tokens": 223,
+            "details": {
+              "reasoning_tokens": 134
+            }
+          },
+          "total_tokens": 5670
+        },
+        "elapsed_seconds": 6.676377291092649,
+        "raw_usage": {
+          "input_tokens": 5447,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2816
+          },
+          "output_tokens": 223,
+          "output_tokens_details": {
+            "reasoning_tokens": 134
+          },
+          "total_tokens": 5670
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 177447,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 2563,
+            "details": {
+              "reasoning_tokens": 2538
+            }
+          },
+          "total_tokens": 180010
+        },
+        "elapsed_seconds": 51.47196854185313,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 177447,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 4864
+          },
+          "output_tokens": 2563,
+          "output_tokens_details": {
+            "reasoning_tokens": 2538
+          },
+          "total_tokens": 180010
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Consecutive driving-state contexts for the same taxi are reported without an excessively long time gap.",
+      "goal": "Detect interruptions or delays in a taxi collector's reporting stream that could make dispatching, route planning, and traffic-state analysis rely on stale vehicle information.",
+      "design_rationale": "SmartCity services require sufficiently timely driving-state updates to track taxi availability and movement. A large gap between consecutive contexts for one taxi can indicate collector connectivity failures, delayed uploads, or missing telemetry and reduces the reliability of real-time decisions."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, and the timestamp of v2 is later than the timestamp of v1, then the elapsed time between their timestamps is within a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 in the context sequence for their taxi",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp of v2 is later than the timestamp of v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the elapsed time between the timestamps of v1 and v2 is within a certain upper bound",
+        "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 62.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "Consecutive driving-state contexts for the same taxi are reported without an excessively long time gap.",
+      "goal": "Detect interruptions or delays in a taxi collector's reporting stream that could make dispatching, route planning, and traffic-state analysis rely on stale vehicle information.",
+      "design_rationale": "SmartCity services require sufficiently timely driving-state updates to track taxi availability and movement. A large gap between consecutive contexts for one taxi can indicate collector connectivity failures, delayed uploads, or missing telemetry and reduces the reliability of real-time decisions."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, and the timestamp of v2 is later than the timestamp of v1, then the elapsed time between their timestamps is within a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 in the context sequence for their taxi",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp of v2 is later than the timestamp of v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the elapsed time between the timestamps of v1 and v2 is within a certain upper bound",
+        "implementation": "v2.timestamp - v1.timestamp <= 62.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

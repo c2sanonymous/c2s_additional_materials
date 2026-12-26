@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The change in the rate of heading change between two consecutive movement intervals of the same taxi is bounded when the taxi is moving at sufficiently high speed.",
+    "goal": "Detect physically implausible abrupt changes in turning behavior at high speed, which may indicate GPS noise, sensor errors, or data corruption.",
+    "design_rationale": "At high speed, a taxi's lateral acceleration and steering are physically limited, so the rate at which its heading changes cannot vary abruptly from one interval to the next. Comparing turning rates across three consecutive contexts can reveal anomalies that single-interval heading checks may miss."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 is the consecutive context after v1, v3 is the consecutive context after v2, the speeds recorded in v1, v2, and v3 are sufficiently high, and the timestamp differences between v2 and v1 and between v3 and v2 are positive, then the absolute difference between the ratio of the absolute angular difference between the directions recorded in v1 and v2 to the timestamp difference between v2 and v1 and the ratio of the absolute angular difference between the directions recorded in v2 and v3 to the timestamp difference between v3 and v2 does not exceed a certain upper bound."
+}

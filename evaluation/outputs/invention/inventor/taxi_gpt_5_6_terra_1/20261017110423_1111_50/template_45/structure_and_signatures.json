@@ -1,0 +1,50 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and (bfunc2(v1, v2, v3) and (bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3)))) implies bfunc5(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi; the grpid of v2 is exactly one greater than the grpid of v1; and the grpid of v3 is exactly one greater than the grpid of v2"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the timestamps of v1, v2, and v3 are strictly increasing, and the elapsed time from v1 to v3 is within a short observation window"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speeds recorded in v1, v2, and v3 are all sufficiently high"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the smallest circular angular difference between the directions of v1 and v2 is within a small tolerance, and the smallest circular angular difference between the directions of v2 and v3 is within a small tolerance"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the geographic distance from v1 to v3 is not substantially smaller than the sum of the geographic distances from v1 to v2 and from v2 to v3, after allowing for positional measurement uncertainty"
+    }
+  ]
+}

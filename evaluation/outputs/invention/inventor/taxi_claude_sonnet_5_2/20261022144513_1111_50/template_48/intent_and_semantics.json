@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two contexts belonging to the same taxi, if the sequence number (grpid) of one context is strictly greater than that of another, then its timestamp must also be strictly greater, regardless of how far apart the two contexts are in the sequence.",
+    "goal": "Detect violations of chronological consistency within a taxi's record stream, where the recorded sequence order (grpid) and the actual recording time order (timestamp) disagree, even for widely separated contexts.",
+    "design_rationale": "Since grpid is assigned continuously and increasingly as a taxi's collector sends contexts, the real-world recording time must also increase along with grpid for that taxi, no matter how far apart two contexts are in the sequence. Existing continuity checks only examine nearby or bounded-distance pairs, but a genuine data integrity issue (e.g., out-of-order ingestion, duplicate or reused grpid values, clock resets) could produce a time inversion between contexts that are far apart in grpid, which would go undetected by local checks alone. Enforcing this ordering globally, independent of the grpid gap size, captures a fundamental invariant of the data collection pipeline."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 is strictly greater than the grpid recorded in v1, then the timestamp recorded in v2 is strictly greater than the timestamp recorded in v1."
+}

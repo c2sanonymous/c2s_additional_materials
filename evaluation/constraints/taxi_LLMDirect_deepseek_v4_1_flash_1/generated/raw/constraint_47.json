@@ -1,0 +1,639 @@
+{
+  "constraint_id": 47,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 744.8570780754089,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 309.9361624997109,
+      "structure_and_signatures": 12.09993291622959,
+      "symbolic_implementations": 48.15267216600478,
+      "symbol_instantiations": 368.88020941708237
+    },
+    "request_elapsed_seconds": 739.0689769990277,
+    "unattributed_elapsed_seconds": 5.788101076381281,
+    "token_usage": {
+      "input": {
+        "total_tokens": 237779,
+        "details": {
+          "cached_tokens": 47104
+        }
+      },
+      "output": {
+        "total_tokens": 112620,
+        "details": {
+          "reasoning_tokens": 110553
+        }
+      },
+      "total_tokens": 350399
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7411
+          },
+          "output": {
+            "total_tokens": 22183,
+            "details": {
+              "reasoning_tokens": 21736
+            }
+          },
+          "total_tokens": 29594
+        },
+        "elapsed_seconds": 183.53153379191644,
+        "raw_usage": {
+          "input_tokens": [
+            7411
+          ],
+          "output_tokens": [
+            22183
+          ],
+          "total_tokens": [
+            29594
+          ],
+          "prompt_tokens": [
+            7411
+          ],
+          "completion_tokens": [
+            22183
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 21736
+            }
+          ],
+          "time": [
+            181.871119416086
+          ]
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any four contexts v1, v2, v3, and v4, if v1.carid equals v2.carid, v2.carid equals v3.carid, v3.carid equals v4.carid, v2.grpid equals v1.grpid + 1, v3.grpid equals v2.grpid + 1, v4.grpid equals v3.grpid + 1, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, v4.timestamp is greater than v3.timestamp, the durations between v2.timestamp and v1.timestamp, between v3.timestamp and v2.timestamp, and between v4.timestamp and v3.timestamp are all sufficiently small, and both v2.speed and v3.speed are sufficiently high, then the absolute difference between the rate of change of the signed turn rate from the first interval to the second interval and the rate of change of the signed turn rate from the second interval to the third interval does not exceed a certain threshold, where the signed turn rate of an interval is the signed circular angular difference between the directions at the interval endpoints divided by the interval duration."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8404,
+            "details": {
+              "cached_tokens": 6144
+            }
+          },
+          "output": {
+            "total_tokens": 15091,
+            "details": {
+              "reasoning_tokens": 14802
+            }
+          },
+          "total_tokens": 23495
+        },
+        "elapsed_seconds": 126.40462870779447,
+        "raw_usage": {
+          "input_tokens": [
+            7411,
+            8404
+          ],
+          "output_tokens": [
+            22183,
+            15091
+          ],
+          "total_tokens": [
+            29594,
+            23495
+          ],
+          "prompt_tokens": [
+            7411,
+            8404
+          ],
+          "completion_tokens": [
+            22183,
+            15091
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 6144
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 21736
+            },
+            {
+              "reasoning_tokens": 14802
+            }
+          ],
+          "time": [
+            181.871119416086,
+            124.13087183283642
+          ]
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9901,
+            "details": {
+              "cached_tokens": 8192
+            }
+          },
+          "output": {
+            "total_tokens": 1382,
+            "details": {
+              "reasoning_tokens": 1090
+            }
+          },
+          "total_tokens": 11283
+        },
+        "elapsed_seconds": 12.09993291622959,
+        "raw_usage": {
+          "input_tokens": [
+            7411,
+            8404,
+            9901
+          ],
+          "output_tokens": [
+            22183,
+            15091,
+            1382
+          ],
+          "total_tokens": [
+            29594,
+            23495,
+            11283
+          ],
+          "prompt_tokens": [
+            7411,
+            8404,
+            9901
+          ],
+          "completion_tokens": [
+            22183,
+            15091,
+            1382
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 8192
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 21736
+            },
+            {
+              "reasoning_tokens": 14802
+            },
+            {
+              "reasoning_tokens": 1090
+            }
+          ],
+          "time": [
+            181.871119416086,
+            124.13087183283642,
+            10.354080165969208
+          ]
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 12512,
+            "details": {
+              "cached_tokens": 8192
+            }
+          },
+          "output": {
+            "total_tokens": 4268,
+            "details": {
+              "reasoning_tokens": 3780
+            }
+          },
+          "total_tokens": 16780
+        },
+        "elapsed_seconds": 35.541276125004515,
+        "raw_usage": {
+          "input_tokens": [
+            7411,
+            8404,
+            9901,
+            12512
+          ],
+          "output_tokens": [
+            22183,
+            15091,
+            1382,
+            4268
+          ],
+          "total_tokens": [
+            29594,
+            23495,
+            11283,
+            16780
+          ],
+          "prompt_tokens": [
+            7411,
+            8404,
+            9901,
+            12512
+          ],
+          "completion_tokens": [
+            22183,
+            15091,
+            1382,
+            4268
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 8192
+            },
+            {
+              "cached_tokens": 8192
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 21736
+            },
+            {
+              "reasoning_tokens": 14802
+            },
+            {
+              "reasoning_tokens": 1090
+            },
+            {
+              "reasoning_tokens": 3780
+            }
+          ],
+          "time": [
+            181.871119416086,
+            124.13087183283642,
+            10.354080165969208,
+            33.268736250000075
+          ]
+        },
+        "error": "bfunc4 implementation is not valid under the required grammar: No terminal matches '*' in the current parser context, at line 1 col 16\n\nsqrt((v1.speed * sin(radians(v1.direction)) - v2.speed \n               ^\nExpected one of: \n\t* __ANON_3\n\t* PERCENT\n\t* MINUS\n\t* PLUS\n\t* RPAR\n\t* __ANON_4\n"
+      },
+      {
+        "request_index": 5,
+        "phase": "symbolic_implementations",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 13332,
+            "details": {
+              "cached_tokens": 12288
+            }
+          },
+          "output": {
+            "total_tokens": 1513,
+            "details": {
+              "reasoning_tokens": 1025
+            }
+          },
+          "total_tokens": 14845
+        },
+        "elapsed_seconds": 12.611396041000262,
+        "raw_usage": {
+          "input_tokens": [
+            7411,
+            8404,
+            9901,
+            12512,
+            13332
+          ],
+          "output_tokens": [
+            22183,
+            15091,
+            1382,
+            4268,
+            1513
+          ],
+          "total_tokens": [
+            29594,
+            23495,
+            11283,
+            16780,
+            14845
+          ],
+          "prompt_tokens": [
+            7411,
+            8404,
+            9901,
+            12512,
+            13332
+          ],
+          "completion_tokens": [
+            22183,
+            15091,
+            1382,
+            4268,
+            1513
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 8192
+            },
+            {
+              "cached_tokens": 8192
+            },
+            {
+              "cached_tokens": 12288
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 21736
+            },
+            {
+              "reasoning_tokens": 14802
+            },
+            {
+              "reasoning_tokens": 1090
+            },
+            {
+              "reasoning_tokens": 3780
+            },
+            {
+              "reasoning_tokens": 1025
+            }
+          ],
+          "time": [
+            181.871119416086,
+            124.13087183283642,
+            10.354080165969208,
+            33.268736250000075,
+            11.06011208309792
+          ]
+        }
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 186219,
+            "details": {
+              "cached_tokens": 12288
+            }
+          },
+          "output": {
+            "total_tokens": 68183,
+            "details": {
+              "reasoning_tokens": 68120
+            }
+          },
+          "total_tokens": 254402
+        },
+        "elapsed_seconds": 368.88020941708237,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            7411,
+            8404,
+            9901,
+            12512,
+            13332,
+            186219
+          ],
+          "output_tokens": [
+            22183,
+            15091,
+            1382,
+            4268,
+            1513,
+            68183
+          ],
+          "total_tokens": [
+            29594,
+            23495,
+            11283,
+            16780,
+            14845,
+            254402
+          ],
+          "prompt_tokens": [
+            7411,
+            8404,
+            9901,
+            12512,
+            13332,
+            186219
+          ],
+          "completion_tokens": [
+            22183,
+            15091,
+            1382,
+            4268,
+            1513,
+            68183
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 8192
+            },
+            {
+              "cached_tokens": 8192
+            },
+            {
+              "cached_tokens": 12288
+            },
+            {
+              "cached_tokens": 12288
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 21736
+            },
+            {
+              "reasoning_tokens": 14802
+            },
+            {
+              "reasoning_tokens": 1090
+            },
+            {
+              "reasoning_tokens": 3780
+            },
+            {
+              "reasoning_tokens": 1025
+            },
+            {
+              "reasoning_tokens": 68120
+            }
+          ],
+          "time": [
+            181.871119416086,
+            124.13087183283642,
+            10.354080165969208,
+            33.268736250000075,
+            11.06011208309792,
+            366.8503119999077
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The relative velocity vector between two nearby taxis at nearly the same time should not be too large compared to their spatial separation; i.e., the velocity field should not change too rapidly over space.",
+      "goal": "Detect unsafe close encounters where two vehicles have large relative velocities despite being close, or sensor errors causing inconsistent speed/direction readings among nearby taxis.",
+      "design_rationale": "In normal traffic, vehicles that are close together must have similar velocity vectors to avoid collisions. A large ratio of relative velocity to distance indicates a high collision risk or a data anomaly, even if individual speeds and headings are within normal bounds. This constraint complements existing scalar-based checks by combining speed and direction into a single vector metric."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is sufficiently small, and the geographic distance between the position recorded in v1 and the position recorded in v2 is positive, then the magnitude of the difference between the velocity vector of v1 and the velocity vector of v2 (where each velocity vector is derived from the context's speed and direction) divided by the geographic distance between the positions of v1 and v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1.carid is not equal to v2.carid",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between v1.timestamp and v2.timestamp is sufficiently small",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic distance between the position recorded in v1 and the position recorded in v2 is positive",
+        "implementation": "(v1.latitude != v2.latitude || v1.longitude != v2.longitude)",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the magnitude of the difference between the velocity vector of v1 and the velocity vector of v2 (derived from speed and direction) divided by the geographic distance between the positions of v1 and v2 does not exceed a certain threshold",
+        "implementation": "sqrt((v1.speed × sin(radians(v1.direction)) - v2.speed × sin(radians(v2.direction))) × (v1.speed × sin(radians(v1.direction)) - v2.speed × sin(radians(v2.direction))) + (v1.speed × cos(radians(v1.direction)) - v2.speed × cos(radians(v2.direction))) × (v1.speed × cos(radians(v1.direction)) - v2.speed × cos(radians(v2.direction)))) ÷ (6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 1.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 10000.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The relative velocity vector between two nearby taxis at nearly the same time should not be too large compared to their spatial separation; i.e., the velocity field should not change too rapidly over space.",
+      "goal": "Detect unsafe close encounters where two vehicles have large relative velocities despite being close, or sensor errors causing inconsistent speed/direction readings among nearby taxis.",
+      "design_rationale": "In normal traffic, vehicles that are close together must have similar velocity vectors to avoid collisions. A large ratio of relative velocity to distance indicates a high collision risk or a data anomaly, even if individual speeds and headings are within normal bounds. This constraint complements existing scalar-based checks by combining speed and direction into a single vector metric."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is sufficiently small, and the geographic distance between the position recorded in v1 and the position recorded in v2 is positive, then the magnitude of the difference between the velocity vector of v1 and the velocity vector of v2 (where each velocity vector is derived from the context's speed and direction) divided by the geographic distance between the positions of v1 and v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1.carid is not equal to v2.carid",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between v1.timestamp and v2.timestamp is sufficiently small",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic distance between the position recorded in v1 and the position recorded in v2 is positive",
+        "implementation": "(v1.latitude != v2.latitude || v1.longitude != v2.longitude)",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the magnitude of the difference between the velocity vector of v1 and the velocity vector of v2 (derived from speed and direction) divided by the geographic distance between the positions of v1 and v2 does not exceed a certain threshold",
+        "implementation": "sqrt((v1.speed × sin(radians(v1.direction)) - v2.speed × sin(radians(v2.direction))) × (v1.speed × sin(radians(v1.direction)) - v2.speed × sin(radians(v2.direction))) + (v1.speed × cos(radians(v1.direction)) - v2.speed × cos(radians(v2.direction))) × (v1.speed × cos(radians(v1.direction)) - v2.speed × cos(radians(v2.direction)))) ÷ (6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= 10000.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

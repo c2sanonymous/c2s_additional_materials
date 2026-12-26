@@ -1,0 +1,29 @@
+{
+  "intent": {
+    "content": "The instantaneous speed recorded in every taxi context is non-negative and does not exceed a plausible upper bound for a city taxi.",
+    "goal": "Detect physically impossible speed readings caused by sensor faults, unit errors, or data corruption before they are used in dispatching and route-planning services.",
+    "design_rationale": "A speed magnitude cannot be negative, and a taxi operating in a city cannot sustain speeds beyond a conservative physical maximum. Such invalid speed values are not meaningful driving states and would contaminate downstream speed-based constraints, so they should be flagged directly."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is greater than or equal to zero and does not exceed a certain maximum plausible speed bound for taxis in the city.",
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is greater than or equal to zero",
+      "implementation": "v1.speed >= 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 does not exceed a certain maximum plausible speed bound for taxis in the city",
+      "implementation": "v1.speed <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (((((bfunc1(v1,v2,v3) and bfunc2(v1,v2,v3)) and bfunc3(v1,v2,v3)) and bfunc4(v1,v2,v3)) and bfunc5(v1,v2,v3)) implies bfunc6(v1,v2,v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 have the same carid, v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, and v3.timestamp minus v1.timestamp is within a sufficiently short collection window."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The speeds recorded in v1, v2, and v3 are all sufficiently high."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The haversine distances from the position in v1 to the position in v2 and from the position in v2 to the position in v3 are both sufficiently large for their initial geodesic bearings to be reliable."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The signed circular heading changes from v1.direction to v2.direction and from v2.direction to v3.direction are both appreciable, are each within a moderate turning range, and have the same rotational sense."
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The signed circular change from the initial geodesic bearing from v1's position to v2's position to the initial geodesic bearing from v2's position to v3's position has the same rotational sense as the two signed circular heading changes."
+    }
+  ]
+}

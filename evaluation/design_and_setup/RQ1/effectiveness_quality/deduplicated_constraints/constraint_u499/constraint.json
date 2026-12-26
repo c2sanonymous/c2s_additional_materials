@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The speed value of every context is a non-negative number; a taxi cannot have a negative scalar speed.",
+    "goal": "Detect contexts reporting negative speed values, which are physically impossible and indicate sensor malfunction or data corruption before further analysis.",
+    "design_rationale": "In this dataset speed is defined as a scalar magnitude independent of direction. Even if a taxi moves in reverse during a parking maneuver, a valid data recording should represent speed as a non-negative value while the direction field encodes orientation. Negative speed likely comes from erroneous sensor output and would improperly satisfy low-speed thresholds used by stationary-vehicle constraints."
+  },
+  "semantics": "For any context v1, v1.speed is not less than 0.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "v1.speed is greater than or equal to 0",
+      "implementation": "v1.speed >= 0",
+      "restrictions": []
+    }
+  ]
+}

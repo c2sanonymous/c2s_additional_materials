@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid = v2.carid and v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v1.timestamp < v2.timestamp, v2.timestamp < v3.timestamp, if the intervals (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are each less than a certain maximum time gap, and if the smaller angular difference between the bearing from v1's GPS position to v2's GPS position and the bearing from v2's GPS position to v3's GPS position is less than a certain near-straight threshold, then the absolute difference between the acceleration computed from reported speeds as (v3.speed - v1.speed) / (v3.timestamp - v1.timestamp) and the acceleration computed from GPS positions as ((haversine distance between v2 and v3 divided by (v3.timestamp - v2.timestamp)) - (haversine distance between v1 and v2 divided by (v2.timestamp - v1.timestamp))) / ((v3.timestamp - v1.timestamp) / 2) does not exceed a certain tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

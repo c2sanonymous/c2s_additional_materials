@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The timestamp recorded in each taxi driving context is a nonnegative UNIX timestamp.",
+    "goal": "Detect contexts with invalid temporal records that could disrupt chronological analysis, route planning, dispatching, or the correlation of driving states over time.",
+    "design_rationale": "A UNIX timestamp represents elapsed time from the UNIX epoch and should not be negative for the operational data collected by SmartCity. Enforcing this property helps identify malformed, corrupted, or incorrectly converted timestamps while relying only on the timestamp field of each context."
+  },
+  "semantics": "For any context v1, the timestamp recorded in v1 is greater than or equal to zero seconds."
+}

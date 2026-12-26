@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 of the same taxi, if the grpid recorded in v2 exceeds the grpid recorded in v1 by an amount within a bounded range, and the speed recorded in v1 is sufficiently high, and the speed recorded in v2 is sufficiently high, then the circular difference between the direction recorded in v1 and the bearing computed from the longitude and latitude recorded in v1 to the longitude and latitude recorded in v2 does not exceed a certain tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

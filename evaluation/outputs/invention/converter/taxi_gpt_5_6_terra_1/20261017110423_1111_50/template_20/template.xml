@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 in the context sequence, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is exactly one greater than the grpid recorded in v1, the timestamp difference between v2 and v1 is within a relatively short reporting interval, and exactly one of the speeds recorded in v1 and v2 is sufficiently high while the other is sufficiently low, the geographic displacement from the longitude and latitude of v1 to those of v2 is not significantly lower than a conservative distance expected from the average of the two recorded speeds and the timestamp difference.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <bfunc id="1"/>
+              <bfunc id="2"/>
+            </and>
+            <bfunc id="3"/>
+          </and>
+          <bfunc id="4"/>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

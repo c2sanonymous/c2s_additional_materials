@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The direction recorded in each taxi context lies within the valid azimuth range from 0 degrees inclusive to 360 degrees exclusive.",
+    "goal": "Detect contexts with direction values outside the valid azimuth domain, which may indicate sensor calibration errors, data corruption, or transmission errors.",
+    "design_rationale": "Direction is defined as an azimuth angle referenced from true north (0°) and measured clockwise, so it must be within [0, 360). Values outside this range are physically meaningless and should be flagged as anomalies. This constraint ensures the basic validity of the direction field for all contexts."
+  },
+  "semantics": "For any context v1, the direction recorded in v1 is greater than or equal to 0 and less than 360."
+}

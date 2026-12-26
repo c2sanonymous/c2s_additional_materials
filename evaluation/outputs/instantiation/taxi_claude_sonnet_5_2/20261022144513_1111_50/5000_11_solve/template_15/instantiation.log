@@ -1,0 +1,54 @@
+======================== 20261022144513_1111_50/template_15 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261022144513_1111_50/template_15
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.0031189918518066406 seconds
+Constructed ctx data in 4.673004150390625e-05 seconds
+Loaded data field types in 0.00022411346435546875 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression 12742.0*atan2(sqrt(sin(pi*(-0.00277777777777778*v1_latitude + 0.00277777777777778*v2_latitude))**2 + sin(pi*(-0.00277777777777778*v1_longitude + 0.00277777777777778*v2_longitude))**2*cos(pi*v1_latitude/180)*cos(pi*v2_latitude/180)), sqrt(-sin(pi*(-0.00277777777777778*v1_latitude + 0.00277777777777778*v2_latitude))**2 - sin(pi*(-0.00277777777777778*v1_longitude + 0.00277777777777778*v2_longitude))**2*cos(pi*v1_latitude/180)*cos(pi*v2_latitude/180) + 1.0))/(-0.000277777777777778*v1_timestamp + 0.000277777777777778*v2_timestamp) → range [-343496592685071.2, inf]
+        - final range for threshold symbol 'NTHRESHOLD1': [-343496592685071.2, inf]
+Approximate computed ranges for 1 threshold symbols in 1.45 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - try to use level2b failed: Cannot convert complex to float
+        - field expression 12742.0*atan2(sqrt(sin(pi*(-0.00277777777777778*v1_latitude + 0.00277777777777778*v2_latitude))**2 + sin(pi*(-0.00277777777777778*v1_longitude + 0.00277777777777778*v2_longitude))**2*cos(pi*v1_latitude/180)*cos(pi*v2_latitude/180)), sqrt(-sin(pi*(-0.00277777777777778*v1_latitude + 0.00277777777777778*v2_latitude))**2 - sin(pi*(-0.00277777777777778*v1_longitude + 0.00277777777777778*v2_longitude))**2*cos(pi*v1_latitude/180)*cos(pi*v2_latitude/180) + 1.0))/(-0.000277777777777778*v1_timestamp + 0.000277777777777778*v2_timestamp) → range [-inf, inf]
+        - meaningless range for threshold symbol 'NTHRESHOLD1': [-inf, inf]
+Theoretical computed ranges for 0 threshold symbols in 0.13 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-343496592685071.2, inf)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.001890420913696289 seconds
+Set solve data in 0.0014758110046386719 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+Found Eformulas in 0.0004425048828125 seconds
+Constructed main constraint in 43.10906386375427 seconds
+Constructed VE constraints in 0.0005409717559814453 seconds
+Constructed symbol domain constraints in 0.1897275447845459 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 3626
+    - symbol domains:
+        - _N_THRESHOLD_1: 3627
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_1': Fraction(2916311760943289, 8796093022208)}
+        - objective value: 4 out of 4
+        - solved in 0.5045633316040039 seconds
+20261022144513_1111_50/template_15 (5000_11_solve) has 1 valid models
+********************************************* Solving process completes *********************************************
+======================= 20261022144513_1111_50/template_15 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 45.45 seconds

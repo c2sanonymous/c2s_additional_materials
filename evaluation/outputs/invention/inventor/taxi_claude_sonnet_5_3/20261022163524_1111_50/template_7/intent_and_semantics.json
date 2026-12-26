@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that the carid value recorded in each individual context is a valid, non-empty string that properly identifies the taxi generating the context.",
+    "goal": "Detect contexts whose carid field is missing, empty, or otherwise invalid, which would make it impossible for the SmartCity system to associate the driving state with a specific taxi.",
+    "design_rationale": "The SmartCity system relies on carid as the key identifier to track individual taxis, dispatch vehicles, and plan routes. A context with an empty or invalid carid cannot be reliably attributed to any taxi, breaking the fundamental data linkage the system depends on, so every context must carry a well-formed, non-empty taxi identifier."
+  },
+  "semantics": "For any context v1, the carid recorded in v1 is a non-empty string."
+}

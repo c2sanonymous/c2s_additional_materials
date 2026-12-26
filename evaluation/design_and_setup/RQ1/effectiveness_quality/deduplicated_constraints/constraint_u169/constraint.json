@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "content": "Check that the change in velocity vector between two non-consecutive contexts of the same taxi is consistent with a plausible acceleration bound over a short interval.",
+    "goal": "Detect implausible changes in speed or heading across multiple taxi reports.",
+    "design_rationale": "A taxi cannot change its velocity vector instantaneously. Comparing non-consecutive reports checks the combined effect of speed and direction changes over a wider span without assuming a particular path through the intermediate positions."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly two greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, both speeds are nonnegative, and both directions are valid, then the magnitude of the difference between their velocity vectors does not exceed a plausible upper bound on acceleration magnitude multiplied by the elapsed time. Each velocity vector is computed from its context's speed and direction, with speed converted to meters per second and direction measured clockwise from true north; elapsed time is measured in seconds and acceleration in meters per second squared.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The contexts have equal carid values, v2.grpid equals v1.grpid plus two, v2.timestamp is later than v1.timestamp by a sufficiently short interval, both speeds are nonnegative, and both directions are in the range from 0 degrees inclusive to 360 degrees exclusive.",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 2 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v1.speed >= 0 && v2.speed >= 0 && v1.direction >= 0 && v1.direction < 360 && v2.direction >= 0 && v2.direction < 360",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 120"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The magnitude of the difference between the velocity vectors computed from v1 and v2 does not exceed a plausible upper bound on acceleration magnitude multiplied by the elapsed time. Convert speeds from kilometers per hour to meters per second, interpret directions clockwise from true north, and use seconds for elapsed time and meters per second squared for acceleration.",
+      "implementation": "sqrt(pow((v2.speed ÷ 3.6 × sin(radians(v2.direction))) - (v1.speed ÷ 3.6 × sin(radians(v1.direction))), 2) + pow((v2.speed ÷ 3.6 × cos(radians(v2.direction))) - (v1.speed ÷ 3.6 × cos(radians(v1.direction))), 2)) <= NTHRESHOLD2 × (v2.timestamp - v1.timestamp)",
+      "restrictions": []
+    }
+  ]
+}

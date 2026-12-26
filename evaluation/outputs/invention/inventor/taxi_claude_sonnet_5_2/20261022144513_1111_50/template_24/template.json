@@ -1,0 +1,109 @@
+{
+  "intent": {
+    "content": "This constraint checks that when two different taxis are observed at nearly the same location and time while heading in approximately the same direction, the spatial separation between their subsequent (next recorded) positions remains close to their original separation distance.",
+    "goal": "To detect anomalous jumps or inconsistencies in the relative spacing between nearby, co-moving vehicles, which can indicate GPS glitches, duplicate/misattributed identifiers, or desynchronized timestamps, and to capture a meaningful collective traffic dynamic pattern among vehicles traveling together.",
+    "design_rationale": "Two taxis that are co-located, recorded at nearly the same time, and sharing a similar heading are likely traveling along the same road segment under similar local traffic conditions (e.g., same lane, same queue, or convoy-like movement). Under normal physical motion, the relative distance between such vehicles should evolve smoothly rather than fluctuate abruptly after one update step for each vehicle. Monitoring the stability of this inter-vehicle spacing across simultaneous update steps provides a collective-dynamics check that is distinct from single-vehicle kinematic consistency checks already captured elsewhere."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if the carid recorded in v1 is the same as the carid recorded in v3, and the carid recorded in v2 is the same as the carid recorded in v4, and the carid recorded in v1 is different from the carid recorded in v2, and the grpid recorded in v3 immediately follows the grpid recorded in v1, and the grpid recorded in v4 immediately follows the grpid recorded in v2, and the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2, and the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2, and the direction recorded in v1 is sufficiently close to the direction recorded in v2, then the spatial distance between the position recorded in v3 and the position recorded in v4 is sufficiently close to the spatial distance between the position recorded in v1 and the position recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (bfunc1(v1, v3) and bfunc2(v2, v4) and bfunc3(v1, v2) and bfunc4(v1, v3) and bfunc5(v2, v4) and bfunc6(v1, v2) and bfunc7(v1, v2) and bfunc8(v1, v2) implies bfunc9(v1, v2, v3, v4)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v3",
+      "implementation": "v1.carid == v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the carid recorded in v2 is the same as the carid recorded in v4",
+      "implementation": "v2.carid == v4.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the grpid recorded in v3 immediately follows the grpid recorded in v1",
+      "implementation": "v3.grpid - v1.grpid == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the grpid recorded in v4 immediately follows the grpid recorded in v2",
+      "implementation": "v4.grpid - v2.grpid == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2",
+      "implementation": "2 × 6371 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 0.05"
+      ]
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the direction recorded in v1 is sufficiently close to the direction recorded in v2",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc9",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the spatial distance between the position recorded in v3 and the position recorded in v4 is sufficiently close to the spatial distance between the position recorded in v1 and the position recorded in v2",
+      "implementation": "abs((2 × 6371 × atan2(sqrt(pow(sin(radians(v4.latitude - v3.latitude) ÷ 2), 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v3.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v4.latitude - v3.latitude) ÷ 2), 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v3.longitude) ÷ 2), 2))))) - (2 × 6371 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))))) <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

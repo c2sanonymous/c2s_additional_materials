@@ -1,0 +1,98 @@
+{
+  "intent": {
+    "content": "This constraint checks whether a taxi's instantaneous speed stays below a congestion-appropriate threshold whenever it is surrounded by at least two other taxis (from two different vehicles) that are both spatially close to it within the same short time window.",
+    "goal": "To detect implausible speed readings that contradict the physically expected slowdown caused by local traffic density, which may indicate GPS drift, sensor malfunction, or data corruption.",
+    "design_rationale": "In real urban traffic, when multiple distinct vehicles cluster together in both space and time, this clustering is itself evidence of congested conditions (e.g., intersections, traffic jams, taxi stands). Under such density, physical and traffic-flow constraints make sustained high speed implausible. Capturing this requires reasoning jointly over three contexts drawn from three different vehicles, which reflects the collective, multi-vehicle dynamics of the fleet rather than a property of any single vehicle's trajectory."
+  },
+  "semantics": "For any context v1, if there exist two contexts v2 and v3 such that the carid recorded in v1 is different from the carid recorded in v2, the carid recorded in v1 is different from the carid recorded in v3, the carid recorded in v2 is different from the carid recorded in v3, the absolute difference between the timestamp recorded in v2 and the timestamp recorded in v1 is sufficiently small, the absolute difference between the timestamp recorded in v3 and the timestamp recorded in v1 is sufficiently small, the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small, and the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3 is sufficiently small, then the speed recorded in v1 does not exceed a certain threshold representative of congested traffic conditions.",
+  "structure": "forall v1 in dataset ( exists v2 in dataset ( exists v3 in dataset ( bfunc1(v1, v2) and bfunc2(v1, v3) and bfunc3(v2, v3) and bfunc4(v1, v2) and bfunc5(v1, v3) and bfunc6(v1, v2) and bfunc7(v1, v3) ) ) implies bfunc8(v1) )",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v3",
+      "implementation": "v1.carid != v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v2 is different from the carid recorded in v3",
+      "implementation": "v2.carid != v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp recorded in v2 and the timestamp recorded in v1 is sufficiently small",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the timestamp recorded in v3 and the timestamp recorded in v1 is sufficiently small",
+      "implementation": "abs(v1.timestamp - v3.timestamp) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + (cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 0.1"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3 is sufficiently small",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + (cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2)))) <= NTHRESHOLD4",
+      "restrictions": [
+        "0 <= NTHRESHOLD4 <= 0.1"
+      ]
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 does not exceed a certain threshold representative of congested traffic conditions",
+      "implementation": "v1.speed <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

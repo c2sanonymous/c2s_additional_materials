@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The elapsed time between two to four-step-apart contexts from the same taxi is consistent with the minimum expected reporting interval multiplied by the number of skipped context positions.",
+    "goal": "Detect timestamp compression, duplicated timing, or implausibly rapid multi-record reporting in a taxi's context sequence.",
+    "design_rationale": "A taxi collector is expected to produce contexts at no faster than a minimum reporting cadence. Checking a bounded non-consecutive span and scaling the minimum interval by the grpid difference makes the constraint sensitive to timing errors across several records while keeping the comparison focused on contexts from the same taxi."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is greater than the grpid recorded in v1 by between two and four, and the timestamp recorded in v2 is later than the timestamp recorded in v1, the timestamp difference between v2 and v1 is not less than the grpid difference multiplied by a minimum expected reporting interval."
+}

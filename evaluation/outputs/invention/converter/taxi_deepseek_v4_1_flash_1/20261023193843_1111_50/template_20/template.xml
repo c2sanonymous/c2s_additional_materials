@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, it is not the case that v1 and v2 belong to the same taxi, the timestamp of v1 equals the timestamp of v2, and the grpid of v1 differs from the grpid of v2.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <not>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </and>
+      </not>
+    </forall>
+  </forall>
+</formula>

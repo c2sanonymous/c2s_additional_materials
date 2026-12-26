@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "The rate of heading change between consecutive driving states of a moving taxi is physically plausible relative to the elapsed time.",
+    "goal": "Detect abrupt direction changes that imply an implausibly high turning rate and may indicate erroneous heading measurements or corrupted trajectory data.",
+    "design_rationale": "A moving taxi cannot change its travel direction arbitrarily quickly; the allowable angular change should depend on how much time elapsed between consecutive observations, so longer intervals permit larger changes while still limiting the implied turning rate."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 has the immediately subsequent grpid after v1, v2 occurs after v1 in time, the speeds recorded in both contexts are sufficiently greater than zero, and the elapsed time between their timestamps is positive, then the smallest absolute angular difference between the directions recorded in v1 and v2, accounting for wraparound at 360 degrees, does not exceed a certain plausible turning-rate threshold multiplied by the elapsed time between their timestamps.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 has the immediately subsequent grpid after v1",
+      "implementation": "v2.grpid - v1.grpid == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 occurs after v1 in time",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in v1 and v2 are sufficiently greater than zero",
+      "implementation": "v1.speed > 5.0 && v2.speed > 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the elapsed time between the timestamps of v1 and v2 is positive",
+      "implementation": "v2.timestamp - v1.timestamp > 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the smallest absolute angular difference between the directions recorded in v1 and v2, accounting for wraparound at 360 degrees, does not exceed a certain plausible turning-rate threshold multiplied by the elapsed time between their timestamps",
+      "implementation": "min(abs(v2.direction - v1.direction) % 360, 360 - (abs(v2.direction - v1.direction) % 360)) <= 45.0 × (v2.timestamp - v1.timestamp)",
+      "restrictions": []
+    }
+  ]
+}

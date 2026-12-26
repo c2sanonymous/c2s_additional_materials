@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "Two moving taxis that are close in time and space and heading in a similar direction should report comparable speeds.",
+    "goal": "Detect speed inconsistencies between nearby, similarly oriented taxis that may indicate sensor errors, GPS drift, or faulty speed readings.",
+    "design_rationale": "In a city, taxis traveling in the same direction and passing near each other usually experience similar traffic conditions; a large speed discrepancy within a short time window is unlikely to be genuine and suggests one record's speed is unreliable. The direction condition avoids flagging taxis on crossing or opposite routes, and requiring sufficiently high speeds avoids normal parked-versus-moving situations."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between their timestamps is within a certain short time window, the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain moderate distance bound, the smaller angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain angular bound, and both the speed recorded in v1 and the speed recorded in v2 are sufficiently high, the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain speed tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 is within a certain short time window",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain moderate distance bound",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 0.5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the smaller angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain angular bound",
+      "implementation": "min((abs(v1.direction - v2.direction) % 360), 360 - (abs(v1.direction - v2.direction) % 360)) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 < NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both the speed recorded in v1 and the speed recorded in v2 are sufficiently high",
+      "implementation": "v1.speed > NTHRESHOLD4 && v2.speed > NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD4 >= 15"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain speed tolerance",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

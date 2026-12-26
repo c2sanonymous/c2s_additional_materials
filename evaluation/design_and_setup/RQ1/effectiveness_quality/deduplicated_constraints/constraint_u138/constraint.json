@@ -1,0 +1,55 @@
+{
+  "intent": {
+    "content": "Two contexts from different taxis that are spatially close within the same time period should have similar directions.",
+    "goal": "Detect heading inconsistencies between nearby taxis, which may indicate that one vehicle is on a different road, has a sensor error, or has a GPS anomaly.",
+    "design_rationale": "In a smart city, taxis operating in close spatial and temporal proximity are likely traveling along the same road segment or traffic flow, so their headings should be similar. A large heading discrepancy between nearby vehicles is physically inconsistent with normal traffic conditions and can reveal data quality issues, mapping errors, or sensor faults."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between the timestamps recorded in v1 and v2 is within a certain small range, and the haversine distance between the GPS locations (longitude and latitude) of v1 and v2 does not exceed a certain small upper bound, the absolute angular difference between the directions recorded in v1 and v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 is within a certain small range",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS locations (longitude and latitude) of v1 and v2 does not exceed a certain small upper bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 0.1"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the directions recorded in v1 and v2 does not exceed a certain upper bound",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

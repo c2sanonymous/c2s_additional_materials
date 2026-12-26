@@ -1,0 +1,109 @@
+{
+  "intent": {
+    "content": "For two contexts from different taxis that are close in time, close in space, and moving with similar heading and significant speed (i.e., they are traveling together as a pair at that moment), the constraint checks that the corresponding next-recorded contexts of those same two taxis also remain spatially close to each other.",
+    "goal": "Detect anomalous sudden spatial divergence between two taxis that were just moving together, which likely indicates a GPS glitch or positional error in one of the subsequent records rather than an actual abrupt separation.",
+    "design_rationale": "Two vehicles that are side by side, heading the same way at comparable (non-zero) speed, are physically constrained to remain near each other a short time later, since neither can teleport away; traffic and road geometry change gradually. This captures a persistence property of collective motion across vehicles over consecutive time steps, distinct from the single-snapshot proximity and the acceleration-consistency constraints already defined, by tracking how a pairwise spatial relationship evolves into the next recorded context of each vehicle."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if the carid recorded in v1 is different from the carid recorded in v2, and the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small, and the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small, and the circular angular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently small, and the speed recorded in v1 is significantly greater than zero, and the speed recorded in v2 is significantly greater than zero, and the carid recorded in v3 equals the carid recorded in v1 and the grpid recorded in v3 equals the grpid recorded in v1 plus one, and the carid recorded in v4 equals the carid recorded in v2 and the grpid recorded in v4 equals the grpid recorded in v2 plus one, then the haversine distance computed from the longitude and latitude recorded in v3 and the longitude and latitude recorded in v4 is also sufficiently small.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1) and bfunc6(v2) and bfunc7(v1, v3) and bfunc8(v2, v4)) implies bfunc9(v3, v4)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 0.05"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular angular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently small",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 < NTHRESHOLD3 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is significantly greater than zero",
+      "implementation": "v1.speed > NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD4 >= 5"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly greater than zero",
+      "implementation": "v2.speed > NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD4 >= 5"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v3 equals the carid recorded in v1 and the grpid recorded in v3 equals the grpid recorded in v1 plus one",
+      "implementation": "v3.carid == v1.carid && v3.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the carid recorded in v4 equals the carid recorded in v2 and the grpid recorded in v4 equals the grpid recorded in v2 plus one",
+      "implementation": "v4.carid == v2.carid && v4.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc9",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v3 and the longitude and latitude recorded in v4 is sufficiently small",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v4.latitude - v3.latitude) ÷ 2), 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v3.longitude) ÷ 2), 2))) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,603 @@
+{
+  "constraint_id": 48,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 457.78528594970703,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 125.19914145884104,
+      "structure_and_signatures": 48.058792625088245,
+      "symbolic_implementations": 225.74988008383662,
+      "symbol_instantiations": 53.54410737496801
+    },
+    "request_elapsed_seconds": 452.5519215427339,
+    "unattributed_elapsed_seconds": 5.2333644069731236,
+    "token_usage": {
+      "input": {
+        "total_tokens": 227977,
+        "details": {
+          "cached_tokens": 15616
+        }
+      },
+      "output": {
+        "total_tokens": 60012,
+        "details": {
+          "reasoning_tokens": 57584
+        }
+      },
+      "total_tokens": 287989
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7898,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 14083,
+            "details": {
+              "reasoning_tokens": 13688
+            }
+          },
+          "total_tokens": 21981
+        },
+        "elapsed_seconds": 125.19914145884104,
+        "raw_usage": {
+          "input_tokens": [
+            7898
+          ],
+          "output_tokens": [
+            14083
+          ],
+          "total_tokens": [
+            21981
+          ],
+          "prompt_tokens": [
+            7898
+          ],
+          "completion_tokens": [
+            14083
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 13688
+            }
+          ],
+          "time": [
+            123.5661733339075
+          ]
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9304,
+            "details": {
+              "cached_tokens": 1024
+            }
+          },
+          "output": {
+            "total_tokens": 6913,
+            "details": {
+              "reasoning_tokens": 6270
+            }
+          },
+          "total_tokens": 16217
+        },
+        "elapsed_seconds": 48.058792625088245,
+        "raw_usage": {
+          "input_tokens": [
+            7898,
+            9304
+          ],
+          "output_tokens": [
+            14083,
+            6913
+          ],
+          "total_tokens": [
+            21981,
+            16217
+          ],
+          "prompt_tokens": [
+            7898,
+            9304
+          ],
+          "completion_tokens": [
+            14083,
+            6913
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 13688
+            },
+            {
+              "reasoning_tokens": 6270
+            }
+          ],
+          "time": [
+            123.5661733339075,
+            46.43993329210207
+          ]
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 11948,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 10029,
+            "details": {
+              "reasoning_tokens": 9281
+            }
+          },
+          "total_tokens": 21977
+        },
+        "elapsed_seconds": 68.03766304184683,
+        "raw_usage": {
+          "input_tokens": [
+            7898,
+            9304,
+            11948
+          ],
+          "output_tokens": [
+            14083,
+            6913,
+            10029
+          ],
+          "total_tokens": [
+            21981,
+            16217,
+            21977
+          ],
+          "prompt_tokens": [
+            7898,
+            9304,
+            11948
+          ],
+          "completion_tokens": [
+            14083,
+            6913,
+            10029
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 13688
+            },
+            {
+              "reasoning_tokens": 6270
+            },
+            {
+              "reasoning_tokens": 9281
+            }
+          ],
+          "time": [
+            123.5661733339075,
+            46.43993329210207,
+            66.51390375010669
+          ]
+        },
+        "error": "bfunc5 implementation is not valid under the required grammar: No terminal matches '>' in the current parser context, at line 1 col 564\n\n60) + 360) % 360)) + 540) % 360) - 180) > NTHRESHOLD2\n                                        ^\nExpected one of: \n\t* __ANON_4\n\t* __ANON_3\n\t* PERCENT\n\t* PLUS\n\t* RPAR\n\t* MINUS\n"
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 12832,
+            "details": {
+              "cached_tokens": 11904
+            }
+          },
+          "output": {
+            "total_tokens": 23822,
+            "details": {
+              "reasoning_tokens": 23238
+            }
+          },
+          "total_tokens": 36654
+        },
+        "elapsed_seconds": 157.7122170419898,
+        "raw_usage": {
+          "input_tokens": [
+            7898,
+            9304,
+            11948,
+            12832
+          ],
+          "output_tokens": [
+            14083,
+            6913,
+            10029,
+            23822
+          ],
+          "total_tokens": [
+            21981,
+            16217,
+            21977,
+            36654
+          ],
+          "prompt_tokens": [
+            7898,
+            9304,
+            11948,
+            12832
+          ],
+          "completion_tokens": [
+            14083,
+            6913,
+            10029,
+            23822
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 11904
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 13688
+            },
+            {
+              "reasoning_tokens": 6270
+            },
+            {
+              "reasoning_tokens": 9281
+            },
+            {
+              "reasoning_tokens": 23238
+            }
+          ],
+          "time": [
+            123.5661733339075,
+            46.43993329210207,
+            66.51390375010669,
+            156.06677474989556
+          ]
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 185995,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 5165,
+            "details": {
+              "reasoning_tokens": 5107
+            }
+          },
+          "total_tokens": 191160
+        },
+        "elapsed_seconds": 53.54410737496801,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            7898,
+            9304,
+            11948,
+            12832,
+            185995
+          ],
+          "output_tokens": [
+            14083,
+            6913,
+            10029,
+            23822,
+            5165
+          ],
+          "total_tokens": [
+            21981,
+            16217,
+            21977,
+            36654,
+            191160
+          ],
+          "prompt_tokens": [
+            7898,
+            9304,
+            11948,
+            12832,
+            185995
+          ],
+          "completion_tokens": [
+            14083,
+            6913,
+            10029,
+            23822,
+            5165
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 11904
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 13688
+            },
+            {
+              "reasoning_tokens": 6270
+            },
+            {
+              "reasoning_tokens": 9281
+            },
+            {
+              "reasoning_tokens": 23238
+            },
+            {
+              "reasoning_tokens": 5107
+            }
+          ],
+          "time": [
+            123.5661733339075,
+            46.43993329210207,
+            66.51390375010669,
+            156.06677474989556,
+            51.566431124927476
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Turning direction indicated by a taxi's reported heading sequence should agree with the turning direction indicated by its GPS trajectory over a short three-sample window.",
+      "goal": "Detect cases where reported azimuth values indicate a left turn while the GPS trajectory indicates a right turn (or vice versa), which would reveal inconsistent sensor readings or trajectory discontinuities.",
+      "design_rationale": "In normal driving, a taxi's heading changes in the same rotational direction as the actual path curvature. GPS positions and reported direction are independent measurements of the same movement, so an opposite turn direction over consecutive moving records is physically implausible and indicates data corruption or a GPS/sensor error."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1.carid = v2.carid, v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v1.timestamp < v2.timestamp < v3.timestamp, and v1.speed, v2.speed, and v3.speed are all above a certain moving-speed threshold, then if the signed angular change from the azimuth of the segment from v1's GPS position to v2's GPS position to the azimuth of the segment from v2's GPS position to v3's GPS position (in degrees, restricted to (-180,180]) has magnitude greater than a certain small turn-discrimination threshold, and the signed angular change from v1.direction to v3.direction (also in degrees, restricted to (-180,180]) has magnitude greater than the same small turn-discrimination threshold, then these two signed angular changes must have the same sign; that is, the GPS trajectory and the reported heading sequence must not indicate opposite turning directions.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3) and bfunc5(v1, v2, v3) and bfunc6(v1, v2, v3)) implies bfunc7(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 all have the same carid (belong to the same taxi).",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v2.grpid = v1.grpid + 1 and v3.grpid = v2.grpid + 1, i.e., the three contexts are consecutive records of that taxi.",
+        "implementation": "v2.grpid - v1.grpid == 1 && v3.grpid - v2.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1.timestamp < v2.timestamp and v2.timestamp < v3.timestamp.",
+        "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1.speed, v2.speed, and v3.speed are all above a certain moving-speed threshold.",
+        "implementation": "v1.speed > NTHRESHOLD1 && v2.speed > NTHRESHOLD1 && v3.speed > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "The signed angular change from the azimuth of the segment from v1's GPS position (longitude, latitude) to v2's GPS position (longitude, latitude) to the azimuth of the segment from v2's GPS position to v3's GPS position, normalized to (-180, 180] degrees, has magnitude greater than a certain small turn-discrimination threshold.",
+        "implementation": "abs(degrees(atan2(sin(radians(degrees(atan2(v3.longitude - v2.longitude, v3.latitude - v2.latitude)) - degrees(atan2(v2.longitude - v1.longitude, v2.latitude - v1.latitude)))), cos(radians(degrees(atan2(v3.longitude - v2.longitude, v3.latitude - v2.latitude)) - degrees(atan2(v2.longitude - v1.longitude, v2.latitude - v1.latitude))))))) > NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "The signed angular change from v1.direction to v3.direction, normalized to (-180, 180] degrees, has magnitude greater than the same small turn-discrimination threshold as in bfunc5.",
+        "implementation": "abs(degrees(atan2(sin(radians(v3.direction - v1.direction)), cos(radians(v3.direction - v1.direction))))) > NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "The signed angular change described in bfunc5 and the signed angular change described in bfunc6 have the same sign, i.e., the turning direction indicated by the reported heading sequence is not opposite to the turning direction indicated by the GPS trajectory.",
+        "implementation": "((degrees(atan2(sin(radians(degrees(atan2(v3.longitude - v2.longitude, v3.latitude - v2.latitude)) - degrees(atan2(v2.longitude - v1.longitude, v2.latitude - v1.latitude)))), cos(radians(degrees(atan2(v3.longitude - v2.longitude, v3.latitude - v2.latitude)) - degrees(atan2(v2.longitude - v1.longitude, v2.latitude - v1.latitude))))))) × (degrees(atan2(sin(radians(v3.direction - v1.direction)), cos(radians(v3.direction - v1.direction)))))) > 0",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 10.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 5.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "Turning direction indicated by a taxi's reported heading sequence should agree with the turning direction indicated by its GPS trajectory over a short three-sample window.",
+      "goal": "Detect cases where reported azimuth values indicate a left turn while the GPS trajectory indicates a right turn (or vice versa), which would reveal inconsistent sensor readings or trajectory discontinuities.",
+      "design_rationale": "In normal driving, a taxi's heading changes in the same rotational direction as the actual path curvature. GPS positions and reported direction are independent measurements of the same movement, so an opposite turn direction over consecutive moving records is physically implausible and indicates data corruption or a GPS/sensor error."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1.carid = v2.carid, v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v1.timestamp < v2.timestamp < v3.timestamp, and v1.speed, v2.speed, and v3.speed are all above a certain moving-speed threshold, then if the signed angular change from the azimuth of the segment from v1's GPS position to v2's GPS position to the azimuth of the segment from v2's GPS position to v3's GPS position (in degrees, restricted to (-180,180]) has magnitude greater than a certain small turn-discrimination threshold, and the signed angular change from v1.direction to v3.direction (also in degrees, restricted to (-180,180]) has magnitude greater than the same small turn-discrimination threshold, then these two signed angular changes must have the same sign; that is, the GPS trajectory and the reported heading sequence must not indicate opposite turning directions.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3) and bfunc5(v1, v2, v3) and bfunc6(v1, v2, v3)) implies bfunc7(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 all have the same carid (belong to the same taxi).",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v2.grpid = v1.grpid + 1 and v3.grpid = v2.grpid + 1, i.e., the three contexts are consecutive records of that taxi.",
+        "implementation": "v2.grpid - v1.grpid == 1 && v3.grpid - v2.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1.timestamp < v2.timestamp and v2.timestamp < v3.timestamp.",
+        "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1.speed, v2.speed, and v3.speed are all above a certain moving-speed threshold.",
+        "implementation": "v1.speed > 10.0 && v2.speed > 10.0 && v3.speed > 10.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "The signed angular change from the azimuth of the segment from v1's GPS position (longitude, latitude) to v2's GPS position (longitude, latitude) to the azimuth of the segment from v2's GPS position to v3's GPS position, normalized to (-180, 180] degrees, has magnitude greater than a certain small turn-discrimination threshold.",
+        "implementation": "abs(degrees(atan2(sin(radians(degrees(atan2(v3.longitude - v2.longitude, v3.latitude - v2.latitude)) - degrees(atan2(v2.longitude - v1.longitude, v2.latitude - v1.latitude)))), cos(radians(degrees(atan2(v3.longitude - v2.longitude, v3.latitude - v2.latitude)) - degrees(atan2(v2.longitude - v1.longitude, v2.latitude - v1.latitude))))))) > 5.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "The signed angular change from v1.direction to v3.direction, normalized to (-180, 180] degrees, has magnitude greater than the same small turn-discrimination threshold as in bfunc5.",
+        "implementation": "abs(degrees(atan2(sin(radians(v3.direction - v1.direction)), cos(radians(v3.direction - v1.direction))))) > 5.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "The signed angular change described in bfunc5 and the signed angular change described in bfunc6 have the same sign, i.e., the turning direction indicated by the reported heading sequence is not opposite to the turning direction indicated by the GPS trajectory.",
+        "implementation": "((degrees(atan2(sin(radians(degrees(atan2(v3.longitude - v2.longitude, v3.latitude - v2.latitude)) - degrees(atan2(v2.longitude - v1.longitude, v2.latitude - v1.latitude)))), cos(radians(degrees(atan2(v3.longitude - v2.longitude, v3.latitude - v2.latitude)) - degrees(atan2(v2.longitude - v1.longitude, v2.latitude - v1.latitude))))))) × (degrees(atan2(sin(radians(v3.direction - v1.direction)), cos(radians(v3.direction - v1.direction)))))) > 0",
+        "restrictions": []
+      }
+    ]
+  }
+}

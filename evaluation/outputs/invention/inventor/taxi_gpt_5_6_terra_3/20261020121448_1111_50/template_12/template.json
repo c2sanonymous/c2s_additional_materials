@@ -1,0 +1,89 @@
+{
+  "intent": {
+    "content": "Check that, over a short interval, a moving taxi's direction is reasonably consistent with the bearing of its displacement between consecutive recorded positions.",
+    "goal": "Detect potential heading, position, or record-association errors that could undermine route planning and driving-state analysis.",
+    "design_rationale": "When a taxi travels a substantial distance over a short interval without a large change in recorded heading, its displacement bearing should generally be close to its recorded directions. Requiring sufficient displacement reduces sensitivity to GPS noise, while allowing angular tolerance accommodates normal turns and measurement error."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid, the grpid of v2 is exactly one greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, both recorded speeds are sufficiently high, the haversine distance between their recorded positions is sufficiently large, and the smaller circular difference between their recorded directions is sufficiently small, then the smaller circular difference between the initial bearing from v1's position to v2's position and each of the two recorded directions is within a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) and bfunc6(v1, v2)) implies bfunc7(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, and v2's grpid is exactly one greater than v1's grpid.",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2's timestamp is later than v1's by a sufficiently short interval.",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the positions recorded in v1 and v2 is sufficiently large.",
+      "implementation": "2 × 6371 × asin(sqrt(min(1, max(0, pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) >= NTHRESHOLD2",
+      "restrictions": [
+        "0.02 <= NTHRESHOLD2 <= 0.2"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in both v1 and v2 are sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD3 && v2.speed >= NTHRESHOLD3",
+      "restrictions": [
+        "10 <= NTHRESHOLD3 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smaller circular difference between the directions recorded in v1 and v2 is sufficiently small.",
+      "implementation": "abs(((v2.direction - v1.direction + 360) % 360) - 180) >= 180 - NTHRESHOLD4",
+      "restrictions": [
+        "5 <= NTHRESHOLD4 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The initial bearing from v1's position to v2's position is defined.",
+      "implementation": "!((v1.latitude == v2.latitude && (((v2.longitude - v1.longitude + 360) % 360) == 0 || abs(v1.latitude) == 90)) || (v1.latitude == -v2.latitude && (((v2.longitude - v1.longitude + 360) % 360) == 180 || abs(v1.latitude) == 90)))",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smaller circular difference between the initial bearing from v1's position to v2's position and each of the directions recorded in v1 and v2 is within a certain tolerance.",
+      "implementation": "abs(((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) - v1.direction + 540) % 360) - 180) <= NTHRESHOLD5 && abs(((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) - v2.direction + 540) % 360) - 180) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

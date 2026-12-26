@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The lateral acceleration implied by the speed and heading change across two consecutive contexts of the same taxi is bounded when both recorded speeds are sufficiently high.",
+    "goal": "Detect consecutive taxi records that imply an unrealistically sharp turn at speed.",
+    "design_rationale": "A taxi traveling quickly cannot sustain an arbitrarily large heading-change rate because turning at higher speed requires greater lateral acceleration. Combining the elapsed time, circular heading change, and representative speed identifies implausible maneuvers that a heading-rate-only check may not detect."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, and where the speeds recorded in v1 and v2 are both sufficiently high, the product of the average of v1.speed and v2.speed and the circular absolute difference between v1.direction and v2.direction, converted to radians and divided by v2.timestamp minus v1.timestamp, does not exceed a certain physically plausible upper bound for taxi lateral acceleration."
+}

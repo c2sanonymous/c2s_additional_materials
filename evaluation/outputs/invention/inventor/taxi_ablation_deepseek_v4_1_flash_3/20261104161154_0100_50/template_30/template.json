@@ -1,0 +1,75 @@
+{
+  "intent": {
+    "content": "The heading recorded at the current context should agree with the bearing of the segment just traveled from the immediately preceding context of the same taxi when the taxi is moving at high speed.",
+    "goal": "Detect arrival-heading inconsistencies in which the current recorded direction is incompatible with the recent displacement of the taxi, indicating possible GPS drift, heading sensor error, or data corruption.",
+    "design_rationale": "For a taxi moving at high speed over a short sampling interval, the direction at the end of that interval should be close to the bearing from the previous GPS location to the current GPS location. This complements departure-heading checks by validating the heading after the movement segment rather than only before it; low-speed cases are excluded because heading is less reliable and position changes may be dominated by noise."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, the circular absolute difference between the direction recorded in v2 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the immediately following context of v1, i.e., the grpid of v2 is exactly one greater than the grpid of v1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval",
+      "implementation": "v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in v1 and v2 are both sufficiently high",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 30"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the GPS locations of v1 and v2 are distinct",
+      "implementation": "v1.latitude != v2.latitude || v1.longitude != v2.longitude",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute difference between the direction recorded in v2 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound",
+      "implementation": "abs((((v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360)) + 180) % 360) - 180) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

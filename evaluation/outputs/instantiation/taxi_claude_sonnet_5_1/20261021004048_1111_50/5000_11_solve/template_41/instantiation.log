@@ -1,0 +1,50 @@
+======================== 20261021004048_1111_50/template_41 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261021004048_1111_50/template_41
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.002355337142944336 seconds
+Constructed ctx data in 4.6253204345703125e-05 seconds
+Loaded data field types in 0.00024127960205078125 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 3 field expressions
+        - field expression -v1_speed + v2_speed → range [-250.0, 250.0]
+        - field expression v2_speed - v3_speed → range [-250.0, 250.0]
+        - field expression Min(360.0 - Abs(v1_direction - v3_direction), Abs(v1_direction - v3_direction)) → range [0.0, 179.9999999966253]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 179.9999999966253]
+Approximate computed ranges for 1 threshold symbols in 0.23 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 3 field expressions
+        - field expression -v1_speed + v2_speed → range [-250.0, 250.0]
+        - field expression v2_speed - v3_speed → range [-250.0, 250.0]
+        - try to use level1_calculus_analysis failed: solving Abs(v1_direction - v3_direction) when the argument is not real or imaginary.
+        - try to use level2a failed: solving Abs(v1_direction - v3_direction) when the argument is not real or imaginary.
+        - field expression Min(360.0 - Abs(v1_direction - v3_direction), Abs(v1_direction - v3_direction)) → range [0.0, 9.999894245993346e-10]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 9.999894245993346e-10]
+Theoretical computed ranges for 1 threshold symbols in 0.11 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (0.0, 179.9999999966253)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.0018727779388427734 seconds
+Set solve data in 0.002176046371459961 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 3, 1): ('and_5', 'bfunc_3_c1')
+Found Eformulas in 0.0010085105895996094 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 1339340.
+Solving process timeout in 3600.0 seconds
+********************************************* Solving process completes *********************************************
+======================= 20261021004048_1111_50/template_41 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 3601.38 seconds

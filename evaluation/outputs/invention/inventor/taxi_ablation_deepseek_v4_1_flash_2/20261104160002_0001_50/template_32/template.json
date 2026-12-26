@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The grpid values within each taxi form a continuous sequence with no gaps; if a context has any later context of the same taxi, then a context with the immediately next grpid exists.",
+    "goal": "Detect missing or dropped driving-state records in a taxi's context sequence, which would otherwise distort analysis of consecutive driving behavior.",
+    "design_rationale": "SmartCity services rely on complete per-taxi context sequences for dispatching and route planning. Since grpid is defined to be continuous within each taxi, a missing grpid indicates data loss or transmission failure, making gap detection essential for data quality."
+  },
+  "semantics": "For any context v1, if there exists a context v2 such that v1 and v2 belong to the same taxi and v2's grpid is greater than v1's grpid, then there exists a context v3 such that v1 and v3 belong to the same taxi and v3's grpid equals v1's grpid plus one.",
+  "structure": "forall v1 in dataset ((exists v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2))) implies (exists v3 in dataset (bfunc1(v1, v3) and bfunc3(v1, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2's grpid is greater than v1's grpid",
+      "implementation": "v2.grpid > v1.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v3's grpid equals v1's grpid plus one",
+      "implementation": "v3.grpid == v1.grpid + 1",
+      "restrictions": []
+    }
+  ]
+}

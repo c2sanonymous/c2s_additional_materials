@@ -1,0 +1,67 @@
+{
+  "intent": {
+    "content": "Two taxis that are spatially close at approximately the same time and both moving slowly should report comparable low speeds.",
+    "goal": "Detect anomalous speed readings among nearby slow-moving taxis, such as one taxi reporting a near-zero speed while another nearby taxi reports a substantially different low speed, which may indicate sensor noise, GPS error, or inconsistent state reporting.",
+    "design_rationale": "In congested urban traffic, nearby taxis are subject to similar road conditions and should exhibit similar low speeds. Requiring both speeds to be low focuses the check on slow-traffic situations and avoids penalizing speed differences during free-flow driving, where nearby vehicles may legitimately have very different speeds. Direction is not required because at low speeds headings may be unstable and queued vehicles may be oriented differently."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between the timestamp recorded in v1 and the timestamp recorded in v2 is within a certain short time window, the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain moderate distance bound, and both the speed recorded in v1 and the speed recorded in v2 are sufficiently low, the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain speed tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp recorded in v1 and the timestamp recorded in v2 is within a certain short time window",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain moderate distance bound",
+      "implementation": "6371.0 × 2 × atan2(sqrt((sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2)) + (cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))), sqrt(1 - ((sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2)) + (cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 1.0"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both the speed recorded in v1 and the speed recorded in v2 are sufficiently low",
+      "implementation": "v1.speed <= NTHRESHOLD3 && v2.speed <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain speed tolerance",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

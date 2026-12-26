@@ -1,0 +1,75 @@
+{
+  "intent": {
+    "content": "The geographic positions of four consecutive contexts from a slowly moving or stopped taxi remain within a small spatial cluster.",
+    "goal": "Detect GPS jitter, position drift, or isolated location errors when a taxi's recorded speed indicates that it should have moved very little.",
+    "design_rationale": "A taxi that remains at sufficiently low speed over four consecutive reports should not exhibit substantial positional spread during a short observation window. Evaluating the entire four-context cluster, rather than only adjacent records, can reveal cumulative drift or an isolated outlying position while allowing a small tolerance for normal GPS measurement noise."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, where the carid recorded in all four contexts is equal, the grpid recorded in v2 is exactly one greater than that in v1, the grpid recorded in v3 is exactly one greater than that in v2, the grpid recorded in v4 is exactly one greater than that in v3, the timestamps are strictly increasing, the elapsed time from v1 to v4 is within a short observation window, and the speeds recorded in all four contexts are sufficiently low, the geographic distance between every pair among v1, v2, v3, and v4 does not exceed a small stationary-position tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((((bfunc1(v1, v2, v3, v4) and bfunc2(v1, v2, v3, v4)) and bfunc3(v1, v4)) and bfunc4(v1, v2, v3, v4)) implies bfunc5(v1, v2, v3, v4)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "All four contexts belong to the same taxi, the grpid of v2 is exactly one greater than that of v1, the grpid of v3 is exactly one greater than that of v2, and the grpid of v4 is exactly one greater than that of v3.",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v3.carid == v4.carid && v2.grpid - v1.grpid == NTHRESHOLD4 && v3.grpid - v2.grpid == NTHRESHOLD4 && v4.grpid - v3.grpid == NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD4 == 1"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "The timestamps are strictly increasing from v1 to v2 to v3 to v4.",
+      "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp && v3.timestamp < v4.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v4"
+      ],
+      "semantics": "The elapsed time from the timestamp of v1 to the timestamp of v4 is within a short observation window.",
+      "implementation": "v4.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "30 <= NTHRESHOLD1 <= 180"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "The speeds recorded in v1, v2, v3, and v4 are all sufficiently low.",
+      "implementation": "v1.speed <= NTHRESHOLD2 && v2.speed <= NTHRESHOLD2 && v3.speed <= NTHRESHOLD2 && v4.speed <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "The geographic distance between every pair of locations among v1, v2, v3, and v4 does not exceed a small stationary-position tolerance.",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2))))) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v4.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v4.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v1.longitude) ÷ 2), 2))))) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v3.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v2.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v3.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v2.longitude) ÷ 2), 2))))) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2))))) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v4.latitude - v3.latitude) ÷ 2), 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v3.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v4.latitude - v3.latitude) ÷ 2), 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v3.longitude) ÷ 2), 2))))) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

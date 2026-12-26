@@ -1,0 +1,46 @@
+{
+  "intent": {
+    "content": "The change in acceleration across three consecutive contexts of the same taxi is bounded.",
+    "goal": "Detect implausibly abrupt changes in acceleration (jerk) over a short period for the same taxi, which may indicate sensor noise, timestamp errors, or GPS jumps.",
+    "design_rationale": "Existing constraints bound speed and acceleration between adjacent contexts, but they do not check whether acceleration itself changes smoothly. A taxi cannot change acceleration arbitrarily within a short interval, so comparing two successive acceleration estimates over three consecutive records can reveal anomalies that individual speed or acceleration checks may miss."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2 is the context immediately following v1 (v2.grpid = v1.grpid + 1), v3 is the context immediately following v2 (v3.grpid = v2.grpid + 1), and both timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are positive and within a certain short time window, the absolute difference between the average acceleration from v1 to v2, i.e., (v2.speed - v1.speed)/(v2.timestamp - v1.timestamp), and the average acceleration from v2 to v3, i.e., (v3.speed - v2.speed)/(v3.timestamp - v2.timestamp), divided by the average of the two elapsed time intervals, does not exceed a certain maximum jerk bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) implies bfunc3(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi, v2 is the context immediately following v1 (v2.grpid = v1.grpid + 1), and v3 is the context immediately following v2 (v3.grpid = v2.grpid + 1)",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are both positive and within a certain short time window",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v3.timestamp > v2.timestamp && v3.timestamp - v2.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the average acceleration from v1 to v2, (v2.speed - v1.speed)/(v2.timestamp - v1.timestamp), and the average acceleration from v2 to v3, (v3.speed - v2.speed)/(v3.timestamp - v2.timestamp), divided by the average of the two elapsed time intervals, does not exceed a certain maximum jerk bound",
+      "implementation": "abs((v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp) - (v3.speed - v2.speed) ÷ (v3.timestamp - v2.timestamp)) ÷ (((v2.timestamp - v1.timestamp) + (v3.timestamp - v2.timestamp)) ÷ 2) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

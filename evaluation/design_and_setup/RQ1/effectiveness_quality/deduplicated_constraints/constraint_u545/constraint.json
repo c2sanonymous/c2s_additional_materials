@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "A taxi cannot reverse its heading by nearly 180 degrees between two close-in-time consecutive contexts without slowing down to a low speed at one of the sampled instants.",
+    "goal": "Detect physically implausible instantaneous U-turns or heading flips that cannot occur in normal urban taxi driving.",
+    "design_rationale": "In real driving, reversing direction requires a turning maneuver during which the vehicle must slow substantially. If two consecutive samples are very close in time and the reported headings are nearly opposite while both speeds remain high, the data likely suffers from a GPS jump, heading sensor error, or direction field corruption."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid = v2.carid, v2.grpid = v1.grpid + 1, v2.timestamp > v1.timestamp, v2.timestamp - v1.timestamp is less than a certain small time duration, and the smaller angular difference between v1.direction and v2.direction is greater than a certain high reversal threshold close to 180 degrees, then at least one of v1.speed and v2.speed is below a certain low-speed threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle (v1.carid = v2.carid)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the consecutive record of v1 for that vehicle (v2.grpid = v1.grpid + 1)",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the time difference v2.timestamp - v1.timestamp is less than a certain small time duration",
+      "implementation": "v2.timestamp - v1.timestamp < 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the smaller angular difference between v1.direction and v2.direction is greater than a certain high reversal threshold close to 180 degrees",
+      "implementation": "180 - abs(abs(v1.direction - v2.direction) - 180) > 170.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is below a certain low-speed threshold or v2.speed is below a certain low-speed threshold",
+      "implementation": "v1.speed < 5.0 || v2.speed < 5.0",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For consecutive contexts of the same taxi that indicate sustained, nearly unchanged travel direction and sufficient movement, the geographic bearing from the earlier recorded position to the later recorded position is consistent with the recorded directions.",
+    "goal": "Detect GPS position jumps, reversed heading values, or inconsistencies between a taxi's reported location and its reported driving direction.",
+    "design_rationale": "When a taxi travels far enough between consecutive reports at sufficiently high speed without materially changing direction, its displacement should be aligned with its measured azimuth. A substantial disagreement is unlikely to represent normal taxi motion and can reveal faulty GPS coordinates or direction measurements."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, where the speeds recorded in v1 and v2 are both sufficiently high, where the haversine distance between the longitude-latitude positions recorded in v1 and v2 is sufficiently large to make a geographic bearing reliable, and where the circular absolute difference between the directions recorded in v1 and v2 is sufficiently small, the circular absolute difference between the initial geodesic bearing from the position recorded in v1 to the position recorded in v2 and each recorded direction is within a certain tolerance."
+}

@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if v1, v2, v3, and v4 belong to four different vehicles, v2, v3, and v4 are each within the same short time period as v1, the geographic locations of v2, v3, and v4 are each within a certain local traffic range of the geographic location of v1, all four recorded speeds are sufficiently high, the directions recorded in v2, v3, and v4 are pairwise within a small circular angular tolerance, and the geographic bearing from v1 to each of v2, v3, and v4 is within a reasonable angular tolerance of either the common peer direction or its opposite direction, then the direction recorded in v1 is within a reasonable circular angular tolerance of the directions recorded in v2, v3, and v4.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <and>
+                <and>
+                  <and>
+                    <and>
+                      <bfunc id="1"/>
+                      <bfunc id="2"/>
+                    </and>
+                    <bfunc id="3"/>
+                  </and>
+                  <bfunc id="4"/>
+                </and>
+                <bfunc id="5"/>
+              </and>
+              <bfunc id="6"/>
+            </and>
+            <bfunc id="7"/>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

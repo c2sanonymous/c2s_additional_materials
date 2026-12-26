@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 has the immediately subsequent grpid after v1, v3 has the immediately subsequent grpid after v2, v2 occurs after v1 in time, and v3 occurs after v2 in time, then the absolute difference between the elapsed time from v1 to v2 and the elapsed time from v2 to v3 does not exceed a certain small tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <and>
+              <and>
+                <and>
+                  <bfunc id="1"/>
+                  <bfunc id="2"/>
+                </and>
+                <bfunc id="3"/>
+              </and>
+              <bfunc id="4"/>
+            </and>
+            <bfunc id="5"/>
+          </and>
+          <bfunc id="6"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

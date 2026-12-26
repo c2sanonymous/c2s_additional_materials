@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The product of a taxi's average speed and average direction-change rate over a non-consecutive interval is bounded.",
+    "goal": "Detect implausibly aggressive turning maneuvers (high speed combined with rapid direction change) across multiple contexts of the same taxi.",
+    "design_rationale": "Lateral acceleration is roughly the product of speed and yaw rate. While individual speed and direction changes are bounded elsewhere, their combination can still be unrealistic. Comparing non-consecutive contexts over a short time window captures the average maneuver and exposes inconsistent driving states."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid and v2.grpid - v1.grpid ≥ 2, whenever v2.timestamp - v1.timestamp is positive and within a certain time window, the product of the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) divided by v2.timestamp - v1.timestamp, and the smaller angular difference between v1.direction and v2.direction modulo 360 degrees divided by v2.timestamp - v1.timestamp, does not exceed a certain upper bound."
+}

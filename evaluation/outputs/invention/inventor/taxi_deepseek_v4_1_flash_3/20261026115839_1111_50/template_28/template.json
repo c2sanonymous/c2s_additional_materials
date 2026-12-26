@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "content": "The average acceleration (rate of change of speed) between two non-consecutive contexts of the same taxi is bounded within a limited time interval.",
+    "goal": "Detect implausibly large changes in speed over a multi-step interval, which could indicate sensor errors, data tampering, or unrealistic driving behavior.",
+    "design_rationale": "A taxi's speed cannot change arbitrarily fast due to physical limits of the vehicle. Comparing speeds in non-consecutive contexts, rather than only adjacent ones, can expose inconsistencies over a longer span and provide a stronger check on data quality. This constraint complements existing checks on position and direction changes by focusing on the speed dimension."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid, v2.grpid - v1.grpid ≥ 2, v2.timestamp - v1.timestamp is positive, and v2.timestamp - v1.timestamp is within a certain time window, the absolute difference between v1.speed and v2.speed divided by v2.timestamp - v1.timestamp does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2 is non-consecutive after v1 (v2.grpid - v1.grpid >= 2), and the elapsed time v2.timestamp - v1.timestamp is positive and within a certain time window",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 300"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between v1.speed and v2.speed divided by v2.timestamp - v1.timestamp does not exceed a certain upper bound",
+      "implementation": "abs(v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

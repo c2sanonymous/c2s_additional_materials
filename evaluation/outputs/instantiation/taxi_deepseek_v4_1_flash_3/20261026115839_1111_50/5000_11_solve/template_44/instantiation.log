@@ -1,0 +1,56 @@
+======================== 20261026115839_1111_50/template_44 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261026115839_1111_50/template_44
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.0029866695404052734 seconds
+Constructed ctx data in 4.601478576660156e-05 seconds
+Loaded data field types in 0.00024056434631347656 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 5 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 3 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - field expression v3_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 250.0]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - field expression Abs(-Min(360.0 - Abs(v2_direction - v3_direction), Abs(v2_direction - v3_direction))/(-v2_timestamp + v3_timestamp) + Min(360.0 - Abs(v1_direction - v2_direction), Abs(v1_direction - v2_direction))/(-v1_timestamp + v2_timestamp)) → range [4.407296169473197e-11, inf]
+        - final range for threshold symbol 'NTHRESHOLD2': [4.407296169473197e-11, inf]
+Approximate computed ranges for 2 threshold symbols in 1.54 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 5 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 3 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - field expression v3_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 250.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - try to use level2a failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - try to use level2b failed: Cannot convert complex to float
+        - field expression Abs(-Min(360.0 - Abs(v2_direction - v3_direction), Abs(v2_direction - v3_direction))/(-v2_timestamp + v3_timestamp) + Min(360.0 - Abs(v1_direction - v2_direction), Abs(v1_direction - v2_direction))/(-v1_timestamp + v2_timestamp)) → range [-inf, inf]
+        - meaningless range for threshold symbol 'NTHRESHOLD2': [-inf, inf]
+Theoretical computed ranges for 1 threshold symbols in 0.18 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (0.0, 250.0), '_N_THRESHOLD_2': (4.407296169473197e-11, inf)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.002602100372314453 seconds
+Set solve data in 0.002155780792236328 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 3, 1): ('and_8', 'bfunc_5_c1')
+Found Eformulas in 0.0010776519775390625 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 2405480.
+Solving process timeout in 3600.0 seconds
+********************************************* Solving process completes *********************************************
+======================= 20261026115839_1111_50/template_44 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 3601.94 seconds

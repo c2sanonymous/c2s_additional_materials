@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "For consecutive contexts of the same taxi within a short positive elapsed time and at sufficiently high speed, the straight-line GPS displacement between the two contexts should be approximately consistent with the distance implied by their average instantaneous speed and the elapsed time, within a certain tolerance.",
+    "goal": "Detect inconsistencies between speed readings and GPS displacement, such as GPS jumps, dropped samples, or speed sensor errors, that may not be caught by single-field checks.",
+    "design_rationale": "Speed and position are independent observations of the same motion. Over a short interval at high speed, the distance traveled should roughly match average speed multiplied by elapsed time. A large mismatch indicates a sensor or data anomaly rather than normal taxi behavior."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), the elapsed time from the timestamp of v1 to the timestamp of v2 is positive and within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high, the absolute difference between the haversine distance between the GPS locations of v1 and v2 and the product of the average of the two recorded speeds and the elapsed time, after converting units consistently, does not exceed a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the immediately following context of v1, i.e., their grpid values differ by 1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the elapsed time from the timestamp of v1 to the timestamp of v2 is positive and within a certain short interval",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 300"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in v1 and v2 are both sufficiently high",
+      "implementation": "v1.speed > NTHRESHOLD2 && v2.speed > NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 30"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "after consistent unit conversion, the absolute difference between the haversine distance between the GPS locations of v1 and v2 and the product of the average of the two recorded speeds and the elapsed time does not exceed a certain tolerance",
+      "implementation": "abs((6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) - (((v1.speed + v2.speed) ÷ 2) × ((v2.timestamp - v1.timestamp) ÷ 3600))) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

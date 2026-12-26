@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The acceleration (rate of change of speed) between two consecutive contexts of the same taxi is bounded.",
+    "goal": "Detect physically implausible accelerations or decelerations within a short time interval for the same taxi.",
+    "design_rationale": "A vehicle's acceleration is limited by physical constraints; large speed changes over a short time indicate sensor errors, GPS noise, or timestamp anomalies. This constraint is tailored to taxi driving states where consecutive records should reflect smooth speed evolution."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediate successor of v1 (their grpid values differ by one), and the timestamp difference between v2 and v1 is positive, the absolute difference between the speeds recorded in v1 and v2 divided by the timestamp difference between v2 and v1 does not exceed a certain upper bound."
+}

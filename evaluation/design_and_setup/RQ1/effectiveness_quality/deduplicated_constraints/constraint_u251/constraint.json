@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "The lateral acceleration implied by the speed and heading change across two consecutive contexts of the same taxi is bounded when both recorded speeds are sufficiently high.",
+    "goal": "Detect consecutive taxi records that imply an unrealistically sharp turn at speed.",
+    "design_rationale": "A taxi traveling quickly cannot sustain an arbitrarily large heading-change rate because turning at higher speed requires greater lateral acceleration. Combining the elapsed time, circular heading change, and representative speed identifies implausible maneuvers that a heading-rate-only check may not detect."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, and where the speeds recorded in v1 and v2 are both sufficiently high, the product of the average of v1.speed and v2.speed and the circular absolute difference between v1.direction and v2.direction, converted to radians and divided by v2.timestamp minus v1.timestamp, does not exceed a certain physically plausible upper bound for taxi lateral acceleration.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and (bfunc2(v1, v2) and bfunc3(v1, v2))) implies bfunc4(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in both v1 and v2 are sufficiently high",
+      "implementation": "v1.speed > NTHRESHOLD1 && v2.speed > NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 30"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the product of the average of v1.speed and v2.speed and the circular absolute difference between v1.direction and v2.direction, converted to radians and divided by v2.timestamp minus v1.timestamp, does not exceed a certain physically plausible upper bound for taxi lateral acceleration",
+      "implementation": "v2.timestamp > v1.timestamp && (((v1.speed + v2.speed) ÷ 2) × (1000 ÷ 3600) × radians(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction))) ÷ (v2.timestamp - v1.timestamp)) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

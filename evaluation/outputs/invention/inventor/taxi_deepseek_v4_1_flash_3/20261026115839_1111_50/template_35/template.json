@@ -1,0 +1,34 @@
+{
+  "intent": {
+    "content": "The average curvature of the path between two non-consecutive contexts of the same taxi is bounded when the taxi has traveled a significant distance within a limited time window.",
+    "goal": "Detect implausibly sharp turns that are inconsistent with the physical constraints of a vehicle, using non-consecutive contexts to assess the overall curvature over a longer span.",
+    "design_rationale": "A taxi cannot change its heading arbitrarily fast while covering a significant distance due to its minimum turning radius. By comparing two non-consecutive contexts, we can check the average curvature over a longer interval, which is less sensitive to GPS noise and short-term fluctuations. The constraint requires the straight-line distance to be sufficiently large to avoid meaningless division when the taxi is nearly stationary, and the elapsed time to be within a reasonable window to ensure the contexts are temporally relevant."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid and v2.grpid - v1.grpid >= 2 (i.e., v2 is non-consecutive after v1), if v2.timestamp - v1.timestamp is positive and within a certain time window, and the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) is sufficiently large, then the smaller angular difference between v1.direction and v2.direction modulo 360 degrees divided by that straight-line distance does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2 is non-consecutive after v1 (v2.grpid - v1.grpid >= 2), the elapsed time v2.timestamp - v1.timestamp is positive and within a certain time window, and the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) is sufficiently large",
+      "implementation": "v1.carid == v2.carid && v2.grpid - v1.grpid >= 2 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && (sqrt(pow(v2.latitude - v1.latitude, 2) + pow((v2.longitude - v1.longitude) × cos(radians((v1.latitude + v2.latitude) ÷ 2)), 2)) × 111.32) >= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 3600",
+        "0.5 <= NTHRESHOLD2 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the smaller angular difference between v1.direction and v2.direction modulo 360 degrees divided by the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) does not exceed a certain upper bound",
+      "implementation": "min(abs(v1.direction - v2.direction) % 360, 360 - abs(v1.direction - v2.direction) % 360) ÷ (sqrt(pow(v2.latitude - v1.latitude, 2) + pow((v2.longitude - v1.longitude) × cos(radians((v1.latitude + v2.latitude) ÷ 2)), 2)) × 111.32) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

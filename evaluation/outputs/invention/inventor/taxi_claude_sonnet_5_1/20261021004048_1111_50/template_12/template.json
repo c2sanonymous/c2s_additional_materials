@@ -1,0 +1,62 @@
+{
+  "intent": {
+    "content": "Checks that the rate of directional change between two consecutive records of the same taxi does not exceed a physically reasonable upper bound when the vehicle is observably in motion.",
+    "goal": "Detect impossible or anomalous azimuth jumps in consecutive records of the same taxi that cannot correspond to real vehicle maneuvers on city roads.",
+    "design_rationale": "Road vehicles have a finite turning rate constrained by steering mechanics, road geometry, and driving speed. When a taxi is clearly moving (non-negligible speed in its newer record), the direction field should not change at an implausibly high rate between consecutive records; such a change would indicate GPS compass errors, data corruption, or a stale direction value rather than real driving behavior. Conditioning on the vehicle being in motion in the later record avoids falsely flagging stationary taxis, whose direction field may change without any physical displacement and therefore carries no kinematic meaning."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, the timestamp of v2 is strictly greater than the timestamp of v1, and the speed recorded in v2 exceeds a certain sufficiently low threshold indicating the vehicle is in motion, the ratio of the minimum angular difference between the direction recorded in v2 and the direction recorded in v1 (computed as the shorter arc between the two headings, lying in the range [0, 180] degrees) to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound for the turning rate of a road vehicle.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v2 equals the grpid of v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v2 is strictly greater than the timestamp of v1",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 exceeds a certain sufficiently low threshold indicating the vehicle is in motion",
+      "implementation": "v2.speed > NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the minimum angular difference between the direction recorded in v2 and the direction recorded in v1 (computed as the shorter arc between the two headings, lying in the range [0, 180] degrees) to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound for the turning rate of a road vehicle",
+      "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

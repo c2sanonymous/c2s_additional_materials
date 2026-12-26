@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that sequence numbers and timestamps agree in order across non-consecutive contexts from the same taxi.",
+    "goal": "Detect timestamp reversals or duplicate timestamps that could distort the reconstructed driving history.",
+    "design_rationale": "A taxi's sequence numbers represent the order in which its driving states were collected. Comparing contexts two to four sequence positions apart checks temporal ordering across a short span without requiring intermediate contexts to be present."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal and the grpid of v2 is between two and four greater than the grpid of v1, inclusive, then the timestamp of v2 is strictly greater than the timestamp of v1."
+}

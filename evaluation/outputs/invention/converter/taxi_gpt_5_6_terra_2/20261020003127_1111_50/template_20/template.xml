@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, where the speeds recorded in both v1 and v2 are sufficiently high, and where v2.timestamp minus v1.timestamp is within a sufficiently short reporting duration relative to feasible taxi turning and reversal behavior, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is greater than a configured tolerance for nearly unchanged GPS positions.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <bfunc id="4"/>
+            </and>
+          </and>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

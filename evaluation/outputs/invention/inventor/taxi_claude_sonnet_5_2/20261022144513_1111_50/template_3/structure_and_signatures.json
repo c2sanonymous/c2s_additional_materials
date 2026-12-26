@@ -1,0 +1,26 @@
+{
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1) and not bfunc3(v1))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The latitude recorded in v1 lies within a valid and reasonable range for geographic latitude."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The longitude recorded in v1 lies within a valid and reasonable range for geographic longitude."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The latitude recorded in v1 is sufficiently close to zero and the longitude recorded in v1 is sufficiently close to zero."
+    }
+  ]
+}

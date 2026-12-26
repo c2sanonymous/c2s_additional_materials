@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that two distinct taxis do not remain at nearly identical reported positions across two synchronized observations while moving a substantial distance.",
+    "goal": "Flag possible duplicated telemetry or persistent location errors that could distort fleet tracking and dispatch decisions.",
+    "design_rationale": "Distinct moving taxis cannot physically occupy the same space throughout a journey. Requiring substantial displacement and agreement at two observation times reduces the chance of flagging a brief coincidence, while a configurable proximity threshold can account for positioning uncertainty. The check is an anomaly indicator rather than proof of a data error, since correlated GPS errors are possible."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if v1 and v2 have the same carid, v3 and v4 have the same carid, the carid of v1 differs from that of v3, v2 has the next grpid after v1, v4 has the next grpid after v3, the timestamps of v1 and v3 are equal, the timestamps of v2 and v4 are equal and later than those of v1 and v3 by a sufficiently short interval, and the haversine distance between the positions in v1 and v2 is sufficiently large, then the haversine distance between the positions in v1 and v3 exceeds a certain proximity threshold, or the haversine distance between the positions in v2 and v4 exceeds that threshold."
+}

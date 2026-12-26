@@ -1,0 +1,89 @@
+{
+  "intent": {
+    "content": "This constraint checks that when two contexts from different taxis occur at nearly the same time and each taxi's recorded heading direction points approximately toward the other taxi's current location (i.e., the two vehicles are on a converging or head-on course), the current distance between them is not smaller than a value proportional to the sum of their two speeds.",
+    "goal": "To detect dangerously close or physically implausible proximity between two vehicles that are on a collision-converging trajectory, which could indicate a near-miss collision risk, a GPS/sensor anomaly, or a direction/location recording error.",
+    "design_rationale": "In urban traffic, when two independently operating taxis are heading directly toward each other's current position at roughly the same moment, the relevant closing speed between them is approximately the sum of their individual speeds (unlike the car-following case where vehicles travel in the same direction and the relevant relative speed is the difference of speeds). A larger combined closing speed requires a proportionally larger current separation distance to allow enough reaction time and avoid collision risk; observing a converging pair that is too close for their closing speed suggests either a genuine safety-critical situation or an error in the recorded direction, position, or speed."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small, and the speed recorded in v1 is significantly greater than zero, and the speed recorded in v2 is significantly greater than zero, and the angular difference between the direction recorded in v1 and the bearing computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small, and the angular difference between the direction recorded in v2 and the bearing computed from the longitude and latitude recorded in v2 and the longitude and latitude recorded in v1 is sufficiently small, then the haversine distance computed from the longitude and latitude recorded in v1 and v2 is not less than a value proportional to the sum of the speed recorded in v1 and the speed recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1) and bfunc4(v2))) and (bfunc5(v1, v2) and bfunc6(v1, v2))) implies bfunc7(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is significantly greater than zero",
+      "implementation": "v1.speed > NTHRESHOLD2",
+      "restrictions": [
+        "5 <= NTHRESHOLD2 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly greater than zero",
+      "implementation": "v2.speed > NTHRESHOLD2",
+      "restrictions": [
+        "5 <= NTHRESHOLD2 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the angular difference between the direction recorded in v1 and the bearing computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small",
+      "implementation": "min(abs(v1.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360)), 360 - abs(v1.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360))) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 < NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the angular difference between the direction recorded in v2 and the bearing computed from the longitude and latitude recorded in v2 and the longitude and latitude recorded in v1 is sufficiently small",
+      "implementation": "min(abs(v2.direction - ((degrees(atan2(sin(radians(v1.longitude - v2.longitude)) × cos(radians(v1.latitude)), cos(radians(v2.latitude)) × sin(radians(v1.latitude)) - sin(radians(v2.latitude)) × cos(radians(v1.latitude)) × cos(radians(v1.longitude - v2.longitude)))) + 360) % 360)), 360 - abs(v2.direction - ((degrees(atan2(sin(radians(v1.longitude - v2.longitude)) × cos(radians(v1.latitude)), cos(radians(v2.latitude)) × sin(radians(v1.latitude)) - sin(radians(v2.latitude)) × cos(radians(v1.latitude)) × cos(radians(v1.longitude - v2.longitude)))) + 360) % 360))) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 < NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and v2 is not less than a value proportional to the sum of the speed recorded in v1 and the speed recorded in v2",
+      "implementation": "6371 × (2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) >= NTHRESHOLD4 × (v1.speed + v2.speed)",
+      "restrictions": []
+    }
+  ]
+}

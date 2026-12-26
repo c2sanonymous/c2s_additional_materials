@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "A taxi that is moving slowly at two contexts separated by exactly three samples should not appear spatially far apart over the short elapsed time between those contexts.",
+    "goal": "Detect GPS jumps or inconsistent position records for slow-moving taxis over a slightly wider interval than immediate consecutive contexts.",
+    "design_rationale": "Consecutive low-speed contexts alone may miss anomalies that accumulate or appear across a few samples. Checking a fixed non-consecutive gap of three contexts keeps the comparison focused while ensuring that a slow taxi cannot legitimately cover a large distance within a short time window."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, the grpid value of v2 is exactly three greater than the grpid value of v1, the timestamp of v2 is later than the timestamp of v1 by a positive amount within a certain short time range, and the speeds recorded in v1 and v2 are both sufficiently low, then the geographic distance computed from the latitude and longitude of v1 and v2 does not exceed a certain small upper bound."
+}

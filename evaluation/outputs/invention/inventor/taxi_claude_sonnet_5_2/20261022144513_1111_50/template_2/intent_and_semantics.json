@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that whenever a taxi context records a sufficiently high speed (indicating the vehicle is actually in motion), the direction value recorded in that same context must be a valid, well-defined azimuth angle within the reasonable range for heading measurements.",
+    "goal": "Detect contexts where the vehicle is clearly moving but the reported direction is invalid or out of range, which signals a malfunctioning direction sensor, a dropped/garbled heading reading, or other data corruption affecting the direction field specifically during active driving.",
+    "design_rationale": "Direction (azimuth) is only physically meaningful when a vehicle is actually displacing itself; at near-zero speed, a taxi may be idling or stopped, and the direction reading can be noisy or undefined without indicating a real anomaly. However, once speed is sufficiently high, the vehicle is unambiguously moving, so its direction sensor should produce a coherent azimuth value. Coupling the two fields within the same context lets the constraint distinguish genuine sensor faults (invalid direction while moving) from benign cases (invalid-looking direction while stationary), making it a more precise anomaly detector than checking direction validity alone."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is not sufficiently high, or the direction recorded in v1 lies within a valid and reasonable azimuth range."
+}

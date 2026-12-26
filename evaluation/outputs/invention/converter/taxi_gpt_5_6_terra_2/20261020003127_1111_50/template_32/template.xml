@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 3, v2.timestamp is greater than v1.timestamp and the haversine distance between the longitude-latitude positions in v1 and v2 does not exceed a distance physically feasible for a taxi traveling at a configured maximum operational speed during v2.timestamp minus v1.timestamp, allowing a certain tolerance for GPS-position error.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, the group number of v2 is exactly one greater than that of v1, the group number of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both timestamp intervals are sufficiently short, both haversine displacements from v1 to v2 and from v2 to v3 are sufficiently large and approximately equal, and the absolute circular difference between the bearing from v1 to v2 and the bearing from v2 to v3 is sufficiently close to 180 degrees, then the haversine distance between the positions in v1 and v3 is sufficiently small.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="3"/>
+                <and>
+                  <bfunc id="4"/>
+                  <and>
+                    <bfunc id="5"/>
+                    <bfunc id="6"/>
+                  </and>
+                </and>
+              </and>
+            </and>
+          </and>
+          <bfunc id="7"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

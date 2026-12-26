@@ -1,0 +1,57 @@
+{
+  "intent": {
+    "content": "Bound changes in the estimated rate of speed change across three consecutive contexts of the same taxi.",
+    "goal": "Flag abrupt oscillations in reported speed that may indicate sensor noise, timestamp errors, or corrupted records.",
+    "design_rationale": "A taxi's longitudinal acceleration generally cannot change arbitrarily quickly. Comparing speed-change rates across two successive intervals can reveal unstable measurements even when each individual speed change is plausible. A tolerance is needed for speed and timestamp measurement noise."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if their carid values are equal, the grpid of v2 is exactly one greater than that of v1, the grpid of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, each elapsed interval is within a configured short-time range, and all three recorded speeds are nonnegative, then the absolute difference between the estimated speed-change rates over the two intervals does not exceed a plausible upper bound on the rate of change of longitudinal acceleration multiplied by the time between the intervals' midpoints, plus an allowance for measurement error. Each speed-change rate is the difference between the interval's endpoint speeds, converted to meters per second, divided by the elapsed time in seconds. The midpoint separation is half the elapsed time from v1 to v3; the rate-of-change bound is measured in meters per second cubed and the error allowance in meters per second squared.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3)) implies bfunc4(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The three contexts have the same carid; v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one.",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The timestamps are strictly increasing, and each of the elapsed intervals from v1 to v2 and from v2 to v3 is within a configured short-time range.",
+      "implementation": "v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v3.timestamp - v2.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The recorded speeds in v1, v2, and v3 are all nonnegative.",
+      "implementation": "v1.speed >= 0 && v2.speed >= 0 && v3.speed >= 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The absolute difference between the estimated speed-change rates over v1 to v2 and v2 to v3 is at most a plausible upper bound on the rate of change of longitudinal acceleration multiplied by half the elapsed time from v1 to v3, plus a measurement-error allowance. Each speed-change rate is the difference between the interval's endpoint speeds, converted from kilometers per hour to meters per second, divided by the interval in seconds. The rate-of-change bound is in meters per second cubed and the allowance is in meters per second squared.",
+      "implementation": "abs(((v2.speed - v1.speed) ÷ 3.6) ÷ (v2.timestamp - v1.timestamp) - ((v3.speed - v2.speed) ÷ 3.6) ÷ (v3.timestamp - v2.timestamp)) <= NTHRESHOLD2 × ((v3.timestamp - v1.timestamp) ÷ 2) + NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

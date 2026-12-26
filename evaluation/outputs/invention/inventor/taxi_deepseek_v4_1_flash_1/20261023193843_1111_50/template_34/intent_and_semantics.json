@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two contexts, if the unique identifier of the first is less than that of the second, then the timestamp of the first is not later than the timestamp of the second.",
+    "goal": "Detect records where the sequence order (by id) contradicts the chronological order (by timestamp), which may indicate clock synchronization issues, out-of-order message delivery, or data corruption.",
+    "design_rationale": "The context sequence is processed sequentially; a strictly increasing identifier should correspond to a non-decreasing timestamp to maintain a consistent temporal ordering of driving states across all taxis, which is essential for city-wide traffic analysis and dispatching."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the id of v1 is less than the id of v2, the timestamp of v1 is less than or equal to the timestamp of v2."
+}

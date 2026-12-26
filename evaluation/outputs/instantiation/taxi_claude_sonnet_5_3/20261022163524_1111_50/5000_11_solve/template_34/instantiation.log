@@ -1,0 +1,55 @@
+======================== 20261022163524_1111_50/template_34 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261022163524_1111_50/template_34
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.0017313957214355469 seconds
+Constructed ctx data in 4.649162292480469e-05 seconds
+Loaded data field types in 0.00023031234741210938 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 2 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression Abs(v1_speed - v2_speed)/(-v1_timestamp + v2_timestamp) → range [-7985450722.970186, inf]
+        - final range for threshold symbol 'NTHRESHOLD1': [-7985450722.970186, inf]
+Approximate computed ranges for 1 threshold symbols in 0.81 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 2 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - try to use level1_calculus_analysis failed: solving Abs(v1_speed - v2_speed) when the argument is not real or imaginary.
+        - try to use level2b failed: Cannot convert complex to float
+        - field expression Abs(v1_speed - v2_speed)/(-v1_timestamp + v2_timestamp) → range [-inf, inf]
+        - meaningless range for threshold symbol 'NTHRESHOLD1': [-inf, inf]
+Theoretical computed ranges for 0 threshold symbols in 0.08 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-7985450722.970186, inf)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.0015633106231689453 seconds
+Set solve data in 0.0014634132385253906 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+Found Eformulas in 0.00048613548278808594 seconds
+Constructed main constraint in 44.260117292404175 seconds
+Constructed VE constraints in 0.0005576610565185547 seconds
+Constructed symbol domain constraints in 0.12286114692687988 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 2286
+    - symbol domains:
+        - _N_THRESHOLD_1: 2287
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_1': Fraction(4728779608739021, 1125899906842624)}
+        - objective value: 4 out of 4
+        - solved in 0.22342252731323242 seconds
+20261022163524_1111_50/template_34 (5000_11_solve) has 1 valid models
+********************************************* Solving process completes *********************************************
+======================= 20261022163524_1111_50/template_34 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 45.55 seconds

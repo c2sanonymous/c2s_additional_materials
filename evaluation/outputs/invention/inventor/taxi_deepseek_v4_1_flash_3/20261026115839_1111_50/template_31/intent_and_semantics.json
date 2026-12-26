@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average speed between two non-consecutive contexts of the same taxi is consistent with the speeds reported at those contexts.",
+    "goal": "Detect inconsistencies between reported speeds and the actual distance traveled over an interval, which may indicate sensor errors, data corruption, or unusual driving behavior.",
+    "design_rationale": "In a SmartCity taxi monitoring system, speed and position data should be mutually consistent. For two non-consecutive contexts, the average speed derived from the straight-line distance and elapsed time should be bounded by the speeds at the endpoints (with some tolerance). This constraint leverages the physical relationship between speed and distance, and is particularly useful because non-consecutive contexts span a longer interval, making inconsistencies more apparent without relying on intermediate measurements."
+  },
+  "semantics": "For any two contexts v1 and v2 from the same taxi, if v2 is non-consecutive after v1 (v2.grpid - v1.grpid ≥ 2) and the elapsed time v2.timestamp - v1.timestamp is positive and within a certain time window, then the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) divided by the elapsed time is not less than the smaller of v1.speed and v2.speed minus a certain tolerance and not greater than the larger of v1.speed and v2.speed plus a certain tolerance."
+}

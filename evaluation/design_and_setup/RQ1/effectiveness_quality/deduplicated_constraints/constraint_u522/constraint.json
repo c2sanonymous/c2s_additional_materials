@@ -1,0 +1,50 @@
+{
+  "intent": {
+    "content": "When a taxi remains stationary or near-stationary for an extended period, its reported GPS coordinates should remain stable within a small spatial bound.",
+    "goal": "Detect GPS drift or coordinate jitter in stationary or near-stationary vehicles that would indicate sensor instability or satellite signal issues.",
+    "design_rationale": "When a taxi is parked or waiting with very low speed over multiple consecutive records, its GPS coordinates should not exhibit significant spatial variation; large coordinate changes despite low speeds suggest faulty GPS readings rather than actual movement."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and both v1 and v2 have speeds below a certain low threshold, then the haversine distance between the GPS locations of v1 and v2 does not exceed a certain small distance threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1) and bfunc3(v2))) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are consecutive records of that vehicle",
+      "implementation": "abs(v1.grpid - v2.grpid) == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "v1 has a speed below a certain low threshold",
+      "implementation": "v1.speed <= 50.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS locations of v1 and v2 does not exceed a certain small distance threshold",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= 30.0",
+      "restrictions": []
+    }
+  ]
+}

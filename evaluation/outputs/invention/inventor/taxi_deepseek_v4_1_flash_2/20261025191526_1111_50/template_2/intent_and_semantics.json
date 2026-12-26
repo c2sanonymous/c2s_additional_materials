@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The heading recorded in a taxi context is consistent with the actual direction of movement to its immediate next context when the displacement is sufficiently large.",
+    "goal": "Detect contexts whose direction values are inconsistent with the taxi's trajectory, which may indicate compass sensor errors or GPS location errors.",
+    "design_rationale": "For consecutive records of the same taxi, if the taxi has moved a non-negligible distance, its instantaneous heading should roughly point toward its next position. A large mismatch between the recorded heading and the bearing from the current to the next position is physically implausible and suggests sensor noise, calibration drift, or GPS coordinate faults."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, and the geographic distance between the positions recorded in v1 and v2 is sufficiently large, the absolute angular difference between the direction recorded in v1 and the bearing from the position in v1 to the position in v2 does not exceed a certain bound."
+}

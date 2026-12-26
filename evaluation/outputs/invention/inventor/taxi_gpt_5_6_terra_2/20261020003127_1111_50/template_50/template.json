@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The group sequence numbers for contexts from each taxi must not skip an intermediate value.",
+    "goal": "Detect missing, dropped, or corrupted taxi context records that create gaps in a taxi's continuous reporting sequence.",
+    "design_rationale": "The grpid field is defined as a continuous sequence number within each taxi. When two recorded contexts of one taxi are separated by two or more group positions, the immediately following group position must also be represented; otherwise SmartCity cannot reliably reconstruct the taxi's observed driving history."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid is at least 2 greater than v1.grpid, there exists a context v3 such that v3.carid equals v1.carid and v3.grpid equals v1.grpid plus 1.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies exists v3 in dataset (bfunc2(v1, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, and v2.grpid is at least 2 greater than v1.grpid.",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v3.carid equals v1.carid, and v3.grpid equals v1.grpid plus 1.",
+      "implementation": "v3.carid == v1.carid && v3.grpid == v1.grpid + 1",
+      "restrictions": []
+    }
+  ]
+}

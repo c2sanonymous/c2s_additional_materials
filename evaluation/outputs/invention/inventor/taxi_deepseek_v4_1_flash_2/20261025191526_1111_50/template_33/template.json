@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The global context sequence is chronologically ordered by record id: for any two contexts, if one has a smaller id, its timestamp is not later than the other's timestamp.",
+    "goal": "Detect out-of-order timestamps across the entire context sequence, which indicate data ingestion delays, clock synchronization issues, or data corruption.",
+    "design_rationale": "The SmartCity system collects driving states from multiple taxis into a single context sequence where the id reflects the order of insertion. For effective spatio-temporal analysis such as vehicle dispatching and route planning, the sequence must be chronologically consistent. If a context with a larger id has an earlier timestamp, it can distort time-window based queries and lead to incorrect traffic insights."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that the id of v1 is less than the id of v2 and the timestamp of v1 is later than the timestamp of v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (not (bfunc1(v1, v2) and bfunc2(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the id of v1 is less than the id of v2",
+      "implementation": "v1.id < v2.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v1 is later than the timestamp of v2",
+      "implementation": "v1.timestamp > v2.timestamp",
+      "restrictions": []
+    }
+  ]
+}

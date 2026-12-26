@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Each taxi context has geographic coordinates consistent with the city's operating area.",
+    "goal": "Detect GPS positions that fall outside the plausible region covered by the taxi data.",
+    "design_rationale": "Taxi trajectories are collected in a limited urban region, so implausible latitude or longitude values can reveal location errors even when they remain within global geographic limits."
+  },
+  "semantics": "For every context v1, its latitude and longitude lie within respective lower and upper bounds appropriate to the city's operating area."
+}

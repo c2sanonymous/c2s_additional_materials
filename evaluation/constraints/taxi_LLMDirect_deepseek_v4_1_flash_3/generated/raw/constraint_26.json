@@ -1,0 +1,553 @@
+{
+  "constraint_id": 26,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 405.79949736595154,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 109.65903754206374,
+      "structure_and_signatures": 66.39748145802878,
+      "symbolic_implementations": 158.0173428331036,
+      "symbol_instantiations": 69.02943445905112
+    },
+    "request_elapsed_seconds": 403.10329629224725,
+    "unattributed_elapsed_seconds": 2.6962010737042874,
+    "token_usage": {
+      "input": {
+        "total_tokens": 210327,
+        "details": {
+          "cached_tokens": 12288
+        }
+      },
+      "output": {
+        "total_tokens": 53479,
+        "details": {
+          "reasoning_tokens": 52017
+        }
+      },
+      "total_tokens": 263806
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4892,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 13826,
+            "details": {
+              "reasoning_tokens": 13453
+            }
+          },
+          "total_tokens": 18718
+        },
+        "elapsed_seconds": 109.65903754206374,
+        "raw_usage": {
+          "input_tokens": [
+            4892
+          ],
+          "output_tokens": [
+            13826
+          ],
+          "total_tokens": [
+            18718
+          ],
+          "prompt_tokens": [
+            4892
+          ],
+          "completion_tokens": [
+            13826
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 13453
+            }
+          ],
+          "time": [
+            108.01500104088336
+          ]
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6276,
+            "details": {
+              "cached_tokens": 1024
+            }
+          },
+          "output": {
+            "total_tokens": 8820,
+            "details": {
+              "reasoning_tokens": 8416
+            }
+          },
+          "total_tokens": 15096
+        },
+        "elapsed_seconds": 66.39748145802878,
+        "raw_usage": {
+          "input_tokens": [
+            4892,
+            6276
+          ],
+          "output_tokens": [
+            13826,
+            8820
+          ],
+          "total_tokens": [
+            18718,
+            15096
+          ],
+          "prompt_tokens": [
+            4892,
+            6276
+          ],
+          "completion_tokens": [
+            13826,
+            8820
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 13453
+            },
+            {
+              "reasoning_tokens": 8416
+            }
+          ],
+          "time": [
+            108.01500104088336,
+            64.80272695794702
+          ]
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8681,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 17794,
+            "details": {
+              "reasoning_tokens": 17414
+            }
+          },
+          "total_tokens": 26475
+        },
+        "elapsed_seconds": 126.02844349993393,
+        "raw_usage": {
+          "input_tokens": [
+            4892,
+            6276,
+            8681
+          ],
+          "output_tokens": [
+            13826,
+            8820,
+            17794
+          ],
+          "total_tokens": [
+            18718,
+            15096,
+            26475
+          ],
+          "prompt_tokens": [
+            4892,
+            6276,
+            8681
+          ],
+          "completion_tokens": [
+            13826,
+            8820,
+            17794
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 13453
+            },
+            {
+              "reasoning_tokens": 8416
+            },
+            {
+              "reasoning_tokens": 17414
+            }
+          ],
+          "time": [
+            108.01500104088336,
+            64.80272695794702,
+            124.37231341702864
+          ]
+        },
+        "error": "The bfunc ids in the implementation list do not match the signature list."
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9108,
+            "details": {
+              "cached_tokens": 8576
+            }
+          },
+          "output": {
+            "total_tokens": 4406,
+            "details": {
+              "reasoning_tokens": 4188
+            }
+          },
+          "total_tokens": 13514
+        },
+        "elapsed_seconds": 31.988899333169684,
+        "raw_usage": {
+          "input_tokens": [
+            4892,
+            6276,
+            8681,
+            9108
+          ],
+          "output_tokens": [
+            13826,
+            8820,
+            17794,
+            4406
+          ],
+          "total_tokens": [
+            18718,
+            15096,
+            26475,
+            13514
+          ],
+          "prompt_tokens": [
+            4892,
+            6276,
+            8681,
+            9108
+          ],
+          "completion_tokens": [
+            13826,
+            8820,
+            17794,
+            4406
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 8576
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 13453
+            },
+            {
+              "reasoning_tokens": 8416
+            },
+            {
+              "reasoning_tokens": 17414
+            },
+            {
+              "reasoning_tokens": 4188
+            }
+          ],
+          "time": [
+            108.01500104088336,
+            64.80272695794702,
+            124.37231341702864,
+            30.470337958075106
+          ]
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 181370,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 8633,
+            "details": {
+              "reasoning_tokens": 8546
+            }
+          },
+          "total_tokens": 190003
+        },
+        "elapsed_seconds": 69.02943445905112,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            4892,
+            6276,
+            8681,
+            9108,
+            181370
+          ],
+          "output_tokens": [
+            13826,
+            8820,
+            17794,
+            4406,
+            8633
+          ],
+          "total_tokens": [
+            18718,
+            15096,
+            26475,
+            13514,
+            190003
+          ],
+          "prompt_tokens": [
+            4892,
+            6276,
+            8681,
+            9108,
+            181370
+          ],
+          "completion_tokens": [
+            13826,
+            8820,
+            17794,
+            4406,
+            8633
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 8576
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 13453
+            },
+            {
+              "reasoning_tokens": 8416
+            },
+            {
+              "reasoning_tokens": 17414
+            },
+            {
+              "reasoning_tokens": 4188
+            },
+            {
+              "reasoning_tokens": 8546
+            }
+          ],
+          "time": [
+            108.01500104088336,
+            64.80272695794702,
+            124.37231341702864,
+            30.470337958075106,
+            67.3861721670255
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Any two high-speed taxis that are nearly simultaneous, aligned along the same direction of travel, and one behind the other must maintain a safe following distance that grows with their speed.",
+      "goal": "Flag potentially unsafe tailgating or implausibly close following between two fast-moving taxis, which may indicate sensor errors (e.g., GPS jumps, incorrect speed readings) or dangerous traffic situations that require attention.",
+      "design_rationale": "Safe following distance for a vehicle increases with its speed. In the SmartCity taxi system, if two distinct taxis are temporally close, both report high speed, and their direction and the bearing between their GPS positions are consistent with same-lane following, a very small separation is physically unsafe and unlikely under normal driving conditions. Declaring such a case as suspect helps detect anomalous GPS/speed data as well as hazardous driving events."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold, the speed reported in v1 is sufficiently high, the speed reported in v2 is sufficiently high, the angular difference between v1.direction and the bearing angle from v1.longitude/v1.latitude to v2.longitude/v2.latitude is within a certain angular tolerance, and the angular difference between v2.direction and that same bearing angle is within a certain angular tolerance, then the haversine distance between the locations recorded in v1 and v2 is larger than a safe-following distance threshold that is larger for higher values of the greater of v1.speed and v2.speed.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi, i.e., their carid fields are equal.",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is the next record of that taxi after v1, i.e., grpid of v2 equals grpid of v1 plus 1.",
+        "implementation": "v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The timestamp of v2 is later than the timestamp of v1, and the difference between v2.timestamp and v1.timestamp is positive and sufficiently small.",
+        "implementation": "v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The vehicle is executing a hard positive acceleration, i.e., the value (v2.speed - v1.speed) / (v2.timestamp - v1.timestamp) is greater than a certain sufficiently high acceleration threshold.",
+        "implementation": "(v2.speed - v1.speed) > NTHRESHOLD3 × (v2.timestamp - v1.timestamp)",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The absolute angular difference between the direction reported in v1 and the direction reported in v2 does not exceed a certain sufficiently small angular threshold, meaning no sharp turn is made during the hard acceleration.",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD4",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 5.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 10.0
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 5.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "Any two high-speed taxis that are nearly simultaneous, aligned along the same direction of travel, and one behind the other must maintain a safe following distance that grows with their speed.",
+      "goal": "Flag potentially unsafe tailgating or implausibly close following between two fast-moving taxis, which may indicate sensor errors (e.g., GPS jumps, incorrect speed readings) or dangerous traffic situations that require attention.",
+      "design_rationale": "Safe following distance for a vehicle increases with its speed. In the SmartCity taxi system, if two distinct taxis are temporally close, both report high speed, and their direction and the bearing between their GPS positions are consistent with same-lane following, a very small separation is physically unsafe and unlikely under normal driving conditions. Declaring such a case as suspect helps detect anomalous GPS/speed data as well as hazardous driving events."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold, the speed reported in v1 is sufficiently high, the speed reported in v2 is sufficiently high, the angular difference between v1.direction and the bearing angle from v1.longitude/v1.latitude to v2.longitude/v2.latitude is within a certain angular tolerance, and the angular difference between v2.direction and that same bearing angle is within a certain angular tolerance, then the haversine distance between the locations recorded in v1 and v2 is larger than a safe-following distance threshold that is larger for higher values of the greater of v1.speed and v2.speed.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi, i.e., their carid fields are equal.",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is the next record of that taxi after v1, i.e., grpid of v2 equals grpid of v1 plus 1.",
+        "implementation": "v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The timestamp of v2 is later than the timestamp of v1, and the difference between v2.timestamp and v1.timestamp is positive and sufficiently small.",
+        "implementation": "v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= 5.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The vehicle is executing a hard positive acceleration, i.e., the value (v2.speed - v1.speed) / (v2.timestamp - v1.timestamp) is greater than a certain sufficiently high acceleration threshold.",
+        "implementation": "(v2.speed - v1.speed) > 10.0 × (v2.timestamp - v1.timestamp)",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The absolute angular difference between the direction reported in v1 and the direction reported in v2 does not exceed a certain sufficiently small angular threshold, meaning no sharp turn is made during the hard acceleration.",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= 5.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The speed recorded in each taxi driving context is nonnegative and within a reasonable operational range for city traffic.",
+    "goal": "Detect impossible negative speeds and implausibly large speed readings that may result from sensor faults, unit-conversion errors, data corruption, or transmission problems.",
+    "design_rationale": "Speed is a scalar vehicle-motion measurement and therefore cannot be negative. Although taxis may travel at different speeds depending on road and traffic conditions, their speeds must remain below a physically and operationally reasonable upper bound in an urban SmartCity environment."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is nonnegative and lies within a reasonable upper operational range for a taxi."
+}

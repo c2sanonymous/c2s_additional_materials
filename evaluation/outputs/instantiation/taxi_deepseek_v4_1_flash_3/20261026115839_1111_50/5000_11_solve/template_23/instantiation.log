@@ -1,0 +1,99 @@
+======================================================================= 20261026115839_1111_50/template_23 (5000_11_solve) instantiation starts ========================================================================
+- scenario: taxi
+- template: 20261026115839_1111_50/template_23
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************************************************************ Preparation starts ************************************************************************************************
+Decomposed template in 0.004299640655517578 seconds
+Constructed ctx data in 4.839897155761719e-05 seconds
+Loaded data field types in 0.0002262592315673828 seconds
+********************************************************************************************** Preparation completes ***********************************************************************************************
+*************************************************************************************** Symbol basic ranges computing starts ***************************************************************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 5 bfunc implementations
+    - processed comparison expressions for 4 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 3 field expressions
+        - field expression Abs(v1_timestamp - v2_timestamp) → range [0.0, 999561674.8991183]
+        - field expression Abs(v1_timestamp - v3_timestamp) → range [0.0, 999161421.6960831]
+        - field expression Abs(v2_timestamp - v3_timestamp) → range [0.0, 997740829.1637967]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 997740829.1637967]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 3 field expressions
+        - field expression Abs(v1_latitude - v2_latitude)**2.0 + Abs(v1_longitude - v2_longitude)**2.0 → range [6.1590576445862306e-21, 161999.99999928]
+        - field expression Abs(v1_latitude - v3_latitude)**2.0 + Abs(v1_longitude - v3_longitude)**2.0 → range [2.561101446262465e-20, 161999.99999928]
+        - field expression Abs(v2_latitude - v3_latitude)**2.0 + Abs(v2_longitude - v3_longitude)**2.0 → range [5.767429983217539e-22, 161999.99999928]
+        - final range for threshold symbol 'NTHRESHOLD2': [2.561101446262465e-20, 161999.99999928]
+    - computing range for threshold symbol 'NTHRESHOLD3' with 3 field expressions
+        - field expression Min(360.0 - Abs(v1_direction - v2_direction), Abs(v1_direction - v2_direction)) → range [0.0, 179.99999999972175]
+        - field expression Min(360.0 - Abs(v1_direction - v3_direction), Abs(v1_direction - v3_direction)) → range [0.0, 179.9999999942789]
+        - field expression Min(360.0 - Abs(v2_direction - v3_direction), Abs(v2_direction - v3_direction)) → range [0.0, 179.999999994816]
+        - final range for threshold symbol 'NTHRESHOLD3': [0.0, 179.9999999942789]
+    - computing range for threshold symbol 'NTHRESHOLD4' with 3 field expressions
+        - field expression Abs(v1_speed - v2_speed) → range [0.0, 250.0]
+        - field expression Abs(v1_speed - v3_speed) → range [0.0, 250.0]
+        - field expression Abs(v2_speed - v3_speed) → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD4': [0.0, 250.0]
+Approximate computed ranges for 4 threshold symbols in 2.29 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 5 bfunc implementations
+    - processed comparison expressions for 4 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 3 field expressions
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v1_timestamp) + I*im(v1_timestamp).
+        - field expression Abs(v1_timestamp - v2_timestamp) → range [0.0, 1000000000.0]
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v1_timestamp) + I*im(v1_timestamp).
+        - field expression Abs(v1_timestamp - v3_timestamp) → range [0.0, 1000000000.0]
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v3_timestamp) + I*im(v3_timestamp).
+        - field expression Abs(v2_timestamp - v3_timestamp) → range [0.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 3 field expressions
+        - try to use level1_calculus_analysis failed: solving Abs(v1_latitude - v2_latitude) when the argument is not real or imaginary.
+        - field expression Abs(v1_latitude - v2_latitude)**2.0 + Abs(v1_longitude - v2_longitude)**2.0 → range [0.0, 161999.99999928003]
+        - try to use level1_calculus_analysis failed: solving Abs(v1_latitude - v3_latitude) when the argument is not real or imaginary.
+        - field expression Abs(v1_latitude - v3_latitude)**2.0 + Abs(v1_longitude - v3_longitude)**2.0 → range [0.0, 161999.99999928003]
+        - try to use level1_calculus_analysis failed: solving Abs(v2_latitude - v3_latitude) when the argument is not real or imaginary.
+        - field expression Abs(v2_latitude - v3_latitude)**2.0 + Abs(v2_longitude - v3_longitude)**2.0 → range [0.0, 161999.99999928003]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 161999.99999928003]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD3' with 3 field expressions
+        - try to use level1_calculus_analysis failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - try to use level2a failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - field expression Min(360.0 - Abs(v1_direction - v2_direction), Abs(v1_direction - v2_direction)) → range [0.0, 9.999894245993346e-10]
+        - try to use level1_calculus_analysis failed: solving Abs(v1_direction - v3_direction) when the argument is not real or imaginary.
+        - try to use level2a failed: solving Abs(v1_direction - v3_direction) when the argument is not real or imaginary.
+        - field expression Min(360.0 - Abs(v1_direction - v3_direction), Abs(v1_direction - v3_direction)) → range [0.0, 9.999894245993346e-10]
+        - try to use level1_calculus_analysis failed: solving Abs(v2_direction - v3_direction) when the argument is not real or imaginary.
+        - try to use level2a failed: solving Abs(v2_direction - v3_direction) when the argument is not real or imaginary.
+        - field expression Min(360.0 - Abs(v2_direction - v3_direction), Abs(v2_direction - v3_direction)) → range [0.0, 9.999894245993346e-10]
+        - final range for threshold symbol 'NTHRESHOLD3': [0.0, 9.999894245993346e-10]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD4' with 3 field expressions
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v1_speed) + I*im(v1_speed).
+        - field expression Abs(v1_speed - v2_speed) → range [0.0, 250.0]
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v1_speed) + I*im(v1_speed).
+        - field expression Abs(v1_speed - v3_speed) → range [0.0, 250.0]
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v2_speed) + I*im(v2_speed).
+        - field expression Abs(v2_speed - v3_speed) → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD4': [0.0, 250.0]
+Theoretical computed ranges for 4 threshold symbols in 0.57 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (0.0, 1000000000.0), '_N_THRESHOLD_2': (0.0, 161999.99999928003), '_N_THRESHOLD_3': (0.0, 179.9999999942789), '_N_THRESHOLD_4': (0.0, 250.0)}
+************************************************************************************* Symbol basic ranges computing completes **************************************************************************************
+********************************************************************************************** Solving process starts **********************************************************************************************
+Parsed template in 0.0033600330352783203 seconds
+Set solve data in 0.0021491050720214844 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('and_11', 5, 1): ('and_4', 'and_10')
+Found Eformulas in 0.0010976791381835938 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 1951137.
+Solving process timeout in 3600.0 seconds
+******************************************************************************************** Solving process completes *********************************************************************************************
+====================================================================== 20261026115839_1111_50/template_23 (5000_11_solve) instantiation completes ======================================================================
+Total instantiation time: 3603.42 seconds

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two contexts of the same taxi whose timestamps are close (positive difference within a certain range), the absolute difference between their speeds divided by the absolute timestamp difference does not exceed a certain upper bound.",
+    "goal": "Detect physically implausible acceleration between any two temporally close records of the same taxi, even if they are not consecutive, which helps when some records are missing or when validating the overall acceleration profile.",
+    "design_rationale": "Vehicles have limited acceleration. While consecutive records are already bounded, missing records can create gaps. This constraint ensures that over any short time window, the implied acceleration remains physically plausible, catching anomalies like sudden speed jumps due to GPS errors or data corruption."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the absolute difference between the timestamps of v1 and v2 is positive and within a certain range, the absolute difference between the speeds recorded in v1 and v2 divided by the absolute difference between the timestamps of v1 and v2 does not exceed a certain upper bound."
+}

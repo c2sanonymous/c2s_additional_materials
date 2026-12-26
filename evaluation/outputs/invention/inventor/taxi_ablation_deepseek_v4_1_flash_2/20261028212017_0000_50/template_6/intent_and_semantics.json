@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The spatial displacement between non-consecutive contexts of the same taxi, separated by 2 to 4 contexts, is bounded when both endpoint contexts indicate low speed and the elapsed time is short.",
+    "goal": "Detect inconsistent low-speed movement over a short multi-sample span, which may indicate GPS jumps, timestamp errors, or speed sensor faults.",
+    "design_rationale": "Checking only consecutive low-speed contexts can miss a sudden location jump that is followed or preceded by another low-speed sample. Comparing contexts 2 to 4 positions apart while both speeds remain low verifies that a taxi that is effectively stopped or creeping over a short interval stays near the same location."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4, the timestamp difference between v2 and v1 is positive and within a certain short time window, and both the speed recorded in v1 and the speed recorded in v2 are sufficiently low, the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain small distance bound."
+}

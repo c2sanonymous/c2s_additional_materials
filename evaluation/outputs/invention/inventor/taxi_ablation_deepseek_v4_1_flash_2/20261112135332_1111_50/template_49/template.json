@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Two contexts of the same taxi that share the same timestamp must describe the same instantaneous driving state, specifically the same position and speed within small tolerances.",
+    "goal": "Detect conflicting or duplicated records for the same taxi at the same time, which can arise from sensor faults, timestamp errors, or data transmission problems.",
+    "design_rationale": "A taxi cannot be at two different positions or have two different speeds at the same instant. If two same-taxi contexts carry identical timestamps but differ in position or speed, at least one record is unreliable, so enforcing consistency protects the integrity of the context sequence."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the timestamp recorded in v1 equals the timestamp recorded in v2, then the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain very small distance bound, and the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain very small speed tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (bfunc2(v1, v2) and bfunc3(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and the timestamp recorded in v1 equals the timestamp recorded in v2",
+      "implementation": "v1.carid == v2.carid && v1.timestamp == v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain very small distance bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain very small speed tolerance",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,2011 @@
+{
+  "metadata": {
+    "scenario": "taxi",
+    "source_dir": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50",
+    "output_dir": "constraints/taxi_C2S_claude_sonnet_5_1",
+    "method_dir_name": null,
+    "config": null,
+    "total_templates": 50,
+    "total_extracted_constraints": 44,
+    "total_time_seconds": 25879.54,
+    "avg_time_seconds": 517.59,
+    "naming_scheme": {
+      "xml": "constraint_{constraint_id}.xml",
+      "py": "bfuncs_{constraint_id}.py",
+      "id_source": "source_template_id"
+    },
+    "detailed_status_breakdown": {
+      "solve_no_solution": {
+        "count": 1,
+        "percentage": 2.0,
+        "total_time_seconds": 3183.01,
+        "avg_time_seconds": 3183.01
+      },
+      "solve_success": {
+        "count": 37,
+        "percentage": 74.0,
+        "total_time_seconds": 4603.42,
+        "avg_time_seconds": 124.42
+      },
+      "solve_timeout": {
+        "count": 5,
+        "percentage": 10.0,
+        "total_time_seconds": 18080.66,
+        "avg_time_seconds": 3616.13
+      },
+      "validate_success": {
+        "count": 7,
+        "percentage": 14.0,
+        "total_time_seconds": 12.45,
+        "avg_time_seconds": 1.78
+      }
+    }
+  },
+  "constraints": [
+    {
+      "constraint_id": 1,
+      "source_template_id": 1,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_1",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 0.82,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.11,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "constructed_main_constraint_time_seconds": 0.65,
+          "constructed_ve_constraints_time_seconds": 0.001,
+          "constructed_symbol_domain_constraints_time_seconds": 0.007,
+          "solved_avg_time_seconds": 0.004,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 0.663
+        },
+        "unlogged_time_seconds": 0.045
+      },
+      "structure_features": {
+        "height": 3,
+        "quantifier_count": 1,
+        "quantifier_nesting_layers": 1,
+        "symbol_count": 1,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_1.xml",
+        "py": "bfuncs_1.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_1/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_1/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 2,
+      "source_template_id": 2,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_2",
+      "status": "validate_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 0.36,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "validating": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "individual_times_count": 3,
+          "total_time_seconds": 0.332,
+          "individual_times_sum_seconds": 0.331
+        },
+        "unlogged_time_seconds": 0.026
+      },
+      "structure_features": {
+        "height": 3,
+        "quantifier_count": 1,
+        "quantifier_nesting_layers": 1,
+        "symbol_count": 0,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_2.xml",
+        "py": "bfuncs_2.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_2/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_2/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 3,
+      "source_template_id": 3,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_3",
+      "status": "validate_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 0.36,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "validating": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "individual_times_count": 3,
+          "total_time_seconds": 0.333,
+          "individual_times_sum_seconds": 0.332
+        },
+        "unlogged_time_seconds": 0.025
+      },
+      "structure_features": {
+        "height": 3,
+        "quantifier_count": 1,
+        "quantifier_nesting_layers": 1,
+        "symbol_count": 0,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_3.xml",
+        "py": "bfuncs_3.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_3/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_3/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 4,
+      "source_template_id": 4,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_4",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 1.46,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.15,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "constructed_main_constraint_time_seconds": 0.762,
+          "constructed_ve_constraints_time_seconds": 0.001,
+          "constructed_symbol_domain_constraints_time_seconds": 0.289,
+          "solved_avg_time_seconds": 0.207,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 1.261
+        },
+        "unlogged_time_seconds": 0.047
+      },
+      "structure_features": {
+        "height": 4,
+        "quantifier_count": 1,
+        "quantifier_nesting_layers": 1,
+        "symbol_count": 2,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_4.xml",
+        "py": "bfuncs_4.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_4/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_4/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 5,
+      "source_template_id": 5,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_5",
+      "status": "validate_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 0.36,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "validating": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "individual_times_count": 3,
+          "total_time_seconds": 0.333,
+          "individual_times_sum_seconds": 0.332
+        },
+        "unlogged_time_seconds": 0.025
+      },
+      "structure_features": {
+        "height": 3,
+        "quantifier_count": 1,
+        "quantifier_nesting_layers": 1,
+        "symbol_count": 0,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_5.xml",
+        "py": "bfuncs_5.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_5/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_5/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 6,
+      "source_template_id": 6,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_6",
+      "status": "validate_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 0.36,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "validating": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "individual_times_count": 3,
+          "total_time_seconds": 0.336,
+          "individual_times_sum_seconds": 0.335
+        },
+        "unlogged_time_seconds": 0.022
+      },
+      "structure_features": {
+        "height": 4,
+        "quantifier_count": 1,
+        "quantifier_nesting_layers": 1,
+        "symbol_count": 0,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_6.xml",
+        "py": "bfuncs_6.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_6/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_6/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 7,
+      "source_template_id": 7,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_7",
+      "status": "validate_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 0.35,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.001,
+        "validating": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "individual_times_count": 3,
+          "total_time_seconds": 0.322,
+          "individual_times_sum_seconds": 0.321
+        },
+        "unlogged_time_seconds": 0.027
+      },
+      "structure_features": {
+        "height": 2,
+        "quantifier_count": 1,
+        "quantifier_nesting_layers": 1,
+        "symbol_count": 0,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_7.xml",
+        "py": "bfuncs_7.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_7/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_7/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 8,
+      "source_template_id": 8,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_8",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 3.78,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.14,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "constructed_main_constraint_time_seconds": 1.09,
+          "constructed_ve_constraints_time_seconds": 0.001,
+          "constructed_symbol_domain_constraints_time_seconds": 0.737,
+          "solved_avg_time_seconds": 1.749,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 3.58
+        },
+        "unlogged_time_seconds": 0.058
+      },
+      "structure_features": {
+        "height": 5,
+        "quantifier_count": 1,
+        "quantifier_nesting_layers": 1,
+        "symbol_count": 4,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_8.xml",
+        "py": "bfuncs_8.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_8/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_8/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 9,
+      "source_template_id": 9,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_9",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 56.03,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 11.14,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 44.267,
+          "constructed_ve_constraints_time_seconds": 0.213,
+          "constructed_symbol_domain_constraints_time_seconds": 0.035,
+          "solved_avg_time_seconds": 0.258,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 44.778
+        },
+        "unlogged_time_seconds": 0.109
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_9.xml",
+        "py": "bfuncs_9.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_9/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_9/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 10,
+      "source_template_id": 10,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_10",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 63.02,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.005,
+        "computing_basic_ranges_time_seconds": 13.4,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.003,
+          "constructed_main_constraint_time_seconds": 47.528,
+          "constructed_ve_constraints_time_seconds": 0.224,
+          "constructed_symbol_domain_constraints_time_seconds": 0.226,
+          "solved_avg_time_seconds": 1.509,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 49.492
+        },
+        "unlogged_time_seconds": 0.123
+      },
+      "structure_features": {
+        "height": 6,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_10.xml",
+        "py": "bfuncs_10.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_10/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_10/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 11,
+      "source_template_id": 11,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_11",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 45.45,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.88,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 44.423,
+          "constructed_ve_constraints_time_seconds": 0.001,
+          "constructed_symbol_domain_constraints_time_seconds": 0.046,
+          "solved_avg_time_seconds": 0.044,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 44.518
+        },
+        "unlogged_time_seconds": 0.05
+      },
+      "structure_features": {
+        "height": 6,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 1,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_11.xml",
+        "py": "bfuncs_11.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_11/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_11/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 12,
+      "source_template_id": 12,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_12",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 49.96,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 1.01,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 48.421,
+          "constructed_ve_constraints_time_seconds": 0.224,
+          "constructed_symbol_domain_constraints_time_seconds": 0.024,
+          "solved_avg_time_seconds": 0.221,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 48.894
+        },
+        "unlogged_time_seconds": 0.054
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_12.xml",
+        "py": "bfuncs_12.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_12/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_12/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 13,
+      "source_template_id": 13,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_13",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 46.69,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.18,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "constructed_main_constraint_time_seconds": 46.438,
+          "constructed_ve_constraints_time_seconds": 0.001,
+          "constructed_symbol_domain_constraints_time_seconds": 0.022,
+          "solved_avg_time_seconds": 0.003,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 46.467
+        },
+        "unlogged_time_seconds": 0.041
+      },
+      "structure_features": {
+        "height": 5,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 1,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_13.xml",
+        "py": "bfuncs_13.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_13/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_13/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 14,
+      "source_template_id": 14,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_14",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 42.63,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 1.64,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 40.356,
+          "constructed_ve_constraints_time_seconds": 0.139,
+          "constructed_symbol_domain_constraints_time_seconds": 0.069,
+          "solved_avg_time_seconds": 0.368,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 40.937
+        },
+        "unlogged_time_seconds": 0.05
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_14.xml",
+        "py": "bfuncs_14.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_14/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_14/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 15,
+      "source_template_id": 15,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_15",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 71.39,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 23.11,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 46.574,
+          "constructed_ve_constraints_time_seconds": 0.256,
+          "constructed_symbol_domain_constraints_time_seconds": 0.14,
+          "solved_avg_time_seconds": 0.937,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 47.912
+        },
+        "unlogged_time_seconds": 0.365
+      },
+      "structure_features": {
+        "height": 6,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_15.xml",
+        "py": "bfuncs_15.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_15/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_15/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 16,
+      "source_template_id": 16,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_16",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 37.68,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.36,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 37.209,
+          "constructed_ve_constraints_time_seconds": 0.013,
+          "constructed_symbol_domain_constraints_time_seconds": 0.028,
+          "solved_avg_time_seconds": 0.014,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 37.269
+        },
+        "unlogged_time_seconds": 0.049
+      },
+      "structure_features": {
+        "height": 6,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_16.xml",
+        "py": "bfuncs_16.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_16/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_16/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 17,
+      "source_template_id": 17,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_17",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 49.5,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 1.99,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 46.745,
+          "constructed_ve_constraints_time_seconds": 0.001,
+          "constructed_symbol_domain_constraints_time_seconds": 0.193,
+          "solved_avg_time_seconds": 0.518,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 47.461
+        },
+        "unlogged_time_seconds": 0.046
+      },
+      "structure_features": {
+        "height": 5,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 1,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_17.xml",
+        "py": "bfuncs_17.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_17/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_17/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 18,
+      "source_template_id": 18,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_18",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 38.77,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 0.34,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 38.247,
+          "constructed_ve_constraints_time_seconds": 0.039,
+          "constructed_symbol_domain_constraints_time_seconds": 0.046,
+          "solved_avg_time_seconds": 0.036,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 38.371
+        },
+        "unlogged_time_seconds": 0.056
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 3,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_18.xml",
+        "py": "bfuncs_18.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_18/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_18/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 19,
+      "source_template_id": 19,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_19",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 49.17,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.004,
+        "computing_basic_ranges_time_seconds": 2.17,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 45.918,
+          "constructed_ve_constraints_time_seconds": 0.169,
+          "constructed_symbol_domain_constraints_time_seconds": 0.128,
+          "solved_avg_time_seconds": 0.713,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 46.932
+        },
+        "unlogged_time_seconds": 0.064
+      },
+      "structure_features": {
+        "height": 6,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_19.xml",
+        "py": "bfuncs_19.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_19/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_19/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 20,
+      "source_template_id": 20,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_20",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 39.84,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.32,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "constructed_main_constraint_time_seconds": 39.36,
+          "constructed_ve_constraints_time_seconds": 0.047,
+          "constructed_symbol_domain_constraints_time_seconds": 0.019,
+          "solved_avg_time_seconds": 0.044,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 39.476
+        },
+        "unlogged_time_seconds": 0.042
+      },
+      "structure_features": {
+        "height": 6,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_20.xml",
+        "py": "bfuncs_20.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_20/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_20/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": null,
+      "source_template_id": 21,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_21",
+      "status": "solve_timeout",
+      "instantiation_count": 0,
+      "total_time_seconds": 3611.95,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 11.24,
+        "solving": {
+          "is_timeout": true,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 0.0,
+          "constructed_ve_constraints_time_seconds": 0.0,
+          "constructed_symbol_domain_constraints_time_seconds": 0.0,
+          "solved_avg_time_seconds": 0.0,
+          "solved_count": 0,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 3600.0,
+          "timeout_time_seconds": 3600.0
+        },
+        "unlogged_time_seconds": 0.707
+      },
+      "structure_features": {
+        "height": 5,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": false
+    },
+    {
+      "constraint_id": 22,
+      "source_template_id": 22,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_22",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 397.03,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 11.83,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.004,
+          "constructed_main_constraint_time_seconds": 385.006,
+          "constructed_ve_constraints_time_seconds": 0.007,
+          "constructed_symbol_domain_constraints_time_seconds": 0.04,
+          "solved_avg_time_seconds": 0.011,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 385.071
+        },
+        "unlogged_time_seconds": 0.126
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 4,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_22.xml",
+        "py": "bfuncs_22.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_22/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_22/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 23,
+      "source_template_id": 23,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_23",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 467.78,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 52.35,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.003,
+          "constructed_main_constraint_time_seconds": 409.573,
+          "constructed_ve_constraints_time_seconds": 1.12,
+          "constructed_symbol_domain_constraints_time_seconds": 0.365,
+          "solved_avg_time_seconds": 3.34,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 414.404
+        },
+        "unlogged_time_seconds": 1.023
+      },
+      "structure_features": {
+        "height": 8,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 4,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_23.xml",
+        "py": "bfuncs_23.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_23/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_23/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 24,
+      "source_template_id": 24,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_24",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 456.37,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 55.88,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.003,
+          "constructed_main_constraint_time_seconds": 398.59,
+          "constructed_ve_constraints_time_seconds": 0.154,
+          "constructed_symbol_domain_constraints_time_seconds": 0.092,
+          "solved_avg_time_seconds": 0.288,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 399.13
+        },
+        "unlogged_time_seconds": 1.357
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 4,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_24.xml",
+        "py": "bfuncs_24.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_24/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_24/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": null,
+      "source_template_id": 25,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_25",
+      "status": "solve_no_solution",
+      "instantiation_count": 0,
+      "total_time_seconds": 3183.01,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 28.91,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 1117.95,
+          "constructed_ve_constraints_time_seconds": 21.945,
+          "constructed_symbol_domain_constraints_time_seconds": 7.063,
+          "solved_avg_time_seconds": 2004.214,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 3151.176
+        },
+        "unlogged_time_seconds": 2.921
+      },
+      "structure_features": {
+        "height": 6,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 4,
+        "has_multiple_solutions": true
+      },
+      "extracted": false
+    },
+    {
+      "constraint_id": 26,
+      "source_template_id": 26,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_26",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 415.97,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 55.55,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 359.35,
+          "constructed_ve_constraints_time_seconds": 0.003,
+          "constructed_symbol_domain_constraints_time_seconds": 0.062,
+          "solved_avg_time_seconds": 0.006,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 359.426
+        },
+        "unlogged_time_seconds": 0.991
+      },
+      "structure_features": {
+        "height": 8,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 5,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_26.xml",
+        "py": "bfuncs_26.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_26/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_26/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 27,
+      "source_template_id": 27,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_27",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 430.73,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 50.32,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.003,
+          "constructed_main_constraint_time_seconds": 378.321,
+          "constructed_ve_constraints_time_seconds": 0.034,
+          "constructed_symbol_domain_constraints_time_seconds": 0.031,
+          "solved_avg_time_seconds": 0.043,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 378.434
+        },
+        "unlogged_time_seconds": 1.973
+      },
+      "structure_features": {
+        "height": 6,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 3,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_27.xml",
+        "py": "bfuncs_27.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_27/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_27/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": null,
+      "source_template_id": 28,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_28",
+      "status": "solve_timeout",
+      "instantiation_count": 0,
+      "total_time_seconds": 3662.26,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.004,
+        "computing_basic_ranges_time_seconds": 61.22,
+        "solving": {
+          "is_timeout": true,
+          "parsed_template_time_seconds": 0.003,
+          "constructed_main_constraint_time_seconds": 0.0,
+          "constructed_ve_constraints_time_seconds": 0.0,
+          "constructed_symbol_domain_constraints_time_seconds": 0.0,
+          "solved_avg_time_seconds": 0.0,
+          "solved_count": 0,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 3600.0,
+          "timeout_time_seconds": 3600.0
+        },
+        "unlogged_time_seconds": 1.036
+      },
+      "structure_features": {
+        "height": 11,
+        "quantifier_count": 3,
+        "quantifier_nesting_layers": 3,
+        "symbol_count": 4,
+        "has_multiple_solutions": true
+      },
+      "extracted": false
+    },
+    {
+      "constraint_id": 29,
+      "source_template_id": 29,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_29",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 460.32,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 55.25,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 403.454,
+          "constructed_ve_constraints_time_seconds": 0.039,
+          "constructed_symbol_domain_constraints_time_seconds": 0.076,
+          "solved_avg_time_seconds": 0.049,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 403.623
+        },
+        "unlogged_time_seconds": 1.444
+      },
+      "structure_features": {
+        "height": 8,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 5,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_29.xml",
+        "py": "bfuncs_29.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_29/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_29/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 30,
+      "source_template_id": 30,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_30",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 414.88,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.005,
+        "computing_basic_ranges_time_seconds": 62.28,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.004,
+          "constructed_main_constraint_time_seconds": 352.368,
+          "constructed_ve_constraints_time_seconds": 0.005,
+          "constructed_symbol_domain_constraints_time_seconds": 0.071,
+          "solved_avg_time_seconds": 0.016,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 352.466
+        },
+        "unlogged_time_seconds": 0.129
+      },
+      "structure_features": {
+        "height": 9,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 6,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_30.xml",
+        "py": "bfuncs_30.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_30/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_30/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 31,
+      "source_template_id": 31,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_31",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 109.75,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.006,
+        "computing_basic_ranges_time_seconds": 62.4,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.004,
+          "constructed_main_constraint_time_seconds": 46.398,
+          "constructed_ve_constraints_time_seconds": 0.136,
+          "constructed_symbol_domain_constraints_time_seconds": 0.119,
+          "solved_avg_time_seconds": 0.56,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 47.219
+        },
+        "unlogged_time_seconds": 0.125
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 4,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_31.xml",
+        "py": "bfuncs_31.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_31/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_31/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 32,
+      "source_template_id": 32,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_32",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 68.75,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 28.73,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 38.719,
+          "constructed_ve_constraints_time_seconds": 0.044,
+          "constructed_symbol_domain_constraints_time_seconds": 0.046,
+          "solved_avg_time_seconds": 0.097,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 38.911
+        },
+        "unlogged_time_seconds": 1.106
+      },
+      "structure_features": {
+        "height": 10,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 3,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_32.xml",
+        "py": "bfuncs_32.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_32/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_32/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 33,
+      "source_template_id": 33,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_33",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 93.13,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 50.98,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.003,
+          "constructed_main_constraint_time_seconds": 40.376,
+          "constructed_ve_constraints_time_seconds": 0.093,
+          "constructed_symbol_domain_constraints_time_seconds": 0.103,
+          "solved_avg_time_seconds": 0.344,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 40.921
+        },
+        "unlogged_time_seconds": 1.226
+      },
+      "structure_features": {
+        "height": 9,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 3,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_33.xml",
+        "py": "bfuncs_33.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_33/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_33/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 34,
+      "source_template_id": 34,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_34",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 45.38,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.13,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 45.149,
+          "constructed_ve_constraints_time_seconds": 0.001,
+          "constructed_symbol_domain_constraints_time_seconds": 0.037,
+          "solved_avg_time_seconds": 0.01,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 45.199
+        },
+        "unlogged_time_seconds": 0.049
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 1,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_34.xml",
+        "py": "bfuncs_34.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_34/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_34/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 35,
+      "source_template_id": 35,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_35",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 97.58,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 48.95,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.003,
+          "constructed_main_constraint_time_seconds": 45.872,
+          "constructed_ve_constraints_time_seconds": 0.408,
+          "constructed_symbol_domain_constraints_time_seconds": 0.1,
+          "solved_avg_time_seconds": 0.747,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 47.133
+        },
+        "unlogged_time_seconds": 1.494
+      },
+      "structure_features": {
+        "height": 8,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_35.xml",
+        "py": "bfuncs_35.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_35/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_35/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 36,
+      "source_template_id": 36,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_36",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 48.22,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.39,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 46.959,
+          "constructed_ve_constraints_time_seconds": 0.501,
+          "constructed_symbol_domain_constraints_time_seconds": 0.019,
+          "solved_avg_time_seconds": 0.293,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 47.776
+        },
+        "unlogged_time_seconds": 0.052
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_36.xml",
+        "py": "bfuncs_36.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_36/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_36/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 37,
+      "source_template_id": 37,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_37",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 45.26,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.1,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "constructed_main_constraint_time_seconds": 45.073,
+          "constructed_ve_constraints_time_seconds": 0.0,
+          "constructed_symbol_domain_constraints_time_seconds": 0.024,
+          "solved_avg_time_seconds": 0.017,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 45.117
+        },
+        "unlogged_time_seconds": 0.041
+      },
+      "structure_features": {
+        "height": 6,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 1,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_37.xml",
+        "py": "bfuncs_37.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_37/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_37/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 38,
+      "source_template_id": 38,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_38",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 51.41,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 1.55,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 44.828,
+          "constructed_ve_constraints_time_seconds": 0.001,
+          "constructed_symbol_domain_constraints_time_seconds": 0.585,
+          "solved_avg_time_seconds": 4.385,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 49.802
+        },
+        "unlogged_time_seconds": 0.055
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 1,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_38.xml",
+        "py": "bfuncs_38.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_38/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_38/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 39,
+      "source_template_id": 39,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_39",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 43.2,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.45,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.003,
+          "constructed_main_constraint_time_seconds": 42.362,
+          "constructed_ve_constraints_time_seconds": 0.141,
+          "constructed_symbol_domain_constraints_time_seconds": 0.024,
+          "solved_avg_time_seconds": 0.156,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 42.688
+        },
+        "unlogged_time_seconds": 0.06
+      },
+      "structure_features": {
+        "height": 9,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 3,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_39.xml",
+        "py": "bfuncs_39.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_39/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_39/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 40,
+      "source_template_id": 40,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_40",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 109.74,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 50.67,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.005,
+          "constructed_main_constraint_time_seconds": 55.076,
+          "constructed_ve_constraints_time_seconds": 0.749,
+          "constructed_symbol_domain_constraints_time_seconds": 0.251,
+          "solved_avg_time_seconds": 1.695,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 57.778
+        },
+        "unlogged_time_seconds": 1.289
+      },
+      "structure_features": {
+        "height": 9,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 3,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_40.xml",
+        "py": "bfuncs_40.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_40/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_40/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": null,
+      "source_template_id": 41,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_41",
+      "status": "solve_timeout",
+      "instantiation_count": 0,
+      "total_time_seconds": 3601.38,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 0.34,
+        "solving": {
+          "is_timeout": true,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 0.0,
+          "constructed_ve_constraints_time_seconds": 0.0,
+          "constructed_symbol_domain_constraints_time_seconds": 0.0,
+          "solved_avg_time_seconds": 0.0,
+          "solved_count": 0,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 3600.0,
+          "timeout_time_seconds": 3600.0
+        },
+        "unlogged_time_seconds": 1.037
+      },
+      "structure_features": {
+        "height": 9,
+        "quantifier_count": 3,
+        "quantifier_nesting_layers": 3,
+        "symbol_count": 1,
+        "has_multiple_solutions": true
+      },
+      "extracted": false
+    },
+    {
+      "constraint_id": null,
+      "source_template_id": 42,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_42",
+      "status": "solve_timeout",
+      "instantiation_count": 0,
+      "total_time_seconds": 3602.46,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.005,
+        "computing_basic_ranges_time_seconds": 1.43,
+        "solving": {
+          "is_timeout": true,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 0.0,
+          "constructed_ve_constraints_time_seconds": 0.0,
+          "constructed_symbol_domain_constraints_time_seconds": 0.0,
+          "solved_avg_time_seconds": 0.0,
+          "solved_count": 0,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 3600.0,
+          "timeout_time_seconds": 3600.0
+        },
+        "unlogged_time_seconds": 1.025
+      },
+      "structure_features": {
+        "height": 12,
+        "quantifier_count": 3,
+        "quantifier_nesting_layers": 3,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": false
+    },
+    {
+      "constraint_id": 43,
+      "source_template_id": 43,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_43",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 42.96,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.29,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "constructed_main_constraint_time_seconds": 42.482,
+          "constructed_ve_constraints_time_seconds": 0.066,
+          "constructed_symbol_domain_constraints_time_seconds": 0.019,
+          "solved_avg_time_seconds": 0.048,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 42.62
+        },
+        "unlogged_time_seconds": 0.048
+      },
+      "structure_features": {
+        "height": 6,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_43.xml",
+        "py": "bfuncs_43.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_43/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_43/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 44,
+      "source_template_id": 44,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_44",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 45.81,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 0.89,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 44.532,
+          "constructed_ve_constraints_time_seconds": 0.001,
+          "constructed_symbol_domain_constraints_time_seconds": 0.119,
+          "solved_avg_time_seconds": 0.223,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 44.879
+        },
+        "unlogged_time_seconds": 0.039
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 1,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_44.xml",
+        "py": "bfuncs_44.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_44/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_44/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 45,
+      "source_template_id": 45,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_45",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 47.87,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.004,
+        "computing_basic_ranges_time_seconds": 11.2,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.004,
+          "constructed_main_constraint_time_seconds": 36.458,
+          "constructed_ve_constraints_time_seconds": 0.009,
+          "constructed_symbol_domain_constraints_time_seconds": 0.023,
+          "solved_avg_time_seconds": 0.02,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 36.517
+        },
+        "unlogged_time_seconds": 0.149
+      },
+      "structure_features": {
+        "height": 8,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 3,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_45.xml",
+        "py": "bfuncs_45.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_45/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_45/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 46,
+      "source_template_id": 46,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_46",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 52.08,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "computing_basic_ranges_time_seconds": 1.22,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 50.154,
+          "constructed_ve_constraints_time_seconds": 0.229,
+          "constructed_symbol_domain_constraints_time_seconds": 0.054,
+          "solved_avg_time_seconds": 0.368,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 50.809
+        },
+        "unlogged_time_seconds": 0.049
+      },
+      "structure_features": {
+        "height": 7,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_46.xml",
+        "py": "bfuncs_46.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_46/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_46/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 47,
+      "source_template_id": 47,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_47",
+      "status": "validate_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 6.0,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "validating": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "individual_times_count": 3,
+          "total_time_seconds": 5.966,
+          "individual_times_sum_seconds": 5.964
+        },
+        "unlogged_time_seconds": 0.032
+      },
+      "structure_features": {
+        "height": 5,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 0,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_47.xml",
+        "py": "bfuncs_47.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_47/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_47/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": 48,
+      "source_template_id": 48,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_48",
+      "status": "validate_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 4.66,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.002,
+        "validating": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.001,
+          "individual_times_count": 3,
+          "total_time_seconds": 4.637,
+          "individual_times_sum_seconds": 4.635
+        },
+        "unlogged_time_seconds": 0.021
+      },
+      "structure_features": {
+        "height": 5,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 0,
+        "has_multiple_solutions": false
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_48.xml",
+        "py": "bfuncs_48.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_48/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_validate/template_48/bfuncs.py"
+      }
+    },
+    {
+      "constraint_id": null,
+      "source_template_id": 49,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_49",
+      "status": "solve_timeout",
+      "instantiation_count": 0,
+      "total_time_seconds": 3602.61,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.003,
+        "computing_basic_ranges_time_seconds": 1.58,
+        "solving": {
+          "is_timeout": true,
+          "parsed_template_time_seconds": 0.003,
+          "constructed_main_constraint_time_seconds": 0.0,
+          "constructed_ve_constraints_time_seconds": 0.0,
+          "constructed_symbol_domain_constraints_time_seconds": 0.0,
+          "solved_avg_time_seconds": 0.0,
+          "solved_count": 0,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 3600.0,
+          "timeout_time_seconds": 3600.0
+        },
+        "unlogged_time_seconds": 1.027
+      },
+      "structure_features": {
+        "height": 10,
+        "quantifier_count": 3,
+        "quantifier_nesting_layers": 3,
+        "symbol_count": 1,
+        "has_multiple_solutions": false
+      },
+      "extracted": false
+    },
+    {
+      "constraint_id": 50,
+      "source_template_id": 50,
+      "template_path": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_50",
+      "status": "solve_success",
+      "instantiation_count": 1,
+      "total_time_seconds": 63.01,
+      "time_breakdown": {
+        "preparation_time_seconds": 0.004,
+        "computing_basic_ranges_time_seconds": 11.13,
+        "solving": {
+          "is_timeout": false,
+          "parsed_template_time_seconds": 0.002,
+          "constructed_main_constraint_time_seconds": 50.444,
+          "constructed_ve_constraints_time_seconds": 0.216,
+          "constructed_symbol_domain_constraints_time_seconds": 0.14,
+          "solved_avg_time_seconds": 0.956,
+          "solved_count": 1,
+          "evaluated_avg_time_seconds": 0.0,
+          "evaluated_count": 0,
+          "total_time_seconds": 51.762
+        },
+        "unlogged_time_seconds": 0.114
+      },
+      "structure_features": {
+        "height": 8,
+        "quantifier_count": 2,
+        "quantifier_nesting_layers": 2,
+        "symbol_count": 2,
+        "has_multiple_solutions": true
+      },
+      "extracted": true,
+      "files": {
+        "xml": "constraint_50.xml",
+        "py": "bfuncs_50.py"
+      },
+      "original_files": {
+        "xml": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_50/constraint.xml",
+        "py": "outputs/instantiation/taxi_claude_sonnet_5_1/20261021004048_1111_50/5000_11_solve/template_50/bfuncs.py"
+      }
+    }
+  ]
+}

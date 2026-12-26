@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to pairwise different taxis, the timestamps recorded in v1, v2, and v3 lie within a certain very short time interval, the geographic distance computed from the latitude and longitude of v1 and v2 does not exceed a certain small upper bound, and the geographic distance computed from the latitude and longitude of v2 and v3 does not exceed a certain small upper bound, the geographic distance computed from the latitude and longitude of v1 and v3 does not exceed a certain moderate upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <and>
+              <and>
+                <bfunc id="1"/>
+                <bfunc id="2"/>
+              </and>
+              <bfunc id="3"/>
+            </and>
+            <bfunc id="4"/>
+          </and>
+          <bfunc id="5"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

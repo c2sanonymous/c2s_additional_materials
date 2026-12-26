@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus 2, v3.grpid equals v2.grpid plus 2, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, and v3.timestamp minus v1.timestamp is within a certain short time window, the absolute difference between the average speed-change rate from v1 to v2 and the average speed-change rate from v2 to v3, divided by the temporal separation between the midpoints of those two spans, does not exceed a certain physically plausible upper bound for taxi longitudinal jerk, allowing tolerance for speed-measurement noise.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The geographic displacement between two consecutive contexts with sufficiently low recorded speeds for the same taxi remains within a small distance.",
+    "goal": "Detect GPS position jumps or inconsistent records when a taxi is stationary or moving only slowly.",
+    "design_rationale": "A taxi traveling at a very low speed should not exhibit a large positional change between consecutive reports. Allowing a small distance accounts for GPS measurement noise and minor vehicle movement, while a substantially larger displacement suggests a location error, an incorrect taxi identifier, or a corrupted context."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is exactly one greater than the grpid recorded in v1, the speeds recorded in both contexts are sufficiently low, and the timestamp of v2 is later than the timestamp of v1, then the geographic displacement computed from the longitude and latitude recorded in v1 and v2 does not exceed a small distance."
+}

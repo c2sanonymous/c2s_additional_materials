@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check for large instantaneous speed discrepancies between nearby taxis traveling in similar directions.",
+    "goal": "Flag potentially inconsistent speed or position reports that could affect traffic analysis and dispatch decisions.",
+    "design_rationale": "Nearby taxis moving in similar directions may experience comparable traffic conditions. A large speed difference can indicate a measurement anomaly, although it can also occur legitimately in different lanes or during overtaking; the threshold should therefore be conservative and violations treated as diagnostic flags."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values differ, their timestamps are equal, the haversine distance between their recorded positions is sufficiently small, both recorded speeds are sufficiently high, and the smaller circular difference between their recorded directions is sufficiently small, then the absolute difference between their recorded speeds does not exceed a configured tolerance."
+}

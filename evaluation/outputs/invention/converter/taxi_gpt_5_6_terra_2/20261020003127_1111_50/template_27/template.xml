@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus one, v3.grpid equals v2.grpid plus one, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, v3.timestamp minus v1.timestamp is within a sufficiently short collection window, the speeds in v1 and v3 are both sufficiently high, and the circular absolute difference between v1.direction and v3.direction is within a narrow tolerance of 180 degrees, v2.speed is substantially lower than both v1.speed and v3.speed.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="3"/>
+                <bfunc id="4"/>
+              </and>
+            </and>
+          </and>
+          <bfunc id="5"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

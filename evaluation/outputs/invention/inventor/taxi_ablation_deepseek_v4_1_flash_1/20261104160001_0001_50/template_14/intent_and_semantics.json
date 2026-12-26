@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "When a taxi has two sufficiently high speed records separated by one intermediate context within a short time interval, the intermediate recorded speed must not drop to an implausibly low value.",
+    "goal": "Detect isolated low-speed outliers that violate physical acceleration limits across three consecutive contexts of the same taxi.",
+    "design_rationale": "A taxi traveling at high speed cannot decelerate to near zero and accelerate back to high speed within two short consecutive sampling intervals. Such a dip in only the middle context is more likely caused by a sensor glitch, speed measurement error, or data corruption than by real driving behavior."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp gaps from v1 to v2 and from v2 to v3 are both positive and within a certain short time range, and the first and third speeds both exceed the same high-speed threshold, the middle speed must be at least a certain moderate lower bound."
+}

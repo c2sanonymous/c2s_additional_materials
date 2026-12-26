@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average speed implied by the displacement between two consecutive contexts of the same taxi is consistent, within a tolerance, with the mean of the two recorded instantaneous speeds.",
+    "goal": "Detect mismatches between reported speed and GPS displacement for adjacent records, which may indicate GPS jumps, timestamp errors, or speed sensor faults.",
+    "design_rationale": "Over a very short interval, a taxi's change in position should approximately reflect its speed. Comparing the haversine-based average speed with the average of the two endpoint speeds captures this consistency without assuming perfectly constant acceleration. Restricting the check to consecutive contexts of the same taxi keeps the interval focused and reduces ambiguity from turns or longer route changes."
+  },
+  "semantics": "For any two contexts v1 and v2 belonging to the same taxi, with v2.grpid equal to v1.grpid plus one and the timestamp difference between v2 and v1 positive and within a certain short time window, the average speed computed from the haversine distance between v1's and v2's longitudes and latitudes and the timestamp difference between v2 and v1 differs from the average of the speed recorded in v1 and the speed recorded in v2 by at most a certain speed tolerance."
+}

@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "content": "The lateral acceleration implied by the change in heading between two consecutive contexts of the same taxi is bounded by a plausible upper limit.",
+    "goal": "Detect physically implausible sharp turns at speed, which may arise from GPS heading errors, timestamp misalignment, or sensor noise.",
+    "design_rationale": "A vehicle's lateral acceleration is approximately its speed multiplied by its yaw rate. Bounding this product captures the combined effect of speed and turning, allowing sharper heading changes at low speed while rejecting unrealistically sharp turns at high speed."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), and the timestamp difference from v1 to v2 is positive and within a certain short time interval, the product of the speed recorded in v1 and the ratio of the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v1 and the direction recorded in v2 to the timestamp difference from v1 to v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence with grpid differing by exactly 1, and the timestamp difference from v1 to v2 is positive and within a certain short time interval",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1 && v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the product of the speed recorded in v1 and the ratio of the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v1 and the direction recorded in v2 to the timestamp difference from v1 to v2 does not exceed a certain upper bound",
+      "implementation": "v1.speed × (min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) ÷ (v2.timestamp - v1.timestamp)) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

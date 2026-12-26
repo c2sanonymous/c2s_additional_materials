@@ -1,0 +1,601 @@
+{
+  "constraint_id": 27,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 449.382208108902,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 220.69447241793387,
+      "structure_and_signatures": 27.267005832865834,
+      "symbolic_implementations": 117.80308099999093,
+      "symbol_instantiations": 79.29816724988632
+    },
+    "request_elapsed_seconds": 445.06272650067694,
+    "unattributed_elapsed_seconds": 4.319481608225033,
+    "token_usage": {
+      "input": {
+        "total_tokens": 209573,
+        "details": {
+          "cached_tokens": 9344
+        }
+      },
+      "output": {
+        "total_tokens": 56759,
+        "details": {
+          "reasoning_tokens": 54742
+        }
+      },
+      "total_tokens": 266332
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5066,
+            "details": {
+              "cached_tokens": 1152
+            }
+          },
+          "output": {
+            "total_tokens": 19756,
+            "details": {
+              "reasoning_tokens": 19491
+            }
+          },
+          "total_tokens": 24822
+        },
+        "elapsed_seconds": 171.04301508399658,
+        "raw_usage": {
+          "input_tokens": [
+            5066
+          ],
+          "output_tokens": [
+            19756
+          ],
+          "total_tokens": [
+            24822
+          ],
+          "prompt_tokens": [
+            5066
+          ],
+          "completion_tokens": [
+            19756
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 1152
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 19491
+            }
+          ],
+          "time": [
+            169.44609420886263
+          ]
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, the difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the speed reported in v2 is sufficiently high, then the absolute angular difference between the direction reported in v2 and the bearing angle from the location (longitude and latitude) reported in v1 to the location (longitude and latitude) reported in v2 does not exceed a certain angular threshold."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5509,
+            "details": {
+              "cached_tokens": 4992
+            }
+          },
+          "output": {
+            "total_tokens": 5592,
+            "details": {
+              "reasoning_tokens": 5279
+            }
+          },
+          "total_tokens": 11101
+        },
+        "elapsed_seconds": 49.65145733393729,
+        "raw_usage": {
+          "input_tokens": [
+            5066,
+            5509
+          ],
+          "output_tokens": [
+            19756,
+            5592
+          ],
+          "total_tokens": [
+            24822,
+            11101
+          ],
+          "prompt_tokens": [
+            5066,
+            5509
+          ],
+          "completion_tokens": [
+            19756,
+            5592
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 1152
+            },
+            {
+              "cached_tokens": 4992
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 19491
+            },
+            {
+              "reasoning_tokens": 5279
+            }
+          ],
+          "time": [
+            169.44609420886263,
+            47.435244749998674
+          ]
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6833,
+            "details": {
+              "cached_tokens": 1152
+            }
+          },
+          "output": {
+            "total_tokens": 4050,
+            "details": {
+              "reasoning_tokens": 3568
+            }
+          },
+          "total_tokens": 10883
+        },
+        "elapsed_seconds": 27.267005832865834,
+        "raw_usage": {
+          "input_tokens": [
+            5066,
+            5509,
+            6833
+          ],
+          "output_tokens": [
+            19756,
+            5592,
+            4050
+          ],
+          "total_tokens": [
+            24822,
+            11101,
+            10883
+          ],
+          "prompt_tokens": [
+            5066,
+            5509,
+            6833
+          ],
+          "completion_tokens": [
+            19756,
+            5592,
+            4050
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 1152
+            },
+            {
+              "cached_tokens": 4992
+            },
+            {
+              "cached_tokens": 1152
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 19491
+            },
+            {
+              "reasoning_tokens": 5279
+            },
+            {
+              "reasoning_tokens": 3568
+            }
+          ],
+          "time": [
+            169.44609420886263,
+            47.435244749998674,
+            25.531819415977225
+          ]
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9316,
+            "details": {
+              "cached_tokens": 1024
+            }
+          },
+          "output": {
+            "total_tokens": 17942,
+            "details": {
+              "reasoning_tokens": 17091
+            }
+          },
+          "total_tokens": 27258
+        },
+        "elapsed_seconds": 117.80308099999093,
+        "raw_usage": {
+          "input_tokens": [
+            5066,
+            5509,
+            6833,
+            9316
+          ],
+          "output_tokens": [
+            19756,
+            5592,
+            4050,
+            17942
+          ],
+          "total_tokens": [
+            24822,
+            11101,
+            10883,
+            27258
+          ],
+          "prompt_tokens": [
+            5066,
+            5509,
+            6833,
+            9316
+          ],
+          "completion_tokens": [
+            19756,
+            5592,
+            4050,
+            17942
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 1152
+            },
+            {
+              "cached_tokens": 4992
+            },
+            {
+              "cached_tokens": 1152
+            },
+            {
+              "cached_tokens": 1024
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 19491
+            },
+            {
+              "reasoning_tokens": 5279
+            },
+            {
+              "reasoning_tokens": 3568
+            },
+            {
+              "reasoning_tokens": 17091
+            }
+          ],
+          "time": [
+            169.44609420886263,
+            47.435244749998674,
+            25.531819415977225,
+            116.07788037508726
+          ]
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 182849,
+            "details": {
+              "cached_tokens": 1024
+            }
+          },
+          "output": {
+            "total_tokens": 9419,
+            "details": {
+              "reasoning_tokens": 9313
+            }
+          },
+          "total_tokens": 192268
+        },
+        "elapsed_seconds": 79.29816724988632,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            5066,
+            5509,
+            6833,
+            9316,
+            182849
+          ],
+          "output_tokens": [
+            19756,
+            5592,
+            4050,
+            17942,
+            9419
+          ],
+          "total_tokens": [
+            24822,
+            11101,
+            10883,
+            27258,
+            192268
+          ],
+          "prompt_tokens": [
+            5066,
+            5509,
+            6833,
+            9316,
+            182849
+          ],
+          "completion_tokens": [
+            19756,
+            5592,
+            4050,
+            17942,
+            9419
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 1152
+            },
+            {
+              "cached_tokens": 4992
+            },
+            {
+              "cached_tokens": 1152
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 1024
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 19491
+            },
+            {
+              "reasoning_tokens": 5279
+            },
+            {
+              "reasoning_tokens": 3568
+            },
+            {
+              "reasoning_tokens": 17091
+            },
+            {
+              "reasoning_tokens": 9313
+            }
+          ],
+          "time": [
+            169.44609420886263,
+            47.435244749998674,
+            25.531819415977225,
+            116.07788037508726,
+            77.73190850019455
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Two vehicles on a head-on approach should keep a safe distance that grows with their speed.",
+      "goal": "Detect unsafe head-on encounters or data inconsistencies where GPS positions and directions imply an imminent collision.",
+      "design_rationale": "When two taxis are at nearly the same time and their reported headings point toward each other along the connecting line, the physical separation must be large enough to avoid a collision. If the separation is too small given their high speeds, then at least one of the GPS positions, speed values, or direction reports is likely erroneous."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold, the speed reported in v1 is sufficiently high, the speed reported in v2 is sufficiently high, the absolute angular difference between v1.direction and the bearing angle calculated from v1's GPS location to v2's GPS location is within a certain angular tolerance, and the absolute angular difference between v2.direction and the bearing angle calculated from v2's GPS location to v1's GPS location is within a certain angular tolerance, then the haversine distance between the locations reported in v1 and v2 is larger than a certain head-on separation threshold, where that threshold is larger when the higher of the two reported speeds is higher.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) and bfunc6(v1, v2) implies bfunc7(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1.carid is not equal to v2.carid",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed reported in v1 is sufficiently high",
+        "implementation": "v1.speed >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed reported in v2 is sufficiently high",
+        "implementation": "v2.speed >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between v1.direction and the bearing angle calculated from v1's GPS location to v2's GPS location is within a certain angular tolerance",
+        "implementation": "abs(v1.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))) <= NTHRESHOLD4 || abs(360 - abs(v1.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))))) <= NTHRESHOLD4",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between v2.direction and the bearing angle calculated from v2's GPS location to v1's GPS location is within a certain angular tolerance",
+        "implementation": "abs(v2.direction - degrees(atan2(sin(radians(v1.longitude - v2.longitude)) × cos(radians(v1.latitude)), cos(radians(v2.latitude)) × sin(radians(v1.latitude)) - sin(radians(v2.latitude)) × cos(radians(v1.latitude)) × cos(radians(v1.longitude - v2.longitude))))) <= NTHRESHOLD4 || abs(360 - abs(v2.direction - degrees(atan2(sin(radians(v1.longitude - v2.longitude)) × cos(radians(v1.latitude)), cos(radians(v2.latitude)) × sin(radians(v1.latitude)) - sin(radians(v2.latitude)) × cos(radians(v1.latitude)) × cos(radians(v1.longitude - v2.longitude)))))) <= NTHRESHOLD4",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the locations reported in v1 and v2 is larger than a head-on separation threshold, where that threshold is larger when the higher of the speeds reported in v1 and v2 is higher",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > NTHRESHOLD5 + NTHRESHOLD6 × max(v1.speed, v2.speed)",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 1.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 50.0
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD5",
+        "value": 0.02
+      },
+      {
+        "symbol": "NTHRESHOLD6",
+        "value": 0.001
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "Two vehicles on a head-on approach should keep a safe distance that grows with their speed.",
+      "goal": "Detect unsafe head-on encounters or data inconsistencies where GPS positions and directions imply an imminent collision.",
+      "design_rationale": "When two taxis are at nearly the same time and their reported headings point toward each other along the connecting line, the physical separation must be large enough to avoid a collision. If the separation is too small given their high speeds, then at least one of the GPS positions, speed values, or direction reports is likely erroneous."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold, the speed reported in v1 is sufficiently high, the speed reported in v2 is sufficiently high, the absolute angular difference between v1.direction and the bearing angle calculated from v1's GPS location to v2's GPS location is within a certain angular tolerance, and the absolute angular difference between v2.direction and the bearing angle calculated from v2's GPS location to v1's GPS location is within a certain angular tolerance, then the haversine distance between the locations reported in v1 and v2 is larger than a certain head-on separation threshold, where that threshold is larger when the higher of the two reported speeds is higher.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) and bfunc6(v1, v2) implies bfunc7(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1.carid is not equal to v2.carid",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed reported in v1 is sufficiently high",
+        "implementation": "v1.speed >= 50.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed reported in v2 is sufficiently high",
+        "implementation": "v2.speed >= 50.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between v1.direction and the bearing angle calculated from v1's GPS location to v2's GPS location is within a certain angular tolerance",
+        "implementation": "abs(v1.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))))) <= 30.0 || abs(360 - abs(v1.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))))) <= 30.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between v2.direction and the bearing angle calculated from v2's GPS location to v1's GPS location is within a certain angular tolerance",
+        "implementation": "abs(v2.direction - degrees(atan2(sin(radians(v1.longitude - v2.longitude)) × cos(radians(v1.latitude)), cos(radians(v2.latitude)) × sin(radians(v1.latitude)) - sin(radians(v2.latitude)) × cos(radians(v1.latitude)) × cos(radians(v1.longitude - v2.longitude))))) <= 30.0 || abs(360 - abs(v2.direction - degrees(atan2(sin(radians(v1.longitude - v2.longitude)) × cos(radians(v1.latitude)), cos(radians(v2.latitude)) × sin(radians(v1.latitude)) - sin(radians(v2.latitude)) × cos(radians(v1.latitude)) × cos(radians(v1.longitude - v2.longitude)))))) <= 30.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the locations reported in v1 and v2 is larger than a head-on separation threshold, where that threshold is larger when the higher of the speeds reported in v1 and v2 is higher",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > 0.02 + 0.001 × max(v1.speed, v2.speed)",
+        "restrictions": []
+      }
+    ]
+  }
+}

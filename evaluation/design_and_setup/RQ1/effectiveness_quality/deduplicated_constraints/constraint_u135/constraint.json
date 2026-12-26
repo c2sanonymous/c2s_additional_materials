@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "The displacement-implied average speed between two consecutive contexts of the same taxi is consistent with the instantaneous speeds recorded in those contexts.",
+    "goal": "Detect GPS jumps or speed sensor inconsistencies where the distance traveled between consecutive records implies an average speed that deviates significantly from the reported speeds.",
+    "design_rationale": "In a taxi fleet, consecutive driving states of the same taxi should reflect physical movement: the geographic distance between two consecutive GPS points divided by the time difference should match the recorded speeds within a reasonable margin. Large deviations indicate sensor errors, GPS anomalies, or data corruption, which are critical for reliable dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediate successor of v1 (their grpid values differ by one), and the timestamp difference between v2 and v1 is positive, the average speed computed as the geographic distance between v1 and v2 (derived from their longitude and latitude) divided by the timestamp difference is close to the speed recorded in v1 (the absolute difference does not exceed a certain upper bound) and is close to the speed recorded in v2 (the absolute difference does not exceed a certain upper bound).",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies (bfunc4(v1, v2) and bfunc5(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the immediate successor of v1 (their grpid values differ by one)",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp difference between v2 and v1 is positive (i.e., timestamp(v2) - timestamp(v1) > 0)",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between (a) the geographic distance between v1 and v2 (computed from their longitude and latitude) divided by the timestamp difference and (b) the speed recorded in v1 does not exceed a certain upper bound",
+      "implementation": "abs((6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) ÷ ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) - v1.speed) <= NTHRESHOLD1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between (a) the geographic distance between v1 and v2 (computed from their longitude and latitude) divided by the timestamp difference and (b) the speed recorded in v2 does not exceed a certain upper bound",
+      "implementation": "abs((6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) ÷ ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) - v2.speed) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

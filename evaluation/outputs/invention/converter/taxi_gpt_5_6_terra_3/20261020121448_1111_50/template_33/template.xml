@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly two greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, both speeds are nonnegative, and both directions are valid, then the magnitude of the difference between their velocity vectors does not exceed a plausible upper bound on acceleration magnitude multiplied by the elapsed time. Each velocity vector is computed from its context's speed and direction, with speed converted to meters per second and direction measured clockwise from true north; elapsed time is measured in seconds and acceleration in meters per second squared.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

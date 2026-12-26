@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2's grpid equals v1's grpid plus one, v3's grpid equals v2's grpid plus one, and both timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are positive and within a certain short time window, the absolute difference between these two timestamp differences does not exceed a certain maximum sampling jitter bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

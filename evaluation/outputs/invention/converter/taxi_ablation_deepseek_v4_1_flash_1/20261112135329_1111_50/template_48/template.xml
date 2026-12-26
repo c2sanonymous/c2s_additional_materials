@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if they have the same carid, the grpid of v2 is exactly three greater than that of v1, and the timestamp of v2 is later than that of v1, then the average travel speed obtained from their haversine separation and elapsed time does not exceed a sufficiently high upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

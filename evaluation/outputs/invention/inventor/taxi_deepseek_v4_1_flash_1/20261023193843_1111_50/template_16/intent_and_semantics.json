@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For consecutive contexts of one vehicle, the change in recorded speed stays within a bound.",
+    "goal": "Flag consecutive records with an abrupt speed difference that is physically implausible.",
+    "design_rationale": "Physical acceleration limits prevent a vehicle from changing speed instantaneously; a large jump between adjacent records suggests a measurement error."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive contexts of that vehicle, then the absolute speed difference between v1 and v2 does not exceed a certain reasonable range."
+}

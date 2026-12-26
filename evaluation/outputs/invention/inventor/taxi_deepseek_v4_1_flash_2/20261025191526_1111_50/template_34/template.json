@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "For any context in the sequence, the sequence number (grpid) within its taxi is non-negative.",
+    "goal": "Detect contexts with invalid sequence numbers, which may indicate data corruption or numbering errors in the taxi's driving state records.",
+    "design_rationale": "The grpid is a sequence number assigned to contexts of the same taxi, starting from a non-negative integer and incrementing continuously. A negative grpid is semantically invalid and cannot correspond to a real sequence position, so it should be flagged as an anomaly."
+  },
+  "semantics": "For any context v1, the grpid recorded in v1 is greater than or equal to zero.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the grpid recorded in v1 is greater than or equal to zero",
+      "implementation": "v1.grpid >= 0",
+      "restrictions": []
+    }
+  ]
+}

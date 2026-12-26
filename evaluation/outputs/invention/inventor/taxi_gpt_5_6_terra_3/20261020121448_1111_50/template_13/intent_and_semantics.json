@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that the displacement between consecutive records of the same taxi does not imply an implausibly high average speed.",
+    "goal": "Detect anomalous position jumps or timing errors that could distort taxi tracking and route planning.",
+    "design_rationale": "Individual speed readings can be plausible even when the distance between successive reported positions is inconsistent with the elapsed time. A bound on displacement-derived average speed catches such transitions without assuming that the instantaneous speed is constant between observations."
+  },
+  "semantics": "For any two contexts v1 and v2, if they have the same carid, the grpid of v2 is exactly one greater than that of v1, and the timestamp of v2 is greater than that of v1, then the haversine distance between their recorded positions divided by the elapsed time does not exceed a certain plausible upper bound on average taxi speed."
+}

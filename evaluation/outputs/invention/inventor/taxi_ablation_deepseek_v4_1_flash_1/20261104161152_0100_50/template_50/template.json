@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "For two consecutive contexts of the same taxi, when the later context records a sufficiently high speed, the product of that later speed and the rate of heading change from the earlier context to the later context must not exceed a plausible upper bound.",
+    "goal": "Detect physically implausible sharp turns or heading jumps that occur when the taxi is moving at high speed at the end of a short sampling interval.",
+    "design_rationale": "At high speed, a taxi cannot change heading arbitrarily quickly because the implied lateral acceleration would exceed vehicle limits. Using the later context's speed is important because a rapid heading change may end at high speed even if the earlier context was slow, and such cases can reveal GPS anomalies, timestamp errors, or erroneous direction readings rather than real driving behavior."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp difference from v1 to v2 is positive and within a certain short time interval, and the speed recorded in v2 is sufficiently high, then the product of the speed recorded in v2 and the ratio of the absolute circular angular difference between the direction recorded in v1 and the direction recorded in v2 to the timestamp difference from v1 to v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, i.e., the carid recorded in v1 equals the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 immediately follows v1 in that taxi's sequence, i.e., the grpid value of v2 is exactly one greater than the grpid value of v1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp difference from v1 to v2 is positive and within a certain short time interval",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is sufficiently high",
+      "implementation": "v2.speed > NTHRESHOLD2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the product of the speed recorded in v2 and the ratio of the absolute circular angular difference between the direction recorded in v1 and the direction recorded in v2 to the timestamp difference from v1 to v2 does not exceed a certain upper bound",
+      "implementation": "v2.speed × (min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) ÷ (v2.timestamp - v1.timestamp)) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

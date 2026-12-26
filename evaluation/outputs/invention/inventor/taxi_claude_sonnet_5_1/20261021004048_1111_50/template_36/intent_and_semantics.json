@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that a large net speed change between two non-consecutive contexts of the same taxi does not coincide with a large heading change over the same span.",
+    "goal": "Detect physically implausible combinations where a vehicle simultaneously undergoes a substantial speed transition and a sharp directional change across a multi-step window, which may indicate sensor errors or anomalous data records.",
+    "design_rationale": "In urban taxi driving, a vehicle that experiences a large net change in speed across 2 to 4 consecutive steps — whether net heavy braking or strong net acceleration — is unlikely to also exhibit a large heading change over the same span. Combining extreme speed and direction changes simultaneously is a rare and physically demanding maneuver for a road vehicle. Applying this check to a non-consecutive window rather than only a single step captures consistency over a broader horizon without requiring knowledge of intermediate contexts, and the bounded grpid range keeps the selected pairs temporally focused."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, and the absolute difference between the speed recorded in v1 and the speed recorded in v2 exceeds a certain large threshold indicating a substantial speed transition, the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain moderate upper bound."
+}

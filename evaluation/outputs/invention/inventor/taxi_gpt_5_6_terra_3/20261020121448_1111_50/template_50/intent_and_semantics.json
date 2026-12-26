@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that two contexts from the same taxi with the same timestamp have the same sequence number.",
+    "goal": "Detect duplicate timestamps assigned to distinct records in a taxi's context sequence.",
+    "design_rationale": "Sequence numbers identify successive driving-state observations for a taxi. Assigning the same timestamp to different sequence numbers can make their temporal ordering ambiguous, even when the records are far apart in the sequence."
+  },
+  "semantics": "For any two contexts v1 and v2, their carid values differ, or their timestamps differ, or their grpid values are equal."
+}

@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, where v1.carid and v2.carid are different, v3.carid equals v1.carid, v4.carid equals v2.carid, v3.grpid equals v1.grpid plus one, v4.grpid equals v2.grpid plus one, v1 and v2 are within the same sufficiently short time period, v3 and v4 are within the same sufficiently short time period, and the speeds in all four contexts are sufficiently high, it is not the case that the haversine distances between the positions in v1 and v2 and between the positions in v3 and v4 are both within an unrealistically small physical separation, the absolute speed differences between v1 and v2 and between v3 and v4 are both sufficiently small, and the circular absolute direction differences between v1 and v2 and between v3 and v4 are both sufficiently small.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <and>
+                <bfunc id="1"/>
+                <bfunc id="2"/>
+              </and>
+              <and>
+                <bfunc id="3"/>
+                <bfunc id="4"/>
+              </and>
+            </and>
+            <not>
+              <and>
+                <bfunc id="5"/>
+                <and>
+                  <bfunc id="6"/>
+                  <bfunc id="7"/>
+                </and>
+              </and>
+            </not>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

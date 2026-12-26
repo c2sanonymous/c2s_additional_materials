@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Within each taxi, the chronological order of contexts must match their sequence-number order: if one context has an earlier timestamp than another, it must also have a smaller grpid.",
+    "goal": "Detect records where timestamp order and grpid order disagree, which would indicate corrupted timestamps or sequence numbers and could break sequence-based reasoning.",
+    "design_rationale": "The SmartCity system uses grpid to order a taxi's driving states and timestamps to measure elapsed time. Existing monotonicity ensures a larger grpid implies a later timestamp, but the converse is also needed: a later timestamp must not appear under an earlier or equal grpid. Enforcing both directions ensures that chronological order and sequence order are aligned, preventing misordered comparisons in speed, displacement, and continuity checks."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the timestamp recorded in v1 is less than the timestamp recorded in v2, then the grpid of v1 is less than the grpid of v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 is less than the timestamp recorded in v2",
+      "implementation": "v1.timestamp < v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v1 is less than the grpid of v2",
+      "implementation": "v1.grpid < v2.grpid",
+      "restrictions": []
+    }
+  ]
+}

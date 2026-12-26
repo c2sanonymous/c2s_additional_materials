@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, the group number of v2 is exactly one greater than that of v1, the group number of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both timestamp intervals are sufficiently short, both haversine displacements between consecutive contexts are sufficiently large, and the recorded speed increases by a sufficiently large amount from v1 to v2 and from v2 to v3, then the GPS-derived average speed from v2 to v3 is not substantially lower than the GPS-derived average speed from v1 to v2.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

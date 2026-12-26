@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid values of v1 and v2 are equal, the grpid of v2 exceeds the grpid of v1 by between two and four, the timestamp of v2 is later than the timestamp of v1, the elapsed time from v1 to v2 is within a short-to-moderate reporting window, and the speeds recorded in both v1 and v2 are sufficiently high."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smallest circular angular difference between the directions recorded in v1 and v2, divided by the elapsed time between their timestamps, does not exceed a physically reasonable heading-change-rate upper bound."
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "success": true,
+  "total_time": 98.58430473553017,
+  "reimagine_rollback_count": 0,
+  "model": {
+    "provider": "ds",
+    "model_id": "deepseek-flash",
+    "config": "ds:deepseek-flash",
+    "output_mode": "json",
+    "reasoning_effort": "high",
+    "effective_reasoning_effort": "high"
+  },
+  "token_usage": {
+    "input": {
+      "total_tokens": 50557,
+      "details": {
+        "cached_tokens": 5632
+      }
+    },
+    "output": {
+      "total_tokens": 14643,
+      "details": {
+        "reasoning_tokens": 13234
+      }
+    },
+    "total_tokens": 65200
+  },
+  "llm_requests": [
+    {
+      "request_index": 1,
+      "response_model": "IntentAndSemantics",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 8569,
+          "details": {
+            "cached_tokens": 1408
+          }
+        },
+        "output": {
+          "total_tokens": 9920,
+          "details": {
+            "reasoning_tokens": 9610
+          }
+        },
+        "total_tokens": 18489
+      },
+      "raw_usage": {
+        "input_tokens": [
+          8569
+        ],
+        "output_tokens": [
+          9920
+        ],
+        "total_tokens": [
+          18489
+        ],
+        "prompt_tokens": [
+          8569
+        ],
+        "completion_tokens": [
+          9920
+        ],
+        "prompt_tokens_details": [
+          {
+            "cached_tokens": 1408
+          }
+        ],
+        "completion_tokens_details": [
+          {
+            "reasoning_tokens": 9610
+          }
+        ],
+        "time": [
+          64.955942499917
+        ]
+      }
+    },
+    {
+      "request_index": 2,
+      "response_model": "StructureAndSignatures",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 11174,
+          "details": {
+            "cached_tokens": 1536
+          }
+        },
+        "output": {
+          "total_tokens": 1616,
+          "details": {
+            "reasoning_tokens": 1213
+          }
+        },
+        "total_tokens": 12790
+      },
+      "raw_usage": {
+        "input_tokens": [
+          0,
+          11174
+        ],
+        "output_tokens": [
+          0,
+          1616
+        ],
+        "total_tokens": [
+          0,
+          12790
+        ],
+        "prompt_tokens": [
+          0,
+          11174
+        ],
+        "completion_tokens": [
+          0,
+          1616
+        ],
+        "prompt_tokens_details": [
+          {
+            "cached_tokens": 1536
+          }
+        ],
+        "completion_tokens_details": [
+          {
+            "reasoning_tokens": 1213
+          }
+        ],
+        "time": [
+          8.097299333196133
+        ]
+      }
+    },
+    {
+      "request_index": 3,
+      "response_model": "BfuncImplementationNoCheck",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 14401,
+          "details": {
+            "cached_tokens": 1408
+          }
+        },
+        "output": {
+          "total_tokens": 2419,
+          "details": {
+            "reasoning_tokens": 1826
+          }
+        },
+        "total_tokens": 16820
+      },
+      "raw_usage": {
+        "input_tokens": [
+          0,
+          0,
+          14401
+        ],
+        "output_tokens": [
+          0,
+          0,
+          2419
+        ],
+        "total_tokens": [
+          0,
+          0,
+          16820
+        ],
+        "prompt_tokens": [
+          0,
+          0,
+          14401
+        ],
+        "completion_tokens": [
+          0,
+          0,
+          2419
+        ],
+        "prompt_tokens_details": [
+          {
+            "cached_tokens": 1408
+          }
+        ],
+        "completion_tokens_details": [
+          {
+            "reasoning_tokens": 1826
+          }
+        ],
+        "time": [
+          10.738457291852683
+        ]
+      }
+    },
+    {
+      "request_index": 4,
+      "response_model": "SymbolRestrictions",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 16413,
+          "details": {
+            "cached_tokens": 1280
+          }
+        },
+        "output": {
+          "total_tokens": 688,
+          "details": {
+            "reasoning_tokens": 585
+          }
+        },
+        "total_tokens": 17101
+      },
+      "raw_usage": {
+        "input_tokens": [
+          0,
+          0,
+          0,
+          16413
+        ],
+        "output_tokens": [
+          0,
+          0,
+          0,
+          688
+        ],
+        "total_tokens": [
+          0,
+          0,
+          0,
+          17101
+        ],
+        "prompt_tokens": [
+          0,
+          0,
+          0,
+          16413
+        ],
+        "completion_tokens": [
+          0,
+          0,
+          0,
+          688
+        ],
+        "prompt_tokens_details": [
+          {
+            "cached_tokens": 1280
+          }
+        ],
+        "completion_tokens_details": [
+          {
+            "reasoning_tokens": 585
+          }
+        ],
+        "time": [
+          4.382185957860202
+        ]
+      }
+    }
+  ],
+  "reimagine_attempts": [
+    {
+      "attempt_number": 1,
+      "result": "success",
+      "duplicate_with": null,
+      "time_cost": 98.58228437649086,
+      "ias": {
+        "time_cost": 67.32353925704956,
+        "semantic_duplicate_count": 0,
+        "llm_call_count": 1
+      },
+      "rewrites": [
+        {
+          "attempt_number": 1,
+          "result": "success",
+          "time_cost": 21.618793964385986,
+          "sas_stats": {
+            "time_cost": 9.426178216934204,
+            "syntax_error_count": 0,
+            "semantic_error_count": 0,
+            "llm_call_count": 1
+          },
+          "impl_stats": {
+            "time_cost": 12.192578792572021,
+            "syntax_error_count": 0,
+            "consistency_error_count": 0,
+            "unit_error_count": 0,
+            "llm_call_count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

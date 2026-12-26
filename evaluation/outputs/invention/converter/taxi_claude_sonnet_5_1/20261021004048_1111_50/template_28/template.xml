@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 such that the carid of v1, the carid of v2, and the carid of v3 are mutually distinct, the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small temporal threshold, the absolute difference between the timestamp of v1 and the timestamp of v3 does not exceed a certain small temporal threshold, the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain small proximity threshold, the haversine distance computed from the geographic coordinates of v1 and v3 does not exceed a certain small proximity threshold, the speed recorded in v1 does not exceed a certain sufficiently low threshold indicating near-standstill congestion, and the speed recorded in v2 does not exceed a certain sufficiently low threshold indicating near-standstill congestion, the speed recorded in v3 does not exceed a certain sufficiently high threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="6"/>
+                <and>
+                  <bfunc id="3"/>
+                  <and>
+                    <bfunc id="7"/>
+                    <and>
+                      <bfunc id="4"/>
+                      <bfunc id="8"/>
+                    </and>
+                  </and>
+                </and>
+              </and>
+            </and>
+          </and>
+          <not>
+            <bfunc id="5"/>
+          </not>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

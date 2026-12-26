@@ -1,0 +1,29 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, identifying them as contexts from the same taxi"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus one, identifying v2 as the context immediately following v1 in that taxi's context sequence"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speeds recorded in v2 and v1 divided by the difference between the timestamps recorded in v2 and v1 does not exceed a certain upper bound"
+    }
+  ]
+}

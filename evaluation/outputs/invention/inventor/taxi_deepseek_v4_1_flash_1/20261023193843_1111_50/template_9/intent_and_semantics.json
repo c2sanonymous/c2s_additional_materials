@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that, for any two contexts belonging to the same taxi, a sufficiently large gap between their sequence numbers (grpid) is accompanied by a sufficiently large gap between their timestamps.",
+    "goal": "Detect data integrity issues such as timestamp compression, clock errors, or incorrect sequence numbering, where a large sequence gap does not correspond to an appropriately large time gap.",
+    "design_rationale": "In the SmartCity system, each taxi's contexts are sequentially numbered and collected at a roughly stable sampling rate. Therefore, if two contexts are far apart in the sequence, they should also be separated by a proportional amount of time. A large grpid difference with a tiny timestamp difference is physically implausible and indicates sensor or transmission anomalies."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the absolute difference between the grpid of v1 and the grpid of v2 is greater than a certain threshold, then the absolute difference between the timestamp of v1 and the timestamp of v2 is greater than a certain lower bound."
+}

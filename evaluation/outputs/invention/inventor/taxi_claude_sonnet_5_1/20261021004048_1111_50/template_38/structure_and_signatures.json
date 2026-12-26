@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, and the timestamp of v2 is strictly greater than the timestamp of v1"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the haversine distance computed from the geographic coordinates of v1 and v2 to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable maximum speed for urban taxi driving"
+    }
+  ]
+}

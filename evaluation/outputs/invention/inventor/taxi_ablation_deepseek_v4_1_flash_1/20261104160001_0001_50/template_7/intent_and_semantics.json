@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For two contexts from different taxis that occur in the same short time period, are spatially close, and have nearly the same heading, their instantaneous speeds should be comparable.",
+    "goal": "Detect speed anomalies among taxis that are traveling close together in the same direction at the same time, where inconsistent speeds are likely due to sensor or data errors.",
+    "design_rationale": "Taxis that are spatially near each other and heading in the same direction within a short time window are likely experiencing similar traffic conditions, so their speeds should not differ drastically. Restricting the constraint to co-directional nearby taxis avoids false alarms from opposite-direction traffic or unrelated roads."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to different taxis, the absolute difference between their timestamps is within a certain short time range, the geographic distance computed from the latitude and longitude of v1 and v2 does not exceed a certain small upper bound, and the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain small upper bound, then the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain upper bound."
+}

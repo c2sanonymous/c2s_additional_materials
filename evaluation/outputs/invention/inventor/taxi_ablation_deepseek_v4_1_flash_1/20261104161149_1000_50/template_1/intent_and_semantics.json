@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For two consecutive contexts of the same taxi, if both recorded speeds are sufficiently low and their timestamps are close, then the geographic displacement between them must be small.",
+    "goal": "Detect GPS jumps or location anomalies for taxis that are essentially stationary over a short interval.",
+    "design_rationale": "A taxi with near-zero speed should not move far between consecutive records separated by only a short time. A large spatial displacement under these conditions is physically implausible and likely indicates a GPS error or data corruption rather than real driving behavior."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), both recorded speeds in v1 and v2 are sufficiently low, and their timestamp difference is positive and within a certain short time range, then the geographic distance computed from their latitude and longitude does not exceed a certain small upper bound."
+}

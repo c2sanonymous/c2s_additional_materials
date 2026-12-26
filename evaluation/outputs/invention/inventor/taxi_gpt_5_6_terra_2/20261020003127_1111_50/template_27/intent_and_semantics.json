@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "A taxi that reverses its recorded heading between two high-speed endpoint contexts over a short three-context span must show a substantial speed reduction in the intervening context.",
+    "goal": "Detect implausible rapid direction reversals performed while the taxi is recorded as maintaining high speed throughout the maneuver.",
+    "design_rationale": "A near-180-degree reversal normally requires a taxi to slow substantially before turning or reversing course. High speeds at both endpoints combined with an unreduced middle speed over a short reporting window are more likely to indicate erroneous direction or speed measurements than feasible taxi motion."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus one, v3.grpid equals v2.grpid plus one, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, v3.timestamp minus v1.timestamp is within a sufficiently short collection window, the speeds in v1 and v3 are both sufficiently high, and the circular absolute difference between v1.direction and v3.direction is within a narrow tolerance of 180 degrees, v2.speed is substantially lower than both v1.speed and v3.speed."
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that, between two non-consecutive contexts of the same taxi within a short time interval, the rate of change of the taxi's heading/direction does not exceed a certain upper bound.",
+    "goal": "Detect implausibly rapid heading changes or inconsistent direction measurements across multiple contexts of the same taxi, which may indicate sensor faults, data corruption, or unrealistic vehicle maneuvers.",
+    "design_rationale": "A taxi's heading cannot change arbitrarily fast over a short period. Comparing direction in non-consecutive contexts, rather than only in adjacent contexts, provides a broader consistency check that is independent of the straight-line-position speed bound already covered by another constraint. Because direction is circular, the constraint uses the smallest angular difference modulo 360 degrees."
+  },
+  "semantics": "For any two contexts v1 and v2, whenever v1.carid = v2.carid, v2.grpid - v1.grpid ≥ 2, v2.timestamp - v1.timestamp is positive, and v2.timestamp - v1.timestamp is within a certain time window, the smaller angular difference between v1.direction and v2.direction, computed modulo 360 degrees, divided by the elapsed time v2.timestamp - v1.timestamp does not exceed a certain upper bound."
+}

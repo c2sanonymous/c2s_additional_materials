@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if they have the same carid, v2 has the immediately subsequent grpid after v1, v3 has the immediately subsequent grpid after v2, the timestamp of v2 is later than that of v1, the timestamp of v3 is later than that of v2, the elapsed time from v1 to v3 is positive, the speeds recorded in all three contexts are sufficiently greater than zero, the speeds across the three contexts are not significantly different, and the geographic bearings from the position in v1 to the position in v2 and from the position in v2 to the position in v3 are within a small angular range of each other, then the position recorded in v2 is within a certain spatial tolerance of the point obtained by interpolating along the geographic path from the position in v1 to the position in v3 at the fraction of elapsed time from v1 to v2 relative to the elapsed time from v1 to v3.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <and>
+              <and>
+                <and>
+                  <and>
+                    <and>
+                      <and>
+                        <and>
+                          <bfunc id="1"/>
+                          <bfunc id="2"/>
+                        </and>
+                        <bfunc id="3"/>
+                      </and>
+                      <bfunc id="4"/>
+                    </and>
+                    <bfunc id="5"/>
+                  </and>
+                  <bfunc id="6"/>
+                </and>
+                <bfunc id="7"/>
+              </and>
+              <bfunc id="8"/>
+            </and>
+            <bfunc id="9"/>
+          </and>
+          <bfunc id="10"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

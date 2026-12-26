@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "No context records the geographic position exactly at (0,0).",
+    "goal": "Detect contexts with missing or invalid GPS fixes represented by zero-valued coordinates.",
+    "design_rationale": "In a SmartCity taxi fleet, every driving state should correspond to a real location within the city. The coordinate (0,0) is a common sentinel for unavailable GPS and does not correspond to any operational city area; accepting it as valid would corrupt dispatching and route planning."
+  },
+  "semantics": "For any context v1, it is not the case that both the longitude recorded in v1 equals zero and the latitude recorded in v1 equals zero.",
+  "structure": "forall v1 in dataset (not bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the longitude recorded in v1 equals zero and the latitude recorded in v1 equals zero",
+      "implementation": "v1.longitude == 0 && v1.latitude == 0",
+      "restrictions": []
+    }
+  ]
+}

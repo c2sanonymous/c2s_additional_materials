@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that for any two consecutive contexts of the same taxi, the implied average speed computed from the geographic displacement and the time difference does not exceed a physically plausible maximum speed.",
+    "goal": "To detect GPS glitches, timestamp anomalies, or data transmission errors that would result in an impossible average speed between two consecutive records.",
+    "design_rationale": "In a smart city taxi monitoring system, consecutive records of the same taxi should reflect a continuous movement. The implied average speed derived from the haversine distance and the time interval should be within the physical limits of the vehicle. Exceeding such a limit indicates erroneous data (e.g., GPS jump or incorrect timestamp) rather than actual driving."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid and v2.grpid = v1.grpid + 1, the average speed computed as the haversine distance between the geographic position of v1 (given by v1.longitude and v1.latitude) and the geographic position of v2 (given by v2.longitude and v2.latitude) divided by the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain upper bound."
+}

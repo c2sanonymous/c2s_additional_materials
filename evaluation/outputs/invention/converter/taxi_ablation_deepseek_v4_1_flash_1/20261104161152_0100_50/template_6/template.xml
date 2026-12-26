@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp gaps from v1 to v2 and from v2 to v3 are both positive and within a certain short time range, and the speeds recorded in v1 and v2 are both sufficiently high, the absolute angular difference, accounting for circular wrap-around, between the bearing computed from the latitude and longitude of v1 to those of v2 and the bearing computed from the latitude and longitude of v2 to those of v3 does not exceed a certain small upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

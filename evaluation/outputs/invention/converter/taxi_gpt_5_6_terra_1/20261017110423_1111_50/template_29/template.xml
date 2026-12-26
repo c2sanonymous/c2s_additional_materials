@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 that belong to different vehicles, are within the same short time period, have sufficiently high recorded speeds, and whose positions extrapolated from their recorded speeds and directions predict a closest approach within a short future time horizon, the minimum geographic distance between their extrapolated positions during that horizon is not less than a minimum safe projected separation distance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <bfunc id="1"/>
+              <bfunc id="2"/>
+            </and>
+            <bfunc id="3"/>
+          </and>
+          <bfunc id="4"/>
+        </and>
+        <not>
+          <bfunc id="5"/>
+        </not>
+      </implies>
+    </forall>
+  </forall>
+</formula>

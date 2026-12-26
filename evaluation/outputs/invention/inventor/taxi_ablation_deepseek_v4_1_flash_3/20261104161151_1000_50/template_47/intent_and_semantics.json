@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The displacement-implied average speed between two consecutive contexts of the same taxi is consistent with the endpoint speeds when the taxi is transitioning between low and high speed.",
+    "goal": "Detect GPS jumps or speed-sensor inconsistencies during strong acceleration or braking, even when the endpoint speed change itself is within a plausible acceleration bound.",
+    "design_rationale": "During a short sampling interval, if one endpoint speed is low and the other is high, the distance traveled should correspond to an average speed bounded by those endpoint speeds. The existing acceleration constraint only limits how fast speed changes; it does not verify that the reported displacement is consistent with a mixed-speed transition. Consecutive contexts give the tightest interval for checking this kinematic consistency."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, and either the speed recorded in v1 is sufficiently low and the speed recorded in v2 is sufficiently high, or the speed recorded in v1 is sufficiently high and the speed recorded in v2 is sufficiently low, the average speed computed as the haversine distance between the GPS locations of v1 and v2 divided by the elapsed time from v1 to v2, after converting distance and time units consistently, is not less than the smaller of the two recorded speeds by more than a certain tolerance and does not exceed the larger of the two recorded speeds by more than a certain tolerance."
+}

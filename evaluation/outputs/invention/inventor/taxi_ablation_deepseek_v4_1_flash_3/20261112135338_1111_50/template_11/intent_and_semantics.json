@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Two distinct taxis cannot report identical GPS positions at approximately the same time.",
+    "goal": "Detect duplicated or corrupted GPS records in which a taxi inherits another taxi's exact coordinates during nearly the same moment, signaling sensor/telemetry errors.",
+    "design_rationale": "In a city fleet each taxi occupies a unique physical location; if two different taxis share the exact same coordinates at nearly the same timestamp, this is physically implausible for distinct vehicles and strongly indicates a data fault (e.g., a mistakenly copied GPS fix) rather than genuine traffic behavior. Requiring approximate simultaneity keeps the check meaningful only when the two records describe the same instant."
+  },
+  "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to different taxis and the timestamps of v1 and v2 differ by a sufficiently small amount (they are approximately simultaneous), the haversine distance between the GPS locations of v1 and v2 is greater than a sufficiently small positive distance bound."
+}

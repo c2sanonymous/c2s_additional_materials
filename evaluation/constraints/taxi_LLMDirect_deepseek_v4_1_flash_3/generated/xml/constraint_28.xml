@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid = v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, the time differences v2.timestamp - v1.timestamp and v3.timestamp - v2.timestamp are positive and sufficiently small, and the absolute angular difference between the bearing from the GPS location reported in v1 to the GPS location reported in v2 and the bearing from the GPS location reported in v2 to the GPS location reported in v3 is significantly large, then the speed reported in v2 is sufficiently low.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="3"/>
+                <bfunc id="4"/>
+              </and>
+            </and>
+          </and>
+          <bfunc id="5"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

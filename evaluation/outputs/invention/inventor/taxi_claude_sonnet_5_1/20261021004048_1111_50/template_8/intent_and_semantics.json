@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The GPS coordinates (latitude and longitude) of each taxi context must together define a location that falls within the geographic boundary of the monitored city.",
+    "goal": "Detect contexts whose recorded GPS position lies outside the city's operational area, which may indicate GPS sensor malfunction, signal spoofing, or data corruption.",
+    "design_rationale": "The SmartCity system is purpose-built to monitor taxis operating within a specific city. Existing constraints verify only that coordinates are globally valid on Earth (non-zero, within Earth's physical ranges), but they do not enforce the tighter operational requirement that every reported position actually belongs to the city. A taxi cannot legitimately appear outside the city boundary, so any such context is physically inconsistent with normal operation and would corrupt dispatching and route-planning services if left unflagged."
+  },
+  "semantics": "For any context v1, the GPS location defined by the latitude and longitude recorded in v1 falls within the geographic boundary of the monitored city."
+}

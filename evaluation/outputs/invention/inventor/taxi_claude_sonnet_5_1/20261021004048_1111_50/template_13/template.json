@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Checks that the time elapsed between two consecutive contexts of the same vehicle is strictly positive and does not exceed a reasonable upper bound corresponding to the maximum expected data collection interval.",
+    "goal": "Ensure temporal consistency and continuity of the data stream by detecting duplicate timestamps, reversed timestamps, and excessively large reporting gaps between consecutive records of the same taxi.",
+    "design_rationale": "Each taxi's on-board collector operates at a defined reporting frequency, so consecutive records must be separated by a positive and bounded time interval. A zero or negative difference indicates duplicate or out-of-order records caused by transmission errors or clock anomalies, while a gap that exceeds the maximum expected collection interval indicates data loss, network failure, or a system outage — all of which should be flagged for the SmartCity platform to avoid making dispatching or routing decisions on stale or incomplete data."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2 and the grpid of v2 equals the grpid of v1 plus one, the difference between the timestamp of v2 and the timestamp of v1 is strictly greater than zero and does not exceed a certain reasonable upper bound for the maximum expected data collection interval of a taxi collector.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v2 equals the grpid of v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference between the timestamp of v2 and the timestamp of v1 is strictly greater than zero and does not exceed a certain reasonable upper bound for the maximum expected data collection interval of a taxi collector",
+      "implementation": "(v2.timestamp - v1.timestamp > 0) && (v2.timestamp - v1.timestamp <= NTHRESHOLD1)",
+      "restrictions": []
+    }
+  ]
+}

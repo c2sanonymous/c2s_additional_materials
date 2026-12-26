@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that when two consecutive contexts of the same taxi have nearly identical geographic positions, the instantaneous speeds recorded in both contexts are low.",
+    "goal": "Detect physically implausible records where a taxi appears stationary in position but reports high speed, indicating GPS signal loss, coordinate quantization, or sensor error.",
+    "design_rationale": "Consecutive contexts represent the taxi's state at closely spaced timestamps. If the position remains the same, the vehicle should be stationary or moving very slowly. High speed at zero displacement suggests invalid data, so the constraint ensures consistency between position and speed."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediate successor of v1 (their grpid values differ by one), the timestamp difference between v2 and v1 is positive, and the geographic distance between v1 and v2 computed from their longitude and latitude is below a certain threshold, the speed recorded in v1 and the speed recorded in v2 do not exceed a certain upper bound."
+}

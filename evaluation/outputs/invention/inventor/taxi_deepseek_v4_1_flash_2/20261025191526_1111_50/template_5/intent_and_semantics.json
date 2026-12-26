@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The lateral acceleration implied by two consecutive contexts of the same taxi does not exceed a physically plausible upper bound.",
+    "goal": "Detect physically impossible turning maneuvers, such as sharp turns at high speed, which may indicate sensor errors or dangerous driving.",
+    "design_rationale": "A vehicle's lateral acceleration is limited by tire friction; the product of speed and angular velocity (heading change rate) provides an estimate of lateral acceleration. For taxis in a city, this constraint helps identify anomalies where the recorded heading and speed are inconsistent with physical vehicle dynamics."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is exactly one greater than the grpid of v1, the product of the speed recorded in v1 and the absolute angular difference between the directions recorded in v1 and v2, divided by the absolute difference between the timestamps of v1 and v2, does not exceed a certain upper bound."
+}

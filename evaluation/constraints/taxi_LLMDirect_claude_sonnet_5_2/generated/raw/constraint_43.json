@@ -1,0 +1,403 @@
+{
+  "constraint_id": 43,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 134.51325011253357,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 77.06437820801511,
+      "structure_and_signatures": 13.508958833990619,
+      "symbolic_implementations": 25.725577583070844,
+      "symbol_instantiations": 14.109979250002652
+    },
+    "request_elapsed_seconds": 130.40889387507923,
+    "unattributed_elapsed_seconds": 4.10435623745434,
+    "token_usage": {
+      "input": {
+        "total_tokens": 12,
+        "details": {
+          "cache_creation_input_tokens": 212092,
+          "cache_read_input_tokens": 53049
+        }
+      },
+      "output": {
+        "total_tokens": 7066
+      },
+      "total_tokens": 7078
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 6843
+            }
+          },
+          "output": {
+            "total_tokens": 4188
+          },
+          "total_tokens": 4190
+        },
+        "elapsed_seconds": 63.77022587507963,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6843,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6843,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 4188,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 3913
+          }
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the spatial distance between the GPS locations of v1 and v2 is below a certain threshold, then the speed in v1 does not exceed a certain upper bound."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 792,
+              "cache_read_input_tokens": 6843
+            }
+          },
+          "output": {
+            "total_tokens": 320
+          },
+          "total_tokens": 322
+        },
+        "elapsed_seconds": 13.294152332935482,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 792,
+          "cache_read_input_tokens": 6843,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 792,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 320,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 2065,
+              "cache_read_input_tokens": 7635
+            }
+          },
+          "output": {
+            "total_tokens": 537
+          },
+          "total_tokens": 539
+        },
+        "elapsed_seconds": 13.508958833990619,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2065,
+          "cache_read_input_tokens": 7635,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2065,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 537,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 4030,
+              "cache_read_input_tokens": 9700
+            }
+          },
+          "output": {
+            "total_tokens": 927
+          },
+          "total_tokens": 929
+        },
+        "elapsed_seconds": 13.858092916896567,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4030,
+          "cache_read_input_tokens": 9700,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4030,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 927,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        },
+        "error": "bfunc6 implementation is not valid under the required grammar: No terminal matches ')' in the current parser context, at line 1 col 283\n\nde - v1.longitude)))) % 360 + 360) % 360), 360 - abs(v2.direction - degrees(atan\n                                        ^\nExpected one of: \n\t* MINUS\n\t* __ANON_4\n\t* COMMA\n\t* PLUS\n\t* PERCENT\n\t* __ANON_3\n"
+      },
+      {
+        "request_index": 5,
+        "phase": "symbolic_implementations",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 1411,
+              "cache_read_input_tokens": 13730
+            }
+          },
+          "output": {
+            "total_tokens": 918
+          },
+          "total_tokens": 920
+        },
+        "elapsed_seconds": 11.867484666174278,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1411,
+          "cache_read_input_tokens": 13730,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1411,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 918,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 196951,
+              "cache_read_input_tokens": 15141
+            }
+          },
+          "output": {
+            "total_tokens": 176
+          },
+          "total_tokens": 178
+        },
+        "elapsed_seconds": 14.109979250002652,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 196951,
+          "cache_read_input_tokens": 15141,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 196951,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 176,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a vehicle maintains a high speed across consecutive contexts, the direction change between those contexts must be consistent with the spatial displacement trajectory.",
+      "goal": "Detect direction reading errors where the reported direction does not align with the actual path taken by the vehicle at high speed.",
+      "design_rationale": "At high speeds, a taxi's reported direction should closely match the bearing computed from consecutive GPS coordinates; significant deviation indicates compass sensor drift, magnetic interference, or direction field corruption, which could compromise route planning algorithms."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v2 is above a certain threshold, and the spatial distance between the GPS locations of v1 and v2 is above a certain threshold, and the angular difference in direction between v1 and v2 is below a certain threshold, then the angular difference between the direction reported in v2 and the bearing from v1 to v2 computed from their GPS coordinates does not exceed a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is above a certain threshold",
+        "implementation": "v2.speed > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 is above a certain threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) > NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference in direction between v1 and v2 is below a certain threshold",
+        "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) < NTHRESHOLD3",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference between the direction reported in v2 and the bearing from v1 to v2 computed from their GPS coordinates does not exceed a certain upper bound",
+        "implementation": "min(abs(v2.direction - (degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360)), 360 - abs(v2.direction - (degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360))) <= NTHRESHOLD4",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 10.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.01
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 45.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a vehicle maintains a high speed across consecutive contexts, the direction change between those contexts must be consistent with the spatial displacement trajectory.",
+      "goal": "Detect direction reading errors where the reported direction does not align with the actual path taken by the vehicle at high speed.",
+      "design_rationale": "At high speeds, a taxi's reported direction should closely match the bearing computed from consecutive GPS coordinates; significant deviation indicates compass sensor drift, magnetic interference, or direction field corruption, which could compromise route planning algorithms."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v2 is above a certain threshold, and the spatial distance between the GPS locations of v1 and v2 is above a certain threshold, and the angular difference in direction between v1 and v2 is below a certain threshold, then the angular difference between the direction reported in v2 and the bearing from v1 to v2 computed from their GPS coordinates does not exceed a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is above a certain threshold",
+        "implementation": "v2.speed > 10.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 is above a certain threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) > 0.01",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference in direction between v1 and v2 is below a certain threshold",
+        "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) < 30.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference between the direction reported in v2 and the bearing from v1 to v2 computed from their GPS coordinates does not exceed a certain upper bound",
+        "implementation": "min(abs(v2.direction - (degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360)), 360 - abs(v2.direction - (degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360))) <= 45.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

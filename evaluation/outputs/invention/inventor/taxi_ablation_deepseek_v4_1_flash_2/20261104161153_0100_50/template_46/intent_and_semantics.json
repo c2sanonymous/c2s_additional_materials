@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For two contexts of the same taxi that are separated by 5 to 10 grpid steps, when both recorded speeds are sufficiently high, the elapsed time is positive and within a moderate window, and the two recorded directions are similar, the first context's direction should agree with the overall bearing from the first position to the second position.",
+    "goal": "Detect long-gap trajectory inconsistencies for a taxi, such as GPS displacement errors, heading misalignment, or abrupt route discontinuities, without overreacting to ordinary short-term turns.",
+    "design_rationale": "Over a moderate span of a taxi's context sequence, a high-speed taxi that maintains a similar heading should move roughly along that heading. Comparing the initial direction with the direct bearing between two non-adjacent contexts provides a longer-baseline consistency check that complements consecutive and short-gap checks."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 5 and v1's grpid plus 10, the timestamp difference between v2 and v1 is positive and within a certain moderate time window, both the speed recorded in v1 and the speed recorded in v2 are sufficiently high, the geographic positions of v1 and v2 are distinct, and the smaller angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain angular bound, the smaller angular difference between the direction recorded in v1 and the bearing computed from v1's and v2's longitudes and latitudes does not exceed a certain angular bound."
+}

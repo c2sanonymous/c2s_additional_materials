@@ -1,0 +1,63 @@
+{
+  "intent": {
+    "content": "The constraint checks that, for two consecutive driving-state records of the same taxi, when the vehicle is traveling at a sufficiently high speed in both records, the heading (direction) does not change too rapidly relative to the elapsed time between the two records.",
+    "goal": "To detect physically implausible abrupt heading changes while the vehicle is moving fast, which typically indicate GPS noise, sensor glitches, or data corruption rather than an actual driving maneuver.",
+    "design_rationale": "A taxi's turning capability is physically limited by its speed and turning radius: the faster it moves, the less it can change heading within a short time span without losing control or the change being a sensor artifact. Checking the rate of heading change (rather than an absolute bound) correctly accounts for varying time gaps between consecutive records, and restricting the check to high-speed situations avoids false positives from legitimate sharp turns or maneuvers performed at low speed (e.g., parking, U-turns at an intersection)."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 immediately follows the grpid recorded in v1, and the speed recorded in v1 is sufficiently high, and the speed recorded in v2 is sufficiently high, then the ratio of the circular difference between the direction recorded in v1 and the direction recorded in v2 to the difference between the timestamp recorded in v2 and the timestamp recorded in v1 does not exceed a certain reasonable upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 immediately follows the grpid recorded in v1",
+      "implementation": "v2.grpid - v1.grpid == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently high",
+      "implementation": "v1.speed > NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 40"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is sufficiently high",
+      "implementation": "v2.speed > NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 40"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the circular difference between the direction recorded in v1 and the direction recorded in v2 to the difference between the timestamp recorded in v2 and the timestamp recorded in v1 does not exceed a certain reasonable upper bound",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "The lateral acceleration implied by the GPS trajectory over three consecutive records of the same taxi is within physical limits.",
+    "goal": "Detect trajectories where a taxi is moving at high speed yet its GPS positions indicate an unrealistically sharp turn, which would imply a physically impossible lateral acceleration.",
+    "design_rationale": "GPS positions of three consecutive records define the actual path of the vehicle. Combining the reported speed at the middle record with the amount the path turns at that record provides an independent dynamic check that is not fully captured by single-segment speed-consistency checks."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if v1.carid = v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v2.timestamp is later than v1.timestamp, v3.timestamp is later than v2.timestamp, the time differences between v2.timestamp and v1.timestamp and between v3.timestamp and v2.timestamp are both positive and sufficiently small, and the speed reported in v2 is sufficiently high, then the product of the speed reported in v2 and the absolute angular difference between the bearing angle calculated from the GPS location reported in v1 to the GPS location reported in v2 and the bearing angle calculated from the GPS location reported in v2 to the GPS location reported in v3, divided by half the time from v1.timestamp to v3.timestamp, does not exceed a certain lateral acceleration threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1,v2) and bfunc2(v1,v2) and bfunc3(v1,v2) and bfunc4(v1,v2)) implies bfunc5(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus 1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is later than v1.timestamp and the time difference between v2.timestamp and v1.timestamp is sufficiently small",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= 2.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed reported in v2 is sufficiently high",
+      "implementation": "v2.speed >= 40.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS locations recorded in v1 and recorded in v2 is larger than a certain minimum distance",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > 0.01",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks whether a consecutive pair of contexts for the same vehicle exhibits a large speed decrease (hard deceleration) simultaneously with a significant heading change.",
+    "goal": "Detect physically implausible sensor records where a taxi sharply decelerates while also executing a meaningful change in direction between two consecutive readings.",
+    "design_rationale": "In real urban taxi driving, hard braking and notable turning are physically and behaviorally incompatible: a driver executing an emergency or rapid stop focuses on the braking action and maintains approximately the same heading. A large drop in speed combined with a significant direction change between two consecutive records of the same taxi is therefore a strong indicator of a GPS anomaly, sensor fault, or data corruption rather than genuine vehicle behavior. This constraint captures a joint-state violation that neither the acceleration bound nor the turn-rate bound alone can detect when the time interval between records is long."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, and the difference obtained by subtracting the speed recorded in v2 from the speed recorded in v1 exceeds a certain significant threshold indicating hard deceleration, the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain moderate upper bound."
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks whether, for two non-consecutive contexts of the same taxi that are geographically far apart and show little change in heading, the geographic bearing from the earlier context to the later context is consistent with the taxi's reported heading at the earlier context.",
+    "goal": "To detect mismatches between a taxi's instantaneous direction and its actual displacement over a non-consecutive interval, which may indicate sensor faults, data misalignment, or spoofed position reports.",
+    "design_rationale": "In a smart-city taxi monitoring system, a taxi that travels a significant distance without turning should have its heading roughly aligned with the direction of its displacement. Using the derived bearing between two non-consecutive contexts and comparing it to the reported direction provides a cross-check that complements existing constraints on distance rate, speed change rate, and direction change rate without duplicating them."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid = v2.carid and v2.grpid - v1.grpid ≥ 2, and the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) is sufficiently large, and the smaller angular difference between v1.direction and v2.direction modulo 360 degrees is sufficiently small, then the angular difference between the bearing from v1's position to v2's position and v1.direction is within a certain range."
+}

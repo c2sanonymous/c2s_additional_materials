@@ -1,0 +1,59 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v3) and (bfunc2(v1, v3) and (bfunc3(v1, v2) and (bfunc4(v1, v2) and (bfunc5(v1, v2) and bfunc6(v2)))))) implies (not bfunc7(v3))))) ",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v3"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the grpid recorded in v3 immediately follows the grpid recorded in v1"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is sufficiently low"
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v3"
+      ],
+      "semantics": "the speed recorded in v3 is sufficiently high"
+    }
+  ]
+}

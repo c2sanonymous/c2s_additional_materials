@@ -1,0 +1,51 @@
+{
+  "intent": {
+    "content": "Check that the displacement between consecutive records of the same taxi does not imply an implausibly high average speed.",
+    "goal": "Detect anomalous position jumps or timing errors that could distort taxi tracking and route planning.",
+    "design_rationale": "Individual speed readings can be plausible even when the distance between successive reported positions is inconsistent with the elapsed time. A bound on displacement-derived average speed catches such transitions without assuming that the instantaneous speed is constant between observations."
+  },
+  "semantics": "For any two contexts v1 and v2, if they have the same carid, the grpid of v2 is exactly one greater than that of v1, and the timestamp of v2 is greater than that of v1, then the haversine distance between their recorded positions divided by the elapsed time does not exceed a certain plausible upper bound on average taxi speed.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid of v2 is exactly one greater than the grpid of v1.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is greater than the timestamp of v1.",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the positions recorded in v1 and v2, divided by the elapsed time between their timestamps, does not exceed a certain plausible upper bound on average taxi speed.",
+      "implementation": "(6371.0 × 2 × asin(sqrt(min(1, max(0, (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))))) ÷ ((v2.timestamp - v1.timestamp) ÷ 3600) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

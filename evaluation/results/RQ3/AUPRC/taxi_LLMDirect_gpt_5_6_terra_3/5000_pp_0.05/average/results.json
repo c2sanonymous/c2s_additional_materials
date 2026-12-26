@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "scenario": "taxi",
+    "constraint_dir": "constraints/taxi_LLMDirect_gpt_5_6_terra_3",
+    "check_dir": "outputs/check/taxi_LLMDirect_gpt_5_6_terra_3",
+    "perturbation_data_prefix": "5000_pp_0.05"
+  },
+  "overall_average_results": {
+    "total_samples": 5,
+    "involved_constraint_count": {
+      "mean": 1.8,
+      "std": 0.83666
+    },
+    "incs": {
+      "mean": 46.6,
+      "std": 7.98749
+    },
+    "AUPRC": {
+      "mean": 0.220604,
+      "std": 0.026314
+    },
+    "perturbed_record_count": {
+      "mean": 256.4,
+      "std": 17.386777
+    },
+    "suspicious_count": {
+      "mean": 47.4,
+      "std": 8.354639
+    }
+  },
+  "per_constraint_averages": {
+    "constraint_11": {
+      "incs": {
+        "mean": 45.8,
+        "std": 7.694154
+      },
+      "AUPRC": {
+        "mean": 0.625486,
+        "std": 0.060675
+      },
+      "perturbed_record_count": {
+        "mean": 73.8,
+        "std": 8.438009
+      },
+      "suspicious_count": {
+        "mean": 45.8,
+        "std": 7.694154
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_32": {
+      "incs": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "AUPRC": {
+        "mean": 0.041545,
+        "std": 0.002727
+      },
+      "perturbed_record_count": {
+        "mean": 197.666667,
+        "std": 14.74223
+      },
+      "suspicious_count": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "occurrence/total_samples": "3/5"
+    },
+    "constraint_42": {
+      "incs": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "AUPRC": {
+        "mean": 0.038463,
+        "std": 0.0
+      },
+      "perturbed_record_count": {
+        "mean": 181.0,
+        "std": 0.0
+      },
+      "suspicious_count": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "occurrence/total_samples": "1/5"
+    }
+  }
+}

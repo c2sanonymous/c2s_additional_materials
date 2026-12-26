@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "If a fast-moving taxi is heading directly toward a much slower or stationary taxi nearby, the distance between them must be at least the braking distance implied by the fast taxi's speed.",
+    "goal": "Detect unsafe tailgating or imminent rear-end collision situations between two different taxis that are observed at nearly the same time.",
+    "design_rationale": "Taxis operate in the same urban space, so two distinct vehicles can appear simultaneously in the data. When one taxi's reported direction points toward another taxi and its speed is high while the other taxi is slow, the separation should be sufficient to allow the fast taxi to stop. A violation suggests either dangerous driving behavior or inconsistent GPS/direction readings."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is sufficiently small, v1.speed is sufficiently high, v2.speed is sufficiently low compared to v1.speed, and the circular absolute angular difference between v1.direction and the bearing of the displacement from the position recorded in v1 to the position recorded in v2 is sufficiently small, then the geographic distance between the position recorded in v1 and the position recorded in v2 is at least a certain lower bound that increases with v1.speed.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid is not equal to v2.carid",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between v1.timestamp and v2.timestamp is sufficiently small",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 2.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is sufficiently high",
+      "implementation": "v1.speed >= 50.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.speed is sufficiently low compared to v1.speed",
+      "implementation": "v2.speed <= v1.speed × 0.5",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute angular difference between v1.direction and the bearing of the displacement from the position recorded in v1 to the position recorded in v2 is sufficiently small",
+      "implementation": "abs(degrees(atan2(sin(radians(v1.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360))), cos(radians(v1.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360)))))) <= 30.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between the position recorded in v1 and the position recorded in v2 is at least a certain lower bound that increases with v1.speed",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) >= 0.01 + 0.0008 × v1.speed",
+      "restrictions": []
+    }
+  ]
+}

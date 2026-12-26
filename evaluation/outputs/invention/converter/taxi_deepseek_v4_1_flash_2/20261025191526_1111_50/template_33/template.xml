@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, it is not the case that the id of v1 is less than the id of v2 and the timestamp of v1 is later than the timestamp of v2.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <not>
+        <and>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </and>
+      </not>
+    </forall>
+  </forall>
+</formula>

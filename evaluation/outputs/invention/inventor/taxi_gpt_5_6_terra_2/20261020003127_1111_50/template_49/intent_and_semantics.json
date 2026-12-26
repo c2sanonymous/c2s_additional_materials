@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that the signed heading-change rate of a moving taxi does not change excessively between two successive reporting intervals.",
+    "goal": "Detect implausible oscillations in taxi heading measurements or abrupt steering behavior that cannot be explained by normal vehicle motion.",
+    "design_rationale": "A taxi traveling at a sufficiently high speed cannot instantaneously switch from one turning rate to a substantially different turning rate because steering and vehicle dynamics change continuously. Comparing heading-change rates across three consecutive contexts can identify unstable compass readings, GPS-heading noise, or corrupted direction records that may not violate a bound on either individual heading-change rate."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus one, v3.grpid equals v2.grpid plus one, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, v3.timestamp minus v1.timestamp is within a certain short collection window, and the speeds recorded in v1, v2, and v3 are all sufficiently high, the absolute difference between the signed circular heading-change rate from v1.direction to v2.direction and the signed circular heading-change rate from v2.direction to v3.direction, divided by the temporal separation between the midpoints of the two reporting intervals, does not exceed a certain physically plausible upper bound for taxi yaw acceleration, allowing tolerance for direction-measurement noise."
+}

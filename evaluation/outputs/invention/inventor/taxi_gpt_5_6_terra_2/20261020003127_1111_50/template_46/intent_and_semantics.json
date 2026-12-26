@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that the direction recorded immediately after a taxi departs from a near-stationary state agrees with the geographic bearing of its subsequent displacement.",
+    "goal": "Detect inconsistent GPS positions or heading measurements during taxi pull-away events, where the taxi has transitioned from near zero speed to clear forward motion.",
+    "design_rationale": "When a taxi starts moving from a stop and reaches a sufficiently high speed within one short reporting interval, its recorded heading at the moving context should generally align with the displacement from the preceding stationary position. Requiring a reliable displacement distance avoids treating small GPS drift as meaningful travel bearing."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, v2.timestamp is greater than v1.timestamp, v2.timestamp minus v1.timestamp is within a certain short reporting window, v1.speed is sufficiently close to zero, v2.speed is sufficiently high, and the haversine distance from the position in v1 to the position in v2 is sufficiently large for an initial geodesic bearing to be reliable, the circular absolute difference between v2.direction and the initial geodesic bearing from the position in v1 to the position in v2 is within a certain heading tolerance."
+}

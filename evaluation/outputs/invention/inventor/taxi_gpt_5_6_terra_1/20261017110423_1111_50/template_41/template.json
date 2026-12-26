@@ -1,0 +1,69 @@
+{
+  "intent": {
+    "content": "The instantaneous speeds of two nearby, concurrently observed taxis traveling in nearly the same direction at sufficiently high speeds are mutually consistent.",
+    "goal": "Detect anomalous speed readings that substantially deviate from the surrounding co-moving traffic flow.",
+    "design_rationale": "Taxis that are geographically close, observed at nearly the same time, and traveling in the same direction are likely subject to similar road, traffic, and signal conditions. Although individual speed variation is expected, a large discrepancy under these conditions can indicate an erroneous speed measurement or mismatched context data."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carids recorded in v1 and v2 are different, their timestamps are within the same short time period, the geographic distance between their recorded positions is within a local traffic range, the speeds recorded in both contexts are sufficiently high, and the smallest circular angular difference between their recorded directions is within a small tolerance, then the absolute difference between their recorded speeds does not exceed a reasonable traffic-flow consistency tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have different carids and their timestamps are within the same short time period",
+      "implementation": "v1.carid != v2.carid && abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between the positions recorded in v1 and v2 is within a local traffic range",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 2"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in both v1 and v2 are sufficiently high",
+      "implementation": "v1.speed >= NTHRESHOLD3 && v2.speed >= NTHRESHOLD3",
+      "restrictions": [
+        "20 <= NTHRESHOLD3 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the smallest circular angular difference between the directions recorded in v1 and v2 is within a small tolerance",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD4",
+      "restrictions": [
+        "0 < NTHRESHOLD4 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speeds recorded in v1 and v2 does not exceed a reasonable traffic-flow consistency tolerance",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + NTHRESHOLD1 && v2.grpid <= v1.grpid + NTHRESHOLD2 && v2.timestamp > v1.timestamp"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "abs(v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD3"
+    }
+  ],
+  "reason": null
+}

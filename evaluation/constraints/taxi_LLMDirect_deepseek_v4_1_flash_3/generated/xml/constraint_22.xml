@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid = v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v2.timestamp is later than v1.timestamp, v3.timestamp is later than v2.timestamp, the time difference between v2.timestamp and v1.timestamp and the time difference between v3.timestamp and v2.timestamp are both positive and sufficiently small, the absolute difference between these two time differences is within a certain small time tolerance, and the speed reported in v2 is sufficiently high, then the absolute difference between the speed reported in v2 and the average speed computed as the haversine distance between the location (longitude, latitude) reported in v1 and the location (longitude, latitude) reported in v3 divided by the total time difference v3.timestamp - v1.timestamp does not exceed a certain speed threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

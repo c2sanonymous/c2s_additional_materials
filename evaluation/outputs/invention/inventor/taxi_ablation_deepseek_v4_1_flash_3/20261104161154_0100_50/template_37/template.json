@@ -1,0 +1,35 @@
+{
+  "intent": {
+    "content": "The average acceleration between non-consecutive contexts of the same taxi is bounded when the taxi transitions between low and high speed.",
+    "goal": "Detect physically implausible speed jumps from low or standstill to high speed (or vice versa) over a short multi-sample span, which are not covered by acceleration checks that require both endpoint speeds to be high.",
+    "design_rationale": "A taxi's speed cannot change arbitrarily between contexts separated by several samples. While existing constraints bound acceleration when both endpoints are high-speed, transitions between low and high speed are critical indicators of sensor errors, GPS jumps, or timestamp inconsistencies; bounding the speed-change rate over that span catches such anomalies."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, and either (the speed recorded in v1 is sufficiently low and the speed recorded in v2 is sufficiently high) or (the speed recorded in v1 is sufficiently high and the speed recorded in v2 is sufficiently low), the absolute difference between the speed recorded in v1 and the speed recorded in v2 divided by the elapsed time from v1 to v2, after converting speed and time units consistently, does not exceed a certain maximum plausible acceleration bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, and either (the speed recorded in v1 is sufficiently low and the speed recorded in v2 is sufficiently high) or (the speed recorded in v1 is sufficiently high and the speed recorded in v2 is sufficiently low)",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && ((v1.speed <= NTHRESHOLD2 && v2.speed >= NTHRESHOLD3) || (v1.speed >= NTHRESHOLD3 && v2.speed <= NTHRESHOLD2))",
+      "restrictions": [
+        "NTHRESHOLD1 <= 60",
+        "NTHRESHOLD2 <= 10",
+        "NTHRESHOLD3 >= 30"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speed recorded in v1 and the speed recorded in v2 divided by the elapsed time from v1 to v2, after converting speed and time units consistently, does not exceed a certain maximum plausible acceleration bound",
+      "implementation": "abs(v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

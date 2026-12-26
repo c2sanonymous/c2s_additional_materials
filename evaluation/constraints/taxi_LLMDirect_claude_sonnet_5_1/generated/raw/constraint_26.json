@@ -1,0 +1,313 @@
+{
+  "constraint_id": 26,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 80.26506090164185,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 8.27687512501143,
+      "structure_and_signatures": 7.3032589592039585,
+      "symbolic_implementations": 7.6682945410721,
+      "symbol_instantiations": 54.889202665071934
+    },
+    "request_elapsed_seconds": 78.13763129035942,
+    "unattributed_elapsed_seconds": 2.127429611282423,
+    "token_usage": {
+      "input": {
+        "total_tokens": 199722,
+        "details": {
+          "cache_creation_input_tokens": 218422,
+          "cache_read_input_tokens": 200066
+        }
+      },
+      "output": {
+        "total_tokens": 1535
+      },
+      "total_tokens": 201257
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3387,
+            "details": {
+              "cache_creation_input_tokens": 357,
+              "cache_read_input_tokens": 45
+            }
+          },
+          "output": {
+            "total_tokens": 218
+          },
+          "total_tokens": 3605
+        },
+        "elapsed_seconds": 8.27687512501143,
+        "raw_usage": {
+          "cache_creation_input_tokens": 357,
+          "cache_read_input_tokens": 45,
+          "input_tokens": 3387,
+          "output_tokens": 218
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 211,
+              "cache_read_input_tokens": 3628
+            }
+          },
+          "output": {
+            "total_tokens": 294
+          },
+          "total_tokens": 1575
+        },
+        "elapsed_seconds": 7.3032589592039585,
+        "raw_usage": {
+          "cache_creation_input_tokens": 211,
+          "cache_read_input_tokens": 3628,
+          "input_tokens": 1281,
+          "output_tokens": 294
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 278,
+              "cache_read_input_tokens": 5059
+            }
+          },
+          "output": {
+            "total_tokens": 406
+          },
+          "total_tokens": 2889
+        },
+        "elapsed_seconds": 7.6682945410721,
+        "raw_usage": {
+          "cache_creation_input_tokens": 278,
+          "cache_read_input_tokens": 5059,
+          "input_tokens": 2483,
+          "output_tokens": 406
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192310,
+            "details": {
+              "cache_creation_input_tokens": 7992,
+              "cache_read_input_tokens": 95
+            }
+          },
+          "output": {
+            "total_tokens": 479
+          },
+          "total_tokens": 192789
+        },
+        "elapsed_seconds": 25.316675041103736,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 7992,
+          "cache_read_input_tokens": 95,
+          "input_tokens": 192310,
+          "output_tokens": 479
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 259,
+            "details": {
+              "cache_creation_input_tokens": 437,
+              "cache_read_input_tokens": 191239
+            }
+          },
+          "output": {
+            "total_tokens": 37
+          },
+          "total_tokens": 296
+        },
+        "elapsed_seconds": 11.531863040989265,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 437,
+          "cache_read_input_tokens": 191239,
+          "input_tokens": 259,
+          "output_tokens": 37
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2'], got ['NTHRESHOLD1']."
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 209147
+            }
+          },
+          "output": {
+            "total_tokens": 101
+          },
+          "total_tokens": 103
+        },
+        "elapsed_seconds": 18.040664582978934,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 209147,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 209147
+          },
+          "output_tokens": 101,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi makes a sharp turn (large direction change) between two consecutive contexts, the speed during the turn must be below a safety threshold.",
+      "goal": "Detect physically unsafe or implausible driving behavior where a vehicle reports a sharp directional change while traveling at high speed.",
+      "design_rationale": "Sharp turns at high speeds are physically dangerous and often implausible for urban taxi operations due to vehicle dynamics and safety constraints; such patterns likely indicate sensor fusion errors, GPS drift during signal loss, or data corruption rather than legitimate driving behavior."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and the absolute angular difference between their reported directions exceeds a certain large threshold, then the haversine distance between their GPS locations divided by the time interval between their timestamps does not exceed a certain speed threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the directions reported in v1 and v2 exceeds a certain large threshold",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 divided by the time interval between their timestamps does not exceed a certain speed threshold",
+        "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) ÷ ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) <= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 120.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 100.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi makes a sharp turn (large direction change) between two consecutive contexts, the speed during the turn must be below a safety threshold.",
+      "goal": "Detect physically unsafe or implausible driving behavior where a vehicle reports a sharp directional change while traveling at high speed.",
+      "design_rationale": "Sharp turns at high speeds are physically dangerous and often implausible for urban taxi operations due to vehicle dynamics and safety constraints; such patterns likely indicate sensor fusion errors, GPS drift during signal loss, or data corruption rather than legitimate driving behavior."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and the absolute angular difference between their reported directions exceeds a certain large threshold, then the haversine distance between their GPS locations divided by the time interval between their timestamps does not exceed a certain speed threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the directions reported in v1 and v2 exceeds a certain large threshold",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) > 120.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 divided by the time interval between their timestamps does not exceed a certain speed threshold",
+        "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) ÷ ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) <= 100.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

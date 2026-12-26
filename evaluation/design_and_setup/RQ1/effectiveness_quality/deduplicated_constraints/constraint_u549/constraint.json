@@ -1,0 +1,51 @@
+{
+  "intent": {
+    "content": "The speed-change rate between consecutive records of the same taxi is bounded by a threshold that also depends on the earlier recorded speed.",
+    "goal": "Detect unrealistically rapid speed changes between consecutive records of a taxi, which would indicate sensor errors, GPS jumps, or data corruption.",
+    "design_rationale": "A sudden large change in speed over a short interval between consecutive records can indicate an anomalous reading. The bound combines a numeric threshold with the speed recorded in the earlier context."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid equals v2.carid and v2.grpid equals v1.grpid + 1 and v2.timestamp is greater than v1.timestamp, then the absolute speed-change rate is at most the sum of a numeric threshold and v1.speed.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same car identifier (v1.carid equals v2.carid)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the next context of the same taxi as v1 (v2.grpid equals v1.grpid + 1)",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2's timestamp is strictly greater than v1's timestamp (v2.timestamp > v1.timestamp)",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed-change rate is bounded by the sum of a numeric threshold and v1.speed",
+      "implementation": "abs((v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp)) <= 42.0 + v1.speed",
+      "restrictions": []
+    }
+  ]
+}

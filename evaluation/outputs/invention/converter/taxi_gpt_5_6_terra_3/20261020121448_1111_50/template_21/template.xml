@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if v1 and v2 have the same carid, v3 and v4 have the same carid, the carid of v1 differs from that of v3, v2 has the next grpid after v1, v4 has the next grpid after v3, the timestamps of v1 and v3 are equal, the timestamps of v2 and v4 are equal and later than those of v1 and v3 by a sufficiently short interval, and the haversine distance between the positions in v1 and v2 is sufficiently large, then the haversine distance between the positions in v1 and v3 exceeds a certain proximity threshold, or the haversine distance between the positions in v2 and v4 exceeds that threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <bfunc id="1"/>
+              <and>
+                <bfunc id="2"/>
+                <and>
+                  <bfunc id="3"/>
+                  <and>
+                    <bfunc id="4"/>
+                    <and>
+                      <bfunc id="5"/>
+                      <and>
+                        <bfunc id="6"/>
+                        <bfunc id="7"/>
+                      </and>
+                    </and>
+                  </and>
+                </and>
+              </and>
+            </and>
+            <or>
+              <bfunc id="8"/>
+              <bfunc id="9"/>
+            </or>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

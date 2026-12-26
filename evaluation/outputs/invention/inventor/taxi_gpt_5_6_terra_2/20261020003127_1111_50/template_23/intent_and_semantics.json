@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that a taxi’s reported leftward or rightward heading change across three consecutive high-speed contexts agrees with the leftward or rightward turn implied by its two consecutive GPS movement segments.",
+    "goal": "Detect direction readings or GPS positions that are mutually inconsistent during a sustained turn.",
+    "design_rationale": "For a taxi moving at sufficient speed over reliable GPS displacements, consecutive movement bearings describe the trajectory’s turning sense. When two successive reported heading changes consistently indicate a turn in one rotational direction, the geographic path should turn in that same direction. A disagreement can indicate a reversed or corrupted direction value, a GPS-position anomaly, or mismatched context data."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus one, v3.grpid equals v2.grpid plus one, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, v3.timestamp minus v1.timestamp is within a sufficiently short collection window, the speeds recorded in v1, v2, and v3 are all sufficiently high, the haversine distances from v1 to v2 and from v2 to v3 are both sufficiently large for geographic bearings to be reliable, and the signed circular heading changes from v1.direction to v2.direction and from v2.direction to v3.direction are both appreciable, within a moderate turning range, and have the same rotational sense, the signed circular change from the initial geodesic bearing from v1 to v2 to the initial geodesic bearing from v2 to v3 has that same rotational sense."
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check the magnitude of the change in velocity between consecutive records of the same taxi, accounting for both speed and direction.",
+    "goal": "Detect transitions that imply an implausibly large average acceleration, including acceleration caused by turning.",
+    "design_rationale": "A taxi may have nearly constant speed while changing direction sharply, so a speed-change check alone can miss an implausible maneuver. Restricting the check to sufficiently high speeds reduces sensitivity to unreliable heading readings when the taxi is nearly stationary."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly one greater than that of v1, the timestamp of v2 is greater than that of v1, and both recorded speeds are sufficiently high, then the magnitude of the difference between their velocity vectors, divided by the elapsed time, does not exceed a certain plausible upper bound on average acceleration magnitude. Each velocity vector is computed from the context's speed and direction, with speed converted to meters per second and direction interpreted clockwise from true north."
+}

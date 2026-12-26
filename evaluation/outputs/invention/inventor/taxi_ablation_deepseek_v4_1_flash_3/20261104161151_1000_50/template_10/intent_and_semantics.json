@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The rate of speed change between two immediately consecutive contexts of the same taxi is bounded within a short time interval.",
+    "goal": "Detect physically implausible acceleration or deceleration between successive driving-state records of a taxi, which may indicate sensor errors, timestamp inconsistencies, or corrupted speed measurements.",
+    "design_rationale": "A taxi cannot instantaneously change its speed beyond physical acceleration limits. Consecutive contexts are the most direct pair for checking speed evolution; if the elapsed time is short, a large speed difference divided by that time indicates an anomalous record rather than real driving behavior."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), and the elapsed time from the timestamp of v1 to the timestamp of v2 is positive and within a certain short interval, the absolute difference between the speed recorded in v1 and the speed recorded in v2 divided by that elapsed time does not exceed a certain maximum plausible acceleration bound."
+}

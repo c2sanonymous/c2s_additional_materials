@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The rate of change of context id with respect to timestamp is bounded within a certain range.",
+    "goal": "Detect anomalies where the global sequence of context ids is inconsistent with the timestamps, indicating potential data corruption, timestamp errors, or id assignment issues.",
+    "design_rationale": "In a SmartCity system, contexts from all taxis are collected and assigned unique ids, likely in increasing order over time. A roughly constant rate of id increase relative to time is expected. A significant deviation from this expected rate may indicate missing data, duplicated records, or clock skew."
+  },
+  "semantics": "For any two contexts v1 and v2, if the absolute difference between their timestamps is positive, then the ratio of the absolute difference between their ids to the absolute difference between their timestamps is within a certain range (i.e., at least a lower bound and at most an upper bound).",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 is positive",
+      "implementation": "abs(v1.timestamp - v2.timestamp) > 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the absolute difference between the ids of v1 and v2 to the absolute difference between their timestamps is within a certain range (at least a lower bound and at most an upper bound)",
+      "implementation": "(abs(v1.id - v2.id) ÷ abs(v1.timestamp - v2.timestamp)) >= NTHRESHOLD1 && (abs(v1.id - v2.id) ÷ abs(v1.timestamp - v2.timestamp)) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

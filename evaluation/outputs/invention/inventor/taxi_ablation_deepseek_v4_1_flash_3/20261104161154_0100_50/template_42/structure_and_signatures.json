@@ -1,0 +1,31 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (forall v3 in dataset (bfunc2(v1, v2, v3) implies bfunc3(v1, v2, v3)))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v3 belongs to the same taxi as v1 and v2, and the grpid of v3 lies strictly between the grpids of v1 and v2"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speed recorded in v3 is not significantly lower than the smaller of the speeds recorded in v1 and v2 and is not significantly higher than the larger of the speeds recorded in v1 and v2"
+    }
+  ]
+}

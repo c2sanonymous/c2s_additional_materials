@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For two contexts from different taxis that are approximately simultaneous, spatially close, and moving in similar directions, their recorded speeds should be comparable when both are significantly high.",
+    "goal": "Detect speed inconsistencies among nearby taxis traveling in the same direction, which may indicate sensor errors or GPS anomalies.",
+    "design_rationale": "Taxis in close spatial proximity at nearly the same time and with similar headings are likely in the same traffic stream; if both are moving at high speed, their instantaneous speeds should be similar. A large discrepancy is physically implausible and suggests a faulty speed reading or location/timestamp error."
+  },
+  "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to different taxis, the absolute difference between their timestamps does not exceed a sufficiently small time tolerance, the haversine distance between their GPS locations does not exceed a certain moderate proximity bound, the circular absolute difference between the directions recorded in v1 and v2 does not exceed a certain same-direction angular bound, and the speeds recorded in v1 and v2 are both significantly high, the absolute difference between the speeds recorded in v1 and v2 does not exceed a certain speed tolerance."
+}

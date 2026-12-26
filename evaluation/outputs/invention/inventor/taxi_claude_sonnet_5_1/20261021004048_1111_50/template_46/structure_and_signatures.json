@@ -1,0 +1,29 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (same carid), the grpid of v2 equals the grpid of v1 plus one, and the timestamp of v2 is strictly greater than the timestamp of v1"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 exceeds a certain sufficiently low threshold indicating the vehicle is in motion"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the product of the speed recorded in v2 and the ratio of the minimum angular difference between the direction recorded in v2 and the direction recorded in v1 to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound representing the maximum lateral (centripetal) acceleration of a taxi during a turn"
+    }
+  ]
+}

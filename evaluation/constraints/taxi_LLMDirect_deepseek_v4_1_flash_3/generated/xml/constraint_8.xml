@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1 has the same carid as v2, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, and the difference between v2.timestamp and v1.timestamp is positive and sufficiently small, then the absolute difference between the speed reported in v1 and the average speed computed from the haversine distance between the location of v1 and the location of v2 divided by that time difference does not exceed a certain speed threshold, and the absolute difference between the speed reported in v2 and that same average speed also does not exceed a certain speed threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </and>
+        <and>
+          <bfunc id="3"/>
+          <bfunc id="4"/>
+        </and>
+      </implies>
+    </forall>
+  </forall>
+</formula>

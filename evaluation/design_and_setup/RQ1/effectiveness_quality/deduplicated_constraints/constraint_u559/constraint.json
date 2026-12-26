@@ -1,0 +1,51 @@
+{
+  "intent": {
+    "content": "The relative velocity vector between two nearby taxis at nearly the same time should not be too large compared to their spatial separation; i.e., the velocity field should not change too rapidly over space.",
+    "goal": "Detect unsafe close encounters where two vehicles have large relative velocities despite being close, or sensor errors causing inconsistent speed/direction readings among nearby taxis.",
+    "design_rationale": "In normal traffic, vehicles that are close together must have similar velocity vectors to avoid collisions. A large ratio of relative velocity to distance indicates a high collision risk or a data anomaly, even if individual speeds and headings are within normal bounds. This constraint complements existing scalar-based checks by combining speed and direction into a single vector metric."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is sufficiently small, and the geographic distance between the position recorded in v1 and the position recorded in v2 is positive, then the magnitude of the difference between the velocity vector of v1 and the velocity vector of v2 (where each velocity vector is derived from the context's speed and direction) divided by the geographic distance between the positions of v1 and v2 does not exceed a certain threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid is not equal to v2.carid",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between v1.timestamp and v2.timestamp is sufficiently small",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between the position recorded in v1 and the position recorded in v2 is positive",
+      "implementation": "(v1.latitude != v2.latitude || v1.longitude != v2.longitude)",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the magnitude of the difference between the velocity vector of v1 and the velocity vector of v2 (derived from speed and direction) divided by the geographic distance between the positions of v1 and v2 does not exceed a certain threshold",
+      "implementation": "sqrt((v1.speed × sin(radians(v1.direction)) - v2.speed × sin(radians(v2.direction))) × (v1.speed × sin(radians(v1.direction)) - v2.speed × sin(radians(v2.direction))) + (v1.speed × cos(radians(v1.direction)) - v2.speed × cos(radians(v2.direction))) × (v1.speed × cos(radians(v1.direction)) - v2.speed × cos(radians(v2.direction)))) ÷ (6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= 10000.0",
+      "restrictions": []
+    }
+  ]
+}

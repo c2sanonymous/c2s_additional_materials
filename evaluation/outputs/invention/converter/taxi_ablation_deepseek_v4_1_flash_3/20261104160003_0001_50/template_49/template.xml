@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a sufficiently short interval, and the speeds recorded in v1 and v2 are both sufficiently high, the square root of the sum of the squared longitudinal acceleration and the squared lateral acceleration does not exceed a certain maximum plausible combined acceleration bound, where the longitudinal acceleration is the absolute difference between the speeds recorded in v1 and v2 divided by the elapsed time from v1 to v2, and the lateral acceleration is the product of the average of the two recorded speeds and the circular absolute difference between the directions recorded in v1 and v2 divided by that elapsed time, after converting distance, speed, time, and angular units consistently.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that for two contexts of the same taxi whose grpid difference is between 2 and 4 inclusive, the elapsed timestamp between them does not exceed an upper bound that scales with the grpid difference, i.e., the collector did not experience an excessively long gap spanning several nominal sampling intervals.",
+    "goal": "Detect collector downtime, dropped transmissions, or clock anomalies that manifest as unexpectedly large elapsed time across a small span of consecutive records, which a check limited to strictly adjacent contexts (grpid difference of exactly one) would not reveal.",
+    "design_rationale": "Each taxi's collector is expected to report at a roughly regular cadence, so the total elapsed time across a bounded number of sampling intervals (2 to 4 records apart) should scale with the number of intervals and not exceed a reasonable multiple of the nominal interval duration; a much larger elapsed time over such a short grpid span indicates the taxi stopped reporting or its clock jumped, independent of what is separately bounded for purely adjacent records."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2, and the grpid recorded in v2 minus the grpid recorded in v1 is between 2 and 4 inclusive, then the timestamp difference between v2 and v1 does not exceed the product of the grpid difference between v2 and v1 and a certain upper bound representative of the maximum plausible sampling interval duration of the taxi's collector."
+}

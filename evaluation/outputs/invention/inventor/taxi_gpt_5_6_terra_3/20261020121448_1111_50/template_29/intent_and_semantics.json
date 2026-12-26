@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that simultaneous position records for different taxis are not closer than a conservative minimum separation.",
+    "goal": "Flag potentially duplicated positions, taxi identifiers, or location measurements that imply a physical overlap.",
+    "design_rationale": "Distinct taxis occupy physical space even when stopped or traveling in the same direction. A conservative threshold adjusted for vehicle dimensions and GPS uncertainty can identify suspicious records without assuming similar speeds or headings. Violations are diagnostic flags rather than proof of an error, since GPS error and vertically separated roads can affect the interpretation."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values differ and their timestamps are equal, then the haversine distance between their recorded positions is at least a certain conservative minimum separation calibrated to vehicle dimensions and GPS position uncertainty."
+}

@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "This constraint checks that when two different taxis are observed at nearly the same time, heading in nearly the same direction (i.e., traveling along the same road/lane), and both moving at a significant speed, the spatial separation between them scales with how fast they are going rather than staying at a fixed minimum gap.",
+    "goal": "To detect records where two taxis traveling together on the same route maintain an unsafe following distance relative to their speed, which can indicate GPS/sensor anomalies or physically implausible co-location given the vehicles' motion dynamics.",
+    "design_rationale": "Real-world traffic safety follows a speed-dependent following-distance rule: faster-moving vehicles need a proportionally larger gap to allow for reaction time and braking, unlike a fixed minimum-separation rule which only guards against exact co-location regardless of speed. Since taxis sharing a direction and time window are effectively traveling the same corridor, their instantaneous separation should reflect this proportional safety margin, making this a genuinely collective, cross-vehicle spatio-temporal dynamic distinct from the fixed-distance proximity constraints already defined."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small, and the circular angular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently small, and the speed recorded in v1 is significantly greater than zero, and the speed recorded in v2 is significantly greater than zero, then the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is not less than a value proportional to the average of the speed recorded in v1 and the speed recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and (bfunc4(v1, v2) and bfunc5(v1, v2))) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular angular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently small",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is significantly greater than zero",
+      "implementation": "v1.speed >= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly greater than zero",
+      "implementation": "v2.speed >= NTHRESHOLD4",
+      "restrictions": [
+        "0 <= NTHRESHOLD4 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is not less than a value proportional to the average of the speed recorded in v1 and the speed recorded in v2",
+      "implementation": "2×6371×atan2(sqrt(pow(sin((radians(v2.latitude - v1.latitude))÷2),2) + cos(radians(v1.latitude))×cos(radians(v2.latitude))×pow(sin((radians(v2.longitude - v1.longitude))÷2),2)), sqrt(1 - (pow(sin((radians(v2.latitude - v1.latitude))÷2),2) + cos(radians(v1.latitude))×cos(radians(v2.latitude))×pow(sin((radians(v2.longitude - v1.longitude))÷2),2)))) >= NTHRESHOLD5×((v1.speed + v2.speed)÷2)",
+      "restrictions": []
+    }
+  ]
+}

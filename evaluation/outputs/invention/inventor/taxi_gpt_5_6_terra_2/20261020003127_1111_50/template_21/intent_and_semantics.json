@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The geographic displacement between consecutive high-speed, nearly steady-motion contexts of the same taxi is consistent with the distance implied by its recorded speeds and elapsed time.",
+    "goal": "Detect GPS positions, speed measurements, or timestamps that are mutually inconsistent even when each individual value appears plausible.",
+    "design_rationale": "During a short consecutive reporting interval in which a taxi remains at sufficiently high and similar speeds with little direction change, its traveled distance should approximately equal elapsed time multiplied by its average recorded speed. A substantial mismatch indicates a likely GPS jump, speed-sensor error, or timestamp problem."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, v2.timestamp is greater than v1.timestamp, the elapsed time is within a certain short reporting window, the speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially, the circular absolute difference between v1.direction and v2.direction is sufficiently small, and the haversine distance between their positions is sufficiently large for GPS displacement to be reliable, the haversine distance between the positions in v1 and v2 is within a certain tolerance of the distance obtained by multiplying v2.timestamp minus v1.timestamp by the average of v1.speed and v2.speed, with appropriate unit conversion."
+}

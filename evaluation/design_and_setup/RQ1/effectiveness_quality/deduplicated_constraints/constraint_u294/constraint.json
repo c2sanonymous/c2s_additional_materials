@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "When both consecutive contexts of the same taxi record speeds that are at least moderately above zero, the average speed implied by the GPS displacement between the two contexts is not less than a certain fraction of the slower of the two reported speeds.",
+    "goal": "Detect cases where the GPS position barely changes despite the vehicle's speed readings indicating meaningful motion — a common failure mode where GPS output 'sticks' at an old position while the speedometer continues reporting correctly, or where speed sensor readings are inflated relative to the actual movement reflected by GPS.",
+    "design_rationale": "In the SmartCity taxi monitoring scenario, GPS position and instantaneous speed are reported by independent subsystems on each taxi. A healthy record must show internal consistency: if the vehicle was moving at some non-trivial speed across both readings, the displacement between the two GPS fixes must be at least proportional to the slower of the two speed readings scaled by the elapsed time. Using the minimum of the two recorded speeds as the reference bound is physically conservative — even under a model of maximal deceleration or acceleration, the slower reading is a safe lower reference for how much ground must have been covered. Existing constraints bound displacement from above (constraint 5) and bound displacement from below only when both speeds are simultaneously high (constraint 12); this constraint fills the gap by providing a proportional lower displacement bound whenever the slower speed alone already implies meaningful motion, regardless of whether the faster speed meets a separate high-speed threshold."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, and the minimum of the speed recorded in v1 and the speed recorded in v2 exceeds a certain moderate threshold, the ratio of the haversine distance computed from the geographic coordinates of v1 and v2 to the difference between the timestamp of v2 and the timestamp of v1 is not less than a certain fraction of the minimum of the speed recorded in v1 and the speed recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v2 equals the grpid of v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimum of the speed recorded in v1 and the speed recorded in v2 exceeds a certain moderate threshold",
+      "implementation": "min(v1.speed, v2.speed) > NTHRESHOLD1",
+      "restrictions": [
+        "5 <= NTHRESHOLD1 <= 25"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the haversine distance computed from the geographic coordinates of v1 and v2 to the difference between the timestamp of v2 and the timestamp of v1 is not less than a certain fraction of the minimum of the speed recorded in v1 and the speed recorded in v2",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians((v2.latitude - v1.latitude) ÷ 2)) × sin(radians((v2.latitude - v1.latitude) ÷ 2)) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians((v2.longitude - v1.longitude) ÷ 2)) × sin(radians((v2.longitude - v1.longitude) ÷ 2))), sqrt(1 - (sin(radians((v2.latitude - v1.latitude) ÷ 2)) × sin(radians((v2.latitude - v1.latitude) ÷ 2)) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians((v2.longitude - v1.longitude) ÷ 2)) × sin(radians((v2.longitude - v1.longitude) ÷ 2))))) × 3600 ÷ (v2.timestamp - v1.timestamp) >= NTHRESHOLD2 × min(v1.speed, v2.speed)",
+      "restrictions": []
+    }
+  ]
+}

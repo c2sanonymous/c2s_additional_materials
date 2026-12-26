@@ -1,0 +1,74 @@
+{
+  "intent": {
+    "content": "The intermediate GPS position in three consecutive, steadily moving contexts of the same taxi remains close to the direct geographic path between the first and third positions.",
+    "goal": "Detect lateral GPS-position outliers that create an implausible zigzag in an otherwise straight, consistently headed taxi trajectory.",
+    "design_rationale": "When a taxi maintains sufficiently high speed and nearly constant heading over two consecutive reporting intervals, its middle reported position should remain near the geodesic path connecting the surrounding positions. A large cross-track deviation is more likely to result from GPS noise, a corrupted coordinate, or an incorrectly associated record than from normal vehicle motion."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus one, v3.grpid equals v2.grpid plus one, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, the elapsed time from v1 to v3 is within a certain short collection window, the speeds in v1, v2, and v3 are all sufficiently high, the circular absolute direction differences between v1.direction and v2.direction and between v2.direction and v3.direction are both sufficiently small, and the haversine distance between the positions in v1 and v3 is sufficiently large for a geographic path to be reliable, the cross-track distance from the position in v2 to the geodesic segment between the positions in v1 and v3 does not exceed a configured tolerance for normal turning and GPS-position error.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) and bfunc3(v1, v2, v3)) and bfunc4(v1, v2, v3)) implies bfunc5(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 have the same carid; v2.grpid equals v1.grpid plus one; v3.grpid equals v2.grpid plus one; v2.timestamp is greater than v1.timestamp; v3.timestamp is greater than v2.timestamp; and the elapsed time from v1.timestamp to v3.timestamp is within a certain short collection window.",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1 && v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp && v3.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "10 <= NTHRESHOLD1 <= 120"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The speeds recorded in v1, v2, and v3 are all sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2 && v3.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "20 <= NTHRESHOLD2 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The circular absolute direction difference between v1.direction and v2.direction is sufficiently small, and the circular absolute direction difference between v2.direction and v3.direction is sufficiently small.",
+      "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) <= NTHRESHOLD3 && min(abs(v3.direction - v2.direction), 360 - abs(v3.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "5 <= NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The haversine distance between the longitude-latitude positions in v1 and v3 is sufficiently large for the geodesic segment between those positions to be reliable.",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v3.latitude - v1.latitude) ÷ 2) × sin(radians(v3.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v1.longitude) ÷ 2) × sin(radians(v3.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v3.latitude - v1.latitude) ÷ 2) × sin(radians(v3.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v1.longitude) ÷ 2) × sin(radians(v3.longitude - v1.longitude) ÷ 2)))) >= NTHRESHOLD4",
+      "restrictions": [
+        "0.03 <= NTHRESHOLD4 <= 0.2"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The cross-track distance from the longitude-latitude position in v2 to the geodesic segment between the longitude-latitude positions in v1 and v3 does not exceed a configured tolerance for normal turning and GPS-position error.",
+      "implementation": "111.195 × sqrt(pow(((v2.longitude - v1.longitude) × cos(radians((v1.latitude + v3.latitude) ÷ 2))) - min(1, max(0, ((((v2.longitude - v1.longitude) × cos(radians((v1.latitude + v3.latitude) ÷ 2))) × ((v3.longitude - v1.longitude) × cos(radians((v1.latitude + v3.latitude) ÷ 2))) + (v2.latitude - v1.latitude) × (v3.latitude - v1.latitude)) ÷ (pow((v3.longitude - v1.longitude) × cos(radians((v1.latitude + v3.latitude) ÷ 2)), 2) + pow(v3.latitude - v1.latitude, 2) + 0.000000000001)))) × ((v3.longitude - v1.longitude) × cos(radians((v1.latitude + v3.latitude) ÷ 2))), 2) + pow((v2.latitude - v1.latitude) - min(1, max(0, ((((v2.longitude - v1.longitude) × cos(radians((v1.latitude + v3.latitude) ÷ 2))) × ((v3.longitude - v1.longitude) × cos(radians((v1.latitude + v3.latitude) ÷ 2))) + (v2.latitude - v1.latitude) × (v3.latitude - v1.latitude)) ÷ (pow((v3.longitude - v1.longitude) × cos(radians((v1.latitude + v3.latitude) ÷ 2)), 2) + pow(v3.latitude - v1.latitude, 2) + 0.000000000001)))) × (v3.latitude - v1.latitude), 2)) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "intent": {
+    "content": "Check for large instantaneous speed discrepancies between nearby taxis traveling in similar directions.",
+    "goal": "Flag potentially inconsistent speed or position reports that could affect traffic analysis and dispatch decisions.",
+    "design_rationale": "Nearby taxis moving in similar directions may experience comparable traffic conditions. A large speed difference can indicate a measurement anomaly, although it can also occur legitimately in different lanes or during overtaking; the threshold should therefore be conservative and violations treated as diagnostic flags."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values differ, their timestamps are equal, the haversine distance between their recorded positions is sufficiently small, both recorded speeds are sufficiently high, and the smaller circular difference between their recorded directions is sufficiently small, then the absolute difference between their recorded speeds does not exceed a configured tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid values of v1 and v2 differ.",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamps of v1 and v2 are equal.",
+      "implementation": "v1.timestamp == v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the recorded positions of v1 and v2 is sufficiently small.",
+      "implementation": "12742000 × asin(sqrt(min(1, max(0, pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) <= NTHRESHOLD1",
+      "restrictions": [
+        "5 <= NTHRESHOLD1 <= 100"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The recorded speeds of both v1 and v2 are sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "10 <= NTHRESHOLD2 <= 40"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smaller circular difference between the recorded directions of v1 and v2 is sufficiently small.",
+      "implementation": "min(abs(v1.direction - v2.direction) % 360, 360 - (abs(v1.direction - v2.direction) % 360)) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the recorded speeds of v1 and v2 does not exceed a configured tolerance.",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

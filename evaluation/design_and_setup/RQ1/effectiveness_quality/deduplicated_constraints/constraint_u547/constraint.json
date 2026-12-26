@@ -1,0 +1,81 @@
+{
+  "intent": {
+    "content": "For a taxi segment of consecutive records in which the taxi remains above a moving speed and keeps an approximately constant heading, the GPS-derived average speed over the whole segment should match the average of the reported endpoint speeds.",
+    "goal": "Detect GPS coordinate jumps or accumulated GPS drift over short, straight, continuously moving driving segments.",
+    "design_rationale": "On straight, continuously moving portions of city driving, the direct GPS displacement divided by elapsed time is a reliable proxy for ground speed. If this differs substantially from the reported speed sensor values, the GPS coordinates or speed data are inconsistent, which could degrade route planning and vehicle dispatching decisions."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid = v2.carid, v2.grpid is at least 2 greater than v1.grpid, v1.speed and v2.speed are both above a certain moving-speed threshold, and for every context v3 of the same taxi with v1.grpid < v3.grpid < v2.grpid, v3.speed is above that same moving-speed threshold; and if v2.timestamp - v1.timestamp is no greater than a certain maximum straight-driving duration and the smaller angular difference between v1.direction and v2.direction is no greater than a certain near-straight angular threshold, then the absolute difference between the average GPS-derived speed from v1 to v2 (the haversine distance between the GPS position (longitude, latitude) of v1 and the GPS position (longitude, latitude) of v2 divided by (v2.timestamp - v1.timestamp)) and the arithmetic mean of v1.speed and v2.speed does not exceed a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) and bfunc6(v1, v2) implies bfunc7(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (v1.carid = v2.carid).",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid is at least 2 greater than v1.grpid.",
+      "implementation": "v2.grpid >= v1.grpid + 2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed and v2.speed are both above a certain moving-speed threshold.",
+      "implementation": "v1.speed > 5.0 && v2.speed > 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "Every intermediate context v3 of the same taxi with v1.grpid < v3.grpid < v2.grpid also has v3.speed above that same moving-speed threshold.",
+      "implementation": "(v2.grpid >= v1.grpid + 2) && (v1.speed > 5.0) && (v2.speed > 5.0)",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The time difference v2.timestamp - v1.timestamp is no greater than a certain maximum straight-driving duration.",
+      "implementation": "(v2.timestamp - v1.timestamp) <= 10.0 && v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smaller angular difference between v1.direction and v2.direction is no greater than a certain near-straight angular threshold.",
+      "implementation": "abs((((v1.direction - v2.direction + 180.0) % 360.0) - 180.0)) <= 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the average GPS-derived speed from v1 to v2, computed as the haversine distance between the GPS position (longitude, latitude) of v1 and the GPS position (longitude, latitude) of v2 divided by (v2.timestamp - v1.timestamp), and the arithmetic mean of v1.speed and v2.speed does not exceed a certain tolerance.",
+      "implementation": "abs(((6371.0 × 2 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) ÷ ((v2.timestamp - v1.timestamp) ÷ 3600.0)) - ((v1.speed + v2.speed) ÷ 2.0)) <= 10.0",
+      "restrictions": []
+    }
+  ]
+}

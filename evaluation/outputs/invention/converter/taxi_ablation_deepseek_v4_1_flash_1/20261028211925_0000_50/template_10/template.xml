@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any context v1, if its recorded speed exceeds a certain high-speed threshold, then there exists a context v2 whose carid equals that of v1 and whose grpid is exactly one less than that of v1, such that the absolute difference between their recorded direction values divided by the timestamp of v1 minus the timestamp of v2 does not exceed a certain upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <implies>
+      <bfunc id="1"/>
+      <exists var="v2" in="ctx1">
+        <and>
+          <bfunc id="2"/>
+          <bfunc id="3"/>
+        </and>
+      </exists>
+    </implies>
+  </forall>
+</formula>

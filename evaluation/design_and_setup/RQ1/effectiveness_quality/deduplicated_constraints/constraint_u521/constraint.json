@@ -1,0 +1,81 @@
+{
+  "intent": {
+    "content": "A taxi that transitions from a low speed to a high speed between consecutive observations should exhibit a meaningful geographic displacement.",
+    "goal": "Detect mismatches between reported acceleration and recorded GPS movement, such as stale locations or erroneous speed readings.",
+    "design_rationale": "A substantial increase to a high operating speed indicates that the taxi has begun moving through the city; over a sufficiently observable interval, the recorded positions should therefore not remain effectively unchanged. Requiring displacement in this low-to-high transition targets inconsistencies that are not identified by checking direction changes alone."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, the timestamp recorded in v2 is later than the timestamp recorded in v1, the speed recorded in v1 is sufficiently low, the speed recorded in v2 is sufficiently high, and the elapsed time between their timestamps is sufficiently long, then the geographic distance between their recorded locations is at least a certain minimum.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) and bfunc6(v1, v2)) implies bfunc7(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is consecutive to v1 within that taxi",
+      "implementation": "v2.grpid - v1.grpid == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently low",
+      "implementation": "v1.speed <= 10.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is sufficiently high",
+      "implementation": "v2.speed >= 50.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the elapsed time between the timestamps of v1 and v2 is sufficiently long",
+      "implementation": "v2.timestamp - v1.timestamp >= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between the recorded locations of v1 and v2 is at least a certain minimum",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) >= 0.01",
+      "restrictions": []
+    }
+  ]
+}

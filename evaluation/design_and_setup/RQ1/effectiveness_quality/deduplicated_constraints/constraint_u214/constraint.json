@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The constraint checks that the average time interval between successive contexts within a non-consecutive span of the same taxi is bounded by a lower and upper limit.",
+    "goal": "To detect anomalies in the taxi's data collection frequency, such as missing contexts (too large average interval) or duplicated/burst contexts (too small average interval), across non-consecutive contexts.",
+    "design_rationale": "In the SmartCity system, each taxi's collector is expected to sample driving states at a roughly regular rate. The sequence number grpid reflects the order of contexts within the same taxi. By comparing the timestamp difference and the grpid difference between two non-consecutive contexts, we can validate that the sampling interval is consistent without needing to inspect intermediate contexts. This helps ensure timestamp integrity and sequence continuity for reliable vehicle dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid, v2.grpid - v1.grpid ≥ 2, and v2.timestamp - v1.timestamp is positive, the average time between successive contexts in the span, computed as (v2.timestamp - v1.timestamp) / (v2.grpid - v1.grpid), is not less than a certain lower bound and not greater than a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (v1.carid = v2.carid), v2 is non-consecutive after v1 (v2.grpid - v1.grpid >= 2), and the elapsed time from v1 to v2 is positive (v2.timestamp - v1.timestamp > 0)",
+      "implementation": "v1.carid == v2.carid && v2.grpid - v1.grpid >= 2 && v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the average time between successive contexts across the span from v1 to v2, computed as (v2.timestamp - v1.timestamp) / (v2.grpid - v1.grpid), is not less than a certain lower bound and not greater than a certain upper bound",
+      "implementation": "((v2.timestamp - v1.timestamp) ÷ (v2.grpid - v1.grpid) >= NTHRESHOLD1) && ((v2.timestamp - v1.timestamp) ÷ (v2.grpid - v1.grpid) <= NTHRESHOLD2)",
+      "restrictions": []
+    }
+  ]
+}

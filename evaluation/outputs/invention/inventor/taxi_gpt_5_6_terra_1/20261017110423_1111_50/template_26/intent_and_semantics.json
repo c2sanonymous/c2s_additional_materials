@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks whether two different taxis traveling at sufficiently high speeds on approximately perpendicular headings are maintaining a safe spatial separation when observed nearly simultaneously and within a potential crossing-conflict range.",
+    "goal": "Detect collision-risk situations and inconsistent positioning records at intersections or other crossing trajectories, where taxis may approach one another from different directions.",
+    "design_rationale": "Existing constraints address following, same-direction, and mutually approaching vehicles, but perpendicular crossing movements represent a distinct interaction pattern. Requiring a minimum separation for this configuration captures a practical safety condition using only timestamps, positions, speeds, and directions available in the contexts."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carids are different, their timestamps are within a short time interval, both recorded speeds are sufficiently high, the geographic distance between their recorded positions is within a potential crossing-conflict range, and the smallest circular angular difference between their recorded directions is within a small tolerance of 90 degrees, then the geographic distance between their recorded positions is not less than a minimum safe separation distance for high-speed crossing taxis."
+}

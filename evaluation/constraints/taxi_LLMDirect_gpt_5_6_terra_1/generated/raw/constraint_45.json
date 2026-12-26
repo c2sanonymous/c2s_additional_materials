@@ -1,0 +1,371 @@
+{
+  "constraint_id": 45,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 179.03265404701233,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 71.10390920913778,
+      "structure_and_signatures": 45.324884332949296,
+      "symbolic_implementations": 14.28776687500067,
+      "symbol_instantiations": 43.790403333026916
+    },
+    "request_elapsed_seconds": 174.50696375011466,
+    "unattributed_elapsed_seconds": 4.525690296897665,
+    "token_usage": {
+      "input": {
+        "total_tokens": 209577,
+        "details": {
+          "cached_tokens": 16640
+        }
+      },
+      "output": {
+        "total_tokens": 8611,
+        "details": {
+          "reasoning_tokens": 7459
+        }
+      },
+      "total_tokens": 218188
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5147
+          },
+          "output": {
+            "total_tokens": 1966,
+            "details": {
+              "reasoning_tokens": 1741
+            }
+          },
+          "total_tokens": 7113
+        },
+        "elapsed_seconds": 37.988815042190254,
+        "raw_usage": {
+          "input_tokens": 5147,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1966,
+          "output_tokens_details": {
+            "reasoning_tokens": 1741
+          },
+          "total_tokens": 7113
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, the timestamp recorded in v2 is later than the timestamp recorded in v1, both contexts report sufficiently low speeds, and the geographic distance between their recorded locations is sufficiently small, then the circular difference between the directions recorded in v1 and v2 is within a certain range."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5735,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 1617,
+            "details": {
+              "reasoning_tokens": 1361
+            }
+          },
+          "total_tokens": 7352
+        },
+        "elapsed_seconds": 33.11509416694753,
+        "raw_usage": {
+          "input_tokens": 5735,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 4864
+          },
+          "output_tokens": 1617,
+          "output_tokens_details": {
+            "reasoning_tokens": 1361
+          },
+          "total_tokens": 7352
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7153,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 2224,
+            "details": {
+              "reasoning_tokens": 1873
+            }
+          },
+          "total_tokens": 9377
+        },
+        "elapsed_seconds": 45.324884332949296,
+        "raw_usage": {
+          "input_tokens": 7153,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 4864
+          },
+          "output_tokens": 2224,
+          "output_tokens_details": {
+            "reasoning_tokens": 1873
+          },
+          "total_tokens": 9377
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9527
+          },
+          "output": {
+            "total_tokens": 651,
+            "details": {
+              "reasoning_tokens": 414
+            }
+          },
+          "total_tokens": 10178
+        },
+        "elapsed_seconds": 14.28776687500067,
+        "raw_usage": {
+          "input_tokens": 9527,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 651,
+          "output_tokens_details": {
+            "reasoning_tokens": 414
+          },
+          "total_tokens": 10178
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 182015,
+            "details": {
+              "cached_tokens": 6912
+            }
+          },
+          "output": {
+            "total_tokens": 2153,
+            "details": {
+              "reasoning_tokens": 2070
+            }
+          },
+          "total_tokens": 184168
+        },
+        "elapsed_seconds": 43.790403333026916,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 182015,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 6912
+          },
+          "output_tokens": 2153,
+          "output_tokens_details": {
+            "reasoning_tokens": 2070
+          },
+          "total_tokens": 184168
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The speed reading at the middle of three consecutive high-speed observations should be consistent with the speeds at the surrounding observations when the sampling intervals are comparable.",
+      "goal": "Detect isolated speed spikes or drops in a taxi's consecutive driving-state records that are not supported by the neighboring observations.",
+      "design_rationale": "A taxi's speed profile should generally evolve smoothly over adjacent, similarly timed samples. If the first and third readings indicate a similar high speed, a substantially different middle reading is more likely to reflect sensor noise, a transient recording error, or an unreliable context than genuine driving behavior."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 is consecutive to v1, v3 is consecutive to v2, the timestamps are strictly increasing from v1 to v2 to v3, the elapsed times from v1 to v2 and from v2 to v3 are sufficiently similar and sufficiently short, the speeds recorded in v1 and v3 are sufficiently high and sufficiently similar, then the speed recorded in v2 is within a certain tolerance of the arithmetic mean of the speeds recorded in v1 and v3.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v2, v3)) and bfunc4(v1, v2, v3)) and bfunc5(v1, v2, v3)) implies bfunc6(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 within that taxi's context sequence",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "v3 is consecutive to v2 within that taxi's context sequence",
+        "implementation": "abs(v2.grpid - v3.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the timestamps of v1, v2, and v3 are strictly increasing, with v2 occurring between v1 and v3",
+        "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the elapsed times from v1 to v2 and from v2 to v3 are sufficiently similar and sufficiently short, and the speeds recorded in v1 and v3 are sufficiently high and sufficiently similar",
+        "implementation": "abs((v2.timestamp - v1.timestamp) - (v3.timestamp - v2.timestamp)) <= NTHRESHOLD1 && (v2.timestamp - v1.timestamp) <= NTHRESHOLD2 && (v3.timestamp - v2.timestamp) <= NTHRESHOLD2 && v1.speed >= NTHRESHOLD3 && v3.speed >= NTHRESHOLD3 && abs(v1.speed - v3.speed) <= NTHRESHOLD4",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the speed recorded in v2 is within a certain tolerance of the arithmetic mean of the speeds recorded in v1 and v3",
+        "implementation": "abs(v2.speed - ((v1.speed + v3.speed) ÷ 2)) <= NTHRESHOLD5",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 20.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 45.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 15.0
+      },
+      {
+        "symbol": "NTHRESHOLD5",
+        "value": 20.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The speed reading at the middle of three consecutive high-speed observations should be consistent with the speeds at the surrounding observations when the sampling intervals are comparable.",
+      "goal": "Detect isolated speed spikes or drops in a taxi's consecutive driving-state records that are not supported by the neighboring observations.",
+      "design_rationale": "A taxi's speed profile should generally evolve smoothly over adjacent, similarly timed samples. If the first and third readings indicate a similar high speed, a substantially different middle reading is more likely to reflect sensor noise, a transient recording error, or an unreliable context than genuine driving behavior."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 is consecutive to v1, v3 is consecutive to v2, the timestamps are strictly increasing from v1 to v2 to v3, the elapsed times from v1 to v2 and from v2 to v3 are sufficiently similar and sufficiently short, the speeds recorded in v1 and v3 are sufficiently high and sufficiently similar, then the speed recorded in v2 is within a certain tolerance of the arithmetic mean of the speeds recorded in v1 and v3.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v2, v3)) and bfunc4(v1, v2, v3)) and bfunc5(v1, v2, v3)) implies bfunc6(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 within that taxi's context sequence",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "v3 is consecutive to v2 within that taxi's context sequence",
+        "implementation": "abs(v2.grpid - v3.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the timestamps of v1, v2, and v3 are strictly increasing, with v2 occurring between v1 and v3",
+        "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the elapsed times from v1 to v2 and from v2 to v3 are sufficiently similar and sufficiently short, and the speeds recorded in v1 and v3 are sufficiently high and sufficiently similar",
+        "implementation": "abs((v2.timestamp - v1.timestamp) - (v3.timestamp - v2.timestamp)) <= 20.0 && (v2.timestamp - v1.timestamp) <= 45.0 && (v3.timestamp - v2.timestamp) <= 45.0 && v1.speed >= 30.0 && v3.speed >= 30.0 && abs(v1.speed - v3.speed) <= 15.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the speed recorded in v2 is within a certain tolerance of the arithmetic mean of the speeds recorded in v1 and v3",
+        "implementation": "abs(v2.speed - ((v1.speed + v3.speed) ÷ 2)) <= 20.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

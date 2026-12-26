@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The heading change rate between consecutive contexts of the same taxi is bounded when the taxi is moving at high speed.",
+    "goal": "Detect physically implausible yaw rates at high speed, which may indicate GPS heading noise, timestamp errors, or sensor faults.",
+    "design_rationale": "A taxi moving at high speed cannot rotate its heading arbitrarily fast within a short interval. Bounding the heading change per unit time provides a physically meaningful check that is stronger and more precise than an absolute heading-difference threshold alone, especially when consecutive timestamps are very close."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp difference from v1 to v2 is positive and within a certain short time range, and the speed recorded in v1 is sufficiently high, then the turning rate from v1 to v2, measured as the smaller angle between their recorded headings per second of elapsed time, does not exceed a certain upper bound."
+}

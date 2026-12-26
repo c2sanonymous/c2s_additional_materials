@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if v1.carid, v2.carid, v3.carid, and v4.carid are all equal, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v4.grpid = v3.grpid + 1, v2.timestamp is later than v1.timestamp, v3.timestamp is later than v2.timestamp, v4.timestamp is later than v3.timestamp, and the three consecutive timestamp differences are positive and sufficiently small, then the longitudinal jerk estimated from the speed changes between v1 and v2 and between v2 and v3 and the longitudinal jerk estimated from the speed changes between v2 and v3 and between v3 and v4 must not differ so much that their absolute difference, divided by the time interval between the centers of these two jerk estimates, exceeds a certain threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </and>
+        <bfunc id="3"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

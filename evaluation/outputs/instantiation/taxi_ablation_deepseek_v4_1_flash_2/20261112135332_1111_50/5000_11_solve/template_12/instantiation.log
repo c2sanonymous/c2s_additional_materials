@@ -1,0 +1,73 @@
+======================================================= 20261112135332_1111_50/template_12 (5000_11_solve) instantiation starts =======================================================
+- scenario: taxi
+- template: 20261112135332_1111_50/template_12
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+********************************************************************************** Preparation starts *********************************************************************************
+Decomposed template in 0.003543376922607422 seconds
+Constructed ctx data in 6.270408630371094e-05 seconds
+Loaded data field types in 0.0002732276916503906 seconds
+******************************************************************************** Preparation completes ********************************************************************************
+************************************************************************* Symbol basic ranges computing starts ************************************************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 5 bfunc implementations
+    - processed comparison expressions for 3 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-999199303.8676282, 999586801.8453718]
+        - final range for threshold symbol 'NTHRESHOLD1': [-999199303.8676282, 999586801.8453718]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+    - computing range for threshold symbol 'NTHRESHOLD3' with 1 field expressions
+        - field expression Min(360.0 - Abs(v1_direction - v2_direction), Abs(v1_direction - v2_direction))/(-v1_timestamp + v2_timestamp) → range [-6037210759.714191, inf]
+        - final range for threshold symbol 'NTHRESHOLD3': [-6037210759.714191, inf]
+Approximate computed ranges for 3 threshold symbols in 1.01 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 5 bfunc implementations
+    - processed comparison expressions for 3 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-1000000000.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-1000000000.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD3' with 1 field expressions
+        - try to use level1_calculus_analysis failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - try to use level2a failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - try to use level2b failed: Cannot convert complex to float
+        - field expression Min(360.0 - Abs(v1_direction - v2_direction), Abs(v1_direction - v2_direction))/(-v1_timestamp + v2_timestamp) → range [-inf, inf]
+        - meaningless range for threshold symbol 'NTHRESHOLD3': [-inf, inf]
+Theoretical computed ranges for 2 threshold symbols in 0.12 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-1000000000.0, 1000000000.0), '_N_THRESHOLD_2': (0.0, 250.0), '_N_THRESHOLD_3': (-6037210759.714191, inf)}
+*********************************************************************** Symbol basic ranges computing completes ***********************************************************************
+******************************************************************************** Solving process starts *******************************************************************************
+Parsed template in 0.0026335716247558594 seconds
+Set solve data in 0.0015473365783691406 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 2, 1): ('and_4', 'bfunc_5_c1')
+Found Eformulas in 0.0011112689971923828 seconds
+Constructed main constraint in 51.60661768913269 seconds
+Constructed VE constraints in 0.11530709266662598 seconds
+Constructed symbol domain constraints in 0.04244065284729004 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 59
+        - (<, _N_THRESHOLD_2): 72
+        - (>=, _N_THRESHOLD_3): 93
+    - symbol domains:
+        - _N_THRESHOLD_1: 60
+        - _N_THRESHOLD_2: 73
+        - _N_THRESHOLD_3: 94
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_2': Fraction(73, 1), '_N_THRESHOLD_1': Fraction(1, 1), '_N_THRESHOLD_3': Fraction(0, 1)}
+        - objective value: 20 out of 21
+        - solved in 0.12755560874938965 seconds
+20261112135332_1111_50/template_12 (5000_11_solve) has 1 valid models
+****************************************************************************** Solving process completes ******************************************************************************
+====================================================== 20261112135332_1111_50/template_12 (5000_11_solve) instantiation completes =====================================================
+Total instantiation time: 53.09 seconds

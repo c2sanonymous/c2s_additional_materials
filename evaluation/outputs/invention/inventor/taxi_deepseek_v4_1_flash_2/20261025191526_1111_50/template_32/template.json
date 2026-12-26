@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Every context should have at least one other context from a different taxi that is temporally close and spatially nearby.",
+    "goal": "Detect isolated records that are far from all other taxis during the same time period, which may indicate GPS errors or data anomalies.",
+    "design_rationale": "In a city with a fleet of taxis, vehicles operate in a shared environment where at any given time, there should be other vehicles within a reasonable distance. A record with no other taxi nearby within the same time window suggests a potential sensor malfunction, GPS drift, or data corruption."
+  },
+  "semantics": "For any context v1, there exists a context v2 such that v1 and v2 belong to different taxis, the absolute difference between the timestamps of v1 and v2 is within a certain time window, and the geographic distance between the positions recorded in v1 and v2 does not exceed a certain spatial bound.",
+  "structure": "forall v1 in dataset (exists v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis (i.e., carid of v1 is not equal to carid of v2)",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 is within a certain time window",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between the positions recorded in v1 and v2 does not exceed a certain spatial bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

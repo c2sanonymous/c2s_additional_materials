@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The change in acceleration between two consecutive short intervals of the same taxi is bounded.",
+    "goal": "Detect implausible jerk or abrupt changes in acceleration across three consecutive taxi contexts.",
+    "design_rationale": "While the speed change between adjacent records may itself be bounded, a real vehicle cannot instantaneously change its acceleration. A large discrepancy between the acceleration over one short interval and the acceleration over the next short interval indicates sensor noise, timestamp jitter, or GPS errors rather than plausible taxi behavior."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1), and the timestamp gaps from v1 to v2 and from v2 to v3 are both positive and within a certain short time range, the absolute difference between the acceleration computed from the speeds and timestamps of v1 and v2 and the acceleration computed from the speeds and timestamps of v2 and v3 does not exceed a certain upper bound."
+}

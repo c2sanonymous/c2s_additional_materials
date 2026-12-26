@@ -1,0 +1,41 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3)) implies bfunc4(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi, v2's grpid equals v1's grpid plus one, and v3's grpid equals v2's grpid plus one"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "both timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are positive and within a certain short time window"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speeds recorded in v1, v2, and v3 are sufficiently high"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the angular rate from v1 to v2, computed as the smaller angular difference between v1's direction and v2's direction divided by (v2.timestamp - v1.timestamp), and the angular rate from v2 to v3, computed as the smaller angular difference between v2's direction and v3's direction divided by (v3.timestamp - v2.timestamp), divided by the average of the two timestamp differences, does not exceed a certain maximum angular acceleration bound"
+    }
+  ]
+}

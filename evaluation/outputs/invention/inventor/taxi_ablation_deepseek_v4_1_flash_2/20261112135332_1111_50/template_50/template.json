@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Successive contexts of one taxi exhibit a limited difference between their recorded speeds.",
+    "goal": "Flag unusually large speed jumps across adjacent contexts of an individual taxi.",
+    "design_rationale": "An absolute speed-difference bound complements elapsed-time-normalized checks by limiting the size of a single sampling-step change even when sampling intervals vary."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal and the absolute difference between their grpid values is one, then the absolute difference between their recorded speeds does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid values of v1 and v2 identify the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid values of v1 and v2 differ by exactly one",
+      "implementation": "abs(v1.grpid - v2.grpid) == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the magnitude of the difference between the speeds recorded in v1 and v2 is at most a certain upper bound",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Across neighboring taxi contexts, the displacement bearing should stay near the mean of their recorded headings.",
+    "goal": "Find consecutive observations whose GPS movement disagrees with the direction readings taken at both endpoints.",
+    "design_rationale": "A short vehicle transition supplies a geometric bearing that can be checked against the pair's average reported direction."
+  },
+  "semantics": "For two adjacent contexts v1 and v2 belonging to the same vehicle, the absolute difference between the bearing of their coordinate change and the mean of v1.direction and v2.direction must remain below an appropriate bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are two adjacent contexts of that vehicle.",
+      "implementation": "abs(v1.grpid - v2.grpid) == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the coordinate-change direction of v1 and v2 and the average of the directions of v1 and v2 does not exceed a certain reasonable range.",
+      "implementation": "abs(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude))) - degrees((v1.direction + v2.direction) ÷ 2)) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The recorded GPS location of a taxi context should not be exactly the invalid coordinate (0,0).",
+    "goal": "Detect contexts where the GPS sensor has failed and defaulted to zero latitude and longitude, which is not a plausible location for a taxi in the city.",
+    "design_rationale": "(0,0) is a common GPS error value (Null Island) and can be mistaken for valid data; since taxis operate within the city, any context with both latitude and longitude exactly zero likely indicates sensor or transmission error."
+  },
+  "semantics": "For any context v1, it is not the case that the latitude recorded in v1 equals zero degrees and the longitude recorded in v1 equals zero degrees.",
+  "structure": "forall v1 in dataset (not bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The latitude recorded in v1 equals zero degrees and the longitude recorded in v1 equals zero degrees.",
+      "implementation": "v1.latitude == 0 && v1.longitude == 0",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, or the grpid recorded in v1 is different from the grpid recorded in v2, then the id recorded in v1 is different from the id recorded in v2.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <or>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </or>
+        <bfunc id="3"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

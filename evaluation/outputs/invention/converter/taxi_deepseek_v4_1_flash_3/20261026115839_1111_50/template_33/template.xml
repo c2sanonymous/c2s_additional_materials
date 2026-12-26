@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 such that v1.carid = v2.carid, v2.grpid - v1.grpid ≥ 2, and v2.timestamp - v1.timestamp is positive, the average time between successive contexts in the span, computed as (v2.timestamp - v1.timestamp) / (v2.grpid - v1.grpid), is not less than a certain lower bound and not greater than a certain upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

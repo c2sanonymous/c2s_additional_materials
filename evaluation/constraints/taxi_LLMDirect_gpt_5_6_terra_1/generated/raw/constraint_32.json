@@ -1,0 +1,322 @@
+{
+  "constraint_id": 32,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 100.53959703445435,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 26.02281520795077,
+      "structure_and_signatures": 10.035206082975492,
+      "symbolic_implementations": 20.111883166013286,
+      "symbol_instantiations": 42.020206541987136
+    },
+    "request_elapsed_seconds": 98.19011099892668,
+    "unattributed_elapsed_seconds": 2.3494860355276614,
+    "token_usage": {
+      "input": {
+        "total_tokens": 196497,
+        "details": {
+          "cached_tokens": 11776
+        }
+      },
+      "output": {
+        "total_tokens": 4579,
+        "details": {
+          "reasoning_tokens": 3743
+        }
+      },
+      "total_tokens": 201076
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3809
+          },
+          "output": {
+            "total_tokens": 1260,
+            "details": {
+              "reasoning_tokens": 1034
+            }
+          },
+          "total_tokens": 5069
+        },
+        "elapsed_seconds": 26.02281520795077,
+        "raw_usage": {
+          "input_tokens": 3809,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1260,
+          "output_tokens_details": {
+            "reasoning_tokens": 1034
+          },
+          "total_tokens": 5069
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5197
+          },
+          "output": {
+            "total_tokens": 378,
+            "details": {
+              "reasoning_tokens": 73
+            }
+          },
+          "total_tokens": 5575
+        },
+        "elapsed_seconds": 10.035206082975492,
+        "raw_usage": {
+          "input_tokens": 5197,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 378,
+          "output_tokens_details": {
+            "reasoning_tokens": 73
+          },
+          "total_tokens": 5575
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7525,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 941,
+            "details": {
+              "reasoning_tokens": 691
+            }
+          },
+          "total_tokens": 8466
+        },
+        "elapsed_seconds": 20.111883166013286,
+        "raw_usage": {
+          "input_tokens": 7525,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 4864
+          },
+          "output_tokens": 941,
+          "output_tokens_details": {
+            "reasoning_tokens": 691
+          },
+          "total_tokens": 8466
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 179966,
+            "details": {
+              "cached_tokens": 6912
+            }
+          },
+          "output": {
+            "total_tokens": 2000,
+            "details": {
+              "reasoning_tokens": 1945
+            }
+          },
+          "total_tokens": 181966
+        },
+        "elapsed_seconds": 42.020206541987136,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 179966,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 6912
+          },
+          "output_tokens": 2000,
+          "output_tokens_details": {
+            "reasoning_tokens": 1945
+          },
+          "total_tokens": 181966
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "A taxi’s next recorded location should be consistent with a short-term dead-reckoning projection from its previous location, speed, and direction.",
+      "goal": "Detect consecutive taxi contexts whose reported position, speed, or direction is inconsistent with the taxi’s expected short-term movement.",
+      "design_rationale": "For a taxi moving at a sufficiently high speed over a short elapsed interval, the previous GPS location together with its reported speed and heading provides a reliable approximate prediction of the next location. A substantial mismatch suggests GPS drift, an incorrect heading or speed reading, or an incorrectly associated context."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, the timestamp recorded in v2 is later than the timestamp recorded in v1, the elapsed time between their timestamps is sufficiently short, and the speed recorded in v1 is sufficiently high, then the geographic distance between the location recorded in v2 and the location projected from v1 using its recorded speed, direction, and elapsed time is within a certain tolerance.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 in the context sequence of their taxi",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the elapsed time between the timestamps recorded in v1 and v2 is sufficiently short",
+        "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed recorded in v1 is sufficiently high",
+        "implementation": "v1.speed >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic distance between the location recorded in v2 and the location projected from v1 using the speed and direction recorded in v1 over the elapsed time between v1 and v2 is within a certain tolerance",
+        "implementation": "6371 × sqrt(pow(radians(v2.latitude - (v1.latitude + degrees((v1.speed × ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) ÷ 6371) × cos(radians(v1.direction))))), 2) + pow(cos(radians(v1.latitude)) × radians(v2.longitude - (v1.longitude + degrees(((v1.speed × ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) ÷ 6371) × sin(radians(v1.direction))) ÷ cos(radians(v1.latitude))))), 2)) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 40.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 0.4
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "A taxi’s next recorded location should be consistent with a short-term dead-reckoning projection from its previous location, speed, and direction.",
+      "goal": "Detect consecutive taxi contexts whose reported position, speed, or direction is inconsistent with the taxi’s expected short-term movement.",
+      "design_rationale": "For a taxi moving at a sufficiently high speed over a short elapsed interval, the previous GPS location together with its reported speed and heading provides a reliable approximate prediction of the next location. A substantial mismatch suggests GPS drift, an incorrect heading or speed reading, or an incorrectly associated context."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, the timestamp recorded in v2 is later than the timestamp recorded in v1, the elapsed time between their timestamps is sufficiently short, and the speed recorded in v1 is sufficiently high, then the geographic distance between the location recorded in v2 and the location projected from v1 using its recorded speed, direction, and elapsed time is within a certain tolerance.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 in the context sequence of their taxi",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the elapsed time between the timestamps recorded in v1 and v2 is sufficiently short",
+        "implementation": "v2.timestamp - v1.timestamp <= 30.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed recorded in v1 is sufficiently high",
+        "implementation": "v1.speed >= 40.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic distance between the location recorded in v2 and the location projected from v1 using the speed and direction recorded in v1 over the elapsed time between v1 and v2 is within a certain tolerance",
+        "implementation": "6371 × sqrt(pow(radians(v2.latitude - (v1.latitude + degrees((v1.speed × ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) ÷ 6371) × cos(radians(v1.direction))))), 2) + pow(cos(radians(v1.latitude)) × radians(v2.longitude - (v1.longitude + degrees(((v1.speed × ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) ÷ 6371) × sin(radians(v1.direction))) ÷ cos(radians(v1.latitude))))), 2)) <= 0.4",
+        "restrictions": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "The constraint checks whether two different taxis traveling at sufficiently high speeds on approximately perpendicular headings are maintaining a safe spatial separation when observed nearly simultaneously and within a potential crossing-conflict range.",
+    "goal": "Detect collision-risk situations and inconsistent positioning records at intersections or other crossing trajectories, where taxis may approach one another from different directions.",
+    "design_rationale": "Existing constraints address following, same-direction, and mutually approaching vehicles, but perpendicular crossing movements represent a distinct interaction pattern. Requiring a minimum separation for this configuration captures a practical safety condition using only timestamps, positions, speeds, and directions available in the contexts."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carids are different, their timestamps are within a short time interval, both recorded speeds are sufficiently high, the geographic distance between their recorded positions is within a potential crossing-conflict range, and the smallest circular angular difference between their recorded directions is within a small tolerance of 90 degrees, then the geographic distance between their recorded positions is not less than a minimum safe separation distance for high-speed crossing taxis.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carids recorded in v1 and v2 are different.",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamps recorded in v1 and v2 are within a short time interval.",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in both v1 and v2 are sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "30 <= NTHRESHOLD2 <= 100"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic distance between the positions recorded in v1 and v2 is within a potential crossing-conflict range.",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) <= NTHRESHOLD3",
+      "restrictions": [
+        "0.05 <= NTHRESHOLD3 <= 1"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smallest circular angular difference between the directions recorded in v1 and v2 is within a small tolerance of 90 degrees.",
+      "implementation": "abs(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) - 90) <= NTHRESHOLD4",
+      "restrictions": [
+        "0 <= NTHRESHOLD4 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic distance between the positions recorded in v1 and v2 is not less than a minimum safe separation distance for high-speed crossing taxis.",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) >= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

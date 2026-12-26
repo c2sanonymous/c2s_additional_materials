@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Two different taxis that are moving at high speed at nearly the same time cannot be located at the same or almost the same geographic position.",
+    "goal": "Detect duplicate or corrupted GPS records and impossible co-location of distinct moving taxis in the fleet.",
+    "design_rationale": "Taxis are distinct physical vehicles; at high speed they cannot occupy the same tiny spatial area within an extremely short time window. Such co-location suggests GPS duplication, identity mix-up, or timestamp error. Requiring both speeds to be sufficiently high avoids flagging legitimate slow or stationary vehicles that may be densely clustered at the same location."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between their timestamps is within a certain very short time interval, and the speeds recorded in v1 and v2 are both sufficiently high, the geographic distance computed from the latitude and longitude of v1 and v2 is greater than a certain very small minimum separation."
+}

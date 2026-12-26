@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "For two non-consecutive contexts of the same taxi that are close in time and both indicate the taxi is essentially stationary, the taxi's recorded direction should remain nearly unchanged.",
+    "goal": "Detect anomalous heading changes in a taxi's non-consecutive records when the taxi is not moving enough for a real turn to occur, which may indicate sensor noise, GPS/compass errors, or data corruption.",
+    "design_rationale": "Consecutive stationary records are already checked for heading stability, but checking contexts that are 2 to 4 records apart verifies that the taxi remains consistently stationary over a slightly longer observation window. If both endpoint speeds are sufficiently low and the elapsed time is short, any large direction difference is physically implausible for an essentially stationary vehicle."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid value of v2 is 2 to 4 greater than the grpid value of v1, the timestamp of v2 is later than the timestamp of v1 by a positive amount within a certain short time range, and the speeds recorded in v1 and v2 are both sufficiently low to indicate that the taxi is essentially stationary, the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain small upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid value of v2 is 2 to 4 greater than the grpid value of v1",
+      "implementation": "v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v2 is later than the timestamp of v1 by a positive amount within a certain short time range",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 120"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in v1 and v2 are both sufficiently low to indicate that the taxi is essentially stationary",
+      "implementation": "v1.speed <= NTHRESHOLD2 && v2.speed <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain small upper bound",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

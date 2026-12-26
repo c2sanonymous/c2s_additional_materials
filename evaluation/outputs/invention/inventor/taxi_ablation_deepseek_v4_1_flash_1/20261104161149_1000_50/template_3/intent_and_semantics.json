@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For consecutive contexts of the same taxi with a sufficiently high speed and a short positive time gap, the recorded direction of the first context should be consistent with the direction of travel implied by the geographic displacement between the two contexts.",
+    "goal": "Detect inconsistent heading records that disagree with the actual movement of the taxi, which may indicate GPS heading errors, position jumps, or timestamp misalignment.",
+    "design_rationale": "In a smart city taxi monitoring system, a moving taxi's recorded azimuth should broadly match the bearing from its current position to its next position over a short interval. A large mismatch at high speed is unlikely to be explained by normal driving behavior and suggests a sensor or data reliability issue."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp of v2 is later than that of v1 by a positive amount within a certain short time range, and the speed recorded in v1 is sufficiently high, then the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v1 and the bearing computed from the latitude and longitude of v1 to the latitude and longitude of v2 does not exceed a certain small upper bound."
+}

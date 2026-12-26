@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is exactly one greater than the grpid of v1, if the absolute angular difference between the directions recorded in v1 and v2 is sufficiently large, then the speed recorded in v2 does not exceed the speed recorded in v1 by more than a certain amount.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

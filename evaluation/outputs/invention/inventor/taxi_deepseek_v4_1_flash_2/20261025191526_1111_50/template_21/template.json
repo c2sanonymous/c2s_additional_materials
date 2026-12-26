@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Each context's timestamp falls within a valid and plausible operational time range for the SmartCity taxi monitoring system.",
+    "goal": "Detect contexts with timestamps that are implausible due to clock errors, sensor malfunctions, or data corruption, so that they can be excluded from further analysis.",
+    "design_rationale": "The SmartCity system relies on accurate temporal information to order events, compute speeds, and correlate taxi movements. A timestamp far outside a reasonable range (e.g., before the system's deployment or in the distant future) is physically impossible and indicates a faulty record."
+  },
+  "semantics": "For any context v1, the timestamp recorded in v1 lies within a valid and plausible time range (i.e., it is not earlier than a certain earliest acceptable timestamp and not later than a certain latest acceptable timestamp).",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the timestamp recorded in v1 lies within a valid and plausible time range (i.e., it is not earlier than a certain earliest acceptable timestamp and not later than a certain latest acceptable timestamp)",
+      "implementation": "v1.timestamp >= NTHRESHOLD1 && v1.timestamp <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

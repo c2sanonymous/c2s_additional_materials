@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that when a taxi reports a speed close to zero at two consecutive timestamps, the GPS displacement (haversine distance) between those two positions remains small.",
+    "goal": "Detect GPS positioning anomalies or data corruption that cause an apparently stationary taxi to show a large, physically unjustified jump in location.",
+    "design_rationale": "When a taxi's recorded speed is near zero at both the start and end of a sampling interval, the vehicle is effectively parked, idling, or waiting for a passenger, so its true displacement should be minimal. A large displacement under this condition cannot be explained by actual motion and instead points to GPS drift, multipath error, or a corrupted location reading, which is exactly the kind of anomaly this scenario's monitoring system needs to flag before it affects dispatching or route planning decisions."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 equals the grpid recorded in v1 plus one and the speed recorded in v1 is significantly close to zero and the speed recorded in v2 is significantly close to zero, then the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 does not exceed a certain upper bound."
+}

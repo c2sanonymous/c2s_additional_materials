@@ -1,0 +1,38 @@
+======================================================= 20261104154640_0010_50/template_22 (5000_10_solve) instantiation starts =======================================================
+- scenario: taxi
+- template: 20261104154640_0010_50/template_22
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: disabled
+********************************************************************************** Preparation starts *********************************************************************************
+Decomposed template in 0.0013456344604492188 seconds
+Constructed ctx data in 4.410743713378906e-05 seconds
+Loaded data field types in 0.000217437744140625 seconds
+******************************************************************************** Preparation completes ********************************************************************************
+******************************************************************************** Solving process starts *******************************************************************************
+Parsed template in 0.0014011859893798828 seconds
+Set solve data in 0.0008051395416259766 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas: {}
+Found Eformulas in 0.0004229545593261719 seconds
+Constructed main constraint in 1.2879486083984375 seconds
+Constructed symbol domain constraints in 1.027022361755371 seconds
+    - symbol inequalities:
+        - (<=, _N_THRESHOLD_1): 3461
+        - (>=, _N_THRESHOLD_2): 3461
+        - (<=, _N_THRESHOLD_3): 3250
+        - (>=, _N_THRESHOLD_4): 3250
+    - symbol domains:
+        - _N_THRESHOLD_1: 3462
+        - _N_THRESHOLD_2: 3462
+        - _N_THRESHOLD_3: 3251
+        - _N_THRESHOLD_4: 3251
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_3': Fraction(8007642909632155, 70368744177664), '_N_THRESHOLD_2': Fraction(6407566738585551, 281474976710656), '_N_THRESHOLD_4': Fraction(4034023719817131, 35184372088832), '_N_THRESHOLD_1': Fraction(6334599980372847, 281474976710656)}
+        - solved in 2.155616283416748 seconds
+20261104154640_0010_50/template_22 (5000_10_solve) has 1 valid models
+****************************************************************************** Solving process completes ******************************************************************************
+====================================================== 20261104154640_0010_50/template_22 (5000_10_solve) instantiation completes =====================================================
+Total instantiation time: 4.53 seconds

@@ -1,0 +1,88 @@
+{
+  "intent": {
+    "content": "Checks that the direction recorded immediately after a taxi departs from a near-stationary state agrees with the geographic bearing of its subsequent displacement.",
+    "goal": "Detect inconsistent GPS positions or heading measurements during taxi pull-away events, where the taxi has transitioned from near zero speed to clear forward motion.",
+    "design_rationale": "When a taxi starts moving from a stop and reaches a sufficiently high speed within one short reporting interval, its recorded heading at the moving context should generally align with the displacement from the preceding stationary position. Requiring a reliable displacement distance avoids treating small GPS drift as meaningful travel bearing."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, v2.timestamp is greater than v1.timestamp, v2.timestamp minus v1.timestamp is within a certain short reporting window, v1.speed is sufficiently close to zero, v2.speed is sufficiently high, and the haversine distance from the position in v1 to the position in v2 is sufficiently large for an initial geodesic bearing to be reliable, the circular absolute difference between v2.direction and the initial geodesic bearing from the position in v1 to the position in v2 is within a certain heading tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((((bfunc1(v1,v2) and bfunc2(v1,v2)) and bfunc3(v1,v2)) and bfunc4(v1,v2)) and bfunc5(v1,v2)) and bfunc6(v1,v2)) implies bfunc7(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp minus v1.timestamp is within a certain short reporting window",
+      "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "5 <= NTHRESHOLD1 <= 120"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is sufficiently close to zero and v2.speed is sufficiently high",
+      "implementation": "v1.speed <= NTHRESHOLD2 && v2.speed >= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 5",
+        "15 <= NTHRESHOLD3 <= 50"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance from the position in v1 to the position in v2 is sufficiently large for an initial geodesic bearing to be reliable",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)),sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) >= NTHRESHOLD4",
+      "restrictions": [
+        "0.02 <= NTHRESHOLD4 <= 0.2"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute difference between v2.direction and the initial geodesic bearing from the position in v1 to the position in v2 is within a certain heading tolerance",
+      "implementation": "abs(((v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)),cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360) + 540) % 360) - 180) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

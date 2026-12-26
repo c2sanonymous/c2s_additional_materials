@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Two different taxis that are almost co-located at approximately the same time and are both moving at high speed should have similar headings.",
+    "goal": "Detect physically implausible or unsafe situations where two high-speed taxis are extremely close but heading in substantially different directions, which may indicate GPS errors, timestamp misalignment, or a potential collision.",
+    "design_rationale": "At high speed, two vehicles cannot occupy nearly the same spatial point at the same instant while traveling in very different directions without an imminent collision or a data error. Therefore, when two contexts from different taxis are nearly simultaneous and spatially very close, and both speeds are high, their recorded directions should be approximately aligned."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between their timestamps does not exceed a sufficiently small time tolerance, the haversine distance between the GPS locations of v1 and v2 does not exceed a sufficiently small proximity bound, and the speeds recorded in v1 and v2 are both sufficiently high, the circular absolute difference between the directions recorded in v1 and v2 does not exceed a certain angular bound."
+}

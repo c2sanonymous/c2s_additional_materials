@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that the geographic displacement between two non-consecutive contexts (with a grpid gap of 2 to 4) from the same taxi is small when both contexts record near-zero speed.",
+    "goal": "Detect persistent GPS drift or position anomalies across multiple reporting intervals when a taxi remains stationary, which would indicate sensor malfunction or data corruption.",
+    "design_rationale": "A taxi recording near-zero speed at both an earlier and a later context in a non-consecutive pair should exhibit negligible cumulative displacement, since it was effectively stopped throughout that span. Extending this check beyond adjacent contexts (grpid difference of 2 to 4) exposes cases where GPS coordinates drift gradually across several readings while the vehicle remains stopped — a pattern that checking only individual consecutive pairs might miss if each individual step stays just within tolerance."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, the speed recorded in v1 does not exceed a certain sufficiently low threshold indicating the vehicle is nearly stopped, and the speed recorded in v2 does not exceed a certain sufficiently low threshold indicating the vehicle is nearly stopped, the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain small upper bound."
+}

@@ -1,0 +1,48 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v2) and bfunc4(v1, v2, v3)) implies bfunc5(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The three contexts have the same carid, v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The timestamps are strictly increasing from v1 to v2 to v3, and each of the two elapsed intervals is within a configured short-time range."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "The speed recorded in v2 is sufficiently high."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "Each context's latitude is between -90 and 90 degrees inclusive, and each context's longitude is between -180 and 180 degrees inclusive."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "Let dt1 be v2.timestamp minus v1.timestamp and dt2 be v3.timestamp minus v2.timestamp, both in seconds. The sum of the haversine distances from v1 to v2 and from v2 to v3, in meters, is at least max(0, (v2.speed / 3.6) * (dt1 + dt2) - 0.5 * A * (dt1 squared + dt2 squared) - E), where A is a configured plausible upper bound on acceleration magnitude in meters per second squared and E is a configured GPS position error allowance across the three readings in meters."
+    }
+  ]
+}

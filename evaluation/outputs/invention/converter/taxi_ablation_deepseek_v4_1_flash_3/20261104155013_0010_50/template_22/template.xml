@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is greater than the grpid of v1 by more than one, there exists a context v3 such that v3 belongs to the same taxi and the grpid of v3 is strictly between the grpid of v1 and the grpid of v2.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <exists var="v3" in="ctx1">
+          <bfunc id="2"/>
+        </exists>
+      </implies>
+    </forall>
+  </forall>
+</formula>

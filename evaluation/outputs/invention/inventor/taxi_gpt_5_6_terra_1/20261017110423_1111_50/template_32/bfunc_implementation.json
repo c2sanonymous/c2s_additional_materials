@@ -1,0 +1,13 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4 && v2.timestamp > v1.timestamp"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin((radians(v2.latitude) - radians(v1.latitude)) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin((radians(v2.longitude) - radians(v1.longitude)) ÷ 2), 2))) <= NTHRESHOLD1 × (v2.timestamp - v1.timestamp) + NTHRESHOLD2"
+    }
+  ],
+  "reason": null
+}

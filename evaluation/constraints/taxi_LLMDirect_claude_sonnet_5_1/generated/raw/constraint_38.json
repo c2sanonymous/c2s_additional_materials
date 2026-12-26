@@ -1,0 +1,289 @@
+{
+  "constraint_id": 38,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 64.89716982841492,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 30.83210395881906,
+      "structure_and_signatures": 8.410238417098299,
+      "symbolic_implementations": 8.033191999886185,
+      "symbol_instantiations": 14.777707915985957
+    },
+    "request_elapsed_seconds": 62.0532422917895,
+    "unattributed_elapsed_seconds": 2.843927536625415,
+    "token_usage": {
+      "input": {
+        "total_tokens": 3768,
+        "details": {
+          "cache_creation_input_tokens": 213044,
+          "cache_read_input_tokens": 12333
+        }
+      },
+      "output": {
+        "total_tokens": 2515
+      },
+      "total_tokens": 6283
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 6338
+            }
+          },
+          "output": {
+            "total_tokens": 1820
+          },
+          "total_tokens": 1822
+        },
+        "elapsed_seconds": 30.83210395881906,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6338,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6338
+          },
+          "output_tokens": 1820,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 1522
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 4701,
+              "cache_read_input_tokens": 37
+            }
+          },
+          "output": {
+            "total_tokens": 344
+          },
+          "total_tokens": 1625
+        },
+        "elapsed_seconds": 8.410238417098299,
+        "raw_usage": {
+          "cache_creation_input_tokens": 4701,
+          "cache_read_input_tokens": 37,
+          "input_tokens": 1281,
+          "output_tokens": 344
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 325,
+              "cache_read_input_tokens": 5958
+            }
+          },
+          "output": {
+            "total_tokens": 213
+          },
+          "total_tokens": 2696
+        },
+        "elapsed_seconds": 8.033191999886185,
+        "raw_usage": {
+          "cache_creation_input_tokens": 325,
+          "cache_read_input_tokens": 5958,
+          "input_tokens": 2483,
+          "output_tokens": 213
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 201680,
+              "cache_read_input_tokens": 6338
+            }
+          },
+          "output": {
+            "total_tokens": 138
+          },
+          "total_tokens": 140
+        },
+        "elapsed_seconds": 14.777707915985957,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 201680,
+          "cache_read_input_tokens": 6338,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 201680
+          },
+          "output_tokens": 138,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi maintains a relatively stable direction while traveling at moderate to high speeds across consecutive contexts, the speed should remain relatively stable.",
+      "goal": "Detect speed sensor anomalies or data errors that produce unrealistic speed variations during straight-line motion at moderate to high speeds.",
+      "design_rationale": "Taxis traveling at moderate to high speeds on relatively straight road segments (indicated by small direction changes) typically maintain consistent speeds unless accelerating or braking, which would normally be accompanied by more significant direction changes or transitions to low speeds. Large speed variations with stable direction suggest sensor errors or anomalous readings."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, both contexts report speeds above a certain moderate threshold, and the absolute angular difference between their reported directions is below a certain small threshold, then the absolute difference between their speeds does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and bfunc4(v1, v2))) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "both v1 and v2 report speeds above a certain moderate threshold",
+        "implementation": "v1.speed >= NTHRESHOLD1 && v2.speed >= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the directions reported in v1 and v2 is below a certain small threshold",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the speeds reported in v1 and v2 does not exceed a certain threshold",
+        "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 20.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 15.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 10.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi maintains a relatively stable direction while traveling at moderate to high speeds across consecutive contexts, the speed should remain relatively stable.",
+      "goal": "Detect speed sensor anomalies or data errors that produce unrealistic speed variations during straight-line motion at moderate to high speeds.",
+      "design_rationale": "Taxis traveling at moderate to high speeds on relatively straight road segments (indicated by small direction changes) typically maintain consistent speeds unless accelerating or braking, which would normally be accompanied by more significant direction changes or transitions to low speeds. Large speed variations with stable direction suggest sensor errors or anomalous readings."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, both contexts report speeds above a certain moderate threshold, and the absolute angular difference between their reported directions is below a certain small threshold, then the absolute difference between their speeds does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and bfunc4(v1, v2))) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "both v1 and v2 report speeds above a certain moderate threshold",
+        "implementation": "v1.speed >= 20.0 && v2.speed >= 20.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the directions reported in v1 and v2 is below a certain small threshold",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= 15.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the speeds reported in v1 and v2 does not exceed a certain threshold",
+        "implementation": "abs(v1.speed - v2.speed) <= 10.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

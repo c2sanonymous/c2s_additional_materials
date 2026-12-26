@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus one, v3.grpid equals v2.grpid plus one, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, v3.timestamp minus v1.timestamp is within a sufficiently short collection window, the speeds recorded in v1, v2, and v3 are all sufficiently high, the haversine distances from v1 to v2 and from v2 to v3 are both sufficiently large for geographic bearings to be reliable, and the signed circular heading changes from v1.direction to v2.direction and from v2.direction to v3.direction are both appreciable, within a moderate turning range, and have the same rotational sense, the signed circular change from the initial geodesic bearing from v1 to v2 to the initial geodesic bearing from v2 to v3 has that same rotational sense.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <and>
+              <and>
+                <and>
+                  <bfunc id="1"/>
+                  <bfunc id="2"/>
+                </and>
+                <bfunc id="3"/>
+              </and>
+              <bfunc id="4"/>
+            </and>
+            <bfunc id="5"/>
+          </and>
+          <bfunc id="6"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

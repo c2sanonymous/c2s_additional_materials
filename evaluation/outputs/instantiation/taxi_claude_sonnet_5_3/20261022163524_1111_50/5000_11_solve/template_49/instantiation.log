@@ -1,0 +1,48 @@
+======================== 20261022163524_1111_50/template_49 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261022163524_1111_50/template_49
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.00240325927734375 seconds
+Constructed ctx data in 4.506111145019531e-05 seconds
+Loaded data field types in 0.00020933151245117188 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 3 field expressions
+        - field expression -0.5*v1_timestamp + 0.5*v2_timestamp → range [-499278522.91340256, 499859673.23613244]
+        - field expression -0.333333333333333*v1_timestamp + 0.333333333333333*v2_timestamp → range [-333099044.5293043, 333241153.5755891]
+        - field expression -0.25*v1_timestamp + 0.25*v2_timestamp → range [-249807546.1366088, 249510215.6165446]
+        - final range for threshold symbol 'NTHRESHOLD1': [-249807546.1366088, 249510215.6165446]
+Approximate computed ranges for 1 threshold symbols in 0.20 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 3 field expressions
+        - field expression -0.5*v1_timestamp + 0.5*v2_timestamp → range [-500000000.0, 500000000.0]
+        - field expression -0.333333333333333*v1_timestamp + 0.333333333333333*v2_timestamp → range [-333333333.3333333, 333333333.3333333]
+        - field expression -0.25*v1_timestamp + 0.25*v2_timestamp → range [-250000000.0, 250000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-250000000.0, 250000000.0]
+Theoretical computed ranges for 1 threshold symbols in 0.08 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-250000000.0, 250000000.0)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.003027200698852539 seconds
+Set solve data in 0.001575469970703125 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('or_2', 3, 1): ('and_3', 'or_1')
+Found Eformulas in 0.0011048316955566406 seconds
+Constructed main constraint in 46.463149070739746 seconds
+Sandbox process group 2226543 has already exited.
+20261022163524_1111_50/template_49 (5000_11_solve) has 0 valid models
+********************************************* Solving process completes *********************************************
+======================= 20261022163524_1111_50/template_49 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 46.79 seconds

@@ -1,0 +1,43 @@
+{
+  "intent": {
+    "content": "Check that two contexts from different taxis recorded at nearly the same time do not place the taxis at an implausibly overlapping geographic position.",
+    "goal": "Detect potential GPS-positioning errors, duplicated taxi identities, or records that would imply a physical collision between distinct taxis.",
+    "design_rationale": "Distinct taxis may travel close together in congested city traffic, but they cannot occupy essentially the same physical space at the same moment. A small collision-exclusion distance, accounting for GPS measurement uncertainty, provides a physically grounded consistency check without imposing an unrealistic normal traffic-following distance."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carids recorded in v1 and v2 are different and the timestamps of v1 and v2 are within the same very short time period, the geographic distance between the longitude and latitude recorded in v1 and v2 is not less than a small collision-exclusion distance after allowing for positional measurement uncertainty.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carids recorded in v1 and v2 are different.",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamps recorded in v1 and v2 are within the same very short time period.",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic distance between the locations recorded in v1 and v2 is not less than a small collision-exclusion distance after allowing for positional measurement uncertainty.",
+      "implementation": "6371 × 2 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) >= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

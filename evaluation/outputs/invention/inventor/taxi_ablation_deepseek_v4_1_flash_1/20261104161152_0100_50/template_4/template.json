@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The timestamps of contexts belonging to the same taxi must be consistent with the order indicated by their grpid sequence numbers.",
+    "goal": "Detect records where the chronological order of a taxi's contexts is violated, which may indicate clock skew, delayed data transmission, or corrupted sequence numbering.",
+    "design_rationale": "The grpid field is defined as the sequence number of contexts within the same taxi, so a smaller grpid should correspond to an earlier observation. If a context with a smaller grpid has a timestamp later than or equal to that of a context with a larger grpid, the taxi's context sequence is temporally inconsistent and cannot be reliably used for dispatching or route planning."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the grpid value of v1 is less than the grpid value of v2, then the timestamp recorded in v1 is strictly earlier than the timestamp recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and the grpid value of v1 is less than the grpid value of v2.",
+      "implementation": "v1.carid == v2.carid && v1.grpid < v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp recorded in v1 is strictly earlier than the timestamp recorded in v2.",
+      "implementation": "v1.timestamp < v2.timestamp",
+      "restrictions": []
+    }
+  ]
+}

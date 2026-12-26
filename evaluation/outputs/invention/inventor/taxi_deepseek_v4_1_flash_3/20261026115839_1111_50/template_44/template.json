@@ -1,0 +1,68 @@
+{
+  "intent": {
+    "content": "The change in the rate of heading change between two consecutive movement intervals of the same taxi is bounded when the taxi is moving at sufficiently high speed.",
+    "goal": "Detect physically implausible abrupt changes in turning behavior at high speed, which may indicate GPS noise, sensor errors, or data corruption.",
+    "design_rationale": "At high speed, a taxi's lateral acceleration and steering are physically limited, so the rate at which its heading changes cannot vary abruptly from one interval to the next. Comparing turning rates across three consecutive contexts can reveal anomalies that single-interval heading checks may miss."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 is the consecutive context after v1, v3 is the consecutive context after v2, the speeds recorded in v1, v2, and v3 are sufficiently high, and the timestamp differences between v2 and v1 and between v3 and v2 are positive, then the absolute difference between the ratio of the absolute angular difference between the directions recorded in v1 and v2 to the timestamp difference between v2 and v1 and the ratio of the absolute angular difference between the directions recorded in v2 and v3 to the timestamp difference between v3 and v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3)) implies bfunc5(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v2 is the consecutive context after v1 and v3 is the consecutive context after v2",
+      "implementation": "v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speeds recorded in v1, v2, and v3 are all sufficiently high",
+      "implementation": "v1.speed > NTHRESHOLD1 && v2.speed > NTHRESHOLD1 && v3.speed > NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 40"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the timestamp difference between v2 and v1 is positive and the timestamp difference between v3 and v2 is positive",
+      "implementation": "(v2.timestamp - v1.timestamp) > 0 && (v3.timestamp - v2.timestamp) > 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the ratio of the absolute angular difference between the directions recorded in v1 and v2 to the timestamp difference between v2 and v1 and the ratio of the absolute angular difference between the directions recorded in v2 and v3 to the timestamp difference between v3 and v2 does not exceed a certain upper bound",
+      "implementation": "abs(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) ÷ (v2.timestamp - v1.timestamp) - min(abs(v2.direction - v3.direction), 360 - abs(v2.direction - v3.direction)) ÷ (v3.timestamp - v2.timestamp)) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

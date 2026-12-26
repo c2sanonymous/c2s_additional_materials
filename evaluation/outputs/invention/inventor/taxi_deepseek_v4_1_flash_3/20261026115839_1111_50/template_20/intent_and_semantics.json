@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any context from a taxi moving at a sufficiently high speed, there exists another context from a different taxi within the same time period and spatially close that is traveling in a similar direction.",
+    "goal": "Detect high-speed taxi records that lack nearby same-direction traffic, which may indicate GPS/sensor anomalies or unrealistic isolated speeding behavior.",
+    "design_rationale": "In urban traffic, high-speed movement usually occurs on roads where other taxis are present and moving in a similar direction. If a high-speed context has no nearby same-direction vehicle in the same time period, the record is suspicious and may reflect a sensor error, misreporting, or an isolated anomaly."
+  },
+  "semantics": "For any context v1, it is not the case that v1's instantaneous speed exceeds a certain high-speed threshold and there does not exist a context v2 such that v1 and v2 belong to different taxis, v1 and v2 are within the same time period (their timestamps differ by no more than a certain value), the distance between their GPS positions does not exceed a certain value, and the absolute angular difference between their directions does not exceed a certain value."
+}

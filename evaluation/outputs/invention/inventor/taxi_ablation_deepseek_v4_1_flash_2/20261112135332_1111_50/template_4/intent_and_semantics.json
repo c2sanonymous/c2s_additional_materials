@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "A taxi reporting a sufficiently high speed should not remain at essentially the same GPS position in the immediately following context within a short time window.",
+    "goal": "Detect stale GPS readings or speed-sensor inconsistencies where a high-speed taxi appears stationary between consecutive records.",
+    "design_rationale": "For a moving taxi, a high instantaneous speed implies measurable displacement over even a short sampling interval; if the next context is at nearly the same location, either the speed value or the position record is unreliable. This complements low-speed clustering checks by enforcing non-zero movement at high speed."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the context immediately following v1 (equivalently, v2's grpid equals v1's grpid plus one), the timestamp difference between v2 and v1 is positive and within a certain short time window, and the speed recorded in v1 is sufficiently high, the haversine distance computed from v1's and v2's longitudes and latitudes is greater than a certain small positive lower bound."
+}

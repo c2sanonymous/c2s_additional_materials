@@ -1,0 +1,41 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3)) implies bfunc4(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The three contexts have the same carid; v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The timestamps are strictly increasing, and each of the elapsed intervals from v1 to v2 and from v2 to v3 is within a configured short-time range."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The recorded speeds in v1, v2, and v3 are all nonnegative."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The absolute difference between the estimated speed-change rates over v1 to v2 and v2 to v3 is at most a plausible upper bound on the rate of change of longitudinal acceleration multiplied by half the elapsed time from v1 to v3, plus a measurement-error allowance. Each speed-change rate is the difference between the interval's endpoint speeds, converted from kilometers per hour to meters per second, divided by the interval in seconds. The rate-of-change bound is in meters per second cubed and the allowance is in meters per second squared."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Checks that the elapsed time between two non-consecutive same-vehicle contexts is at least proportional to their grpid difference, scaled by a minimum per-record sampling interval.",
+    "goal": "Detect timestamp anomalies where records spanning 2 to 4 sequence positions are packed implausibly close together, violating the physical lower bound imposed by the taxi collector's sampling period.",
+    "design_rationale": "A taxi collector operates at a fixed or minimum hardware sampling rate and cannot emit records arbitrarily fast. Over a span of k non-consecutive sequence numbers, the cumulative elapsed time must be at least k times that minimum interval. Examining non-consecutive pairs directly rather than only adjacent pairs exposes systematic timestamp compression that might pass the per-step check at every individual step yet collectively imply an impossible recording frequency across the span."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2 and the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, the difference between the timestamp of v2 and the timestamp of v1 is at least the product of the quantity (grpid of v2 minus grpid of v1) and a certain minimum per-record collection interval.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2, and the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference between the timestamp of v2 and the timestamp of v1 is at least the product of the quantity (grpid of v2 minus grpid of v1) and a certain minimum per-record collection interval",
+      "implementation": "(v2.timestamp - v1.timestamp) ÷ (v2.grpid - v1.grpid) >= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

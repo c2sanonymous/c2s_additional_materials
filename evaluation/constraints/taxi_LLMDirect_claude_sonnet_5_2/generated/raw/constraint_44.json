@@ -1,0 +1,365 @@
+{
+  "constraint_id": 44,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 108.11075115203857,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 67.82176345796324,
+      "structure_and_signatures": 10.555735541973263,
+      "symbolic_implementations": 9.070473291911185,
+      "symbol_instantiations": 16.136977209011093
+    },
+    "request_elapsed_seconds": 103.58494950085878,
+    "unattributed_elapsed_seconds": 4.5258016511797905,
+    "token_usage": {
+      "input": {
+        "total_tokens": 10,
+        "details": {
+          "cache_creation_input_tokens": 209673,
+          "cache_read_input_tokens": 38628
+        }
+      },
+      "output": {
+        "total_tokens": 4975
+      },
+      "total_tokens": 4985
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 7000
+            }
+          },
+          "output": {
+            "total_tokens": 3574
+          },
+          "total_tokens": 3576
+        },
+        "elapsed_seconds": 57.32494974997826,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7000,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 7000,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 3574,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 3264
+          }
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is above a certain threshold, and the time difference between the timestamps of v2 and v1 is above a certain lower bound, then the spatial distance between the GPS locations of v1 and v2 exceeds a certain lower bound."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 822,
+              "cache_read_input_tokens": 7000
+            }
+          },
+          "output": {
+            "total_tokens": 315
+          },
+          "total_tokens": 317
+        },
+        "elapsed_seconds": 10.496813707984984,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 822,
+          "cache_read_input_tokens": 7000,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 822,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 315,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 2052,
+              "cache_read_input_tokens": 7822
+            }
+          },
+          "output": {
+            "total_tokens": 582
+          },
+          "total_tokens": 584
+        },
+        "elapsed_seconds": 10.555735541973263,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2052,
+          "cache_read_input_tokens": 7822,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2052,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 582,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 4058,
+              "cache_read_input_tokens": 9874
+            }
+          },
+          "output": {
+            "total_tokens": 366
+          },
+          "total_tokens": 368
+        },
+        "elapsed_seconds": 9.070473291911185,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4058,
+          "cache_read_input_tokens": 9874,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4058,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 366,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 195741,
+              "cache_read_input_tokens": 13932
+            }
+          },
+          "output": {
+            "total_tokens": 138
+          },
+          "total_tokens": 140
+        },
+        "elapsed_seconds": 16.136977209011093,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 195741,
+          "cache_read_input_tokens": 13932,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 195741,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 138,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When two consecutive contexts of the same vehicle show a significant direction change, the time interval between them must be sufficient to allow for such a maneuver at the reported speeds.",
+      "goal": "Detect timestamp errors or GPS anomalies where sharp turns are recorded with unrealistically short time intervals given the vehicle dynamics.",
+      "design_rationale": "A vehicle making a significant direction change requires time to execute the turn, especially at higher speeds; if the time interval is too short for the magnitude of direction change and the speeds involved, this indicates either incorrect timestamps or physically impossible vehicle behavior."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the angular difference in direction between v1 and v2 exceeds a certain threshold, and the speed in v1 is above a certain lower bound or the speed in v2 is above a certain lower bound, then the time difference between the timestamps of v2 and v1 exceeds a certain lower bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and (bfunc4(v1, v2) or bfunc5(v1, v2)))) implies bfunc6(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference in direction between v1 and v2 exceeds a certain threshold",
+        "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed in v1 is above a certain lower bound",
+        "implementation": "v1.speed > NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed in v2 is above a certain lower bound",
+        "implementation": "v2.speed > NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between the timestamps of v2 and v1 exceeds a certain lower bound",
+        "implementation": "v2.timestamp - v1.timestamp > NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 10.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 1.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When two consecutive contexts of the same vehicle show a significant direction change, the time interval between them must be sufficient to allow for such a maneuver at the reported speeds.",
+      "goal": "Detect timestamp errors or GPS anomalies where sharp turns are recorded with unrealistically short time intervals given the vehicle dynamics.",
+      "design_rationale": "A vehicle making a significant direction change requires time to execute the turn, especially at higher speeds; if the time interval is too short for the magnitude of direction change and the speeds involved, this indicates either incorrect timestamps or physically impossible vehicle behavior."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the angular difference in direction between v1 and v2 exceeds a certain threshold, and the speed in v1 is above a certain lower bound or the speed in v2 is above a certain lower bound, then the time difference between the timestamps of v2 and v1 exceeds a certain lower bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and (bfunc4(v1, v2) or bfunc5(v1, v2)))) implies bfunc6(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference in direction between v1 and v2 exceeds a certain threshold",
+        "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) > 30.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed in v1 is above a certain lower bound",
+        "implementation": "v1.speed > 10.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed in v2 is above a certain lower bound",
+        "implementation": "v2.speed > 10.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between the timestamps of v2 and v1 exceeds a certain lower bound",
+        "implementation": "v2.timestamp - v1.timestamp > 1.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

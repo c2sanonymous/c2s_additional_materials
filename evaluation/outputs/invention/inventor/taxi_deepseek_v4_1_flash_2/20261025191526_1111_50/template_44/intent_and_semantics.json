@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The rate of change of speed with respect to distance traveled between two consecutive contexts of the same taxi should be bounded when the displacement is non-negligible.",
+    "goal": "Detect anomalies where the speed changes drastically over a very short distance, which may indicate sensor errors, GPS jumps, or data corruption.",
+    "design_rationale": "A taxi cannot change its speed arbitrarily fast per unit distance due to physical constraints such as engine power and friction. While acceleration is bounded per unit time, the speed change per unit distance provides a complementary check that is independent of the time interval and focuses on the spatial consistency of speed changes. A large speed change over a short distance is physically implausible and should be flagged."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, and the geographic distance between the positions recorded in v1 and v2 is sufficiently large, the absolute difference between the speed recorded in v1 and the speed recorded in v2 divided by the geographic distance between the positions recorded in v1 and v2 does not exceed a certain upper bound."
+}

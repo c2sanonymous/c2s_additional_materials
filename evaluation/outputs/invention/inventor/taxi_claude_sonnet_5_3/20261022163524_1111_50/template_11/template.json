@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "For any two contexts that are consecutive records of the same taxi (i.e., their grpid values differ by exactly one), the elapsed time between the two timestamps does not exceed a certain upper bound.",
+    "goal": "Detect abnormal interruptions or excessive delays in the data stream reported by a taxi's collector, which would undermine the real-time accuracy of vehicle dispatching and route planning.",
+    "design_rationale": "Taxi collectors are expected to report driving states at roughly regular intervals. While the existing constraints already ensure that timestamps strictly increase between consecutive records, they do not bound how large the gap between two consecutive reports can be. A gap that is far larger than the expected reporting interval signals a communication failure, device malfunction, or missing data segment, all of which should be flagged since SmartCity's dispatching and routing decisions rely on timely, continuous location updates."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same vehicle and the grpid recorded in v2 equals the grpid recorded in v1 plus one, then the timestamp difference between v2 and v1 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 equals the grpid recorded in v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp difference between v2 and v1 does not exceed a certain upper bound",
+      "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

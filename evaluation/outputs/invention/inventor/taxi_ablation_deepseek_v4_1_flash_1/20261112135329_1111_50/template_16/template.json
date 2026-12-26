@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "The displacement between two consecutive contexts of the same taxi is physically compatible with the recorded instantaneous speeds and elapsed time.",
+    "goal": "Detect GPS jumps, timestamp errors, or speed sensor faults where the implied travel distance between consecutive records is too large for the reported speeds.",
+    "design_rationale": "A taxi's reported speed limits how much geographic distance it can cover in a short sampling interval. Comparing the geographic distance between consecutive contexts with the larger of the two recorded speeds multiplied by the time gap, plus a tolerance, flags physically impossible jumps without assuming a fixed global speed limit and remains valid when the taxi accelerates or decelerates between samples."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), and the timestamp of v2 is later than the timestamp of v1 by a positive amount within a certain short time range, the average speed in kilometers per hour computed from the great-circle distance and elapsed time between v1 and v2 does not exceed the larger of the two recorded speeds by more than a certain small tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1)",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v2 is later than the timestamp of v1 by a positive amount within a certain short time range",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the average speed computed from the geographic distance between v1 and v2 and the timestamp difference from v1 to v2 does not exceed the larger of the two recorded speeds by more than a certain small tolerance",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) ÷ ((v2.timestamp - v1.timestamp) ÷ 3600) <= max(v1.speed, v2.speed) + NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

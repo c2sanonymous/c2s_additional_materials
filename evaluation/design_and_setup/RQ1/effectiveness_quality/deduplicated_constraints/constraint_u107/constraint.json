@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "For any two contexts belonging to different taxis, if the two contexts are close in time, close in geographic location, and both taxis are moving at a significant speed, then the circular difference between their recorded directions does not exceed a certain tolerance.",
+    "goal": "Detect erroneous or inconsistent heading (direction) readings by cross-validating a taxi's reported direction against other taxis that are simultaneously present in the same local area, enabling the SmartCity system to trust direction data used for route planning and dispatching.",
+    "design_rationale": "Taxis that are close together in both time and space are very likely traveling along the same road segment or within the same local traffic flow (e.g., the same street, lane cluster, or intersection approach), so their instantaneous headings should be roughly aligned. If two moving taxis that are close in space and time report sharply divergent directions, this is more likely to stem from a faulty compass/GPS heading computation than from an actual abrupt change in road geometry, since most short, shared road segments constrain vehicles to a narrow range of headings. The constraint is restricted to cases where both taxis have significantly non-zero speed, because the direction field is not physically meaningful for a stationary or near-stationary vehicle."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small, and the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small, and the speed recorded in v1 is significantly greater than zero, and the speed recorded in v2 is significantly greater than zero, then the circular angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and (bfunc4(v1, v2) and bfunc5(v1, v2))) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 0.1"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is significantly greater than zero",
+      "implementation": "v1.speed > NTHRESHOLD3",
+      "restrictions": [
+        "5 <= NTHRESHOLD3 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly greater than zero",
+      "implementation": "v2.speed > NTHRESHOLD4",
+      "restrictions": [
+        "5 <= NTHRESHOLD4 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain tolerance",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if v1.carid equals v2.carid, v2.carid equals v3.carid, v3.carid equals v4.carid, v2.grpid equals v1.grpid + 1, v3.grpid equals v2.grpid + 1, v4.grpid equals v3.grpid + 1, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, v4.timestamp is greater than v3.timestamp, the durations between v2.timestamp and v1.timestamp, between v3.timestamp and v2.timestamp, and between v4.timestamp and v3.timestamp are all sufficiently small, and both v2.speed and v3.speed are sufficiently high, then the absolute difference between the rate of change of the signed turn rate from the first interval to the second interval and the rate of change of the signed turn rate from the second interval to the third interval does not exceed a certain threshold, where the signed turn rate of an interval is the signed circular angular difference between the directions at the interval endpoints divided by the interval duration.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <bfunc id="1"/>
+              <and>
+                <bfunc id="2"/>
+                <and>
+                  <bfunc id="3"/>
+                  <and>
+                    <bfunc id="4"/>
+                    <bfunc id="5"/>
+                  </and>
+                </and>
+              </and>
+            </and>
+            <bfunc id="6"/>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

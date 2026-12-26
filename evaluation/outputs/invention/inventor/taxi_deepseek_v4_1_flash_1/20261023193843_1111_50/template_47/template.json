@@ -1,0 +1,51 @@
+{
+  "intent": {
+    "content": "For any two contexts from the same taxi, if both record a speed of zero, then their recorded directions are similar (the minimal absolute angular difference does not exceed a certain upper bound), regardless of the time difference between them.",
+    "goal": "Detect inconsistencies in the heading of a stationary taxi over time, which may indicate sensor drift, data corruption, or erroneous direction updates while the vehicle is not moving.",
+    "design_rationale": "A stationary vehicle's heading should not change because the vehicle is not moving; while existing constraints ensure this for consecutive records, a taxi could be stationary for an extended period, and its direction should remain consistent across all such records. This constraint extends the consistency check to non-consecutive records within the same stationary period."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, the timestamps of v1 and v2 are different, and both the speed recorded in v1 and the speed recorded in v2 are zero, then the minimal absolute angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamps of v1 and v2 are different",
+      "implementation": "v1.timestamp != v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both the speed recorded in v1 and the speed recorded in v2 are zero",
+      "implementation": "v1.speed == 0 && v2.speed == 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimal absolute angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain upper bound",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

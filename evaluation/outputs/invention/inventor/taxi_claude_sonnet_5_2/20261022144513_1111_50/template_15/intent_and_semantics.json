@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that the average speed implied by the haversine distance between the GPS positions recorded in two consecutive contexts of the same taxi, divided by the elapsed time between them, does not exceed a reasonable upper bound for taxi travel speed in the city.",
+    "goal": "Detect physically infeasible position jumps (e.g., GPS glitches, data corruption, or erroneous position updates) between consecutive records of the same taxi, independently of whatever value the recorded speed field holds.",
+    "design_rationale": "The recorded speed field and the GPS position fields are captured by different sensing/processing paths and can fail independently; a stale or incorrectly interpolated speed value could mask an implausible spatial jump if we only checked consistency between the two. By bounding the speed implied purely by the raw longitude/latitude displacement and elapsed time against the taxi's physically plausible maximum speed, this constraint provides a sensor-agnostic safeguard against teleportation-like anomalies in the position trace, complementing but not duplicating the existing cross-field consistency check between recorded and implied speed."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 immediately follows the grpid recorded in v1, then the average speed implied by the haversine distance between the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2, divided by the difference between the timestamp recorded in v2 and the timestamp recorded in v1, does not exceed a certain reasonable upper bound."
+}

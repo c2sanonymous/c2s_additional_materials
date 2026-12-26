@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Check that a taxi's sequence number identifies at most one context.",
+    "goal": "Detect conflicting or duplicated sequence assignments that could make a taxi's driving history ambiguous.",
+    "design_rationale": "The group number orders contexts within each taxi. Assigning the same number to distinct contexts for that taxi makes their place in the sequence ambiguous, although different taxis may use the same group number."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal and their grpid values are equal, then their id values are equal.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid values of v1 and v2 are equal.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid values of v1 and v2 are equal.",
+      "implementation": "v1.grpid == v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The id values of v1 and v2 are equal.",
+      "implementation": "v1.id == v2.id",
+      "restrictions": []
+    }
+  ]
+}

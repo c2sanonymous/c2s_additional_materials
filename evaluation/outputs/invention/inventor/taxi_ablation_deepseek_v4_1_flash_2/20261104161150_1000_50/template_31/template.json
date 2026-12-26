@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The direction recorded in each context must lie within the valid azimuth range.",
+    "goal": "Detect contexts with direction values outside the valid azimuth domain, which may indicate sensor calibration errors, data corruption, or transmission faults.",
+    "design_rationale": "Direction is defined as an azimuth angle referenced from true north and measured clockwise, so its physical meaning requires values within the range from 0 degrees to 360 degrees inclusive. Values outside this range cannot represent a valid taxi heading and are unreliable for services such as route planning and vehicle dispatching."
+  },
+  "semantics": "For any context v1, the direction recorded in v1 is greater than or equal to 0 degrees and less than or equal to 360 degrees.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the direction recorded in v1 is greater than or equal to 0 degrees and less than or equal to 360 degrees",
+      "implementation": "v1.direction >= NTHRESHOLD1 && v1.direction <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

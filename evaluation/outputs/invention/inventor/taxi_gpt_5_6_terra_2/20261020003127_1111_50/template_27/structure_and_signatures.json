@@ -1,0 +1,48 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v3) and bfunc4(v1, v3) implies bfunc5(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 have the same carid, v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, and v3.timestamp minus v1.timestamp is within a sufficiently short collection window"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the speeds recorded in v1 and v3 are both sufficiently high"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the circular absolute difference between v1.direction and v3.direction is within a narrow tolerance of 180 degrees"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v2.speed is substantially lower than both v1.speed and v3.speed"
+    }
+  ]
+}

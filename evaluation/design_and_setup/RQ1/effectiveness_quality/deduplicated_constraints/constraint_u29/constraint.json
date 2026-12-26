@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The grpid recorded in each context does not exceed a certain maximum plausible value.",
+    "goal": "Detect contexts with an abnormally high grpid, which may indicate a malfunctioning data collector or a corrupted record.",
+    "design_rationale": "In a taxi's data collection system, the grpid is a sequence number that increments with each new record. Over a typical monitoring period (e.g., a day), the number of records per taxi is bounded. An excessively high grpid suggests that the collector is not resetting properly or that the record is corrupted, making it an anomaly."
+  },
+  "semantics": "For any context v1, the grpid recorded in v1 does not exceed a certain maximum plausible value.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the grpid recorded in v1 does not exceed a certain maximum plausible value",
+      "implementation": "v1.grpid <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

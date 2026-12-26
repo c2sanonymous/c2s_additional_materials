@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two contexts of the same taxi, if one context's grpid is strictly greater than the other's, then its timestamp must also be strictly greater than the other's, regardless of how far apart the two grpid values are.",
+    "goal": "Detect timestamp inconsistencies that violate the global temporal ordering implied by the grpid sequence of a taxi's data stream, including drift or inversions that might not surface when only checking immediately adjacent records.",
+    "design_rationale": "Since grpid encodes the strict collection order of a taxi's contexts, the corresponding timestamps must be strictly increasing along that order. Local checks between consecutive contexts can miss subtler issues such as clock resets, buffering delays, or out-of-order merges that only become visible when comparing records that are far apart in the sequence; checking this ordering property over arbitrary pairs, not just adjacent ones, provides a stronger, scenario-wide guarantee of data integrity."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the grpid recorded in v2 is strictly greater than the grpid recorded in v1, then the timestamp recorded in v2 is strictly greater than the timestamp recorded in v1."
+}

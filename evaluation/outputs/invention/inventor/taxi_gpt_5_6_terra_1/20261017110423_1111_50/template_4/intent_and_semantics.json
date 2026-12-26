@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Each driving-state context contains a non-empty taxi identifier in its carid field.",
+    "goal": "Detect contexts that cannot be reliably associated with a taxi, which would prevent accurate monitoring, dispatching, route planning, and grouping of consecutive observations.",
+    "design_rationale": "Every context is submitted by a taxi collector and must be attributable to a specific taxi. An empty carid indicates missing or corrupted identity information while avoiding assumptions about the particular identifier format."
+  },
+  "semantics": "For any context v1, the carid recorded in v1 is not empty."
+}

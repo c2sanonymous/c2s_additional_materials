@@ -1,0 +1,64 @@
+======================== 20261020121448_1111_50/template_48 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261020121448_1111_50/template_48
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.005166053771972656 seconds
+Constructed ctx data in 4.9114227294921875e-05 seconds
+Loaded data field types in 0.00021719932556152344 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 4 bfunc implementations
+    - processed comparison expressions for 3 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 2 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-999212335.029571, 999759498.9634905]
+        - field expression -v2_timestamp + v3_timestamp → range [-999602787.7589774, 999656796.7991558]
+        - final range for threshold symbol 'NTHRESHOLD1': [-999212335.029571, 999656796.7991558]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 2 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-999234462.7572832, 999733730.1037089]
+        - field expression -v2_timestamp + v3_timestamp → range [-999209492.12285, 999730265.6439226]
+        - final range for threshold symbol 'NTHRESHOLD2': [-999209492.12285, 999730265.6439226]
+    - computing range for threshold symbol 'NTHRESHOLD3' with 3 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - field expression v3_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD3': [0.0, 250.0]
+Approximate computed ranges for 3 threshold symbols in 0.44 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 4 bfunc implementations
+    - processed comparison expressions for 3 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 2 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-1000000000.0, 1000000000.0]
+        - field expression -v2_timestamp + v3_timestamp → range [-1000000000.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-1000000000.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 2 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-1000000000.0, 1000000000.0]
+        - field expression -v2_timestamp + v3_timestamp → range [-1000000000.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [-1000000000.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD3' with 3 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - field expression v3_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD3': [0.0, 250.0]
+Theoretical computed ranges for 3 threshold symbols in 0.14 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-1000000000.0, 1000000000.0), '_N_THRESHOLD_2': (-1000000000.0, 1000000000.0), '_N_THRESHOLD_3': (0.0, 250.0)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.005598306655883789 seconds
+Set solve data in 0.002169370651245117 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 3, 1): ('and_18', 'and_20')
+Found Eformulas in 0.00101470947265625 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 937783.
+Solving process timeout in 3600.0 seconds
+********************************************* Solving process completes *********************************************
+======================= 20261020121448_1111_50/template_48 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 3601.61 seconds

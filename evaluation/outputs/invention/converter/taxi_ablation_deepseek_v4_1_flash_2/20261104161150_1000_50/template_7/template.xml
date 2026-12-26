@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1 and v2 belong to different taxis, the absolute difference between their timestamps is within a certain very short time window, and the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain very small distance bound, then it is not the case that both the speed recorded in v1 and the speed recorded in v2 are sufficiently high (equivalently, at least one of them is not sufficiently high).
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </and>
+        <not>
+          <bfunc id="4"/>
+        </not>
+      </implies>
+    </forall>
+  </forall>
+</formula>

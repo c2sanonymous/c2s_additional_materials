@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "When two non-consecutive contexts of the same taxi are separated by a short time interval and both report sufficiently high speeds, the taxi must have moved by at least a minimum spatial distance between those contexts.",
+    "goal": "Detect inconsistency between reported high speeds and GPS displacement over a short multi-context window, such as a stuck high speed reading or a frozen GPS location.",
+    "design_rationale": "A taxi traveling at high speed across both endpoints of a short interval should not remain nearly stationary. Comparing contexts separated by 2 to 4 records captures this over a slightly wider window while avoiding reliance on only one consecutive transition."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is 2 to 4 contexts after v1 such that their grpid values differ by an integer from 2 to 4, v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high, then the haversine distance between the GPS locations of v1 and v2 is at least a certain minimum distance bound."
+}

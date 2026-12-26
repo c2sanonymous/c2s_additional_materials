@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that two different taxis are not recorded at nearly the same location and time while both are moving at high speed directly toward one another.",
+    "goal": "Detect physically implausible multi-vehicle states that indicate erroneous positions, timestamps, directions, or incorrectly associated taxi records.",
+    "design_rationale": "Two taxis can legitimately travel near each other in urban traffic, including in opposite directions on adjacent lanes. However, two high-speed taxis whose positions have a reliable nonzero separation that is unrealistically small and whose headings both point toward the other taxi would require an imminent or already-occurring collision, making such records highly suspicious."
+  },
+  "semantics": "For any two contexts v1 and v2, where v1.carid and v2.carid are different, v1.timestamp and v2.timestamp are within the same sufficiently short time period, the haversine distance between the positions in v1 and v2 is greater than a minimum distance needed for a reliable geographic bearing and is within an unrealistically small physical separation, and v1.speed and v2.speed are both sufficiently high, it is not the case that the circular absolute difference between v1.direction and the initial geodesic bearing from v1's position to v2's position is within a small heading tolerance and the circular absolute difference between v2.direction and the initial geodesic bearing from v2's position to v1's position is within the same small heading tolerance."
+}

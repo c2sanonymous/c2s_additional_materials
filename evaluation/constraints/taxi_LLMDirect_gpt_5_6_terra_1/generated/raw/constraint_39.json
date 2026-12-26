@@ -1,0 +1,411 @@
+{
+  "constraint_id": 39,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 150.97703909873962,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 16.096582792000845,
+      "structure_and_signatures": 77.74866054113954,
+      "symbolic_implementations": 21.869868916925043,
+      "symbol_instantiations": 32.30821116711013
+    },
+    "request_elapsed_seconds": 148.02332341717556,
+    "unattributed_elapsed_seconds": 2.953715681564063,
+    "token_usage": {
+      "input": {
+        "total_tokens": 215647,
+        "details": {
+          "cached_tokens": 29440
+        }
+      },
+      "output": {
+        "total_tokens": 6842,
+        "details": {
+          "reasoning_tokens": 5429
+        }
+      },
+      "total_tokens": 222489
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4507
+          },
+          "output": {
+            "total_tokens": 732,
+            "details": {
+              "reasoning_tokens": 496
+            }
+          },
+          "total_tokens": 5239
+        },
+        "elapsed_seconds": 16.096582792000845,
+        "raw_usage": {
+          "input_tokens": 4507,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 732,
+          "output_tokens_details": {
+            "reasoning_tokens": 496
+          },
+          "total_tokens": 5239
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5905,
+            "details": {
+              "cached_tokens": 3840
+            }
+          },
+          "output": {
+            "total_tokens": 649,
+            "details": {
+              "reasoning_tokens": 292
+            }
+          },
+          "total_tokens": 6554
+        },
+        "elapsed_seconds": 16.07025062502362,
+        "raw_usage": {
+          "input_tokens": 5905,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 3840
+          },
+          "output_tokens": 649,
+          "output_tokens_details": {
+            "reasoning_tokens": 292
+          },
+          "total_tokens": 6554
+        },
+        "error": "The structure is not valid under the required grammar: No terminal matches ')' in the current parser context, at line 1 col 215\n\n, v2, v3)) implies bfunc6(v1, v2, v3)))))\n                                        ^\nExpected one of: \n\t* IMPLIES\n\t* OR\n\t* AND\n"
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6662,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 1988,
+            "details": {
+              "reasoning_tokens": 1972
+            }
+          },
+          "total_tokens": 8650
+        },
+        "elapsed_seconds": 39.18840220803395,
+        "raw_usage": {
+          "input_tokens": 6662,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 4864
+          },
+          "output_tokens": 1988,
+          "output_tokens_details": {
+            "reasoning_tokens": 1972
+          },
+          "total_tokens": 8650
+        },
+        "error": "The structure and non-empty bfunc signature list are required."
+      },
+      {
+        "request_index": 4,
+        "phase": "structure_and_signatures",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7021,
+            "details": {
+              "cached_tokens": 5888
+            }
+          },
+          "output": {
+            "total_tokens": 1078,
+            "details": {
+              "reasoning_tokens": 723
+            }
+          },
+          "total_tokens": 8099
+        },
+        "elapsed_seconds": 22.490007708081976,
+        "raw_usage": {
+          "input_tokens": 7021,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5888
+          },
+          "output_tokens": 1078,
+          "output_tokens_details": {
+            "reasoning_tokens": 723
+          },
+          "total_tokens": 8099
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9399,
+            "details": {
+              "cached_tokens": 5888
+            }
+          },
+          "output": {
+            "total_tokens": 895,
+            "details": {
+              "reasoning_tokens": 516
+            }
+          },
+          "total_tokens": 10294
+        },
+        "elapsed_seconds": 21.869868916925043,
+        "raw_usage": {
+          "input_tokens": 9399,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5888
+          },
+          "output_tokens": 895,
+          "output_tokens_details": {
+            "reasoning_tokens": 516
+          },
+          "total_tokens": 10294
+        }
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 182153,
+            "details": {
+              "cached_tokens": 8960
+            }
+          },
+          "output": {
+            "total_tokens": 1500,
+            "details": {
+              "reasoning_tokens": 1430
+            }
+          },
+          "total_tokens": 183653
+        },
+        "elapsed_seconds": 32.30821116711013,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 182153,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 8960
+          },
+          "output_tokens": 1500,
+          "output_tokens_details": {
+            "reasoning_tokens": 1430
+          },
+          "total_tokens": 183653
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The middle location in three consecutive, steadily moving taxi contexts should be consistent with interpolation between the first and third locations.",
+      "goal": "Detect isolated GPS position anomalies that create an implausible detour or jump within an otherwise steady sequence of taxi movement.",
+      "design_rationale": "When a taxi maintains sufficiently high and similar speeds with nearly unchanged headings across three consecutive observations, its trajectory should be approximately smooth. The intermediate GPS location should therefore lie close to the position interpolated from the surrounding observations according to their timestamps."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 is consecutive to v1, v3 is consecutive to v2, the timestamps are strictly increasing from v1 to v2 to v3, the speeds recorded in all three contexts are sufficiently high and mutually similar, and the circular differences between their recorded directions are sufficiently small, then the geographic location recorded in v2 is within a certain tolerance of the timestamp-weighted interpolated location between the geographic locations recorded in v1 and v3.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3) and bfunc5(v1, v2, v3) implies bfunc6(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v2 is consecutive to v1 and v3 is consecutive to v2",
+        "implementation": "v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the timestamps are strictly increasing from v1 to v2 to v3",
+        "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the speeds recorded in v1, v2, and v3 are sufficiently high and mutually similar",
+        "implementation": "v1.speed >= NTHRESHOLD1 && v2.speed >= NTHRESHOLD1 && v3.speed >= NTHRESHOLD1 && abs(v1.speed - v2.speed) <= NTHRESHOLD2 && abs(v2.speed - v3.speed) <= NTHRESHOLD2 && abs(v1.speed - v3.speed) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the circular differences between the directions recorded in v1, v2, and v3 are sufficiently small",
+        "implementation": "abs(((v2.direction - v1.direction + 180) % 360) - 180) <= NTHRESHOLD3 && abs(((v3.direction - v2.direction + 180) % 360) - 180) <= NTHRESHOLD3 && abs(((v3.direction - v1.direction + 180) % 360) - 180) <= NTHRESHOLD3",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the geographic location recorded in v2 is within a certain tolerance of the timestamp-weighted interpolated location between the geographic locations recorded in v1 and v3",
+        "implementation": "sqrt(pow(v2.latitude - (v1.latitude + ((v3.latitude - v1.latitude) × (v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp))), 2) + pow(v2.longitude - (v1.longitude + ((v3.longitude - v1.longitude) × (v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp))), 2)) <= NTHRESHOLD4",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 20.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 45.0
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 0.0015
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The middle location in three consecutive, steadily moving taxi contexts should be consistent with interpolation between the first and third locations.",
+      "goal": "Detect isolated GPS position anomalies that create an implausible detour or jump within an otherwise steady sequence of taxi movement.",
+      "design_rationale": "When a taxi maintains sufficiently high and similar speeds with nearly unchanged headings across three consecutive observations, its trajectory should be approximately smooth. The intermediate GPS location should therefore lie close to the position interpolated from the surrounding observations according to their timestamps."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 is consecutive to v1, v3 is consecutive to v2, the timestamps are strictly increasing from v1 to v2 to v3, the speeds recorded in all three contexts are sufficiently high and mutually similar, and the circular differences between their recorded directions are sufficiently small, then the geographic location recorded in v2 is within a certain tolerance of the timestamp-weighted interpolated location between the geographic locations recorded in v1 and v3.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3) and bfunc5(v1, v2, v3) implies bfunc6(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v2 is consecutive to v1 and v3 is consecutive to v2",
+        "implementation": "v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the timestamps are strictly increasing from v1 to v2 to v3",
+        "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the speeds recorded in v1, v2, and v3 are sufficiently high and mutually similar",
+        "implementation": "v1.speed >= 30.0 && v2.speed >= 30.0 && v3.speed >= 30.0 && abs(v1.speed - v2.speed) <= 20.0 && abs(v2.speed - v3.speed) <= 20.0 && abs(v1.speed - v3.speed) <= 20.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the circular differences between the directions recorded in v1, v2, and v3 are sufficiently small",
+        "implementation": "abs(((v2.direction - v1.direction + 180) % 360) - 180) <= 45.0 && abs(((v3.direction - v2.direction + 180) % 360) - 180) <= 45.0 && abs(((v3.direction - v1.direction + 180) % 360) - 180) <= 45.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the geographic location recorded in v2 is within a certain tolerance of the timestamp-weighted interpolated location between the geographic locations recorded in v1 and v3",
+        "implementation": "sqrt(pow(v2.latitude - (v1.latitude + ((v3.latitude - v1.latitude) × (v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp))), 2) + pow(v2.longitude - (v1.longitude + ((v3.longitude - v1.longitude) × (v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp))), 2)) <= 0.0015",
+        "restrictions": []
+      }
+    ]
+  }
+}

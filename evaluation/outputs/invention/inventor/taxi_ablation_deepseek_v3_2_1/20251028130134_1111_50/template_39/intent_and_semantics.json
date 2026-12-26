@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Consecutive contexts of the same vehicle should remain within reasonable bounds for both travel speed and turning rate.",
+    "goal": "Detect adjacent trajectory segments that violate physical limits on movement speed or angular speed.",
+    "design_rationale": "A plausible vehicle transition should satisfy both a bounded displacement-over-time speed and a bounded rate of direction change."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are two consecutive contexts of that vehicle, then the haversine distance in kilometres divided by (v2.timestamp minus v1.timestamp) in hours must stay within the upper speed limit, and the absolute heading difference divided by (v1.timestamp minus v2.timestamp) must stay within the angular-speed limit."
+}

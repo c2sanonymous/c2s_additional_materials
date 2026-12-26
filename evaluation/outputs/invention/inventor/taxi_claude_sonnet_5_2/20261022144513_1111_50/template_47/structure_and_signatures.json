@@ -1,0 +1,37 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies (exists v3 in dataset (bfunc3(v1, v2, v3) and bfunc4(v3)))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 exceeds the grpid recorded in v1 by an amount within a certain bounded range"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to one hundred eighty degrees"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v3 is the same as the carid recorded in v1, and the grpid recorded in v3 is strictly between the grpid recorded in v1 and the grpid recorded in v2"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v3"
+      ],
+      "semantics": "the speed recorded in v3 is sufficiently low"
+    }
+  ]
+}

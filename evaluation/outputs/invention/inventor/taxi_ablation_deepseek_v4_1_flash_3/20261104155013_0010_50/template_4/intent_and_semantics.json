@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Consecutive contexts of the same taxi with sufficiently low recorded speeds should not exhibit a large spatial displacement.",
+    "goal": "Detect GPS jumps or position drift when a taxi is stationary or moving very slowly, which may indicate sensor errors or data corruption.",
+    "design_rationale": "If a taxi's instantaneous speeds at two consecutive records are both low, its position cannot change substantially over a short elapsed time. A large displacement between such records is physically inconsistent and likely reflects GPS noise rather than real movement."
+  },
+  "semantics": "For any two contexts v1 and v2, whenever v2 immediately follows v1 in the same taxi's sequence, v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a sufficiently short interval, and the speeds recorded in v1 and v2 are both sufficiently low, the haversine distance between the GPS locations of v1 and v2 does not exceed a sufficiently small distance bound."
+}

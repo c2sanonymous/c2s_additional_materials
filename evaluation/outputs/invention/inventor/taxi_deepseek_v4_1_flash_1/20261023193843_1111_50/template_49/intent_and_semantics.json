@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that when a taxi is moving at high speed, the time interval to its next recorded context is sufficiently short.",
+    "goal": "To ensure that high-speed driving states are sampled frequently enough to accurately capture the taxi's trajectory and to detect anomalies such as missing data during fast movement.",
+    "design_rationale": "In a smart city taxi monitoring system, high-speed movement requires a higher sampling rate to avoid large gaps that can lead to inaccurate route planning and dispatching. If the interval between consecutive records is too long while the taxi is moving fast, the data may be unreliable."
+  },
+  "semantics": "For any context v1, if the speed recorded in v1 is above a certain threshold, then for any context v2 such that v1 and v2 belong to the same taxi and v2 is the immediate successor of v1 (their grpid values differ by one), the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain upper bound."
+}

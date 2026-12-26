@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that the change in recorded speed between consecutive contexts of the same taxi is consistent with a physically plausible rate of acceleration or deceleration.",
+    "goal": "Detect abrupt speed changes that may indicate faulty measurements or corrupted records.",
+    "design_rationale": "A taxi cannot change speed instantaneously. Comparing the speed difference with the elapsed time can reveal implausible transitions even when both individual speed readings are within the allowed range. The bound should allow for realistic emergency braking and measurement uncertainty."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid, the grpid of v2 is exactly one greater than the grpid of v1, and the timestamp of v2 is greater than the timestamp of v1, then the absolute difference between their recorded speeds, converted to meters per second and divided by the elapsed time in seconds, does not exceed a certain plausible upper bound on the magnitude of the average rate of speed change."
+}

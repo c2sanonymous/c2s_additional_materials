@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For consecutive records of the same taxi while it is driving, the heading recorded by the direction sensor should be consistent with the direction of motion inferred from the two GPS positions.",
+    "goal": "Detect contexts where the recorded direction is inconsistent with the taxi's actual displacement, which may indicate a faulty compass, direction sensor miscalibration, or GPS data corruption.",
+    "design_rationale": "In the SmartCity taxi fleet, a moving taxi's azimuth should approximately match the bearing between its consecutive positions when the time gap is small and speed is non-negligible; a large mismatch under these conditions is physically implausible and useful for flagging direction-sensor anomalies."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that v1 and v2 belong to the same taxi, v2 is the immediate successor of v1 (their grpid values differ by one), both v1 and v2 have speeds above a certain threshold, the timestamp difference between v1 and v2 is positive and within a certain range, and the minimal absolute angular difference between the direction recorded in v1 and the bearing computed from the longitude and latitude of v1 and v2 exceeds a certain upper bound."
+}

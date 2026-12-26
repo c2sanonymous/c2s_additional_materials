@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The recorded speed in each taxi driving context is nonnegative and within a physically reasonable operating range for a road-going taxi.",
+    "goal": "Detect invalid or implausible speed measurements that could mislead dispatching, routing, and driving-state analysis.",
+    "design_rationale": "Speed is a scalar vehicle rate and therefore cannot be negative; moreover, a taxi operating on city roads cannot realistically exceed a sufficiently high plausible speed. Values outside this range are likely caused by sensor faults, unit-conversion errors, or corrupted data."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is nonnegative and within a physically reasonable upper range for a taxi operating on city roads.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed recorded in context v1 is nonnegative and within a physically reasonable upper range for a taxi operating on city roads.",
+      "implementation": "v1.speed >= 0 && v1.speed <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

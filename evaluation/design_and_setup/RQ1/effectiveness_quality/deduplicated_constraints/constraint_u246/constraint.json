@@ -1,0 +1,77 @@
+{
+  "intent": {
+    "content": "Checks that two consecutive records for the same taxi show a non-negligible geographic displacement when both records report a sufficiently high and similar speed with closely aligned directions.",
+    "goal": "Detect inconsistent consecutive taxi states in which a taxi is apparently moving steadily at high speed but its reported GPS position remains implausibly unchanged or nearly unchanged.",
+    "design_rationale": "A taxi that is recorded at high speed in two adjacent reports and whose heading remains nearly constant would ordinarily travel a measurable distance during the elapsed time. A near-zero position change under these conditions can indicate a frozen GPS position, mismatched sensor data, or an erroneous speed reading. Requiring similar speeds and aligned directions makes the constraint conservative and reduces false positives during stopping, acceleration, or sharp maneuvers."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, where the speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially, and where the circular absolute difference between the directions recorded in v1 and v2 is sufficiently small, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is not less than a conservative minimum distance derived from the elapsed time between v1.timestamp and v2.timestamp and the recorded speeds, allowing tolerance for GPS-position error and short transient changes in motion.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, identifying them as contexts of the same taxi.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus one, identifying v2 as the consecutive context after v1 within that taxi's context sequence.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in both v1 and v2 are sufficiently high.",
+      "implementation": "min(v1.speed, v2.speed) >= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 40"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the speeds recorded in v1 and v2 is not substantial.",
+      "implementation": "abs(v2.speed - v1.speed) <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The circular absolute difference between the directions recorded in v1 and v2 is sufficiently small.",
+      "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "NTHRESHOLD3 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the longitude-latitude positions in v1 and v2 is not less than a conservative minimum distance derived from v2.timestamp minus v1.timestamp and the speeds recorded in v1 and v2, allowing tolerance for GPS-position error and short transient changes in motion.",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) >= (min(v1.speed, v2.speed) × (v2.timestamp - v1.timestamp) ÷ (60 × 60)) - NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

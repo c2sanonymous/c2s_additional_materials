@@ -1,0 +1,67 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2) and bfunc6(v1, v3) and bfunc3(v1, v2) and bfunc7(v1, v3) and bfunc4(v1) and bfunc8(v2)) implies (not bfunc5(v3)))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid of v1, the carid of v2, and the carid of v3 are mutually distinct (all three differ from each other)"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small temporal threshold"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain small proximity threshold"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 does not exceed a certain sufficiently low threshold indicating near-standstill congestion"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v3"
+      ],
+      "semantics": "the speed recorded in v3 exceeds a certain sufficiently high threshold"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the timestamp of v1 and the timestamp of v3 does not exceed a certain small temporal threshold"
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the haversine distance computed from the geographic coordinates of v1 and v3 does not exceed a certain small proximity threshold"
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 does not exceed a certain sufficiently low threshold indicating near-standstill congestion"
+    }
+  ]
+}

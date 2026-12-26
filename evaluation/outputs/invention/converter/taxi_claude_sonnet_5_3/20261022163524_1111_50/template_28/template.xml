@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v4, if the carid recorded in v4 equals the carid recorded in v1 and the grpid recorded in v4 equals the grpid recorded in v1 plus one, and there exist two contexts v2 and v3 such that the carid recorded in v2 is different from the carid recorded in v1, and the carid recorded in v3 is different from the carid recorded in v1, and the carid recorded in v2 is different from the carid recorded in v3, and the absolute difference between the timestamp recorded in v2 and the timestamp recorded in v1 is sufficiently small, and the absolute difference between the timestamp recorded in v3 and the timestamp recorded in v1 is sufficiently small, and the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small, and the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3 is sufficiently small, then the speed recorded in v4 does not exceed a certain threshold representative of congested traffic conditions.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v4" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <exists var="v2" in="ctx1">
+              <exists var="v3" in="ctx1">
+                <and>
+                  <bfunc id="3"/>
+                  <and>
+                    <bfunc id="4"/>
+                    <and>
+                      <bfunc id="5"/>
+                      <and>
+                        <bfunc id="6"/>
+                        <and>
+                          <bfunc id="7"/>
+                          <and>
+                            <bfunc id="8"/>
+                            <bfunc id="9"/>
+                          </and>
+                        </and>
+                      </and>
+                    </and>
+                  </and>
+                </and>
+              </exists>
+            </exists>
+          </and>
+        </and>
+        <bfunc id="10"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that when a taxi is moving at very low speed in two consecutive contexts, the taxi's GPS position does not change by an excessive distance between those contexts.",
+    "goal": "To detect GPS drift or position measurement anomalies when the vehicle is essentially stationary or moving very slowly, which could otherwise be mistaken for real movement.",
+    "design_rationale": "In urban taxi operations, when the reported speed is near zero (e.g., waiting at a traffic light or idle), the vehicle should not move significantly. A large positional jump under low speed indicates a GPS error, sensor noise, or data corruption rather than actual driving. This constraint helps ensure consistency between speed and position."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the consecutive context after v1, and both the speed recorded in v1 and the speed recorded in v2 are sufficiently low, the haversine distance between the GPS locations of v1 and v2 does not exceed a certain small upper bound."
+}

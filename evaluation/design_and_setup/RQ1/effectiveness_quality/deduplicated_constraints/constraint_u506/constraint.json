@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "Nearby taxis traveling slowly during the same time period should have similar instantaneous speeds.",
+    "goal": "Detect anomalous low-speed readings among taxis operating in the same local traffic situation.",
+    "design_rationale": "Taxis that are spatially close and observed within a short time interval while both moving slowly are likely experiencing similar local traffic conditions; a large speed discrepancy may indicate a faulty sensor or inconsistent driving-state report."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to different taxis, the absolute difference between their timestamps is within a certain short time range, their recorded locations are geographically close, and both recorded speeds are sufficiently low, then the absolute difference between their recorded speeds is within a certain small range.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and (bfunc4(v1, v2) and bfunc5(v1, v2))) implies bfunc6(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 is within a certain short time range",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 2.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the recorded locations of v1 and v2 are geographically close",
+      "implementation": "pow(v1.latitude - v2.latitude, 2) + pow(v1.longitude - v2.longitude, 2) <= 0.0001",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently low",
+      "implementation": "v1.speed <= 10.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is sufficiently low",
+      "implementation": "v2.speed <= 10.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speeds recorded in v1 and v2 is within a certain small range",
+      "implementation": "abs(v1.speed - v2.speed) <= 10.0",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The geographic positions of four consecutive contexts from a slowly moving or stopped taxi remain within a small spatial cluster.",
+    "goal": "Detect GPS jitter, position drift, or isolated location errors when a taxi's recorded speed indicates that it should have moved very little.",
+    "design_rationale": "A taxi that remains at sufficiently low speed over four consecutive reports should not exhibit substantial positional spread during a short observation window. Evaluating the entire four-context cluster, rather than only adjacent records, can reveal cumulative drift or an isolated outlying position while allowing a small tolerance for normal GPS measurement noise."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, where the carid recorded in all four contexts is equal, the grpid recorded in v2 is exactly one greater than that in v1, the grpid recorded in v3 is exactly one greater than that in v2, the grpid recorded in v4 is exactly one greater than that in v3, the timestamps are strictly increasing, the elapsed time from v1 to v4 is within a short observation window, and the speeds recorded in all four contexts are sufficiently low, the geographic distance between every pair among v1, v2, v3, and v4 does not exceed a small stationary-position tolerance."
+}

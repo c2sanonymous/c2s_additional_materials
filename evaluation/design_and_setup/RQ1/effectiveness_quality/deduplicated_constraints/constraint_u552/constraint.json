@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "The displacement between consecutive contexts of the same taxi is at least the distance required to accelerate from the earlier lower speed to the later higher speed.",
+    "goal": "Detect physically impossible speed increases between consecutive GPS records of the same taxi, where the reported positions are too close for the reported acceleration.",
+    "design_rationale": "A taxi increasing its speed from a low value to a significantly higher value must cover a minimum distance over the time interval. If the geographic distance between two consecutive positions is too short while the later speed is much higher, the records indicate GPS jumps, timestamp errors, or inconsistent speed readings."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid + 1, v2.timestamp is greater than v1.timestamp, v1.speed is sufficiently low, and v2.speed is sufficiently high compared to v1.speed, then the geographic distance between the position recorded in v1 and the position recorded in v2 is at least a certain lower bound, namely the distance required to accelerate from v1.speed to v2.speed under a maximum plausible acceleration threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1,v2) and bfunc2(v1,v2) and bfunc3(v1,v2) and bfunc4(v1,v2) and bfunc5(v1,v2) implies bfunc6(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid equals v2.carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid + 1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is sufficiently low",
+      "implementation": "v1.speed <= 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.speed is sufficiently high compared to v1.speed",
+      "implementation": "v2.speed - v1.speed >= 30.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between the position recorded in v1 and the position recorded in v2 is at least a certain lower bound, namely the distance required to accelerate from v1.speed to v2.speed under a maximum plausible acceleration threshold",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) >= (pow(v2.speed, 2) - pow(v1.speed, 2)) ÷ (2 × 50000.0)",
+      "restrictions": []
+    }
+  ]
+}

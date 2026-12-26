@@ -1,0 +1,61 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) and bfunc6(v1, v2) implies bfunc7(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid and v2.carid are different"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.timestamp and v2.timestamp are within the same sufficiently short time period"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance from the position recorded in v1 to the position recorded in v2 is sufficiently large for the initial geodesic bearing from v1 to v2 to be reliable"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed and v2.speed are both sufficiently high"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is sufficiently higher than v2.speed"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute difference between the initial geodesic bearing from v1's position to v2's position and v1.direction is within a small heading tolerance, and the circular absolute difference between that bearing and v2.direction is within the same small heading tolerance"
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the positions recorded in v1 and v2 divided by v1.speed minus v2.speed is no less than a configured minimum safe closing-time headway"
+    }
+  ]
+}

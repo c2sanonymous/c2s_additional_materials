@@ -1,0 +1,11 @@
+from math import *
+from typing import Any
+
+def bfunc_1(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    """v1 and v2 belong to the same taxi, v2 is non-consecutive after v1 (v2.grpid - v1.grpid >= 2), the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) is sufficiently large, and the smaller angular difference between v1.direction and v2.direction modulo 360 degrees is sufficiently small."""
+    return (var_bindings["v1"]["carid"] == var_bindings["v2"]["carid"]) and ((var_bindings["v2"]["grpid"] >= var_bindings["v1"]["grpid"] + 2) and ((sqrt(pow(var_bindings["v2"]["latitude"] - var_bindings["v1"]["latitude"], 2) + pow((var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"]) * cos(radians(var_bindings["v1"]["latitude"])), 2)) >= _N_THRESHOLD_1) and (min(abs(var_bindings["v1"]["direction"] - var_bindings["v2"]["direction"]), 360 - abs(var_bindings["v1"]["direction"] - var_bindings["v2"]["direction"])) <= _N_THRESHOLD_2)))
+
+def bfunc_2(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    """the angular difference between the bearing from v1's position (computed from v1.longitude and v1.latitude) to v2's position (computed from v2.longitude and v2.latitude) and v1.direction is within a certain range."""
+    return degrees(abs(atan2(sin(atan2(sin(radians(var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"])) * cos(radians(var_bindings["v2"]["latitude"])), cos(radians(var_bindings["v1"]["latitude"])) * sin(radians(var_bindings["v2"]["latitude"])) - sin(radians(var_bindings["v1"]["latitude"])) * cos(radians(var_bindings["v2"]["latitude"])) * cos(radians(var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"]))) - radians(var_bindings["v1"]["direction"])), cos(atan2(sin(radians(var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"])) * cos(radians(var_bindings["v2"]["latitude"])), cos(radians(var_bindings["v1"]["latitude"])) * sin(radians(var_bindings["v2"]["latitude"])) - sin(radians(var_bindings["v1"]["latitude"])) * cos(radians(var_bindings["v2"]["latitude"])) * cos(radians(var_bindings["v2"]["longitude"] - var_bindings["v1"]["longitude"]))) - radians(var_bindings["v1"]["direction"]))))) <= _N_THRESHOLD_3
+

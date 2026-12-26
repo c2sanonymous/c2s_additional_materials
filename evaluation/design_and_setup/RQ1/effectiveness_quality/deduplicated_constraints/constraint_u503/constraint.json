@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "The rate of change of lateral acceleration across two consecutive driving intervals of the same taxi should not exceed a safe limit.",
+    "goal": "Detect aggressive or unstable turning maneuvers, such as abrupt lane changes or sharp swerves, where lateral jerk is implausibly high for a taxi in normal city traffic.",
+    "design_rationale": "City taxis are expected to follow smooth and comfortable trajectories. A large change in lateral acceleration between consecutive short intervals suggests either unsafe driving behavior or measurement errors in the reported speed or direction, both of which should be flagged."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if v1.carid = v2.carid and v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v1.timestamp < v2.timestamp < v3.timestamp, and v1.speed, v2.speed, and v3.speed are all above a certain moving-speed threshold, then the absolute difference between the lateral acceleration over the interval from v1 to v2 and the lateral acceleration over the interval from v2 to v3, divided by the elapsed time from v1 to v3, does not exceed a certain maximum lateral-jerk threshold. Here, the lateral acceleration over an interval is computed as the arithmetic mean of the interval's endpoint speeds multiplied by the smaller angular difference between the endpoint direction values divided by the interval duration.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1,v2) and bfunc2(v1,v2)) and bfunc3(v1,v2)) and bfunc4(v1,v2)) implies bfunc5(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis (v1.carid is not equal to v2.carid).",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between v1.timestamp and v2.timestamp is less than a certain small time tolerance.",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the GPS positions (longitude, latitude) recorded in v1 and v2 is less than a certain spatial proximity threshold.",
+      "implementation": "6371.0 × 2 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))) <= 0.1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "Both v1.speed and v2.speed are above a certain moving-speed threshold.",
+      "implementation": "v1.speed > 5.0 && v2.speed > 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smaller angular difference between v1.direction and v2.direction does not exceed a certain flow-alignment threshold.",
+      "implementation": "min((abs(v1.direction - v2.direction) % 360), (360 - (abs(v1.direction - v2.direction) % 360))) <= 45.0",
+      "restrictions": []
+    }
+  ]
+}

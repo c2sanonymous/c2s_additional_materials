@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Two contexts from different taxis that are spatially close and occur within a short time window in the same direction should have similar instantaneous speeds.",
+    "goal": "Detect speed inconsistencies over time on the same road segment for different vehicles, which may indicate sensor faults or anomalous traffic conditions.",
+    "design_rationale": "In urban traffic, vehicles traversing the same location within a short interval and in the same direction should experience comparable speeds; a large speed discrepancy between such temporally-ordered contexts suggests one of the records is faulty or reflects an abnormal local traffic event."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that v1 and v2 belong to different taxis, the distance between their GPS positions does not exceed a certain value, the timestamp of v2 is later than the timestamp of v1 by a positive amount not exceeding a certain time window, the absolute angular difference between their directions does not exceed a certain small value, and the absolute difference between their instantaneous speeds exceeds a certain value."
+}

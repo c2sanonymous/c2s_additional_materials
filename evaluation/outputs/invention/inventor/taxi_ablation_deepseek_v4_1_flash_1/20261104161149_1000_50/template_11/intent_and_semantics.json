@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The heading change between non-consecutive contexts of the same taxi at high speed is bounded over a short interval.",
+    "goal": "Detect implausible direction changes over multiple context steps for a fast-moving taxi, which may indicate sensor noise, GPS inconsistency, or data corruption.",
+    "design_rationale": "A taxi traveling at high speed cannot make sharp turns within a short time interval. Comparing contexts separated by 2 to 4 records captures medium-term heading consistency while avoiding pairs that are too far apart to be meaningfully related."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid value of v2 is 2 to 4 greater than that of v1, the timestamp of v2 is later than that of v1 by a positive amount within a certain short time range, and the speeds recorded in v1 and v2 are both sufficiently high, the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain small upper bound."
+}

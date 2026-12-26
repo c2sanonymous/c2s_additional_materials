@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two contexts of the same taxi whose grpid values differ by more than one, there must exist a context of the same taxi whose grpid lies strictly between the two, i.e., a taxi's driving-state sequence contains no skipped numbering steps.",
+    "goal": "Detect gaps in the driving-state sequence of a taxi that indicate dropped or lost records in the middle of its trip.",
+    "design_rationale": "The grpid numbering within a taxi is defined to be continuous, so any jump of more than one in grpid between two records of the same taxi means intermediate driving states are missing. Missing intermediate driving states break the trajectory reconstruction, dispatching, and route-planning logic of the SmartCity system, so such gaps should be flagged as data-integrity anomalies."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is greater than the grpid of v1 by more than one, there exists a context v3 such that v3 belongs to the same taxi, the grpid of v3 is greater than the grpid of v1, and the grpid of v3 is less than the grpid of v2."
+}

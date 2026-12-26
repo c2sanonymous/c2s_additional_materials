@@ -1,0 +1,43 @@
+{
+  "intent": {
+    "content": "Check whether two reports from different taxis at nearby but unequal times are separated consistently with a conservative minimum vehicle separation and a plausible travel-speed bound.",
+    "goal": "Flag potentially inconsistent positions across asynchronously reporting taxis without requiring their timestamps to match exactly.",
+    "design_rationale": "If the taxis maintain a conservative minimum horizontal separation, the later-reporting taxi can close only a limited amount of distance between the two timestamps. The bound includes an allowance for position uncertainty; it should be calibrated conservatively for GPS error and locations such as grade-separated roads."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values differ and the timestamp of v2 is later than that of v1 by a sufficiently short interval, then the haversine distance between their recorded positions is at least a conservative minimum horizontal separation minus the product of a plausible upper bound on taxi travel speed and the elapsed time, minus an allowance for GPS position error. Distances and the allowance are measured in meters, elapsed time in seconds, and the speed bound in meters per second.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have different carid values.",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is later than that of v1 by a sufficiently short interval.",
+      "implementation": "(v2.timestamp > v1.timestamp) && ((v2.timestamp - v1.timestamp) <= NTHRESHOLD1)",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the positions recorded in v1 and v2 is at least a conservative minimum horizontal separation minus a plausible upper bound on taxi travel speed multiplied by the elapsed time from v1 to v2, minus an allowance for GPS position error. Distances and the allowance are measured in meters, elapsed time in seconds, and the speed bound in meters per second.",
+      "implementation": "12742000 × asin(sqrt(min(1, max(0, pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) >= (NTHRESHOLD2 - (NTHRESHOLD3 × (v2.timestamp - v1.timestamp)) - NTHRESHOLD4)",
+      "restrictions": []
+    }
+  ]
+}

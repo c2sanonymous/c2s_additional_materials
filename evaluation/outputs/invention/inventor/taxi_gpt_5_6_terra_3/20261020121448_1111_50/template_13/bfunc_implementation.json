@@ -1,0 +1,21 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v2.grpid == v1.grpid + 1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v2.timestamp > v1.timestamp"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "(6371.0 × 2 × asin(sqrt(min(1, max(0, (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))))) ÷ ((v2.timestamp - v1.timestamp) ÷ 3600) <= NTHRESHOLD1"
+    }
+  ],
+  "reason": null
+}

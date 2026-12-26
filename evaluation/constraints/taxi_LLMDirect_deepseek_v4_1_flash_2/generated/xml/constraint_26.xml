@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid = v2.carid and v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v1.timestamp < v2.timestamp, v2.timestamp < v3.timestamp, v3.timestamp - v1.timestamp is less than a certain small stationary-observation duration, and v1.speed, v2.speed, and v3.speed are all below a certain near-zero speed threshold, then the smaller angular difference between v1.direction and v3.direction does not exceed a certain maximum heading-drift threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

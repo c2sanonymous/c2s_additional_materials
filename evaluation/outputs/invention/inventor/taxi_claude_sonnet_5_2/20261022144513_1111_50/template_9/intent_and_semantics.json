@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that for any two consecutive contexts belonging to the same taxi (identified by matching carid and grpid differing by exactly 1), the timestamp of the later context is strictly greater than the timestamp of the earlier context, and the elapsed time between them does not exceed a certain reasonable upper bound.",
+    "goal": "Ensure the temporal consistency and sampling continuity of each taxi's trajectory data, so that downstream computations relying on time order (e.g., speed, heading change, route reconstruction) remain valid and large reporting gaps can be flagged as data quality issues.",
+    "design_rationale": "In the SmartCity system, a taxi's collector reports its driving state sequentially, and grpid encodes this reporting order per vehicle. Since the taxi's physical state evolves continuously forward in time, consecutive records of the same taxi must have strictly increasing timestamps; a non-increasing timestamp between consecutive records indicates a clock error or data corruption. Moreover, the collector reports at a roughly periodic interval, so an excessively large gap between consecutive timestamps for the same taxi suggests a stalled collector, transmission loss, or missing records rather than normal operation."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2 and the grpid recorded in v2 immediately follows the grpid recorded in v1, then the timestamp recorded in v2 is strictly greater than the timestamp recorded in v1, and the difference between the timestamp recorded in v2 and the timestamp recorded in v1 does not exceed a certain reasonable upper bound."
+}

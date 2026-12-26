@@ -1,0 +1,27 @@
+from math import *
+from typing import Any
+
+def bfunc_1_c1(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    return var_bindings['v1']['carid'] == var_bindings['v2']['carid']
+
+def bfunc_1_c2(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    return var_bindings['v2']['grpid'] - var_bindings['v1']['grpid'] >= 2
+
+def bfunc_2_c1(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    return var_bindings['v2']['timestamp'] - var_bindings['v1']['timestamp'] > 0
+
+def bfunc_2_c2(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    return var_bindings['v2']['timestamp'] - var_bindings['v1']['timestamp'] <= 300
+
+def bfunc_3_c1(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    return var_bindings['v1']['speed'] >= 73
+
+def bfunc_3_c2(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    return var_bindings['v2']['speed'] >= 79
+
+def bfunc_3_c3(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    return min(abs(var_bindings['v1']['direction'] - var_bindings['v2']['direction']), 360 - abs(var_bindings['v1']['direction'] - var_bindings['v2']['direction'])) <= 0
+
+def bfunc_4_c1(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    return 6371 * sqrt(pow(radians(var_bindings['v2']['longitude']) - radians(var_bindings['v1']['longitude']), 2) * pow(cos((radians(var_bindings['v1']['latitude']) + radians(var_bindings['v2']['latitude'])) / 2), 2) + pow(radians(var_bindings['v2']['latitude']) - radians(var_bindings['v1']['latitude']), 2)) / (var_bindings['v2']['timestamp'] - var_bindings['v1']['timestamp']) >= 214733035356109/18014398509481984
+

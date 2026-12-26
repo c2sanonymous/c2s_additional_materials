@@ -1,0 +1,42 @@
+{
+  "intent": {
+    "content": "The time intervals between successive contexts of the same taxi are approximately equal, indicating a stable sampling cadence.",
+    "goal": "Detect irregular sampling or timestamp anomalies, such as missing records, delayed transmissions, or inconsistent timestamping, within a taxi's context stream.",
+    "design_rationale": "Each taxi's onboard collector should report contexts at a stable cadence. Comparing two adjacent inter-context time gaps for the same taxi directly exposes jitter or data loss without requiring external timing information, while avoiding assumptions about the exact sampling period."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), and v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1), the absolute difference between the time gap from v1 to v2 and the time gap from v2 to v3 does not exceed a certain small upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2) and bfunc2(v2, v3)) implies bfunc3(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1)",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v2",
+        "v3"
+      ],
+      "semantics": "v2 and v3 belong to the same taxi and v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1)",
+      "implementation": "v2.carid == v3.carid && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the time gap from v1 to v2 and the time gap from v2 to v3 does not exceed a certain small upper bound",
+      "implementation": "abs((v2.timestamp - v1.timestamp) - (v3.timestamp - v2.timestamp)) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

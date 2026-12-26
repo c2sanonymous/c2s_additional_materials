@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and the speed reported in v2 exceeds the speed reported in v1 by more than a certain threshold, then the haversine distance between their GPS locations does not exceed the product of the average of the speeds reported in v1 and v2 and the time interval between their timestamps by more than a certain tolerance threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <bfunc id="3"/>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

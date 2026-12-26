@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "scenario": "taxi",
+    "constraint_dir": "constraints/taxi_LLMDirect_claude_sonnet_5_1",
+    "check_dir": "outputs/check/taxi_LLMDirect_claude_sonnet_5_1",
+    "perturbation_data_prefix": "5000_pp_0.1"
+  },
+  "overall_average_results": {
+    "total_samples": 5,
+    "involved_constraint_count": {
+      "mean": 2.0,
+      "std": 0.0
+    },
+    "incs": {
+      "mean": 171.8,
+      "std": 28.437651
+    },
+    "AUPRC": {
+      "mean": 0.239066,
+      "std": 0.0105
+    },
+    "perturbed_record_count": {
+      "mean": 513.2,
+      "std": 33.387123
+    },
+    "suspicious_count": {
+      "mean": 261.0,
+      "std": 43.376261
+    }
+  },
+  "per_constraint_averages": {
+    "constraint_12": {
+      "incs": {
+        "mean": 57.0,
+        "std": 16.613248
+      },
+      "AUPRC": {
+        "mean": 0.136563,
+        "std": 0.018938
+      },
+      "perturbed_record_count": {
+        "mean": 392.8,
+        "std": 29.802684
+      },
+      "suspicious_count": {
+        "mean": 95.4,
+        "std": 24.42949
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_49": {
+      "incs": {
+        "mean": 114.8,
+        "std": 15.770225
+      },
+      "AUPRC": {
+        "mean": 0.195144,
+        "std": 0.008278
+      },
+      "perturbed_record_count": {
+        "mean": 513.2,
+        "std": 33.387123
+      },
+      "suspicious_count": {
+        "mean": 166.6,
+        "std": 23.255107
+      },
+      "occurrence/total_samples": "5/5"
+    }
+  }
+}

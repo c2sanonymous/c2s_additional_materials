@@ -1,0 +1,101 @@
+{
+  "intent": {
+    "content": "Detect pairs of distinct taxi context streams that exhibit an implausibly coincident high-speed trajectory across two consecutive reports.",
+    "goal": "Identify likely duplicated, cloned, or incorrectly associated collector data that make two different taxis appear to occupy and move through essentially the same physical space at the same times.",
+    "design_rationale": "Although taxis can temporarily travel near one another in the same traffic flow, two distinct taxis should not repeatedly have nearly identical positions, speeds, and headings while moving at high speed. Persistence across consecutive reports distinguishes suspicious duplicate trajectories from ordinary brief proximity, traffic queues, or neighboring lanes."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, where v1.carid and v2.carid are different, v3.carid equals v1.carid, v4.carid equals v2.carid, v3.grpid equals v1.grpid plus one, v4.grpid equals v2.grpid plus one, v1 and v2 are within the same sufficiently short time period, v3 and v4 are within the same sufficiently short time period, and the speeds in all four contexts are sufficiently high, it is not the case that the haversine distances between the positions in v1 and v2 and between the positions in v3 and v4 are both within an unrealistically small physical separation, the absolute speed differences between v1 and v2 and between v3 and v4 are both sufficiently small, and the circular absolute direction differences between v1 and v2 and between v3 and v4 are both sufficiently small.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2, v3, v4)) and (bfunc3(v1, v2, v3, v4) and bfunc4(v1, v2, v3, v4))) implies (not (bfunc5(v1, v2, v3, v4) and (bfunc6(v1, v2, v3, v4) and bfunc7(v1, v2, v3, v4))))))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid and v2.carid are different",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3.carid equals v1.carid, v4.carid equals v2.carid, v3.grpid equals v1.grpid plus one, and v4.grpid equals v2.grpid plus one",
+      "implementation": "v3.carid == v1.carid && v4.carid == v2.carid && v3.grpid == v1.grpid + 1 && v4.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "v1 and v2 are within the same sufficiently short time period, and v3 and v4 are within the same sufficiently short time period",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1 && abs(v3.timestamp - v4.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the speeds recorded in v1, v2, v3, and v4 are all sufficiently high",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2 && v3.speed >= NTHRESHOLD2 && v4.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 20"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the haversine distance between the positions in v1 and v2 and the haversine distance between the positions in v3 and v4 are both within an unrealistically small physical separation",
+      "implementation": "6371 × 2 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) <= NTHRESHOLD3 && 6371 × 2 × asin(sqrt(pow(sin(radians(v4.latitude - v3.latitude) ÷ 2), 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v3.longitude) ÷ 2), 2))) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 0.01"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the absolute speed difference between v1 and v2 and the absolute speed difference between v3 and v4 are both sufficiently small",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD4 && abs(v3.speed - v4.speed) <= NTHRESHOLD4",
+      "restrictions": [
+        "0 <= NTHRESHOLD4 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the circular absolute direction difference between v1 and v2 and the circular absolute direction difference between v3 and v4 are both sufficiently small",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD5 && min(abs(v3.direction - v4.direction), 360 - abs(v3.direction - v4.direction)) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that, for two consecutive contexts of the same taxi, when the vehicle is moving at a non-negligible speed, the direction (heading) recorded in the later context is consistent with the bearing implied by the change in GPS position between the two contexts.",
+    "goal": "Detect inconsistencies between the reported heading sensor value and the actual trajectory inferred from positional data, which could otherwise mislead route planning and dispatching decisions that rely on the direction field.",
+    "design_rationale": "In the SmartCity system, the direction field is used alongside position to plan routes and dispatch nearby vehicles toward passengers. If the heading reported by a taxi's sensor diverges substantially from the direction actually traveled (as computed from consecutive GPS fixes), the discrepancy signals a faulty compass/heading sensor, GPS noise, or data corruption. However, when the vehicle's speed is very low, the bearing computed from two nearby GPS points is dominated by positioning noise and is not a reliable reference, so the consistency check should only be enforced when the vehicle is moving at a meaningful speed."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 equals the grpid recorded in v1 plus one and the speed recorded in v2 is significantly greater than zero, then the angular difference between the direction recorded in v2 and the bearing computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 does not exceed a certain tolerance."
+}

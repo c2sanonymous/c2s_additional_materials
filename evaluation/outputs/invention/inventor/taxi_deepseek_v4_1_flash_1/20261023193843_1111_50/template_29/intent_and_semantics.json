@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The unique identifier of each context is globally unique, meaning no two distinct contexts can share the same id while having different field values.",
+    "goal": "Detect duplicate records with inconsistent data, which may arise from data duplication, transmission errors, or storage corruption in the SmartCity system.",
+    "design_rationale": "Each context is a timestamped driving state record with a unique id. If two contexts share the same id but differ in any field such as taxi identifier, sequence number, timestamp, location, speed, or direction, the data integrity is compromised, and the records cannot both be valid."
+  },
+  "semantics": "For any two contexts v1 and v2, if the id of v1 equals the id of v2, then the carid of v1 equals the carid of v2, the grpid of v1 equals the grpid of v2, the timestamp of v1 equals the timestamp of v2, the longitude of v1 equals the longitude of v2, the latitude of v1 equals the latitude of v2, the speed of v1 equals the speed of v2, and the direction of v1 equals the direction of v2."
+}

@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The direction (azimuth heading) recorded in each taxi driving context must fall within the physically valid domain of a compass bearing, i.e., the half-open interval [0°, 360°).",
+    "goal": "Detect contexts where the reported heading is outside the valid azimuth domain, which signals potential sensor malfunction, calibration drift, or data corruption in the direction measurement pipeline.",
+    "design_rationale": "Direction is defined in the schema as an azimuth angle measured clockwise from true north, making [0°, 360°) the only mathematically coherent domain for this field. A value below 0° or at/above 360° cannot correspond to any real compass bearing and is therefore physically impossible as a driving heading. In the SmartCity scenario, direction data feeds route-planning and dispatch algorithms, so corrupted heading values — which are easy to detect by a simple range check — must be flagged early before they propagate into downstream services."
+  },
+  "semantics": "For any context v1, the direction recorded in v1 is greater than or equal to 0 degrees and strictly less than 360 degrees.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The direction recorded in context v1 is greater than or equal to 0 degrees and strictly less than 360 degrees.",
+      "implementation": "v1.direction >= 0 && v1.direction < 360",
+      "restrictions": []
+    }
+  ]
+}

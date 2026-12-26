@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if they belong to the same taxi, v2 has the immediately subsequent grpid after v1, v3 has the immediately subsequent grpid after v2, the timestamp of v2 is later than that of v1, the timestamp of v3 is later than that of v2, the two elapsed-time intervals are approximately equal, and the speeds recorded in all three contexts are sufficiently greater than zero, then (if the speed in v2 is significantly greater than the speed in v1 and the speed in v3 is significantly greater than the speed in v2, the haversine distance from v2 to v3 divided by the elapsed time from v2 to v3 is not significantly smaller than the haversine distance from v1 to v2 divided by the elapsed time from v1 to v2) and (if the speed in v2 is significantly lower than the speed in v1 and the speed in v3 is significantly lower than the speed in v2, the haversine distance from v2 to v3 divided by the elapsed time from v2 to v3 is not significantly larger than the haversine distance from v1 to v2 divided by the elapsed time from v1 to v2).
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

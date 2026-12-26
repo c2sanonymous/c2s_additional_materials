@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Check that consecutive contexts for the same taxi are not timestamped closer together than the SmartCity collector's configured minimum feasible reporting interval.",
+    "goal": "Detect duplicate, excessively frequent, or incorrectly timestamped driving-state reports that cannot be produced by the expected taxi telemetry collection process.",
+    "design_rationale": "Each taxi collector has a practical lower limit on how frequently it can measure, timestamp, and transmit distinct driving states. Consecutive records that are implausibly close in time can indicate duplicated contexts, timestamp-resolution errors, or collector malfunctions, even when their timestamps remain strictly increasing."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, the difference between v2.timestamp and v1.timestamp is no less than a certain configured minimum feasible reporting interval for SmartCity taxi collectors.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus one.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The difference between v2.timestamp and v1.timestamp is no less than a certain configured minimum feasible reporting interval for SmartCity taxi collectors.",
+      "implementation": "v2.timestamp - v1.timestamp >= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

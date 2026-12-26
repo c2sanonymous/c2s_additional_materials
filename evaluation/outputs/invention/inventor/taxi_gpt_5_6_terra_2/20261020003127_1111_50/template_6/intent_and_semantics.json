@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The carid in each taxi driving context is present and conforms to the SmartCity system's valid taxi-identifier format.",
+    "goal": "Detect contexts that cannot be reliably attributed to a taxi, preventing invalid records from affecting vehicle dispatching, route planning, and taxi-specific driving-state analysis.",
+    "design_rationale": "Each reported driving state must be associated with a valid taxi identifier so that SmartCity can correctly group and interpret contexts from the same taxi. An empty or malformed identifier indicates corrupted, incomplete, or improperly generated telemetry data."
+  },
+  "semantics": "For any context v1, the carid recorded in v1 is nonempty and conforms to the SmartCity system's configured taxi-identifier format."
+}

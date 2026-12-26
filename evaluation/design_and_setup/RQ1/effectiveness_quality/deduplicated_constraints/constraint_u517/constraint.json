@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "The rate of change in reported heading between consecutive high-speed driving contexts of the same taxi remains within a plausible turning-rate bound.",
+    "goal": "Detect implausible heading jumps that may indicate compass/GPS-direction sensor errors or corrupted driving-state records.",
+    "design_rationale": "A taxi traveling at a meaningful speed cannot instantaneously rotate its travel direction by an arbitrary amount; the permissible heading change should depend on the elapsed time between observations. Bounding the circular heading-change rate distinguishes physically implausible directional jumps from legitimate turns over longer intervals."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, the timestamp of v2 is later than the timestamp of v1, and both contexts report sufficiently high speeds, then the circular difference between the directions recorded in v1 and v2 divided by the elapsed time between their timestamps does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is consecutive to v1 within that taxi's contexts",
+      "implementation": "v2.grpid - v1.grpid == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both v1 and v2 report sufficiently high speeds",
+      "implementation": "v1.speed >= 30.0 && v2.speed >= 30.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular difference between the directions recorded in v1 and v2 divided by the elapsed time between their timestamps does not exceed a certain upper bound",
+      "implementation": "min(abs(v1.direction - v2.direction) % 360, 360 - (abs(v1.direction - v2.direction) % 360)) ÷ (v2.timestamp - v1.timestamp) <= 45.0",
+      "restrictions": []
+    }
+  ]
+}

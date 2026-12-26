@@ -1,0 +1,348 @@
+{
+  "constraint_id": 25,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 7,
+    "generation_seconds": 109.9913969039917,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 18.517122084042057,
+      "structure_and_signatures": 7.8261682079173625,
+      "symbolic_implementations": 28.89315029210411,
+      "symbol_instantiations": 51.554194959113374
+    },
+    "request_elapsed_seconds": 106.7906355431769,
+    "unattributed_elapsed_seconds": 3.200761360814795,
+    "token_usage": {
+      "input": {
+        "total_tokens": 196495,
+        "details": {
+          "cache_creation_input_tokens": 213075,
+          "cache_read_input_tokens": 204136
+        }
+      },
+      "output": {
+        "total_tokens": 4321
+      },
+      "total_tokens": 200816
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3315,
+            "details": {
+              "cache_creation_input_tokens": 392,
+              "cache_read_input_tokens": 10
+            }
+          },
+          "output": {
+            "total_tokens": 209
+          },
+          "total_tokens": 3524
+        },
+        "elapsed_seconds": 9.11245445907116,
+        "raw_usage": {
+          "cache_creation_input_tokens": 392,
+          "cache_read_input_tokens": 10,
+          "input_tokens": 3315,
+          "output_tokens": 209
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and v2 reports a speed below a certain low threshold, then the haversine distance between their GPS locations does not exceed a certain small distance threshold."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 361,
+            "details": {
+              "cache_creation_input_tokens": 196,
+              "cache_read_input_tokens": 3559
+            }
+          },
+          "output": {
+            "total_tokens": 223
+          },
+          "total_tokens": 584
+        },
+        "elapsed_seconds": 9.404667624970898,
+        "raw_usage": {
+          "cache_creation_input_tokens": 196,
+          "cache_read_input_tokens": 3559,
+          "input_tokens": 361,
+          "output_tokens": 223
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 8078
+            }
+          },
+          "output": {
+            "total_tokens": 384
+          },
+          "total_tokens": 386
+        },
+        "elapsed_seconds": 7.8261682079173625,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 8078,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 8078
+          },
+          "output_tokens": 384,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 3876,
+              "cache_read_input_tokens": 8078
+            }
+          },
+          "output": {
+            "total_tokens": 2903
+          },
+          "total_tokens": 2905
+        },
+        "elapsed_seconds": 28.89315029210411,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3876,
+          "cache_read_input_tokens": 8078,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3876
+          },
+          "output_tokens": 2903,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 2346
+          }
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192290,
+            "details": {
+              "cache_creation_input_tokens": 8435,
+              "cache_read_input_tokens": 74
+            }
+          },
+          "output": {
+            "total_tokens": 532
+          },
+          "total_tokens": 192822
+        },
+        "elapsed_seconds": 35.3259184169583,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 8435,
+          "cache_read_input_tokens": 74,
+          "input_tokens": 192290,
+          "output_tokens": 532
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 259,
+            "details": {
+              "cache_creation_input_tokens": 192080,
+              "cache_read_input_tokens": 44
+            }
+          },
+          "output": {
+            "total_tokens": 15
+          },
+          "total_tokens": 274
+        },
+        "elapsed_seconds": 8.513462250120938,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 192080,
+          "cache_read_input_tokens": 44,
+          "input_tokens": 259,
+          "output_tokens": 15
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2'], got []."
+      },
+      {
+        "request_index": 7,
+        "phase": "symbol_instantiations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 266,
+            "details": {
+              "cache_creation_input_tokens": 18,
+              "cache_read_input_tokens": 192371
+            }
+          },
+          "output": {
+            "total_tokens": 55
+          },
+          "total_tokens": 321
+        },
+        "elapsed_seconds": 7.714814292034134,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 18,
+          "cache_read_input_tokens": 192371,
+          "input_tokens": 266,
+          "output_tokens": 55
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi reports a significant increase in speed between consecutive contexts, the direction reported in the later context should align with the geographic bearing computed from the GPS positions.",
+      "goal": "Detect inconsistencies between reported direction and actual movement trajectory during acceleration events.",
+      "design_rationale": "When a taxi accelerates significantly, it is typically moving in a consistent direction; a large misalignment between the reported direction and the computed geographic bearing suggests either a faulty compass sensor or GPS location error, especially during dynamic driving maneuvers."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and the speed reported in v2 exceeds the speed reported in v1 by more than a certain threshold, then the absolute angular difference between the direction reported in v2 and the geographic bearing computed from v1 to v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed reported in v2 exceeds the speed reported in v1 by more than a certain threshold",
+        "implementation": "v2.speed - v1.speed > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the direction reported in v2 and the geographic bearing computed from v1 to v2 does not exceed a certain threshold",
+        "implementation": "min(abs(v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360)), 360 - abs(v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360))) <= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi reports a significant increase in speed between consecutive contexts, the direction reported in the later context should align with the geographic bearing computed from the GPS positions.",
+      "goal": "Detect inconsistencies between reported direction and actual movement trajectory during acceleration events.",
+      "design_rationale": "When a taxi accelerates significantly, it is typically moving in a consistent direction; a large misalignment between the reported direction and the computed geographic bearing suggests either a faulty compass sensor or GPS location error, especially during dynamic driving maneuvers."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and the speed reported in v2 exceeds the speed reported in v1 by more than a certain threshold, then the absolute angular difference between the direction reported in v2 and the geographic bearing computed from v1 to v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed reported in v2 exceeds the speed reported in v1 by more than a certain threshold",
+        "implementation": "v2.speed - v1.speed > 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the direction reported in v2 and the geographic bearing computed from v1 to v2 does not exceed a certain threshold",
+        "implementation": "min(abs(v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360)), 360 - abs(v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360))) <= 0.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

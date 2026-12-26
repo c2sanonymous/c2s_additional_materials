@@ -1,0 +1,61 @@
+======================================================================= 20261025191526_1111_50/template_27 (5000_11_solve) instantiation starts ========================================================================
+- scenario: taxi
+- template: 20261025191526_1111_50/template_27
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************************************************************ Preparation starts ************************************************************************************************
+Decomposed template in 0.0018491744995117188 seconds
+Constructed ctx data in 4.8160552978515625e-05 seconds
+Loaded data field types in 0.00023746490478515625 seconds
+********************************************************************************************** Preparation completes ***********************************************************************************************
+*************************************************************************************** Symbol basic ranges computing starts ***************************************************************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - failed to compute range for field expression Abs(v1_timestamp - v2_timestamp)/(-v1_grpid + v2_grpid): No range info for field grpid (from field symbol v2_grpid)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD1'
+    - computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - failed to compute range for field expression Abs(v1_timestamp - v2_timestamp)/(-v1_grpid + v2_grpid): No range info for field grpid (from field symbol v2_grpid)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD2'
+Approximate computed ranges for 0 threshold symbols in 0.05 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - failed to compute range for field expression Abs(v1_timestamp - v2_timestamp)/(-v1_grpid + v2_grpid): No range info for field grpid (from field symbol v2_grpid)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD1'
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - failed to compute range for field expression Abs(v1_timestamp - v2_timestamp)/(-v1_grpid + v2_grpid): No range info for field grpid (from field symbol v2_grpid)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD2'
+Theoretical computed ranges for 0 threshold symbols in 0.05 seconds
+Symbol basic ranges: {}
+************************************************************************************* Symbol basic ranges computing completes **************************************************************************************
+********************************************************************************************** Solving process starts **********************************************************************************************
+Parsed template in 0.001741170883178711 seconds
+Set solve data in 0.0015869140625 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+Found Eformulas in 0.00048422813415527344 seconds
+Constructed main constraint in 53.73926281929016 seconds
+Constructed VE constraints in 8.821487426757812e-06 seconds
+Constructed symbol domain constraints in 0.8980345726013184 seconds
+    - symbol inequalities:
+        - (<=, _N_THRESHOLD_1): 8723
+        - (>=, _N_THRESHOLD_2): 8723
+    - symbol domains:
+        - _N_THRESHOLD_1: 8724
+        - _N_THRESHOLD_2: 8724
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_2': Fraction(497, 1), '_N_THRESHOLD_1': Fraction(1, 1)}
+        - objective value: 0 out of 0
+        - solved in 5.145238399505615 seconds
+20261025191526_1111_50/template_27 (5000_11_solve) has 1 valid models
+******************************************************************************************** Solving process completes *********************************************************************************************
+====================================================================== 20261025191526_1111_50/template_27 (5000_11_solve) instantiation completes ======================================================================
+Total instantiation time: 59.96 seconds

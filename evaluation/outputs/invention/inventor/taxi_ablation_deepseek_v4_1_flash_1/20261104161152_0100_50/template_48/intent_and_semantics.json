@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Consecutive contexts of the same taxi that are almost co-located within a short sampling interval must report low speeds.",
+    "goal": "Detect erroneous high-speed readings or GPS jitter when a taxi is essentially stationary, since negligible displacement over a short time is incompatible with high reported speed.",
+    "design_rationale": "A taxi's displacement between two consecutive contexts is physically constrained by its speed and the elapsed time. If the two positions are very close and the timestamp gap is short, the taxi cannot have been moving at high speed; thus any high speed value at either context likely reflects sensor noise, a GPS artifact, or a data corruption."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp difference from v1 to v2 is positive and within a certain short time range, and the great-circle distance in kilometers from the first recorded position to the second does not exceed a certain very small upper bound, the speeds recorded in v1 and v2 are both sufficiently low."
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The change in longitudinal acceleration across three consecutive contexts of the same taxi is bounded.",
+    "goal": "Detect physically implausible jerk, i.e., abrupt changes in acceleration within a short time span for one taxi, which may indicate speed-sensor noise, GPS errors, or timestamp inconsistencies.",
+    "design_rationale": "Pairwise acceleration checks can still allow unrealistic acceleration transitions when each individual acceleration is within its own bound. Comparing the acceleration over two successive short intervals captures the rate of change of acceleration itself, providing a stronger physical consistency check for taxi driving dynamics."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, whenever v1, v2, and v3 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), v3 is the immediately following context of v2 (their grpid values differ by 1), the timestamp of v1 is earlier than the timestamp of v2, the timestamp of v2 is earlier than the timestamp of v3, both elapsed times from v1 to v2 and from v2 to v3 are positive and within a certain short interval, and the speeds recorded in v1, v2, and v3 are all sufficiently high, the absolute difference between the longitudinal acceleration from v1 to v2, computed as the difference between the speeds recorded in v2 and v1 divided by the elapsed time from v1 to v2, and the longitudinal acceleration from v2 to v3, computed as the difference between the speeds recorded in v3 and v2 divided by the elapsed time from v2 to v3, after converting speed and time units consistently, does not exceed a certain maximum plausible longitudinal-jerk bound."
+}

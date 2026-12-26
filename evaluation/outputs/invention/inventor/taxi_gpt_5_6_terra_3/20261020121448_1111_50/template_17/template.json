@@ -1,0 +1,73 @@
+{
+  "intent": {
+    "content": "Check that the reporting gap between consecutive contexts of the same taxi is bounded when either context reports a high speed.",
+    "goal": "Detect gaps in monitoring that could leave a fast-moving taxi's route or driving state insufficiently observed.",
+    "design_rationale": "A taxi can travel a substantial distance between reports when moving quickly. A configured maximum reporting interval helps identify coverage gaps relevant to dispatching and route planning, although a violation may reflect a communication outage rather than impossible driving."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly one greater than that of v1, the timestamp of v2 is greater than that of v1, and the speed recorded in v1 or v2 is sufficiently high, then the difference between the timestamps of v2 and v1 does not exceed a configured maximum reporting interval.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and (bfunc4(v1) or bfunc5(v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid of v2 is exactly one greater than the grpid of v1.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is greater than the timestamp of v1.",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed recorded in v1 is sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD1",
+      "restrictions": [
+        "60 <= NTHRESHOLD1 <= 120"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "The speed recorded in v2 is sufficiently high, using the same threshold as for v1.",
+      "implementation": "v2.speed >= NTHRESHOLD1",
+      "restrictions": [
+        "60 <= NTHRESHOLD1 <= 120"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 minus the timestamp of v1 does not exceed the configured maximum reporting interval.",
+      "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

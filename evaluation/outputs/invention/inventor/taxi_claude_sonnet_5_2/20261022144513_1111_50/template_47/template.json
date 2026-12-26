@@ -1,0 +1,56 @@
+{
+  "intent": {
+    "content": "This constraint checks that whenever a taxi's recorded heading reverses by roughly 180 degrees between two readings separated by a bounded number of records, at least one record taken strictly between those two readings shows a sufficiently low speed.",
+    "goal": "Detect direction reversals that are not accompanied by any corresponding deceleration, which would indicate GPS noise, sensor glitches, or corrupted heading data rather than a genuine U-turn maneuver.",
+    "design_rationale": "A taxi cannot physically reverse its direction of travel while maintaining speed throughout the maneuver; traffic safety and vehicle dynamics require it to slow down substantially at some point during a U-turn. If the data shows a sharp heading reversal across a short span of records with no sufficiently low speed recorded anywhere in between, the reversal is unlikely to reflect real vehicle behavior. Because grpid numbering is continuous per taxi, bounding the span guarantees that intermediate records exist to check."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 exceeds the grpid recorded in v1 by an amount within a certain bounded range, and the circular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to one hundred eighty degrees, then there exists a context v3 such that the carid recorded in v3 is the same as the carid recorded in v1, and the grpid recorded in v3 is strictly between the grpid recorded in v1 and the grpid recorded in v2, and the speed recorded in v3 is sufficiently low.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies (exists v3 in dataset (bfunc3(v1, v2, v3) and bfunc4(v3)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 exceeds the grpid recorded in v1 by an amount within a certain bounded range",
+      "implementation": "v1.carid == v2.carid && v2.grpid - v1.grpid >= NTHRESHOLD1 && v2.grpid - v1.grpid <= NTHRESHOLD2",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 3",
+        "3 <= NTHRESHOLD2 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to one hundred eighty degrees",
+      "implementation": "abs(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) - 180) <= NTHRESHOLD3",
+      "restrictions": [
+        "NTHRESHOLD3 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v3 is the same as the carid recorded in v1, and the grpid recorded in v3 is strictly between the grpid recorded in v1 and the grpid recorded in v2",
+      "implementation": "v3.carid == v1.carid && v3.grpid > v1.grpid && v3.grpid < v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v3"
+      ],
+      "semantics": "the speed recorded in v3 is sufficiently low",
+      "implementation": "v3.speed <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

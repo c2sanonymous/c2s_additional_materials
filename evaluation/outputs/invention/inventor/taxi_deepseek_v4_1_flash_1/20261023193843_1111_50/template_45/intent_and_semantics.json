@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two contexts of the same taxi with a positive time difference within a certain range, if both contexts have speeds above a certain threshold, then the rate of change of direction (minimal absolute angular difference divided by the time difference) does not exceed a certain upper bound.",
+    "goal": "To detect physically implausible rapid turns over short time intervals for a taxi, even when the contexts are not consecutive.",
+    "design_rationale": "A taxi cannot turn arbitrarily fast at high speeds; a large direction change over a short time interval at high speed indicates sensor error or GPS anomaly. While a similar constraint exists for consecutive contexts, this constraint generalizes it to any pair of contexts within a time range, making it more robust to missing or irregularly sampled data."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, the absolute difference between their timestamps is positive and within a certain range, and both the speed recorded in v1 and the speed recorded in v2 are above a certain threshold, then the minimal absolute angular difference between the direction recorded in v1 and the direction recorded in v2 divided by the absolute difference between the timestamps of v1 and v2 does not exceed a certain upper bound."
+}

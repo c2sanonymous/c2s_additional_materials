@@ -1,0 +1,35 @@
+{
+  "intent": {
+    "content": "A taxi that transitions from a sufficiently high speed to a sufficiently low speed over a short span of 2 to 4 consecutive records must have moved a non-negligible distance.",
+    "goal": "Detect inconsistencies where the speed drops sharply but the recorded positions remain almost unchanged, indicating a GPS freeze, position error, or speed sensor fault.",
+    "design_rationale": "A vehicle starting at high speed and ending at low speed over a short but non-consecutive interval should still cover some physical distance because it cannot stop instantaneously. If the two endpoint positions are nearly co-located, either the high-speed reading or the position data is unreliable. Comparing non-consecutive contexts makes this check more robust than relying only on adjacent records, where a single faulty speed reading could be masked."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4, the timestamp difference between v2 and v1 is positive and within a certain short time window, the speed recorded in v1 is sufficiently high, and the speed recorded in v2 is sufficiently low, the haversine distance computed from v1's and v2's longitudes and latitudes is greater than a certain small positive lower bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4, the timestamp difference between v2 and v1 is positive and within a certain short time window, the speed recorded in v1 is sufficiently high, and the speed recorded in v2 is sufficiently low",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v1.speed >= NTHRESHOLD2 && v2.speed <= NTHRESHOLD3",
+      "restrictions": [
+        "10 <= NTHRESHOLD1 <= 120",
+        "NTHRESHOLD2 >= 40",
+        "NTHRESHOLD3 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from v1's and v2's longitudes and latitudes is greater than a certain small positive lower bound",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi; v2's grpid equals v1's grpid plus one; v3's grpid is between v2's grpid plus two and v2's grpid plus four; the timestamp difference (v2.timestamp - v1.timestamp) is positive and within a certain short time window; the timestamp difference (v3.timestamp - v2.timestamp) is positive and within a certain short time window; the speeds recorded in v1, v2, and v3 are sufficiently high; and the geographic positions of v1, v2, and v3 are pairwise distinct."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the smaller angular difference between the bearing computed from v1's and v2's longitudes and latitudes and the bearing computed from v2's and v3's longitudes and latitudes does not exceed a certain angular bound."
+    }
+  ]
+}

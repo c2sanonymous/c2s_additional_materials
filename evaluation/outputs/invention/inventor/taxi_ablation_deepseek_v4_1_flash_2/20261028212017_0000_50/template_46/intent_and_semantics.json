@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average displacement speed over a longer non-consecutive span of the same taxi is consistent with the average of the recorded endpoint speeds when the taxi is moving fast and its heading remains stable.",
+    "goal": "Detect inconsistencies between reported speeds and actual displacement over 5 to 10 contexts, which may indicate sensor drift, timestamp errors, or GPS jumps.",
+    "design_rationale": "Over a moderate span, if a taxi is moving at high speed and its heading does not change much, the distance traveled should roughly equal the average of the endpoint speeds times the elapsed time. Comparing displacement-derived average speed with the average of recorded speeds over a longer gap (5-10 contexts) catches anomalies that short-gap consistency checks might miss, while requiring high speeds and stable heading avoids false positives from stops or sharp turns."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 5 and v1's grpid plus 10, the timestamp difference between v2 and v1 is positive and within a certain moderate time window, both the speed recorded in v1 and the speed recorded in v2 are sufficiently high, and the smaller angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain angular bound, the absolute difference between the average speed computed from the haversine distance between v1's and v2's longitudes and latitudes and the timestamp difference between v2 and v1, and the average of the speed recorded in v1 and the speed recorded in v2, does not exceed a certain speed tolerance."
+}

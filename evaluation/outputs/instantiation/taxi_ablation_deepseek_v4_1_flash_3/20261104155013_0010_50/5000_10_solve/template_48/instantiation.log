@@ -1,0 +1,40 @@
+======================================================= 20261104155013_0010_50/template_48 (5000_10_solve) instantiation starts =======================================================
+- scenario: taxi
+- template: 20261104155013_0010_50/template_48
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: disabled
+********************************************************************************** Preparation starts *********************************************************************************
+Decomposed template in 0.005848884582519531 seconds
+Constructed ctx data in 5.8650970458984375e-05 seconds
+Loaded data field types in 0.0002474784851074219 seconds
+******************************************************************************** Preparation completes ********************************************************************************
+******************************************************************************** Solving process starts *******************************************************************************
+Parsed template in 0.0032961368560791016 seconds
+Set solve data in 0.0014858245849609375 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas: {}
+Found Eformulas in 0.0004258155822753906 seconds
+Constructed main constraint in 55.29022550582886 seconds
+Constructed symbol domain constraints in 0.10834956169128418 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 52
+        - (<=, _N_THRESHOLD_3): 53
+        - (>=, _N_THRESHOLD_2): 21
+        - (>=, _N_THRESHOLD_4): 607
+        - (>=, _N_THRESHOLD_5): 614
+    - symbol domains:
+        - _N_THRESHOLD_1: 53
+        - _N_THRESHOLD_3: 54
+        - _N_THRESHOLD_2: 22
+        - _N_THRESHOLD_4: 608
+        - _N_THRESHOLD_5: 615
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_3': Fraction(94000001, 1000000), '_N_THRESHOLD_2': Fraction(20, 1), '_N_THRESHOLD_4': Fraction(3903749766201971, 281474976710656), '_N_THRESHOLD_1': Fraction(60, 1), '_N_THRESHOLD_5': Fraction(6397108506904313, 70368744177664)}
+        - solved in 0.09620404243469238 seconds
+20261104155013_0010_50/template_48 (5000_10_solve) has 1 valid models
+****************************************************************************** Solving process completes ******************************************************************************
+====================================================== 20261104155013_0010_50/template_48 (5000_10_solve) instantiation completes =====================================================
+Total instantiation time: 55.55 seconds

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The latitude recorded in each taxi driving context must fall within the valid geographic range for Earth's coordinate system.",
+    "goal": "Detect contexts with latitude values that are physically impossible, which would indicate GPS sensor malfunction, data corruption, or transmission errors.",
+    "design_rationale": "Latitude on Earth is bounded between -90 degrees (South Pole) and +90 degrees (North Pole). A SmartCity taxi monitoring system relies on accurate GPS coordinates for vehicle dispatching and route planning; any latitude outside this range is geographically invalid and would produce nonsensical location data, potentially disrupting downstream services."
+  },
+  "semantics": "For any context v1, the latitude recorded in v1 is greater than or equal to -90 degrees and less than or equal to 90 degrees."
+}

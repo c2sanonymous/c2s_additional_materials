@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "This constraint checks that, for the same taxi, when the speed recorded in a later context (within 2 to 4 grpid steps) is significantly higher than the speed recorded in an earlier context, the haversine distance between the two contexts' positions is not negligibly small.",
+    "goal": "Detect anomalous records where a taxi reports a substantial increase in speed over a short span of contexts while its GPS position shows almost no displacement, which would be physically inconsistent.",
+    "design_rationale": "A real acceleration event necessarily produces some physical displacement over several data-collection intervals; if the recorded speed jumps up significantly but the GPS coordinates indicate the vehicle stayed essentially in place, this points to a sensor glitch, GPS freeze, or erroneous speed reading rather than genuine vehicle behavior. Checking this over a bounded non-consecutive span (2 to 4 grpid apart) captures short-term acceleration trends without being overly strict about every single consecutive pair."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, the timestamp of v2 is strictly greater than the timestamp of v1, and the speed recorded in v2 exceeds the speed recorded in v1 by a significant margin, the haversine distance computed from the geographic coordinates of v1 and v2 is not less than a certain minimum threshold."
+}

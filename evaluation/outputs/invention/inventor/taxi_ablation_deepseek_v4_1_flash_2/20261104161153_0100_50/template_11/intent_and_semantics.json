@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "A taxi that transitions from a sufficiently high speed to a sufficiently low speed over a short span of 2 to 4 consecutive records must have moved a non-negligible distance.",
+    "goal": "Detect inconsistencies where the speed drops sharply but the recorded positions remain almost unchanged, indicating a GPS freeze, position error, or speed sensor fault.",
+    "design_rationale": "A vehicle starting at high speed and ending at low speed over a short but non-consecutive interval should still cover some physical distance because it cannot stop instantaneously. If the two endpoint positions are nearly co-located, either the high-speed reading or the position data is unreliable. Comparing non-consecutive contexts makes this check more robust than relying only on adjacent records, where a single faulty speed reading could be masked."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4, the timestamp difference between v2 and v1 is positive and within a certain short time window, the speed recorded in v1 is sufficiently high, and the speed recorded in v2 is sufficiently low, the haversine distance computed from v1's and v2's longitudes and latitudes is greater than a certain small positive lower bound."
+}

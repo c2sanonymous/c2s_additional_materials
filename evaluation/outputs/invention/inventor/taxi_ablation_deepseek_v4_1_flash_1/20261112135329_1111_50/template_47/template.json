@@ -1,0 +1,29 @@
+{
+  "intent": {
+    "content": "Each context must contain a valid, non-empty taxi identifier and a non-negative sequence number within its taxi.",
+    "goal": "Detect malformed contexts with missing taxi identity or invalid sequence numbering, which would break grouping, ordering, and dispatching in the SmartCity system.",
+    "design_rationale": "The SmartCity system relies on carid to group contexts by taxi and on grpid to order contexts within each taxi. An empty carid prevents reliable association of a context with a taxi, while a negative grpid is inconsistent with a sequence number and can corrupt ordering-based analysis such as dispatching and route planning."
+  },
+  "semantics": "For any context v1, the carid recorded in v1 is not the empty string, and the grpid recorded in v1 is greater than or equal to zero.",
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the carid recorded in v1 is not the empty string",
+      "implementation": "v1.carid != ''",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the grpid recorded in v1 is greater than or equal to zero",
+      "implementation": "v1.grpid >= 0",
+      "restrictions": []
+    }
+  ]
+}

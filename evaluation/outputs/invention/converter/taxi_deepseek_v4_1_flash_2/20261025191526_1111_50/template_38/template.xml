@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any context v1, if the grpid of v1 is greater than zero, then there exists a context v2 such that the carid of v1 equals the carid of v2 and the grpid of v2 is exactly one less than the grpid of v1.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <implies>
+      <bfunc id="1"/>
+      <exists var="v2" in="ctx1">
+        <bfunc id="2"/>
+      </exists>
+    </implies>
+  </forall>
+</formula>

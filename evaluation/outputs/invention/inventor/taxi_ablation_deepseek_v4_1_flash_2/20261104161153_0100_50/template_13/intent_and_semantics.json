@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For two non-consecutive contexts of the same taxi with a small grpid gap, if both recorded speeds are sufficiently high and the elapsed time is short, the average speed implied by their geographic displacement should not be significantly lower than the smaller of the two recorded speeds.",
+    "goal": "Detect inconsistencies where a taxi reports high speed at both endpoints of a short interval but its GPS positions indicate it barely moved, which may indicate GPS drift, stuck location updates, or speed sensor over-reporting.",
+    "design_rationale": "Over a short interval, a vehicle traveling at high speed cannot have an average displacement speed much below its endpoint speeds without a drastic unobserved stop. Checking non-consecutive contexts over a small grpid range extends the consistency check beyond adjacent samples and helps catch errors that are masked in single-step comparisons."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus two and v1's grpid plus four, the timestamp difference between v2 and v1 is positive and within a certain short time window, and both the speed recorded in v1 and the speed recorded in v2 are sufficiently high, then the average speed computed from the haversine distance in kilometers and the elapsed time in hours must be at least the lower of the two recorded speeds minus a given tolerance."
+}

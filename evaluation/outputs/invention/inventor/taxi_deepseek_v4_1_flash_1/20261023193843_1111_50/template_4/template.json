@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Within the same taxi, contexts with larger grpid values (later in the sequence) must have strictly larger timestamps.",
+    "goal": "Detect inconsistencies between the sequence number and timestamp ordering, which indicate data corruption or synchronization errors.",
+    "design_rationale": "The grpid field represents the sequence number of contexts within the same taxi, with consecutive contexts having a difference of 1. Therefore, the temporal order should be consistent with the grpid order; any reversal suggests misordered or corrupted data."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v1 is less than the grpid of v2, the timestamp of v1 is less than the timestamp of v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v1 is less than the grpid of v2",
+      "implementation": "v1.grpid < v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v1 is less than the timestamp of v2",
+      "implementation": "v1.timestamp < v2.timestamp",
+      "restrictions": []
+    }
+  ]
+}

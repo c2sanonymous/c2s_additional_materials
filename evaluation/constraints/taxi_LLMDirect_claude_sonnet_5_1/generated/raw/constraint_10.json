@@ -1,0 +1,304 @@
+{
+  "constraint_id": 10,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 89.16240000724792,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 10.010499083902687,
+      "structure_and_signatures": 10.071794540854171,
+      "symbolic_implementations": 10.328973459079862,
+      "symbol_instantiations": 57.38372866809368
+    },
+    "request_elapsed_seconds": 87.7949957519304,
+    "unattributed_elapsed_seconds": 1.367404255317524,
+    "token_usage": {
+      "input": {
+        "total_tokens": 198727,
+        "details": {
+          "cache_creation_input_tokens": 198642,
+          "cache_read_input_tokens": 196601
+        }
+      },
+      "output": {
+        "total_tokens": 1414
+      },
+      "total_tokens": 200141
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2207,
+            "details": {
+              "cache_creation_input_tokens": 337,
+              "cache_read_input_tokens": 65
+            }
+          },
+          "output": {
+            "total_tokens": 212
+          },
+          "total_tokens": 2419
+        },
+        "elapsed_seconds": 10.010499083902687,
+        "raw_usage": {
+          "cache_creation_input_tokens": 337,
+          "cache_read_input_tokens": 65,
+          "input_tokens": 2207,
+          "output_tokens": 212
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 194,
+              "cache_read_input_tokens": 2504
+            }
+          },
+          "output": {
+            "total_tokens": 268
+          },
+          "total_tokens": 1549
+        },
+        "elapsed_seconds": 10.071794540854171,
+        "raw_usage": {
+          "cache_creation_input_tokens": 194,
+          "cache_read_input_tokens": 2504,
+          "input_tokens": 1281,
+          "output_tokens": 268
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 255,
+              "cache_read_input_tokens": 3918
+            }
+          },
+          "output": {
+            "total_tokens": 359
+          },
+          "total_tokens": 2842
+        },
+        "elapsed_seconds": 10.328973459079862,
+        "raw_usage": {
+          "cache_creation_input_tokens": 255,
+          "cache_read_input_tokens": 3918,
+          "input_tokens": 2483,
+          "output_tokens": 359
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192231,
+            "details": {
+              "cache_creation_input_tokens": 6793,
+              "cache_read_input_tokens": 86
+            }
+          },
+          "output": {
+            "total_tokens": 503
+          },
+          "total_tokens": 192734
+        },
+        "elapsed_seconds": 36.57362029189244,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 6793,
+          "cache_read_input_tokens": 86,
+          "input_tokens": 192231,
+          "output_tokens": 503
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 259,
+            "details": {
+              "cache_creation_input_tokens": 457,
+              "cache_read_input_tokens": 189956
+            }
+          },
+          "output": {
+            "total_tokens": 15
+          },
+          "total_tokens": 274
+        },
+        "elapsed_seconds": 10.00506979203783,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 457,
+          "cache_read_input_tokens": 189956,
+          "input_tokens": 259,
+          "output_tokens": 15
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2'], got []."
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 266,
+            "details": {
+              "cache_creation_input_tokens": 190606,
+              "cache_read_input_tokens": 72
+            }
+          },
+          "output": {
+            "total_tokens": 57
+          },
+          "total_tokens": 323
+        },
+        "elapsed_seconds": 10.805038584163412,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 190606,
+          "cache_read_input_tokens": 72,
+          "input_tokens": 266,
+          "output_tokens": 57
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi is stationary or moving very slowly, consecutive contexts from that taxi should report nearly identical GPS coordinates.",
+      "goal": "Detect GPS drift or jitter anomalies that occur when a vehicle is stationary or crawling, which would cause implausible position changes despite negligible speed.",
+      "design_rationale": "When a taxi reports very low speed in consecutive records, it indicates the vehicle is stationary or barely moving; any significant GPS displacement between these records would be physically inconsistent with the reported speed and suggests sensor noise or GPS signal degradation."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and v2 reports a speed below a certain low threshold, then the haversine distance between their GPS locations does not exceed a certain small distance threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "v2 reports a speed below a certain low threshold",
+        "implementation": "v2.speed <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 does not exceed a certain small distance threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi is stationary or moving very slowly, consecutive contexts from that taxi should report nearly identical GPS coordinates.",
+      "goal": "Detect GPS drift or jitter anomalies that occur when a vehicle is stationary or crawling, which would cause implausible position changes despite negligible speed.",
+      "design_rationale": "When a taxi reports very low speed in consecutive records, it indicates the vehicle is stationary or barely moving; any significant GPS displacement between these records would be physically inconsistent with the reported speed and suggests sensor noise or GPS signal degradation."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and v2 reports a speed below a certain low threshold, then the haversine distance between their GPS locations does not exceed a certain small distance threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "v2 reports a speed below a certain low threshold",
+        "implementation": "v2.speed <= 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 does not exceed a certain small distance threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= 0.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "Bound the speed recorded between two nearby stationary observations of the same taxi.",
+    "goal": "Detect implausible intermediate speed readings or inconsistent timestamps that indicate a taxi accelerated from rest and returned to rest too quickly.",
+    "design_rationale": "A taxi observed at rest at two times cannot attain an arbitrarily high speed between them: both acceleration from the first observation and braking before the last require time. Using three contexts checks the intermediate reading without assuming that the taxi remained stationary throughout the interval."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if their carid values are equal, the grpid of v2 is exactly two greater than that of v1, the grpid of v3 is exactly two greater than that of v2, their timestamps are strictly increasing, the elapsed time from v1 to v3 is sufficiently short, and the speeds recorded in v1 and v3 are zero, then the speed recorded in v2, converted to meters per second, does not exceed either a plausible upper bound on acceleration multiplied by the elapsed time from v1 to v2 or a plausible upper bound on deceleration multiplied by the elapsed time from v2 to v3. Elapsed times are measured in seconds and the acceleration and deceleration bounds in meters per second squared.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v3)) implies (bfunc4(v1, v2) and bfunc5(v2, v3)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The carid values of v1, v2, and v3 are equal, the grpid of v2 is exactly two greater than that of v1, and the grpid of v3 is exactly two greater than that of v2.",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 2 && v3.grpid == v2.grpid + 2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The timestamps of v1, v2, and v3 are strictly increasing, and the elapsed time from v1 to v3 is within a configured sufficiently short interval.",
+      "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp && v3.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "The speeds recorded in both v1 and v3 are zero.",
+      "implementation": "v1.speed == 0 && v3.speed == 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speed recorded in v2, converted to meters per second, does not exceed a configured plausible upper bound on acceleration in meters per second squared multiplied by the elapsed time from v1 to v2 in seconds.",
+      "implementation": "v2.speed ÷ 3.6 <= NTHRESHOLD2 × (v2.timestamp - v1.timestamp)",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2",
+        "v3"
+      ],
+      "semantics": "The speed recorded in v2, converted to meters per second, does not exceed a configured plausible upper bound on deceleration in meters per second squared multiplied by the elapsed time from v2 to v3 in seconds.",
+      "implementation": "v2.speed ÷ 3.6 <= NTHRESHOLD3 × (v3.timestamp - v2.timestamp)",
+      "restrictions": []
+    }
+  ]
+}

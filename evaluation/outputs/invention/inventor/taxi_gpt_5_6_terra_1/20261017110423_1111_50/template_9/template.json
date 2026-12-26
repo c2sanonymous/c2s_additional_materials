@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The timestamp of each context is strictly later than the timestamp of the immediately preceding context for the same taxi.",
+    "goal": "Detect out-of-order, duplicated, or temporally inconsistent driving-state records before they are used for dispatching and route planning.",
+    "design_rationale": "The grpid field defines the order of consecutive contexts within each taxi, while the timestamp records when each state was observed. Timestamps should increase along this per-taxi sequence; a violation can indicate collector clock errors, transmission ordering problems, or corrupted records that could distort trajectory analysis."
+  },
+  "semantics": "For any two contexts v1 and v2 belonging to the same taxi, where the carid of v1 equals the carid of v2 and the grpid of v2 is exactly one greater than the grpid of v1, the timestamp of v2 is greater than the timestamp of v1.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid recorded in v1 is equal to the carid recorded in v2, so v1 and v2 belong to the same taxi.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid recorded in v2 is exactly one greater than the grpid recorded in v1, so v2 is the consecutive context after v1 in that taxi's context sequence.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp recorded in v2 is strictly greater than the timestamp recorded in v1.",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    }
+  ]
+}

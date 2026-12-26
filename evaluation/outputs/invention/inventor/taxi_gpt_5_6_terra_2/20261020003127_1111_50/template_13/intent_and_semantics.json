@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that the elapsed time between consecutive driving-state contexts of the same taxi does not exceed the SmartCity collector's maximum expected reporting interval.",
+    "goal": "Detect missing, delayed, or improperly sequenced taxi-state reports that would leave an operationally significant gap in a taxi's tracked trajectory.",
+    "design_rationale": "SmartCity dispatching and route-planning services require sufficiently frequent state updates to maintain an accurate view of each taxi. Although timestamps must increase between consecutive records, an excessively large timestamp gap can indicate a collector communication failure, delayed upload, or missing contexts and can make the intervening driving state unreliable."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, the difference between v2.timestamp and v1.timestamp does not exceed a certain maximum reporting interval configured for taxi collectors."
+}

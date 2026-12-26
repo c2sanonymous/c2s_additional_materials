@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "The heading change between two consecutive contexts of the same taxi is bounded when the taxi is moving at low speed.",
+    "goal": "Detect physically implausible heading changes at low speeds, which likely indicate GPS noise or sensor errors.",
+    "design_rationale": "At low speeds, a vehicle's heading change over a short interval is limited by its minimum turning radius; therefore, a large direction difference between consecutive records with low speed is physically inconsistent and indicates an anomaly."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, and the speeds recorded in v1 and v2 are sufficiently low, the absolute angular difference between the directions recorded in v1 and v2 does not exceed a certain small bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (carid of v1 equals carid of v2)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v2 is exactly one greater than the grpid of v1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in v1 and v2 are sufficiently low",
+      "implementation": "v1.speed <= NTHRESHOLD1 && v2.speed <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the directions recorded in v1 and v2 does not exceed a certain small bound",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

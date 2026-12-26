@@ -1,0 +1,66 @@
+======================================================== 20261112135329_1111_50/template_6 (5000_11_solve) instantiation starts =======================================================
+- scenario: taxi
+- template: 20261112135329_1111_50/template_6
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+********************************************************************************** Preparation starts *********************************************************************************
+Decomposed template in 0.005214214324951172 seconds
+Constructed ctx data in 4.9591064453125e-05 seconds
+Loaded data field types in 0.00022149085998535156 seconds
+******************************************************************************** Preparation completes ********************************************************************************
+************************************************************************* Symbol basic ranges computing starts ************************************************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 2 bfunc implementations
+    - processed comparison expressions for 3 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 2 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-998846758.2609842, 999203647.7781696]
+        - field expression -v2_timestamp + v3_timestamp → range [-999343357.0067501, 999877610.7560737]
+        - final range for threshold symbol 'NTHRESHOLD1': [-998846758.2609842, 999203647.7781696]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 2 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+    - computing range for threshold symbol 'NTHRESHOLD3' with 1 field expressions
+        - field expression 180*Abs(atan2(sin(pi*(atan2(-sin(pi*(v1_longitude/180 - v2_longitude/180))*cos(pi*v2_latitude/180), -sin(pi*v1_latitude/180)*cos(pi*v2_latitude/180)*cos(pi*(v1_longitude/180 - v2_longitude/180)) + sin(pi*v2_latitude/180)*cos(pi*v1_latitude/180))/pi - atan2(-sin(pi*(v2_longitude/180 - v3_longitude/180))*cos(pi*v3_latitude/180), -sin(pi*v2_latitude/180)*cos(pi*v3_latitude/180)*cos(pi*(v2_longitude/180 - v3_longitude/180)) + sin(pi*v3_latitude/180)*cos(pi*v2_latitude/180))/pi)), cos(pi*(atan2(-sin(pi*(v1_longitude/180 - v2_longitude/180))*cos(pi*v2_latitude/180), -sin(pi*v1_latitude/180)*cos(pi*v2_latitude/180)*cos(pi*(v1_longitude/180 - v2_longitude/180)) + sin(pi*v2_latitude/180)*cos(pi*v1_latitude/180))/pi - atan2(-sin(pi*(v2_longitude/180 - v3_longitude/180))*cos(pi*v3_latitude/180), -sin(pi*v2_latitude/180)*cos(pi*v3_latitude/180)*cos(pi*(v2_longitude/180 - v3_longitude/180)) + sin(pi*v3_latitude/180)*cos(pi*v2_latitude/180))/pi))))/pi → range [0.0010203866244951065, 179.99999998835287]
+        - final range for threshold symbol 'NTHRESHOLD3': [0.0010203866244951065, 179.99999998835287]
+Approximate computed ranges for 3 threshold symbols in 1.51 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 2 bfunc implementations
+    - processed comparison expressions for 3 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 2 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-1000000000.0, 1000000000.0]
+        - field expression -v2_timestamp + v3_timestamp → range [-1000000000.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-1000000000.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 2 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD3' with 1 field expressions
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+        - field expression 180*Abs(atan2(sin(pi*(atan2(-sin(pi*(v1_longitude/180 - v2_longitude/180))*cos(pi*v2_latitude/180), -sin(pi*v1_latitude/180)*cos(pi*v2_latitude/180)*cos(pi*(v1_longitude/180 - v2_longitude/180)) + sin(pi*v2_latitude/180)*cos(pi*v1_latitude/180))/pi - atan2(-sin(pi*(v2_longitude/180 - v3_longitude/180))*cos(pi*v3_latitude/180), -sin(pi*v2_latitude/180)*cos(pi*v3_latitude/180)*cos(pi*(v2_longitude/180 - v3_longitude/180)) + sin(pi*v3_latitude/180)*cos(pi*v2_latitude/180))/pi)), cos(pi*(atan2(-sin(pi*(v1_longitude/180 - v2_longitude/180))*cos(pi*v2_latitude/180), -sin(pi*v1_latitude/180)*cos(pi*v2_latitude/180)*cos(pi*(v1_longitude/180 - v2_longitude/180)) + sin(pi*v2_latitude/180)*cos(pi*v1_latitude/180))/pi - atan2(-sin(pi*(v2_longitude/180 - v3_longitude/180))*cos(pi*v3_latitude/180), -sin(pi*v2_latitude/180)*cos(pi*v3_latitude/180)*cos(pi*(v2_longitude/180 - v3_longitude/180)) + sin(pi*v3_latitude/180)*cos(pi*v2_latitude/180))/pi))))/pi → range [nan, nan]
+        - empty intersection for threshold symbol 'NTHRESHOLD3': nan > nan
+Theoretical computed ranges for 2 threshold symbols in 23.13 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-1000000000.0, 1000000000.0), '_N_THRESHOLD_2': (0.0, 250.0), '_N_THRESHOLD_3': (0.0010203866244951065, 179.99999998835287)}
+*********************************************************************** Symbol basic ranges computing completes ***********************************************************************
+******************************************************************************** Solving process starts *******************************************************************************
+Parsed template in 0.005937337875366211 seconds
+Set solve data in 0.0034894943237304688 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 3, 1): ('and_9', 'bfunc_2_c1')
+Found Eformulas in 0.0017364025115966797 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 3920127.
+Solving process timeout in 3600.0 seconds
+****************************************************************************** Solving process completes ******************************************************************************
+====================================================== 20261112135329_1111_50/template_6 (5000_11_solve) instantiation completes ======================================================
+Total instantiation time: 3626.02 seconds

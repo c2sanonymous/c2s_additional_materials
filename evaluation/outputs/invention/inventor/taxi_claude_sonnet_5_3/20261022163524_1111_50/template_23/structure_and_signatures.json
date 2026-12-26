@@ -1,0 +1,68 @@
+{
+  "structure": "forall v1 in dataset ( exists v2 in dataset ( exists v3 in dataset ( bfunc1(v1, v2) and bfunc2(v1, v3) and bfunc3(v2, v3) and bfunc4(v1, v2) and bfunc5(v1, v3) and bfunc6(v1, v2) and bfunc7(v1, v3) ) ) implies bfunc8(v1) )",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v3"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v2 is different from the carid recorded in v3"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp recorded in v2 and the timestamp recorded in v1 is sufficiently small"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the timestamp recorded in v3 and the timestamp recorded in v1 is sufficiently small"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small"
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3 is sufficiently small"
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 does not exceed a certain threshold representative of congested traffic conditions"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1) and bfunc4(v1, v2, v3)) implies bfunc5(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The three contexts have equal carid values, v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The timestamps are strictly increasing from v1 to v2 to v3, and the elapsed time from v1 to v3 is within a configured sufficiently short interval."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed recorded in v1 is nonnegative."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "Each of the three contexts has a latitude between -90 and 90 degrees inclusive and a longitude between -180 and 180 degrees inclusive."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The sum of the haversine distances from v1 to v2 and from v2 to v3 is at most the speed in v1, converted to meters per second, multiplied by the elapsed time from v1 to v3, plus one half of a configured plausible acceleration upper bound multiplied by the square of that elapsed time, plus a configured GPS position error allowance for the three readings. Elapsed time is in seconds, acceleration in meters per second squared, and distances and allowance in meters."
+    }
+  ]
+}

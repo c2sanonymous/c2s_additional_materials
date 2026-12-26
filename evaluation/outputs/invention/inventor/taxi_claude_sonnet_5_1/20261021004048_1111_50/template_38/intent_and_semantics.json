@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that for any two non-consecutive contexts of the same taxi (with a grpid difference of 2 to 4), the ratio of the straight-line haversine displacement to the elapsed time does not exceed a physically reasonable maximum speed for urban taxi driving.",
+    "goal": "Detect GPS teleportation anomalies, clock inconsistencies, or data corruption where a taxi appears to have covered an implausibly large distance across multiple reporting intervals.",
+    "design_rationale": "An analogous upper-bound constraint already exists for consecutive contexts, where the bound is expressed in terms of the measured endpoint speeds. For non-consecutive contexts spanning two to four intervals, intermediate speeds are not observable in the pair alone, so no measured speed can serve as the per-step reference. Using an absolute physical maximum for urban taxis yields a universally applicable upper bound that catches impossible multi-step displacements regardless of what the endpoint speeds happen to be, filling the gap left by the consecutive-context version and the existing non-consecutive lower-bound constraints that apply only under specific heading or speed preconditions."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, and the timestamp of v2 is strictly greater than the timestamp of v1, the ratio of the haversine distance computed from the geographic coordinates of v1 and v2 to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable maximum speed for urban taxi driving."
+}

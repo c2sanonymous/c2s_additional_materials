@@ -1,0 +1,19 @@
+{
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the carid recorded in v1 is not the empty string"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the grpid recorded in v1 is greater than or equal to zero"
+    }
+  ]
+}

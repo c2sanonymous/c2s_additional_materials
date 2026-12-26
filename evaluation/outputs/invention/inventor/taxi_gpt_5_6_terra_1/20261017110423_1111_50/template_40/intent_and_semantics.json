@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The net travel bearing between two non-consecutive contexts of the same taxi is consistent with the circular mean of the taxi's endpoint directions over a three-context span.",
+    "goal": "Detect implausible positional or directional records in which a taxi's reported movement over several samples points substantially away from its reported travel headings.",
+    "design_rationale": "A taxi moving at sufficiently high speed with a substantial net displacement should generally travel in a direction compatible with its headings at the beginning and end of a short span. Using contexts separated by three group positions provides a non-consecutive check over multiple reports, while requiring similar endpoint headings and a substantial displacement reduces false alarms caused by stopping, GPS noise, or legitimate turning near the destination."
+  },
+  "semantics": "For any two contexts v1 and v2 from the same taxi, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is exactly three greater than the grpid recorded in v1, the timestamp recorded in v2 is later than the timestamp recorded in v1, the speeds recorded in both contexts are sufficiently high, the smallest circular angular difference between their recorded directions is within a moderate tolerance, and the geographic displacement between their recorded positions is sufficiently substantial, the smallest circular angular difference between the geographic bearing from the position recorded in v1 to the position recorded in v2 and the circular mean of the directions recorded in v1 and v2 does not exceed a reasonable directional-consistency tolerance."
+}

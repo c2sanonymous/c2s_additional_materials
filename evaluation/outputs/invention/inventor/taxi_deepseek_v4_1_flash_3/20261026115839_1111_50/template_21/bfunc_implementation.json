@@ -1,0 +1,61 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v3.carid"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v2.carid == v4.carid"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v1.carid != v2.carid"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "v3.carid != v4.carid"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc6",
+      "implementation": "abs(v3.timestamp - v4.timestamp) <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc7",
+      "implementation": "v3.timestamp > v1.timestamp"
+    },
+    {
+      "id": "bfunc8",
+      "implementation": "v4.timestamp > v2.timestamp"
+    },
+    {
+      "id": "bfunc9",
+      "implementation": "pow(v1.latitude - v2.latitude, 2) + pow(v1.longitude - v2.longitude, 2) <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc10",
+      "implementation": "pow(v3.latitude - v4.latitude, 2) + pow(v3.longitude - v4.longitude, 2) <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc11",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3"
+    },
+    {
+      "id": "bfunc12",
+      "implementation": "min(abs(v3.direction - v4.direction), 360 - abs(v3.direction - v4.direction)) <= NTHRESHOLD3"
+    },
+    {
+      "id": "bfunc13",
+      "implementation": "(v2.latitude - v1.latitude) × cos(radians(v1.direction)) + (v2.longitude - v1.longitude) × cos(radians(v1.latitude)) × sin(radians(v1.direction)) > 0"
+    },
+    {
+      "id": "bfunc14",
+      "implementation": "(v3.latitude - v4.latitude) × cos(radians(v4.direction)) + (v3.longitude - v4.longitude) × cos(radians(v4.latitude)) × sin(radians(v4.direction)) > 0"
+    }
+  ],
+  "reason": null
+}

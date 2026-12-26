@@ -1,0 +1,334 @@
+{
+  "constraint_id": 35,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 174.8258411884308,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 23.402249209117144,
+      "structure_and_signatures": 88.25856495881453,
+      "symbolic_implementations": 9.153170082950965,
+      "symbol_instantiations": 51.50134487496689
+    },
+    "request_elapsed_seconds": 172.31532912584953,
+    "unattributed_elapsed_seconds": 2.510512062581256,
+    "token_usage": {
+      "input": {
+        "total_tokens": 204827,
+        "details": {
+          "cached_tokens": 22528
+        }
+      },
+      "output": {
+        "total_tokens": 8519,
+        "details": {
+          "reasoning_tokens": 7580
+        }
+      },
+      "total_tokens": 213346
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4100
+          },
+          "output": {
+            "total_tokens": 1126,
+            "details": {
+              "reasoning_tokens": 920
+            }
+          },
+          "total_tokens": 5226
+        },
+        "elapsed_seconds": 23.402249209117144,
+        "raw_usage": {
+          "input_tokens": 4100,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1126,
+          "output_tokens_details": {
+            "reasoning_tokens": 920
+          },
+          "total_tokens": 5226
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5468,
+            "details": {
+              "cached_tokens": 3840
+            }
+          },
+          "output": {
+            "total_tokens": 803,
+            "details": {
+              "reasoning_tokens": 516
+            }
+          },
+          "total_tokens": 6271
+        },
+        "elapsed_seconds": 18.02215841691941,
+        "raw_usage": {
+          "input_tokens": 5468,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 3840
+          },
+          "output_tokens": 803,
+          "output_tokens_details": {
+            "reasoning_tokens": 516
+          },
+          "total_tokens": 6271
+        },
+        "error": "The structure is not valid under the required grammar: No terminal matches ')' in the current parser context, at line 1 col 178\n\n v2, v3))) implies bfunc5(v1, v2, v3)))))\n                                        ^\nExpected one of: \n\t* IMPLIES\n\t* OR\n\t* AND\n"
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6154,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 3722,
+            "details": {
+              "reasoning_tokens": 3442
+            }
+          },
+          "total_tokens": 9876
+        },
+        "elapsed_seconds": 70.23640654189512,
+        "raw_usage": {
+          "input_tokens": 6154,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 4864
+          },
+          "output_tokens": 3722,
+          "output_tokens_details": {
+            "reasoning_tokens": 3442
+          },
+          "total_tokens": 9876
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8457,
+            "details": {
+              "cached_tokens": 5888
+            }
+          },
+          "output": {
+            "total_tokens": 326,
+            "details": {
+              "reasoning_tokens": 185
+            }
+          },
+          "total_tokens": 8783
+        },
+        "elapsed_seconds": 9.153170082950965,
+        "raw_usage": {
+          "input_tokens": 8457,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5888
+          },
+          "output_tokens": 326,
+          "output_tokens_details": {
+            "reasoning_tokens": 185
+          },
+          "total_tokens": 8783
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 180648,
+            "details": {
+              "cached_tokens": 7936
+            }
+          },
+          "output": {
+            "total_tokens": 2542,
+            "details": {
+              "reasoning_tokens": 2517
+            }
+          },
+          "total_tokens": 183190
+        },
+        "elapsed_seconds": 51.50134487496689,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 180648,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 7936
+          },
+          "output_tokens": 2542,
+          "output_tokens_details": {
+            "reasoning_tokens": 2517
+          },
+          "total_tokens": 183190
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Successive reporting intervals for three consecutive driving-state contexts of the same taxi remain temporally consistent.",
+      "goal": "Detect irregular collector reporting cadence that could cause SmartCity services to analyze stale, delayed, or bursty taxi-state updates.",
+      "design_rationale": "Taxi collectors are expected to send driving states at a reasonably stable cadence. A large discrepancy between two adjacent elapsed-time intervals for the same taxi may indicate delayed transmission, missing contexts, or timestamp anomalies that can degrade dispatching and route-planning decisions."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 is consecutive to v1, v3 is consecutive to v2, and the timestamps are strictly increasing from v1 to v2 to v3, then the absolute difference between the elapsed time from v1 to v2 and the elapsed time from v2 to v3 is within a certain tolerance.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v2, v3) and bfunc4(v2, v3)) implies bfunc5(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi, and v2 is consecutive to v1",
+        "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "v2 and v3 belong to the same taxi, and v3 is consecutive to v2",
+        "implementation": "v2.carid == v3.carid && v3.grpid == v2.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "the timestamp recorded in v3 is later than the timestamp recorded in v2",
+        "implementation": "v3.timestamp > v2.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the absolute difference between the elapsed time from v1 to v2 and the elapsed time from v2 to v3 is within a certain tolerance",
+        "implementation": "abs((v2.timestamp - v1.timestamp) - (v3.timestamp - v2.timestamp)) <= NTHRESHOLD1",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 58.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "Successive reporting intervals for three consecutive driving-state contexts of the same taxi remain temporally consistent.",
+      "goal": "Detect irregular collector reporting cadence that could cause SmartCity services to analyze stale, delayed, or bursty taxi-state updates.",
+      "design_rationale": "Taxi collectors are expected to send driving states at a reasonably stable cadence. A large discrepancy between two adjacent elapsed-time intervals for the same taxi may indicate delayed transmission, missing contexts, or timestamp anomalies that can degrade dispatching and route-planning decisions."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 is consecutive to v1, v3 is consecutive to v2, and the timestamps are strictly increasing from v1 to v2 to v3, then the absolute difference between the elapsed time from v1 to v2 and the elapsed time from v2 to v3 is within a certain tolerance.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v2, v3) and bfunc4(v2, v3)) implies bfunc5(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi, and v2 is consecutive to v1",
+        "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "v2 and v3 belong to the same taxi, and v3 is consecutive to v2",
+        "implementation": "v2.carid == v3.carid && v3.grpid == v2.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "the timestamp recorded in v3 is later than the timestamp recorded in v2",
+        "implementation": "v3.timestamp > v2.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the absolute difference between the elapsed time from v1 to v2 and the elapsed time from v2 to v3 is within a certain tolerance",
+        "implementation": "abs((v2.timestamp - v1.timestamp) - (v3.timestamp - v2.timestamp)) <= 58.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

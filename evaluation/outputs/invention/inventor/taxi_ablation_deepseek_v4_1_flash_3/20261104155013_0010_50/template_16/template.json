@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Consecutive contexts from the same taxi have a positive inter-sample elapsed time that does not exceed a maximum sampling interval.",
+    "goal": "Detect missing, delayed, or corrupted sampling in a taxi's context stream by checking that successive records from the same taxi are separated by a plausible time gap.",
+    "design_rationale": "Each taxi's collector is expected to report driving states at a roughly regular cadence, so consecutive records of the same taxi should have timestamps in the correct order and be close enough in time. A much larger gap suggests data loss or transmission delay, while a non-positive gap suggests duplicated or corrupted timestamps."
+  },
+  "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi and v2 is the immediately following context of v1 (their grpid values differ by 1), the elapsed time from the timestamp of v1 to the timestamp of v2 is positive and does not exceed a certain maximum sampling interval.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and v2 is the immediately following context of v1 (their grpid values differ by 1)",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the elapsed time from the timestamp of v1 to the timestamp of v2 is positive and does not exceed a certain maximum sampling interval",
+      "implementation": "v2.timestamp - v1.timestamp > 0 && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "intent": {
+    "content": "A taxi following another taxi in the same direction must maintain a safe following distance that grows with the square of the relative speed.",
+    "goal": "Detect tailgating events or anomalous sensor readings in which a rear taxi approaches a leading taxi too closely given its speed advantage.",
+    "design_rationale": "In city traffic, a following taxi should keep enough distance to react and brake if the leading taxi slows. The minimum required stopping distance is proportional to the square of the relative speed between the two vehicles. Therefore, if two contemporaneous contexts from different taxis show one taxi behind and faster than the other within a moderate distance, the observed gap should be at least that braking-based safe distance."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is sufficiently small, the circular absolute angular difference between the bearing from the position recorded in v1 to the position recorded in v2 and v1.direction is sufficiently small, the circular absolute angular difference between v1.direction and v2.direction is sufficiently small, v1.speed is greater than v2.speed, and the geographic distance between the position recorded in v1 and the position recorded in v2 is smaller than a certain maximum following-distance threshold, then the geographic distance between the position recorded in v1 and the position recorded in v2 is at least a certain safe-following distance threshold that increases with the square of (v1.speed - v2.speed).",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((((bfunc1(v1,v2) and bfunc2(v1,v2)) and bfunc3(v1,v2)) and bfunc4(v1,v2)) and bfunc5(v1,v2)) and bfunc6(v1,v2)) implies bfunc7(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different vehicles (v1.carid is not equal to v2.carid).",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the timestamps of v1 and v2 is sufficiently small.",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The circular absolute angular difference between the bearing from the position recorded in v1 to the position recorded in v2 and v1.direction is sufficiently small.",
+      "implementation": "abs(((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) - v1.direction + 180) % 360) - 180) <= 20.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The circular absolute angular difference between v1.direction and v2.direction is sufficiently small.",
+      "implementation": "abs(((v1.direction - v2.direction + 180) % 360) - 180) <= 20.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is greater than v2.speed.",
+      "implementation": "v1.speed > v2.speed",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic distance between the positions recorded in v1 and v2 is smaller than a certain maximum following-distance threshold.",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) < 0.2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic distance between the positions recorded in v1 and v2 is at least a certain safe-following distance threshold that increases with the square of (v1.speed - v2.speed).",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) >= 0.001 + 1.5e-05 × pow(v1.speed - v2.speed, 2)",
+      "restrictions": []
+    }
+  ]
+}

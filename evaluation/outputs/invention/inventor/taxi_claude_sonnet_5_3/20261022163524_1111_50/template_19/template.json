@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "For two consecutive contexts of the same taxi, the constraint checks that the implied lateral (centripetal) acceleration, computed as the product of the speed at the later context and the rate of heading change between the two contexts, does not exceed a physically plausible upper bound.",
+    "goal": "Detect physically implausible turning maneuvers that combine vehicle speed and heading change rate in a way that no real taxi could sustain, which typically indicates GPS noise, direction sensor glitches, or data corruption rather than genuine driving behavior.",
+    "design_rationale": "A vehicle's ability to turn is governed by centripetal acceleration, which is approximately proportional to the product of its speed and its angular velocity (rate of heading change), not by angular velocity alone. A moderate heading change may be perfectly normal at low speed but physically impossible at high speed, and vice versa a very high angular rate combined with even moderate speed implies lateral forces far beyond what a taxi's tires and suspension can produce. Existing constraints separately bound the angular rate and separately require low speed for large heading changes, but neither captures the continuous, jointly multiplicative relationship between speed and turning rate that reflects real vehicle dynamics. This constraint fills that gap by directly bounding the combined physical quantity."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 equals the grpid recorded in v1 plus one, then the product of the speed recorded in v2 and the ratio of the circular angular difference between the direction recorded in v2 and the direction recorded in v1 to the timestamp difference between v2 and v1 does not exceed a certain upper bound representative of the maximum plausible centripetal acceleration achievable by a taxi.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 equals the grpid recorded in v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the product of the speed recorded in v2 and the ratio of the circular angular difference between the direction recorded in v2 and the direction recorded in v1 to the timestamp difference between v2 and v1 does not exceed a certain upper bound representative of the maximum plausible centripetal acceleration achievable by a taxi",
+      "implementation": "(min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) ÷ (v2.timestamp - v1.timestamp)) × v2.speed <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

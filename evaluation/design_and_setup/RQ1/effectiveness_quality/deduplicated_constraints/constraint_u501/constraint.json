@@ -1,0 +1,51 @@
+{
+  "intent": {
+    "content": "The rate of change of a taxi's heading (angular jerk) is bounded when the taxi is moving at high speed between consecutive GPS records.",
+    "goal": "Detect implausible rapid steering oscillations or GPS direction jumps across three consecutive high-speed records of the same taxi.",
+    "design_rationale": "A physical taxi is constrained by steering dynamics; even if each individual turn is possible at high speed, an abrupt change in the turn rate over a very short time is mechanically implausible and likely indicates erroneous direction data or GPS tracking anomalies."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if v1.carid = v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v2.timestamp is later than v1.timestamp, v3.timestamp is later than v2.timestamp, the time differences between v1 and v2 and between v2 and v3 are positive and sufficiently small, and the average speeds computed from the haversine distances between the locations reported in v1 and v2 and between v2 and v3 divided by the corresponding time differences are both sufficiently high, then the absolute difference between the rate of direction change from v1 to v2 and the rate of direction change from v2 to v3, divided by the time between the centers of these two intervals, does not exceed a certain angular jerk threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus 1",
+      "implementation": "(v2.timestamp - v1.timestamp) > 0 && (v2.timestamp - v1.timestamp) <= 60.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference v2.timestamp - v1.timestamp is positive and sufficiently small",
+      "implementation": "(v1.speed - v2.speed) ÷ (v2.timestamp - v1.timestamp) > 50.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between v1.direction and v2.direction divided by the time difference does not exceed a certain turning rate upper bound",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > 0.1",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "intent": {
+    "content": "The speed of a taxi remains sufficiently high in every intermediate context between two non-consecutive high-speed contexts that are only a few samples apart.",
+    "goal": "Detect transient speed drops or erroneous low-speed readings inside a short interval during which the taxi is otherwise traveling at high speed.",
+    "design_rationale": "A taxi cannot decelerate to a very low speed and then re-accelerate to a high speed within a short 2-to-4-sample window without exceeding physically plausible acceleration limits. Such a dip is more likely caused by sensor noise, data corruption, or an incorrectly associated record than by real driving behavior."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, v3 belongs to the same taxi, and the grpid of v3 lies strictly between the grpids of v1 and v2, the speed recorded in v3 is also sufficiently high (exceeds a certain high speed bound).",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v3) and bfunc6(v1, v2, v3)) implies bfunc7(v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is 2 to 4 contexts after v1, i.e., the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4",
+      "implementation": "v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in v1 and v2 are both sufficiently high",
+      "implementation": "v1.speed > NTHRESHOLD2 && v2.speed > NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 20"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v3 belongs to the same taxi as v1",
+      "implementation": "v3.carid == v1.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the grpid of v3 lies strictly between the grpids of v1 and v2",
+      "implementation": "v3.grpid > min(v1.grpid, v2.grpid) && v3.grpid < max(v1.grpid, v2.grpid)",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v3"
+      ],
+      "semantics": "the speed recorded in v3 is sufficiently high",
+      "implementation": "v3.speed > NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 20"
+      ]
+    }
+  ]
+}

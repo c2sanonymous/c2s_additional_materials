@@ -1,0 +1,703 @@
+{
+  "constraint_id": 39,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 434.8775579929352,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 170.11581883300096,
+      "structure_and_signatures": 121.6268248341512,
+      "symbolic_implementations": 81.42020933306776,
+      "symbol_instantiations": 55.7265416670125
+    },
+    "request_elapsed_seconds": 428.8893946672324,
+    "unattributed_elapsed_seconds": 5.9881633257027715,
+    "token_usage": {
+      "input": {
+        "total_tokens": 225442,
+        "details": {
+          "cached_tokens": 34816
+        }
+      },
+      "output": {
+        "total_tokens": 52073,
+        "details": {
+          "reasoning_tokens": 50313
+        }
+      },
+      "total_tokens": 277515
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6038
+          },
+          "output": {
+            "total_tokens": 8866,
+            "details": {
+              "reasoning_tokens": 8580
+            }
+          },
+          "total_tokens": 14904
+        },
+        "elapsed_seconds": 76.51664345804602,
+        "raw_usage": {
+          "input_tokens": [
+            6038
+          ],
+          "output_tokens": [
+            8866
+          ],
+          "total_tokens": [
+            14904
+          ],
+          "prompt_tokens": [
+            6038
+          ],
+          "completion_tokens": [
+            8866
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8580
+            }
+          ],
+          "time": [
+            74.55343687487766
+          ]
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid + 1, v2.timestamp is greater than v1.timestamp, the duration between v2.timestamp and v1.timestamp is sufficiently small, v1.speed is sufficiently low, v2.speed is sufficiently high compared to v1.speed, and the geographic distance between the position recorded in v1 and the position recorded in v2 is positive, then the circular absolute angular difference between v2.direction and the bearing of the displacement from the position recorded in v1 to the position recorded in v2 does not exceed a certain threshold."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6757,
+            "details": {
+              "cached_tokens": 4096
+            }
+          },
+          "output": {
+            "total_tokens": 5453,
+            "details": {
+              "reasoning_tokens": 5159
+            }
+          },
+          "total_tokens": 12210
+        },
+        "elapsed_seconds": 45.84308200003579,
+        "raw_usage": {
+          "input_tokens": [
+            6038,
+            6757
+          ],
+          "output_tokens": [
+            8866,
+            5453
+          ],
+          "total_tokens": [
+            14904,
+            12210
+          ],
+          "prompt_tokens": [
+            6038,
+            6757
+          ],
+          "completion_tokens": [
+            8866,
+            5453
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 4096
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8580
+            },
+            {
+              "reasoning_tokens": 5159
+            }
+          ],
+          "time": [
+            74.55343687487766,
+            44.11478570802137
+          ]
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid + 1, v2.timestamp is greater than v1.timestamp, the duration between v2.timestamp and v1.timestamp is sufficiently small, and v1.speed is sufficiently high, then the geographic distance between the position recorded in v2 and the position predicted by projecting from the position recorded in v1 along the direction recorded in v1 at the speed recorded in v1 for the duration between v2.timestamp and v1.timestamp does not exceed a certain threshold that increases with the duration."
+      },
+      {
+        "request_index": 3,
+        "phase": "intent_and_semantics",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7475,
+            "details": {
+              "cached_tokens": 6144
+            }
+          },
+          "output": {
+            "total_tokens": 5304,
+            "details": {
+              "reasoning_tokens": 4982
+            }
+          },
+          "total_tokens": 12779
+        },
+        "elapsed_seconds": 47.756093374919146,
+        "raw_usage": {
+          "input_tokens": [
+            6038,
+            6757,
+            7475
+          ],
+          "output_tokens": [
+            8866,
+            5453,
+            5304
+          ],
+          "total_tokens": [
+            14904,
+            12210,
+            12779
+          ],
+          "prompt_tokens": [
+            6038,
+            6757,
+            7475
+          ],
+          "completion_tokens": [
+            8866,
+            5453,
+            5304
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 4096
+            },
+            {
+              "cached_tokens": 6144
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8580
+            },
+            {
+              "reasoning_tokens": 5159
+            },
+            {
+              "reasoning_tokens": 4982
+            }
+          ],
+          "time": [
+            74.55343687487766,
+            44.11478570802137,
+            46.14050058298744
+          ]
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9005,
+            "details": {
+              "cached_tokens": 6144
+            }
+          },
+          "output": {
+            "total_tokens": 15653,
+            "details": {
+              "reasoning_tokens": 15224
+            }
+          },
+          "total_tokens": 24658
+        },
+        "elapsed_seconds": 121.6268248341512,
+        "raw_usage": {
+          "input_tokens": [
+            6038,
+            6757,
+            7475,
+            9005
+          ],
+          "output_tokens": [
+            8866,
+            5453,
+            5304,
+            15653
+          ],
+          "total_tokens": [
+            14904,
+            12210,
+            12779,
+            24658
+          ],
+          "prompt_tokens": [
+            6038,
+            6757,
+            7475,
+            9005
+          ],
+          "completion_tokens": [
+            8866,
+            5453,
+            5304,
+            15653
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 4096
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 6144
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8580
+            },
+            {
+              "reasoning_tokens": 5159
+            },
+            {
+              "reasoning_tokens": 4982
+            },
+            {
+              "reasoning_tokens": 15224
+            }
+          ],
+          "time": [
+            74.55343687487766,
+            44.11478570802137,
+            46.14050058298744,
+            119.88643404096365
+          ]
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 11753,
+            "details": {
+              "cached_tokens": 8192
+            }
+          },
+          "output": {
+            "total_tokens": 11579,
+            "details": {
+              "reasoning_tokens": 11233
+            }
+          },
+          "total_tokens": 23332
+        },
+        "elapsed_seconds": 81.42020933306776,
+        "raw_usage": {
+          "input_tokens": [
+            6038,
+            6757,
+            7475,
+            9005,
+            11753
+          ],
+          "output_tokens": [
+            8866,
+            5453,
+            5304,
+            15653,
+            11579
+          ],
+          "total_tokens": [
+            14904,
+            12210,
+            12779,
+            24658,
+            23332
+          ],
+          "prompt_tokens": [
+            6038,
+            6757,
+            7475,
+            9005,
+            11753
+          ],
+          "completion_tokens": [
+            8866,
+            5453,
+            5304,
+            15653,
+            11579
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 4096
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 8192
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8580
+            },
+            {
+              "reasoning_tokens": 5159
+            },
+            {
+              "reasoning_tokens": 4982
+            },
+            {
+              "reasoning_tokens": 15224
+            },
+            {
+              "reasoning_tokens": 11233
+            }
+          ],
+          "time": [
+            74.55343687487766,
+            44.11478570802137,
+            46.14050058298744,
+            119.88643404096365,
+            79.39753391686827
+          ]
+        }
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 184414,
+            "details": {
+              "cached_tokens": 10240
+            }
+          },
+          "output": {
+            "total_tokens": 5218,
+            "details": {
+              "reasoning_tokens": 5135
+            }
+          },
+          "total_tokens": 189632
+        },
+        "elapsed_seconds": 55.7265416670125,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            6038,
+            6757,
+            7475,
+            9005,
+            11753,
+            184414
+          ],
+          "output_tokens": [
+            8866,
+            5453,
+            5304,
+            15653,
+            11579,
+            5218
+          ],
+          "total_tokens": [
+            14904,
+            12210,
+            12779,
+            24658,
+            23332,
+            189632
+          ],
+          "prompt_tokens": [
+            6038,
+            6757,
+            7475,
+            9005,
+            11753,
+            184414
+          ],
+          "completion_tokens": [
+            8866,
+            5453,
+            5304,
+            15653,
+            11579,
+            5218
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 4096
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 6144
+            },
+            {
+              "cached_tokens": 8192
+            },
+            {
+              "cached_tokens": 10240
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8580
+            },
+            {
+              "reasoning_tokens": 5159
+            },
+            {
+              "reasoning_tokens": 4982
+            },
+            {
+              "reasoning_tokens": 15224
+            },
+            {
+              "reasoning_tokens": 11233
+            },
+            {
+              "reasoning_tokens": 5135
+            }
+          ],
+          "time": [
+            74.55343687487766,
+            44.11478570802137,
+            46.14050058298744,
+            119.88643404096365,
+            79.39753391686827,
+            53.08286258298904
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The heading of a taxi at the middle of three short consecutive GPS records should align with the overall displacement direction from the first to the third record.",
+      "goal": "Detect erratic or inconsistent heading readings that might be locally plausible but globally inconsistent with the vehicle's short-term path.",
+      "design_rationale": "Over a sufficiently short time interval, a taxi's path is typically nearly straight or gently curved. Therefore, the reported direction at the intermediate context should not deviate substantially from the straight-line bearing connecting the first and third positions. This constraint helps catch sensor noise, GPS jumps, or direction errors that could otherwise pass checks on individual consecutive pairs."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1.carid equals v2.carid and v2.carid equals v3.carid, v2.grpid equals v1.grpid + 1, v3.grpid equals v2.grpid + 1, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, the duration between v2.timestamp and v1.timestamp is sufficiently small, the duration between v3.timestamp and v2.timestamp is sufficiently small, and v2.speed is sufficiently high, then the circular absolute angular difference between v2.direction and the bearing of the displacement from the position recorded in v1 to the position recorded in v3 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1,v2) and bfunc2(v1,v2)) and bfunc3(v1,v2)) and (bfunc4(v1,v2) and (bfunc5(v1,v2) and bfunc6(v1,v2)))) implies bfunc7(v1,v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1.carid equals v2.carid",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.grpid equals v1.grpid + 1",
+        "implementation": "v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.timestamp is greater than v1.timestamp",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the duration between v2.timestamp and v1.timestamp is sufficiently small",
+        "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1.speed is sufficiently high",
+        "implementation": "v1.speed >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic distance between the position recorded in v1 and the position recorded in v2 is positive",
+        "implementation": "v1.latitude != v2.latitude || v1.longitude != v2.longitude",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the circular absolute angular difference between v2.direction and the bearing of the displacement from the position recorded in v1 to the position recorded in v2 does not exceed a certain threshold",
+        "implementation": "abs(atan2(sin(radians(v2.direction)) × radians(v2.latitude - v1.latitude) - cos(radians(v2.direction)) × radians(v2.longitude - v1.longitude) × cos(radians(v1.latitude)), cos(radians(v2.direction)) × radians(v2.latitude - v1.latitude) + sin(radians(v2.direction)) × radians(v2.longitude - v1.longitude) × cos(radians(v1.latitude)))) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 20.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 0.5
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The heading of a taxi at the middle of three short consecutive GPS records should align with the overall displacement direction from the first to the third record.",
+      "goal": "Detect erratic or inconsistent heading readings that might be locally plausible but globally inconsistent with the vehicle's short-term path.",
+      "design_rationale": "Over a sufficiently short time interval, a taxi's path is typically nearly straight or gently curved. Therefore, the reported direction at the intermediate context should not deviate substantially from the straight-line bearing connecting the first and third positions. This constraint helps catch sensor noise, GPS jumps, or direction errors that could otherwise pass checks on individual consecutive pairs."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1.carid equals v2.carid and v2.carid equals v3.carid, v2.grpid equals v1.grpid + 1, v3.grpid equals v2.grpid + 1, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, the duration between v2.timestamp and v1.timestamp is sufficiently small, the duration between v3.timestamp and v2.timestamp is sufficiently small, and v2.speed is sufficiently high, then the circular absolute angular difference between v2.direction and the bearing of the displacement from the position recorded in v1 to the position recorded in v3 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1,v2) and bfunc2(v1,v2)) and bfunc3(v1,v2)) and (bfunc4(v1,v2) and (bfunc5(v1,v2) and bfunc6(v1,v2)))) implies bfunc7(v1,v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1.carid equals v2.carid",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.grpid equals v1.grpid + 1",
+        "implementation": "v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.timestamp is greater than v1.timestamp",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the duration between v2.timestamp and v1.timestamp is sufficiently small",
+        "implementation": "v2.timestamp - v1.timestamp <= 30.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1.speed is sufficiently high",
+        "implementation": "v1.speed >= 20.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic distance between the position recorded in v1 and the position recorded in v2 is positive",
+        "implementation": "v1.latitude != v2.latitude || v1.longitude != v2.longitude",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the circular absolute angular difference between v2.direction and the bearing of the displacement from the position recorded in v1 to the position recorded in v2 does not exceed a certain threshold",
+        "implementation": "abs(atan2(sin(radians(v2.direction)) × radians(v2.latitude - v1.latitude) - cos(radians(v2.direction)) × radians(v2.longitude - v1.longitude) × cos(radians(v1.latitude)), cos(radians(v2.direction)) × radians(v2.latitude - v1.latitude) + sin(radians(v2.direction)) × radians(v2.longitude - v1.longitude) × cos(radians(v1.latitude)))) <= 0.5",
+        "restrictions": []
+      }
+    ]
+  }
+}

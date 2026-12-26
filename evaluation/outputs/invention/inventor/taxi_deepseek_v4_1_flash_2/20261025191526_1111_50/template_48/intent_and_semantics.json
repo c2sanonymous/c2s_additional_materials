@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The geographic distance between two consecutive contexts of the same taxi is bounded by a maximum plausible value.",
+    "goal": "Detect GPS jumps or erroneous data where the reported positions of two consecutive records of the same taxi are implausibly far apart given the maximum possible speed and the time between samples.",
+    "design_rationale": "A taxi cannot travel an arbitrarily large distance between two consecutive samples; the distance is limited by the maximum possible speed of the vehicle and the time elapsed. A distance exceeding this bound indicates a GPS error or data corruption."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is exactly one greater than the grpid of v1, the geographic distance between the positions recorded in v1 and v2 does not exceed a certain upper bound."
+}

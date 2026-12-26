@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 belonging to the same taxi, if the grpid recorded in v2 minus the grpid recorded in v1 is between 2 and 4 inclusive, and the speed recorded in v1 is significantly high, and the speed recorded in v2 is significantly high, then the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is significantly greater than zero.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

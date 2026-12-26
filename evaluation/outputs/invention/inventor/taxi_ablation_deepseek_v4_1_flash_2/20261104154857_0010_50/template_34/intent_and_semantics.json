@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The heading recorded at a taxi's intermediate context aligns with the overall bearing of its displacement across the surrounding contexts.",
+    "goal": "Detect direction-sensor errors or GPS position jumps by checking that a high-speed taxi's recorded heading is consistent with the direction of its short-term movement over three consecutive contexts.",
+    "design_rationale": "For a moving taxi, the instantaneous direction at the middle sample should approximately match the chord direction from the previous to the next sample over a short time interval. A mismatch indicates a faulty heading reading or a positional outlier that cannot be explained by normal turning at high speed."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2's grpid equals v1's grpid plus one, v3's grpid equals v2's grpid plus one, both timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are positive and within a certain short time window, the speed recorded in v2 is sufficiently high, and the geographic positions of v1 and v3 are distinct, the smaller angular difference between the direction recorded in v2 and the bearing from v1 to v3 computed from their longitudes and latitudes does not exceed a certain angular bound."
+}

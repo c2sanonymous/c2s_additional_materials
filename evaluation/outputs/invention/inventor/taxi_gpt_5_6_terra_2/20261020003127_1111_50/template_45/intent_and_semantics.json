@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The cumulative distance across three consecutive contexts of the same taxi is bounded by the distance physically traversable over the full observation interval.",
+    "goal": "Detect transient GPS jumps or inconsistent intermediate positions that can be missed when only the displacement between the first and last contexts is checked.",
+    "design_rationale": "A taxi may legitimately return near an earlier location, so a small first-to-last displacement alone does not validate its trajectory. However, the sum of the two consecutive geographic displacements cannot exceed what a taxi can travel at its maximum operational speed during the elapsed time, apart from a tolerance for GPS error."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus one, v3.grpid equals v2.grpid plus one, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, and v3.timestamp minus v1.timestamp is within a certain short collection window, the sum of the haversine distance from v1 to v2 and the haversine distance from v2 to v3 does not exceed the conservative maximum distance that a taxi can traverse at a configured maximum operational speed during v3.timestamp minus v1.timestamp, allowing a certain tolerance for GPS-position error."
+}

@@ -1,0 +1,55 @@
+{
+  "intent": {
+    "content": "For any two contexts from different taxis that are within the same time period, it is impossible for their GPS positions to nearly coincide (be closer than a very small distance) while both taxis are moving at non-negligible speeds.",
+    "goal": "Detect physically impossible records in which two moving taxis are reported at essentially the same location at the same instant, which would imply a collision or a positioning/sensor fault.",
+    "design_rationale": "Two distinct moving vehicles cannot occupy the same point in space at the same time; such a coincidence in the data can only arise from a GPS error or a reporting fault rather than a genuine traffic state. This constraint targets pure positional coincidence (an extremely tight distance bound) without relying on direction differences or speed-disparity comparisons, so it captures a distinct failure mode from the existing nearby-vehicle checks."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that v1 and v2 belong to different taxis, v1 and v2 are within the same time period (their timestamps differ by no more than a certain small value), the distance between their GPS positions is less than a certain very small value (their positions nearly coincide), and both v1 and v2 have non-negligible motion (their instantaneous speeds exceed a certain low threshold).",
+  "structure": "forall v1 in dataset (forall v2 in dataset (not (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are within the same time period (their timestamps differ by no more than a certain small value)",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 1"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the distance between the GPS positions of v1 and v2 is less than a certain very small value (their positions nearly coincide)",
+      "implementation": "pow(abs(v1.latitude - v2.latitude), 2) + pow(abs(v1.longitude - v2.longitude), 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 0.00000001"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both v1 and v2 have non-negligible motion (their instantaneous speeds exceed a certain low threshold)",
+      "implementation": "v1.speed > NTHRESHOLD3 && v2.speed > NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

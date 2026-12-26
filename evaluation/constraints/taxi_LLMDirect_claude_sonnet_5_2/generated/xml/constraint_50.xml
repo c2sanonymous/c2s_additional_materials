@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, the spatial distance between the GPS locations of v1 and v2 exceeds a certain threshold, and both the speed in v1 and the speed in v2 exceed a certain threshold, then the angular difference between the direction reported in v1 and the bearing from v1 to v2 computed from their GPS coordinates does not exceed a certain upper bound, and the angular difference between the direction reported in v2 and the bearing from v1 to v2 computed from their GPS coordinates does not exceed a certain upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <and>
+            <bfunc id="3"/>
+            <and>
+              <bfunc id="4"/>
+              <bfunc id="4"/>
+            </and>
+          </and>
+        </and>
+        <and>
+          <bfunc id="5"/>
+          <bfunc id="6"/>
+        </and>
+      </implies>
+    </forall>
+  </forall>
+</formula>

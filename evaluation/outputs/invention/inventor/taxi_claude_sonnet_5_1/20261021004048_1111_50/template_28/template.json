@@ -1,0 +1,101 @@
+{
+  "intent": {
+    "content": "Checks that when two vehicles within a cluster are both observed at near-standstill at approximately the same location and time, a third co-located vehicle recorded at approximately the same time does not report an anomalously high speed.",
+    "goal": "Detect speed anomalies in contexts where multiple co-located vehicles collectively confirm a genuine congested traffic state, providing stronger evidence than a single pairwise observation.",
+    "design_rationale": "In the SmartCity taxi fleet, a single slow vehicle at a location could be incidental (e.g., a passenger drop-off), but two simultaneously near-stationary vehicles at the same spot constitute strong evidence of real congestion. Under confirmed congestion, a third taxi at the same location and time recording a high speed is physically implausible and most likely indicates a sensor fault or data corruption. Using three vehicles as a consensus group makes this constraint structurally distinct from the existing pairwise congestion propagation constraint and more robust against false positives caused by isolated vehicle stops."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that the carid of v1, the carid of v2, and the carid of v3 are mutually distinct, the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small temporal threshold, the absolute difference between the timestamp of v1 and the timestamp of v3 does not exceed a certain small temporal threshold, the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain small proximity threshold, the haversine distance computed from the geographic coordinates of v1 and v3 does not exceed a certain small proximity threshold, the speed recorded in v1 does not exceed a certain sufficiently low threshold indicating near-standstill congestion, and the speed recorded in v2 does not exceed a certain sufficiently low threshold indicating near-standstill congestion, the speed recorded in v3 does not exceed a certain sufficiently high threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2) and bfunc6(v1, v3) and bfunc3(v1, v2) and bfunc7(v1, v3) and bfunc4(v1) and bfunc8(v2)) implies (not bfunc5(v3)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid of v1, the carid of v2, and the carid of v3 are mutually distinct (all three differ from each other)",
+      "implementation": "v1.carid != v2.carid && v1.carid != v3.carid && v2.carid != v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small temporal threshold",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain small proximity threshold",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians((v2.latitude - v1.latitude) ÷ 2)), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians((v2.longitude - v1.longitude) ÷ 2)), 2))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 0.5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 does not exceed a certain sufficiently low threshold indicating near-standstill congestion",
+      "implementation": "v1.speed <= NTHRESHOLD3",
+      "restrictions": [
+        "0 < NTHRESHOLD3 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v3"
+      ],
+      "semantics": "the speed recorded in v3 exceeds a certain sufficiently high threshold",
+      "implementation": "v3.speed > NTHRESHOLD4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the timestamp of v1 and the timestamp of v3 does not exceed a certain small temporal threshold",
+      "implementation": "abs(v1.timestamp - v3.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the haversine distance computed from the geographic coordinates of v1 and v3 does not exceed a certain small proximity threshold",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians((v3.latitude - v1.latitude) ÷ 2)), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians((v3.longitude - v1.longitude) ÷ 2)), 2))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 0.5"
+      ]
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 does not exceed a certain sufficiently low threshold indicating near-standstill congestion",
+      "implementation": "v2.speed <= NTHRESHOLD3",
+      "restrictions": [
+        "0 < NTHRESHOLD3 <= 10"
+      ]
+    }
+  ]
+}

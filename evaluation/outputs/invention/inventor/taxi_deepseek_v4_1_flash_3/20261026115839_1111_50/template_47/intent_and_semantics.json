@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Two contexts from different taxis that are spatially close within the same time period should have similar directions.",
+    "goal": "Detect heading inconsistencies between nearby taxis, which may indicate that one vehicle is on a different road, has a sensor error, or has a GPS anomaly.",
+    "design_rationale": "In a smart city, taxis operating in close spatial and temporal proximity are likely traveling along the same road segment or traffic flow, so their headings should be similar. A large heading discrepancy between nearby vehicles is physically inconsistent with normal traffic conditions and can reveal data quality issues, mapping errors, or sensor faults."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between the timestamps recorded in v1 and v2 is within a certain small range, and the haversine distance between the GPS locations (longitude and latitude) of v1 and v2 does not exceed a certain small upper bound, the absolute angular difference between the directions recorded in v1 and v2 does not exceed a certain upper bound."
+}

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid + 1, v2.timestamp is greater than v1.timestamp, the duration between v2.timestamp and v1.timestamp is sufficiently small, and both v1.speed and v2.speed are sufficiently high, then the root-sum-square of (i) the longitudinal acceleration computed as the absolute value of (v2.speed - v1.speed) divided by (v2.timestamp - v1.timestamp) and (ii) the lateral acceleration computed as the arithmetic mean of v1.speed and v2.speed multiplied by the circular absolute angular difference between v1.direction and v2.direction divided by (v2.timestamp - v1.timestamp), with appropriate unit conversion, does not exceed a certain maximum total acceleration threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <bfunc id="4"/>
+            </and>
+          </and>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

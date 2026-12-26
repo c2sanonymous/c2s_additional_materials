@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Each taxi's context sequence assigns a unique grpid to every context; distinct contexts from the same taxi cannot share the same grpid.",
+    "goal": "Detect duplicate or ambiguous sequence numbers in a taxi's context stream, which would corrupt ordering and temporal/spatial reasoning.",
+    "design_rationale": "The SmartCity system uses grpid to order each taxi's driving states and to identify consecutive and non-consecutive contexts. Duplicate grpid values within one taxi would make these relationships ambiguous and could lead to incorrect dispatching or route-planning decisions."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 are distinct contexts and v1 and v2 belong to the same taxi, then the grpid value recorded in v1 is not equal to the grpid value recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are distinct contexts, i.e., their id values are different",
+      "implementation": "v1.id != v2.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid value recorded in v1 is not equal to the grpid value recorded in v2",
+      "implementation": "v1.grpid != v2.grpid",
+      "restrictions": []
+    }
+  ]
+}

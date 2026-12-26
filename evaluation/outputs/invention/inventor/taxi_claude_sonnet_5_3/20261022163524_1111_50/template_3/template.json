@@ -1,0 +1,29 @@
+{
+  "intent": {
+    "content": "The constraint checks that the latitude and longitude values recorded in a single taxi context fall within the mathematically valid geodetic coordinate range, independent of any particular city or region boundary.",
+    "goal": "Detect contexts whose GPS coordinates are physically impossible according to the global coordinate system (e.g., a latitude or longitude value that exceeds the fundamental bounds of the Earth's coordinate system), which signals GPS module malfunction, data corruption, or transmission/parsing errors before any region-specific analysis is applied.",
+    "design_rationale": "Latitude and longitude are bounded by universal geodetic limits that apply everywhere on Earth, regardless of which city the taxi operates in. This is a more fundamental sanity check than a city-boundary check: a coordinate pair can be outside a specific city yet still be geodetically valid, but a coordinate pair outside the geodetic range is always invalid and indicates a sensor or data pipeline fault rather than the taxi simply being in the wrong place."
+  },
+  "semantics": "For any context v1, the latitude recorded in v1 lies within the valid geodetic latitude range and the longitude recorded in v1 lies within the valid geodetic longitude range.",
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The latitude value recorded in v1 lies within the valid geodetic latitude range.",
+      "implementation": "v1.latitude >= NTHRESHOLD1 && v1.latitude <= NTHRESHOLD2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The longitude value recorded in v1 lies within the valid geodetic longitude range.",
+      "implementation": "v1.longitude >= NTHRESHOLD3 && v1.longitude <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

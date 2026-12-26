@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that contexts sharing a record identifier agree on all their driving-state and sequence fields.",
+    "goal": "Detect identifier collisions or conflicting copies of a taxi driving-state record.",
+    "design_rationale": "The context identifier is defined as unique, so records bearing the same identifier must represent the same observed state. Conflicting values could otherwise corrupt trajectory reconstruction, dispatching, or route planning."
+  },
+  "semantics": "For any two contexts v1 and v2, either their id values differ, or their carid, grpid, timestamp, longitude, latitude, speed, and direction values are respectively equal."
+}

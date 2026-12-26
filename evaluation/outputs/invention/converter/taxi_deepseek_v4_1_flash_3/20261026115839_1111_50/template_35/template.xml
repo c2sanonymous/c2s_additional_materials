@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 such that v1.carid = v2.carid and v2.grpid - v1.grpid >= 2 (i.e., v2 is non-consecutive after v1), if v2.timestamp - v1.timestamp is positive and within a certain time window, and the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) is sufficiently large, then the smaller angular difference between v1.direction and v2.direction modulo 360 degrees divided by that straight-line distance does not exceed a certain upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "Check that the estimated lateral acceleration associated with the heading change between consecutive records of the same taxi remains within a plausible limit.",
+    "goal": "Detect speed-dependent turns that are implausibly sharp and may indicate erroneous speed, direction, or timestamp readings.",
+    "design_rationale": "A turn that is plausible at low speed can require excessive lateral acceleration at high speed. Over a short interval, average recorded speed multiplied by the average heading-change rate provides an approximate lateral-acceleration indicator; a separate limit can be calibrated for taxi handling and measurement uncertainty."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly one greater than the grpid of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, and both recorded speeds are sufficiently high, then the average of their recorded speeds, converted to meters per second, multiplied by the smaller circular difference between their recorded directions, converted to radians and divided by the elapsed time in seconds, does not exceed a certain plausible upper bound on the estimated lateral acceleration.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid of v2 is exactly one greater than the grpid of v1.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is later than the timestamp of v1 by a sufficiently short interval.",
+      "implementation": "v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The recorded speeds of both v1 and v2 are sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "20 <= NTHRESHOLD2 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The average of the recorded speeds of v1 and v2, converted to meters per second, multiplied by the smaller circular difference between their recorded directions, converted to radians and divided by the elapsed time in seconds, does not exceed a certain plausible upper bound on estimated lateral acceleration.",
+      "implementation": "((v1.speed + v2.speed) ÷ 7.2) × (radians(abs(((v2.direction - v1.direction + 180) % 360 + 360) % 360 - 180)) ÷ (v2.timestamp - v1.timestamp)) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

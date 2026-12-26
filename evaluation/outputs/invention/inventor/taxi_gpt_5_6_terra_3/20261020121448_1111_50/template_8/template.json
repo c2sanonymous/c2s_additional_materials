@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Check whether each recorded taxi position lies within a plausible operating region around the monitored city.",
+    "goal": "Flag GPS locations that may be erroneous or inconsistent with the SmartCity system's intended coverage.",
+    "design_rationale": "Taxis monitored by the city are expected to operate in or near its service area. A configured region that includes surrounding areas allows for trips beyond the city boundary while detecting positions implausibly far away."
+  },
+  "semantics": "For any context v1, the position determined by the latitude and longitude recorded in v1 is within the configured plausible operating region around the monitored city.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The position given by v1's latitude and longitude lies within the configured plausible operating region around the monitored city.",
+      "implementation": "v1.latitude >= NTHRESHOLD1 && v1.latitude <= NTHRESHOLD2 && v1.longitude >= NTHRESHOLD3 && v1.longitude <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

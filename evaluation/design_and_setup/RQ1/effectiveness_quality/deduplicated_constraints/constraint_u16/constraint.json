@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Check that each taxi driving context has a finite, nonnegative UNIX timestamp.",
+    "goal": "Detect malformed timestamps that could prevent reliable ordering or time-based analysis of taxi observations.",
+    "design_rationale": "SmartCity analyzes timestamped driving states for services such as dispatching and route planning. A finite timestamp on or after the UNIX epoch is appropriate for observations from a modern taxi monitoring system and can be checked using the context alone."
+  },
+  "semantics": "For any context v1, the timestamp recorded in v1 is finite and greater than or equal to zero seconds.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The timestamp recorded in context v1 is finite and greater than or equal to zero seconds.",
+      "implementation": "v1.timestamp >= 0 && v1.timestamp - v1.timestamp == 0",
+      "restrictions": []
+    }
+  ]
+}

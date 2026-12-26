@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if their carid values differ, their timestamps are equal, both recorded speeds are sufficiently high, and the smaller circular difference between their recorded directions is sufficiently close to 180 degrees, then the haversine distance between their recorded positions exceeds a certain proximity threshold calibrated to vehicle dimensions and GPS uncertainty.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <bfunc id="4"/>
+            </and>
+          </and>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

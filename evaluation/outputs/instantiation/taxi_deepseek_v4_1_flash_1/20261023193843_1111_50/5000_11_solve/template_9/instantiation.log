@@ -1,0 +1,64 @@
+========================= 20261023193843_1111_50/template_9 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261023193843_1111_50/template_9
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.0015747547149658203 seconds
+Constructed ctx data in 3.4809112548828125e-05 seconds
+Loaded data field types in 0.0005793571472167969 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - failed to compute range for field expression Abs(v1_grpid - v2_grpid): No range info for field grpid (from field symbol v1_grpid)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD1'
+    - computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - field expression Abs(v1_timestamp - v2_timestamp) → range [0.0, 998422434.0386941]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 998422434.0386941]
+Approximate computed ranges for 1 threshold symbols in 0.17 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 2 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - failed to compute range for field expression Abs(v1_grpid - v2_grpid): No range info for field grpid (from field symbol v1_grpid)
+        - no valid ranges computed for threshold symbol 'NTHRESHOLD1'
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v1_timestamp) + I*im(v1_timestamp).
+        - field expression Abs(v1_timestamp - v2_timestamp) → range [0.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 1000000000.0]
+Theoretical computed ranges for 1 threshold symbols in 0.09 seconds
+Symbol basic ranges: {'_N_THRESHOLD_2': (0.0, 1000000000.0)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.0013878345489501953 seconds
+Set solve data in 0.0013124942779541016 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 2, 1): ('and_1', 'bfunc_3_c1')
+Found Eformulas in 0.0013191699981689453 seconds
+Constructed main constraint in 147.72037649154663 seconds
+Constructed VE constraints in 15.740479707717896 seconds
+Constructed symbol domain constraints in 0.14777231216430664 seconds
+    - symbol inequalities:
+        - (<, _N_THRESHOLD_1): 81
+        - (<, _N_THRESHOLD_2): 1558
+    - symbol domains:
+        - _N_THRESHOLD_1: 82
+        - _N_THRESHOLD_2: 1559
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_1': Fraction(47, 1), '_N_THRESHOLD_2': Fraction(472, 1)}
+        - objective value: 13 out of 13
+        - solved in 14.837007761001587 seconds
+20261023193843_1111_50/template_9 (5000_11_solve) has 1 valid models
+********************************************* Solving process completes *********************************************
+======================= 20261023193843_1111_50/template_9 (5000_11_solve) instantiation completes =======================
+Total instantiation time: 178.90 seconds

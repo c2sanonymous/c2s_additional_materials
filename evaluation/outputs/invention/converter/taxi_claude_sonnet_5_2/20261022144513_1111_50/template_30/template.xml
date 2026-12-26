@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if the carid recorded in v1 is the same as the carid recorded in v3, and the grpid recorded in v3 immediately follows the grpid recorded in v1, and the carid recorded in v2 is the same as the carid recorded in v4, and the grpid recorded in v4 immediately follows the grpid recorded in v2, and the carid recorded in v1 is different from the carid recorded in v2, and the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2, and the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2, and the direction recorded in v1 is sufficiently close to the direction recorded in v2, and the speed recorded in v1 is significantly higher than the speed recorded in v2, then the spatial distance between the position recorded in v3 and the position recorded in v4 is strictly less than the spatial distance between the position recorded in v1 and the position recorded in v2.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <bfunc id="1"/>
+              <and>
+                <bfunc id="2"/>
+                <and>
+                  <bfunc id="3"/>
+                  <and>
+                    <bfunc id="4"/>
+                    <and>
+                      <bfunc id="5"/>
+                      <and>
+                        <bfunc id="6"/>
+                        <and>
+                          <bfunc id="7"/>
+                          <and>
+                            <bfunc id="8"/>
+                            <bfunc id="9"/>
+                          </and>
+                        </and>
+                      </and>
+                    </and>
+                  </and>
+                </and>
+              </and>
+            </and>
+            <bfunc id="10"/>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

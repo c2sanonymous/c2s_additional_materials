@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The identifier of each context is unique across the entire context sequence.",
+    "goal": "Detect duplicate context records that share the same id, which would cause ambiguity in tracking, aggregation, and anomaly detection.",
+    "design_rationale": "In the SmartCity system, each context is a timestamped record of a taxi's driving state. The id field is defined as a unique identifier for the context. Duplicate ids indicate data corruption, transmission errors, or merging issues, and must be flagged to ensure reliable analysis and dispatching."
+  },
+  "semantics": "For any two contexts v1 and v2, if the id recorded in v1 is equal to the id recorded in v2, then v1 and v2 are the same context."
+}

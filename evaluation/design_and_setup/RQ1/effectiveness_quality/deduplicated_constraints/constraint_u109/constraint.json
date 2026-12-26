@@ -1,0 +1,77 @@
+{
+  "intent": {
+    "content": "The constraint checks that two different taxis traveling in the same direction at close spatial proximity and within the same time window maintain a following gap (distance relative to speed) that is not too small, especially when both are moving at high speed.",
+    "goal": "To detect unsafe or anomalous following distances between taxis moving in the same direction, which could indicate either a real collision risk or a GPS/sensor inconsistency that falsely places two fast-moving vehicles too close together.",
+    "design_rationale": "In real traffic, when two vehicles travel in the same direction at similar times, the safe following distance should scale with their speed, since higher speeds require a larger buffer to avoid rear-end collisions (the well-known time-headway principle). A small absolute gap might be safe at low speed but dangerous at high speed, so the constraint ties the minimum acceptable gap to the vehicles' speed rather than treating all close-distance situations the same. This captures a collective, physically grounded safety property that emerges from the interaction between two independently reporting vehicles, which is distinct from a simple anti-overlap or speed-similarity check."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2, and the direction recorded in v1 is sufficiently close to the direction recorded in v2, and the speed recorded in v1 is sufficiently high, and the speed recorded in v2 is sufficiently high, then the ratio of the spatial distance between the position (longitude and latitude) recorded in v1 and the position recorded in v2 to the average of the speed recorded in v1 and the speed recorded in v2 is not sufficiently small.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and (bfunc4(v1) and bfunc6(v2))) implies (not bfunc5(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the direction recorded in v1 is sufficiently close to the direction recorded in v2",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently high",
+      "implementation": "v1.speed >= NTHRESHOLD3",
+      "restrictions": [
+        "40 <= NTHRESHOLD3 <= 80"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the spatial distance between the position (longitude and latitude) recorded in v1 and the position recorded in v2 to the average of the speed recorded in v1 and the speed recorded in v2 is sufficiently small",
+      "implementation": "(6371 × (2 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) ÷ ((v1.speed + v2.speed) ÷ 2) <= NTHRESHOLD4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is sufficiently high",
+      "implementation": "v2.speed >= NTHRESHOLD5",
+      "restrictions": [
+        "40 <= NTHRESHOLD5 <= 80"
+      ]
+    }
+  ]
+}

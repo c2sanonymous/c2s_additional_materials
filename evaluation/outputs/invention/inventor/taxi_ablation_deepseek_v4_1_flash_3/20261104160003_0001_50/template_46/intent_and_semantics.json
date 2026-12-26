@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Across neighboring taxi contexts, the displacement bearing should stay near the mean of their recorded headings.",
+    "goal": "Find consecutive observations whose GPS movement disagrees with the direction readings taken at both endpoints.",
+    "design_rationale": "A short vehicle transition supplies a geometric bearing that can be checked against the pair's average reported direction."
+  },
+  "semantics": "For two adjacent contexts v1 and v2 belonging to the same vehicle, the absolute difference between the bearing of their coordinate change and the mean of v1.direction and v2.direction must remain below an appropriate bound."
+}

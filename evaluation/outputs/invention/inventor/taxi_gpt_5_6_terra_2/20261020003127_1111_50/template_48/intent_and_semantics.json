@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The intermediate GPS position in three consecutive, steadily moving contexts of the same taxi remains close to the direct geographic path between the first and third positions.",
+    "goal": "Detect lateral GPS-position outliers that create an implausible zigzag in an otherwise straight, consistently headed taxi trajectory.",
+    "design_rationale": "When a taxi maintains sufficiently high speed and nearly constant heading over two consecutive reporting intervals, its middle reported position should remain near the geodesic path connecting the surrounding positions. A large cross-track deviation is more likely to result from GPS noise, a corrupted coordinate, or an incorrectly associated record than from normal vehicle motion."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus one, v3.grpid equals v2.grpid plus one, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, the elapsed time from v1 to v3 is within a certain short collection window, the speeds in v1, v2, and v3 are all sufficiently high, the circular absolute direction differences between v1.direction and v2.direction and between v2.direction and v3.direction are both sufficiently small, and the haversine distance between the positions in v1 and v3 is sufficiently large for a geographic path to be reliable, the cross-track distance from the position in v2 to the geodesic segment between the positions in v1 and v3 does not exceed a configured tolerance for normal turning and GPS-position error."
+}

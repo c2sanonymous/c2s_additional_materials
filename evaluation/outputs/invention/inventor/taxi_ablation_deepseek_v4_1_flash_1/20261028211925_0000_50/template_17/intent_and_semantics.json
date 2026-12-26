@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The speed recorded in a context should be consistent with the small geographic displacements to its immediate predecessor and successor contexts of the same taxi.",
+    "goal": "Detect contexts where the taxi is reported as moving at a high speed even though it barely moved over the two adjacent sampling intervals, indicating a possible speed-sensor error, GPS drift, or frozen location.",
+    "design_rationale": "If a taxi remains nearly stationary across two consecutive intervals, its instantaneous speed at the middle record should be low. A high middle speed despite negligible movement around it is physically inconsistent and useful for detecting anomalies in taxi driving-state data."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp gaps from v1 to v2 and from v2 to v3 are both positive and within a certain short time range, and the geographic distance computed from the latitude and longitude of v1 and v2 and the geographic distance computed from the latitude and longitude of v2 and v3 are both sufficiently small, the speed recorded in v2 does not exceed a certain moderate upper bound."
+}

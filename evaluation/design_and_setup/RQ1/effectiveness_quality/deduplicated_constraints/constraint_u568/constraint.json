@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "Two taxis from different vehicles that are near each other in time and whose headings are nearly perpendicular must maintain a spatial separation at least as large as a speed-dependent crossing threshold.",
+    "goal": "Flag dangerous close encounters between vehicles on intersecting trajectories, which could indicate an imminent side collision or a GPS/tracking error placing them too close together.",
+    "design_rationale": "Existing constraints address following and head-on encounters, but not side/right-angle encounters. In SmartCity, perpendicular high-speed close approaches are both physically risky and often indicate incorrect localization, so a dedicated separation constraint is needed."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold, the speed reported in v1 and the speed reported in v2 are both sufficiently high, and the absolute angular difference between the direction reported in v1 and the direction reported in v2 is close to a right angle (rather than being close to parallel or antiparallel), then the haversine distance between the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is larger than a certain crossing separation threshold, where that threshold is larger when the higher of the two reported speeds is higher.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid is not equal to v2.carid.",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold.",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speed reported in v1 and the speed reported in v2 are both sufficiently high.",
+      "implementation": "v1.speed >= 50.0 && v2.speed >= 50.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute angular difference between the direction reported in v1 and the direction reported in v2 is close to a right angle, rather than being close to parallel or antiparallel.",
+      "implementation": "abs(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) - 90) <= 22.5",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is larger than a certain crossing separation threshold, where that threshold is larger when the higher of v1.speed and v2.speed is higher.",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) > 0.02 + 0.0005 × max(v1.speed, v2.speed)",
+      "restrictions": []
+    }
+  ]
+}

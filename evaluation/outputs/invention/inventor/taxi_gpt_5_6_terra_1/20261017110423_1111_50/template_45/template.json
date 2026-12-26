@@ -1,0 +1,72 @@
+{
+  "intent": {
+    "content": "The geographic path across three consecutive high-speed contexts of the same taxi should be approximately additive when the taxi maintains a nearly constant heading.",
+    "goal": "Detect GPS position jumps, zigzag artifacts, or inconsistent intermediate records that make a taxi's measured path substantially longer than the direct displacement between its first and last context.",
+    "design_rationale": "A taxi traveling at high speed with little change in direction should follow a locally smooth trajectory, so the sum of the two consecutive segment distances should be close to the end-to-end distance. Comparing three consecutive contexts captures path-shape inconsistencies that cannot be identified from isolated pairwise speed or direction checks."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, where the three contexts belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the grpid of v3 is exactly one greater than the grpid of v2, the timestamps are strictly increasing, the speeds recorded in all three contexts are sufficiently high, the smallest circular angular difference between the directions of v1 and v2 and between the directions of v2 and v3 is within a small tolerance, and the elapsed time from v1 to v3 is within a short observation window, the geographic distance from v1 to v3 is not substantially smaller than the sum of the geographic distances from v1 to v2 and from v2 to v3, after allowing for positional measurement uncertainty.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and (bfunc2(v1, v2, v3) and (bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3)))) implies bfunc5(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi; the grpid of v2 is exactly one greater than the grpid of v1; and the grpid of v3 is exactly one greater than the grpid of v2",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the timestamps of v1, v2, and v3 are strictly increasing, and the elapsed time from v1 to v3 is within a short observation window",
+      "implementation": "v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp && v3.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 300"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speeds recorded in v1, v2, and v3 are all sufficiently high",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2 && v3.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "20 <= NTHRESHOLD2 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the smallest circular angular difference between the directions of v1 and v2 is within a small tolerance, and the smallest circular angular difference between the directions of v2 and v3 is within a small tolerance",
+      "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) <= NTHRESHOLD3 && min(abs(v3.direction - v2.direction), 360 - abs(v3.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the geographic distance from v1 to v3 is not substantially smaller than the sum of the geographic distances from v1 to v2 and from v2 to v3, after allowing for positional measurement uncertainty",
+      "implementation": "(6371 × 2 × atan2(sqrt(sin(radians(v3.latitude - v1.latitude) ÷ 2) × sin(radians(v3.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v1.longitude) ÷ 2) × sin(radians(v3.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v3.latitude - v1.latitude) ÷ 2) × sin(radians(v3.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v1.longitude) ÷ 2) × sin(radians(v3.longitude - v1.longitude) ÷ 2))))) + NTHRESHOLD4 >= (6371 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) + (6371 × 2 × atan2(sqrt(sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2)), sqrt(1 - (sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2)))))",
+      "restrictions": []
+    }
+  ]
+}

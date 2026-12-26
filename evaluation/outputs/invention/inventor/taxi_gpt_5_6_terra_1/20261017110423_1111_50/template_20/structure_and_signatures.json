@@ -1,0 +1,45 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid recorded in v1 equals the carid recorded in v2."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid recorded in v2 is exactly one greater than the grpid recorded in v1, so v1 and v2 are consecutive contexts for the same taxi."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp difference between v2 and v1 is within a relatively short reporting interval."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "Exactly one of the speeds recorded in v1 and v2 is sufficiently high and the other is sufficiently low."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic displacement from the longitude and latitude of v1 to those of v2 is not significantly lower than a conservative distance expected from the average of the speeds recorded in v1 and v2 multiplied by the timestamp difference between v2 and v1."
+    }
+  ]
+}

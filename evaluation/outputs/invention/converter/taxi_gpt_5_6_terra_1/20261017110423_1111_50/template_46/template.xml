@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 from different taxis, with timestamps within the same short time period, sufficiently high recorded speeds, geographic distance within a short car-following range but not below a safe separation distance, and a geographic bearing from the position recorded in v1 to the position recorded in v2 within a small angular tolerance of the direction recorded in v1, the smallest circular angular difference between the directions recorded in v1 and v2 is within a reasonable lane-following tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <bfunc id="1"/>
+              <bfunc id="2"/>
+            </and>
+            <bfunc id="3"/>
+          </and>
+          <bfunc id="4"/>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

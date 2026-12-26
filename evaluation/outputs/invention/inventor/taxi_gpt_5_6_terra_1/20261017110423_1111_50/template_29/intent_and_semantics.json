@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that two different taxis observed at nearly the same time will maintain adequate separation over a short future interval when their recorded positions, speeds, and directions are extrapolated assuming constant motion.",
+    "goal": "Detect potentially unsafe converging trajectories or anomalous driving-state records that predict an imminent near-collision, including oblique approaches not limited to directly head-on or perpendicular crossings.",
+    "design_rationale": "Taxis can approach one another at many relative angles in dense urban traffic. A short-horizon constant-motion projection uses the available location, speed, and direction fields to identify hazardous convergence before the taxis are currently at their closest positions, while limiting the prediction horizon so that the assumption remains physically reasonable."
+  },
+  "semantics": "For any two contexts v1 and v2 that belong to different vehicles, are within the same short time period, have sufficiently high recorded speeds, and whose positions extrapolated from their recorded speeds and directions predict a closest approach within a short future time horizon, the minimum geographic distance between their extrapolated positions during that horizon is not less than a minimum safe projected separation distance."
+}

@@ -1,0 +1,550 @@
+{
+  "constraint_id": 32,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 251.45347714424133,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 80.89366941596381,
+      "structure_and_signatures": 37.75274849985726,
+      "symbolic_implementations": 30.664262249832973,
+      "symbol_instantiations": 99.89318424998783
+    },
+    "request_elapsed_seconds": 249.20386441564187,
+    "unattributed_elapsed_seconds": 2.249612728599459,
+    "token_usage": {
+      "input": {
+        "total_tokens": 212353,
+        "details": {
+          "cached_tokens": 26368
+        }
+      },
+      "output": {
+        "total_tokens": 29483,
+        "details": {
+          "reasoning_tokens": 28134
+        }
+      },
+      "total_tokens": 241836
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5229
+          },
+          "output": {
+            "total_tokens": 8741,
+            "details": {
+              "reasoning_tokens": 8418
+            }
+          },
+          "total_tokens": 13970
+        },
+        "elapsed_seconds": 80.89366941596381,
+        "raw_usage": {
+          "input_tokens": [
+            5229
+          ],
+          "output_tokens": [
+            8741
+          ],
+          "total_tokens": [
+            13970
+          ],
+          "prompt_tokens": [
+            5229
+          ],
+          "completion_tokens": [
+            8741
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8418
+            }
+          ],
+          "time": [
+            78.9326280830428
+          ]
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6760,
+            "details": {
+              "cached_tokens": 4096
+            }
+          },
+          "output": {
+            "total_tokens": 2601,
+            "details": {
+              "reasoning_tokens": 2267
+            }
+          },
+          "total_tokens": 9361
+        },
+        "elapsed_seconds": 19.829335666960105,
+        "raw_usage": {
+          "input_tokens": [
+            5229,
+            6760
+          ],
+          "output_tokens": [
+            8741,
+            2601
+          ],
+          "total_tokens": [
+            13970,
+            9361
+          ],
+          "prompt_tokens": [
+            5229,
+            6760
+          ],
+          "completion_tokens": [
+            8741,
+            2601
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 4096
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8418
+            },
+            {
+              "reasoning_tokens": 2267
+            }
+          ],
+          "time": [
+            78.9326280830428,
+            18.015695999842137
+          ]
+        },
+        "error": "The structure is not valid under the required grammar: No terminal matches ')' in the current parser context, at line 1 col 140\n\nnd bfunc4(v1,v2)) implies bfunc5(v1,v2)))\n                                        ^\nExpected one of: \n\t* AND\n\t* OR\n\t* IMPLIES\n"
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7497,
+            "details": {
+              "cached_tokens": 6656
+            }
+          },
+          "output": {
+            "total_tokens": 2193,
+            "details": {
+              "reasoning_tokens": 1859
+            }
+          },
+          "total_tokens": 9690
+        },
+        "elapsed_seconds": 17.923412832897156,
+        "raw_usage": {
+          "input_tokens": [
+            5229,
+            6760,
+            7497
+          ],
+          "output_tokens": [
+            8741,
+            2601,
+            2193
+          ],
+          "total_tokens": [
+            13970,
+            9361,
+            9690
+          ],
+          "prompt_tokens": [
+            5229,
+            6760,
+            7497
+          ],
+          "completion_tokens": [
+            8741,
+            2601,
+            2193
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 4096
+            },
+            {
+              "cached_tokens": 6656
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8418
+            },
+            {
+              "reasoning_tokens": 2267
+            },
+            {
+              "reasoning_tokens": 1859
+            }
+          ],
+          "time": [
+            78.9326280830428,
+            18.015695999842137,
+            15.514858958078548
+          ]
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 10150,
+            "details": {
+              "cached_tokens": 7424
+            }
+          },
+          "output": {
+            "total_tokens": 3879,
+            "details": {
+              "reasoning_tokens": 3589
+            }
+          },
+          "total_tokens": 14029
+        },
+        "elapsed_seconds": 30.664262249832973,
+        "raw_usage": {
+          "input_tokens": [
+            5229,
+            6760,
+            7497,
+            10150
+          ],
+          "output_tokens": [
+            8741,
+            2601,
+            2193,
+            3879
+          ],
+          "total_tokens": [
+            13970,
+            9361,
+            9690,
+            14029
+          ],
+          "prompt_tokens": [
+            5229,
+            6760,
+            7497,
+            10150
+          ],
+          "completion_tokens": [
+            8741,
+            2601,
+            2193,
+            3879
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 4096
+            },
+            {
+              "cached_tokens": 6656
+            },
+            {
+              "cached_tokens": 7424
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8418
+            },
+            {
+              "reasoning_tokens": 2267
+            },
+            {
+              "reasoning_tokens": 1859
+            },
+            {
+              "reasoning_tokens": 3589
+            }
+          ],
+          "time": [
+            78.9326280830428,
+            18.015695999842137,
+            15.514858958078548,
+            28.159053249983117
+          ]
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 182717,
+            "details": {
+              "cached_tokens": 8192
+            }
+          },
+          "output": {
+            "total_tokens": 12069,
+            "details": {
+              "reasoning_tokens": 12001
+            }
+          },
+          "total_tokens": 194786
+        },
+        "elapsed_seconds": 99.89318424998783,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            5229,
+            6760,
+            7497,
+            10150,
+            182717
+          ],
+          "output_tokens": [
+            8741,
+            2601,
+            2193,
+            3879,
+            12069
+          ],
+          "total_tokens": [
+            13970,
+            9361,
+            9690,
+            14029,
+            194786
+          ],
+          "prompt_tokens": [
+            5229,
+            6760,
+            7497,
+            10150,
+            182717
+          ],
+          "completion_tokens": [
+            8741,
+            2601,
+            2193,
+            3879,
+            12069
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 0
+            },
+            {
+              "cached_tokens": 4096
+            },
+            {
+              "cached_tokens": 6656
+            },
+            {
+              "cached_tokens": 7424
+            },
+            {
+              "cached_tokens": 8192
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8418
+            },
+            {
+              "reasoning_tokens": 2267
+            },
+            {
+              "reasoning_tokens": 1859
+            },
+            {
+              "reasoning_tokens": 3589
+            },
+            {
+              "reasoning_tokens": 12001
+            }
+          ],
+          "time": [
+            78.9326280830428,
+            18.015695999842137,
+            15.514858958078548,
+            28.159053249983117,
+            98.08627925021574
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The combined longitudinal and lateral acceleration estimated from consecutive contexts of the same taxi does not exceed a physical traction limit.",
+      "goal": "Detect implausible maneuvers where a taxi simultaneously changes speed and direction too aggressively, which may indicate sensor errors, GPS noise, or corrupted driving-state data.",
+      "design_rationale": "Real vehicles are subject to a friction-limited total acceleration envelope. Even if longitudinal acceleration and lateral acceleration are each individually plausible, their combined effect can be physically impossible for a taxi to achieve. Using consecutive records of the same vehicle, both components can be estimated and checked jointly."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid + 1, v2.timestamp is greater than v1.timestamp, the duration between v2.timestamp and v1.timestamp is sufficiently small, and both v1.speed and v2.speed are sufficiently high, then the root-sum-square of (i) the longitudinal acceleration computed as the absolute value of (v2.speed - v1.speed) divided by (v2.timestamp - v1.timestamp) and (ii) the lateral acceleration computed as the arithmetic mean of v1.speed and v2.speed multiplied by the circular absolute angular difference between v1.direction and v2.direction divided by (v2.timestamp - v1.timestamp), with appropriate unit conversion, does not exceed a certain maximum total acceleration threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1,v2) and bfunc2(v1,v2) and bfunc3(v1,v2) and bfunc4(v1,v2) implies bfunc5(v1,v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi and are consecutive records of that taxi (v2.grpid = v1.grpid + 1)",
+        "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.timestamp is greater than v1.timestamp",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between v2.timestamp and v1.timestamp is sufficiently small",
+        "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "both v1.speed and v2.speed are sufficiently high",
+        "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the root-sum-square of the longitudinal acceleration and lateral acceleration computed from v1 and v2 with appropriate unit conversion does not exceed a certain maximum total acceleration threshold",
+        "implementation": "sqrt(pow((abs(v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp)) ÷ 3.6, 2) + pow((((v1.speed + v2.speed) ÷ 2) ÷ 3.6) × (radians(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction))) ÷ (v2.timestamp - v1.timestamp)), 2)) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 2.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 40.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 5.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The combined longitudinal and lateral acceleration estimated from consecutive contexts of the same taxi does not exceed a physical traction limit.",
+      "goal": "Detect implausible maneuvers where a taxi simultaneously changes speed and direction too aggressively, which may indicate sensor errors, GPS noise, or corrupted driving-state data.",
+      "design_rationale": "Real vehicles are subject to a friction-limited total acceleration envelope. Even if longitudinal acceleration and lateral acceleration are each individually plausible, their combined effect can be physically impossible for a taxi to achieve. Using consecutive records of the same vehicle, both components can be estimated and checked jointly."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid + 1, v2.timestamp is greater than v1.timestamp, the duration between v2.timestamp and v1.timestamp is sufficiently small, and both v1.speed and v2.speed are sufficiently high, then the root-sum-square of (i) the longitudinal acceleration computed as the absolute value of (v2.speed - v1.speed) divided by (v2.timestamp - v1.timestamp) and (ii) the lateral acceleration computed as the arithmetic mean of v1.speed and v2.speed multiplied by the circular absolute angular difference between v1.direction and v2.direction divided by (v2.timestamp - v1.timestamp), with appropriate unit conversion, does not exceed a certain maximum total acceleration threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1,v2) and bfunc2(v1,v2) and bfunc3(v1,v2) and bfunc4(v1,v2) implies bfunc5(v1,v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi and are consecutive records of that taxi (v2.grpid = v1.grpid + 1)",
+        "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.timestamp is greater than v1.timestamp",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between v2.timestamp and v1.timestamp is sufficiently small",
+        "implementation": "v2.timestamp - v1.timestamp <= 2.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "both v1.speed and v2.speed are sufficiently high",
+        "implementation": "v1.speed >= 40.0 && v2.speed >= 40.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the root-sum-square of the longitudinal acceleration and lateral acceleration computed from v1 and v2 with appropriate unit conversion does not exceed a certain maximum total acceleration threshold",
+        "implementation": "sqrt(pow((abs(v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp)) ÷ 3.6, 2) + pow((((v1.speed + v2.speed) ÷ 2) ÷ 3.6) × (radians(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction))) ÷ (v2.timestamp - v1.timestamp)), 2)) <= 5.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

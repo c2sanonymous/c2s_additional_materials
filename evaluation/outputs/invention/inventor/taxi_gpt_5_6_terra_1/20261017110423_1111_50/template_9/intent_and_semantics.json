@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The timestamp of each context is strictly later than the timestamp of the immediately preceding context for the same taxi.",
+    "goal": "Detect out-of-order, duplicated, or temporally inconsistent driving-state records before they are used for dispatching and route planning.",
+    "design_rationale": "The grpid field defines the order of consecutive contexts within each taxi, while the timestamp records when each state was observed. Timestamps should increase along this per-taxi sequence; a violation can indicate collector clock errors, transmission ordering problems, or corrupted records that could distort trajectory analysis."
+  },
+  "semantics": "For any two contexts v1 and v2 belonging to the same taxi, where the carid of v1 equals the carid of v2 and the grpid of v2 is exactly one greater than the grpid of v1, the timestamp of v2 is greater than the timestamp of v1."
+}

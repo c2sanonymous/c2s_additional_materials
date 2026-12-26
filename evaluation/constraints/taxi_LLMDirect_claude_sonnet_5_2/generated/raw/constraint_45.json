@@ -1,0 +1,313 @@
+{
+  "constraint_id": 45,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 156.09027099609375,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 48.939378042006865,
+      "structure_and_signatures": 25.47979833278805,
+      "symbolic_implementations": 17.107171999989077,
+      "symbol_instantiations": 61.48373379209079
+    },
+    "request_elapsed_seconds": 153.01008216687478,
+    "unattributed_elapsed_seconds": 3.0801888292189687,
+    "token_usage": {
+      "input": {
+        "total_tokens": 8,
+        "details": {
+          "cache_creation_input_tokens": 209126,
+          "cache_read_input_tokens": 29462
+        }
+      },
+      "output": {
+        "total_tokens": 7814
+      },
+      "total_tokens": 7822
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 7128
+            }
+          },
+          "output": {
+            "total_tokens": 3024
+          },
+          "total_tokens": 3026
+        },
+        "elapsed_seconds": 48.939378042006865,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7128,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 7128,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 3024,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 2691
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 2062,
+              "cache_read_input_tokens": 7128
+            }
+          },
+          "output": {
+            "total_tokens": 1962
+          },
+          "total_tokens": 1964
+        },
+        "elapsed_seconds": 25.47979833278805,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2062,
+          "cache_read_input_tokens": 7128,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2062,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1962,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 1495
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 3954,
+              "cache_read_input_tokens": 9190
+            }
+          },
+          "output": {
+            "total_tokens": 1413
+          },
+          "total_tokens": 1415
+        },
+        "elapsed_seconds": 17.107171999989077,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3954,
+          "cache_read_input_tokens": 9190,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3954,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1413,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 950
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 195982,
+              "cache_read_input_tokens": 13144
+            }
+          },
+          "output": {
+            "total_tokens": 1415
+          },
+          "total_tokens": 1417
+        },
+        "elapsed_seconds": 61.48373379209079,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 195982,
+          "cache_read_input_tokens": 13144,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 195982,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1415,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 1238
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Two taxis traveling in opposite directions within close spatial and temporal proximity should not both be at high speeds.",
+      "goal": "Detect GPS errors or unsafe driving situations where vehicles appear to be on a collision course at high speeds.",
+      "design_rationale": "In normal traffic, when two vehicles are very close spatially and moving in opposite directions, at least one should be traveling slowly (e.g., one is parking, turning, or they are on different road levels such as an overpass). Both vehicles at high speed in close proximity with opposite headings suggests GPS coordinate errors, map-matching failures, or dangerous situations that should be flagged."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to different vehicles, the spatial distance between their GPS locations is below a certain threshold, the absolute difference between their timestamps is below a certain threshold, and the angular difference in direction between v1 and v2 is close to 180 degrees (within a certain range around 180 degrees), then the speed in v1 or the speed in v2 is below a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to different vehicles",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 is below a certain threshold",
+        "implementation": "6371.0 × 2 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) < NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the timestamps of v1 and v2 is below a certain threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) < NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference in direction between v1 and v2 is close to 180 degrees (within a certain range around 180 degrees)",
+        "implementation": "abs(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) - 180) <= NTHRESHOLD3",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed in v1 or the speed in v2 is below a certain threshold",
+        "implementation": "v1.speed < NTHRESHOLD4 || v2.speed < NTHRESHOLD4",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.1
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 5.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 25.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "Two taxis traveling in opposite directions within close spatial and temporal proximity should not both be at high speeds.",
+      "goal": "Detect GPS errors or unsafe driving situations where vehicles appear to be on a collision course at high speeds.",
+      "design_rationale": "In normal traffic, when two vehicles are very close spatially and moving in opposite directions, at least one should be traveling slowly (e.g., one is parking, turning, or they are on different road levels such as an overpass). Both vehicles at high speed in close proximity with opposite headings suggests GPS coordinate errors, map-matching failures, or dangerous situations that should be flagged."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to different vehicles, the spatial distance between their GPS locations is below a certain threshold, the absolute difference between their timestamps is below a certain threshold, and the angular difference in direction between v1 and v2 is close to 180 degrees (within a certain range around 180 degrees), then the speed in v1 or the speed in v2 is below a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to different vehicles",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 is below a certain threshold",
+        "implementation": "6371.0 × 2 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) < 0.1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the timestamps of v1 and v2 is below a certain threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) < 5.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference in direction between v1 and v2 is close to 180 degrees (within a certain range around 180 degrees)",
+        "implementation": "abs(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) - 180) <= 30.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed in v1 or the speed in v2 is below a certain threshold",
+        "implementation": "v1.speed < 25.0 || v2.speed < 25.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

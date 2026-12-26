@@ -1,0 +1,29 @@
+{
+  "intent": {
+    "content": "Check that each recorded latitude and longitude is within its valid geographic coordinate range.",
+    "goal": "Detect invalid GPS coordinates that could corrupt taxi positioning, dispatching, or route planning.",
+    "design_rationale": "Latitude and longitude have fixed geographic domains regardless of where a taxi operates. Values outside those domains cannot represent a valid position and may indicate a sensor or data-processing error."
+  },
+  "semantics": "For any context v1, the latitude recorded in v1 is between -90 and 90 degrees inclusive, and the longitude recorded in v1 is between -180 and 180 degrees inclusive.",
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The latitude recorded in v1 is between -90 and 90 degrees inclusive.",
+      "implementation": "v1.latitude >= -90 && v1.latitude <= 90",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The longitude recorded in v1 is between -180 and 180 degrees inclusive.",
+      "implementation": "v1.longitude >= -180 && v1.longitude <= 180",
+      "restrictions": []
+    }
+  ]
+}

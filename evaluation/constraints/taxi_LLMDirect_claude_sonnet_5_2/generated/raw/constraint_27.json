@@ -1,0 +1,307 @@
+{
+  "constraint_id": 27,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 109.54352474212646,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 52.33788324985653,
+      "structure_and_signatures": 9.373997500166297,
+      "symbolic_implementations": 10.002241791924462,
+      "symbol_instantiations": 35.79031891701743
+    },
+    "request_elapsed_seconds": 107.50444145896472,
+    "unattributed_elapsed_seconds": 2.0390832831617445,
+    "token_usage": {
+      "input": {
+        "total_tokens": 8,
+        "details": {
+          "cache_creation_input_tokens": 207135,
+          "cache_read_input_tokens": 22773
+        }
+      },
+      "output": {
+        "total_tokens": 6057
+      },
+      "total_tokens": 6065
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 4944
+            }
+          },
+          "output": {
+            "total_tokens": 3020
+          },
+          "total_tokens": 3022
+        },
+        "elapsed_seconds": 52.33788324985653,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4944,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4944,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 3020,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 2716
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 1988,
+              "cache_read_input_tokens": 4944
+            }
+          },
+          "output": {
+            "total_tokens": 489
+          },
+          "total_tokens": 491
+        },
+        "elapsed_seconds": 9.373997500166297,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1988,
+          "cache_read_input_tokens": 4944,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 1988,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 489,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 3965,
+              "cache_read_input_tokens": 6932
+            }
+          },
+          "output": {
+            "total_tokens": 627
+          },
+          "total_tokens": 629
+        },
+        "elapsed_seconds": 10.002241791924462,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3965,
+          "cache_read_input_tokens": 6932,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3965,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 627,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 196238,
+              "cache_read_input_tokens": 10897
+            }
+          },
+          "output": {
+            "total_tokens": 1921
+          },
+          "total_tokens": 1923
+        },
+        "elapsed_seconds": 35.79031891701743,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 196238,
+          "cache_read_input_tokens": 10897,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 196238,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1921,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 1780
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi reports high speed in a context and sufficient time elapses before the next context, the spatial displacement must exceed a minimum threshold.",
+      "goal": "Detect cases where a taxi reports high speed but the GPS displacement to the next context is too small, indicating either speed sensor malfunction or GPS positioning errors.",
+      "design_rationale": "A vehicle traveling at high speed over a reasonable time interval must cover a minimum distance; if the GPS locations show minimal displacement despite high reported speed and sufficient elapsed time, this indicates a data quality issue that could compromise route planning and dispatching decisions."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is above a certain threshold, and the time difference between the timestamps of v2 and v1 is above a certain lower bound, then the spatial distance between the GPS locations of v1 and v2 exceeds a certain lower bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1) and bfunc4(v1, v2))) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is above a certain threshold",
+        "implementation": "v1.speed > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between the timestamps of v2 and v1 is above a certain lower bound",
+        "implementation": "v2.timestamp - v1.timestamp > NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 exceeds a certain lower bound",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 50.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 10.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 0.1
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi reports high speed in a context and sufficient time elapses before the next context, the spatial displacement must exceed a minimum threshold.",
+      "goal": "Detect cases where a taxi reports high speed but the GPS displacement to the next context is too small, indicating either speed sensor malfunction or GPS positioning errors.",
+      "design_rationale": "A vehicle traveling at high speed over a reasonable time interval must cover a minimum distance; if the GPS locations show minimal displacement despite high reported speed and sufficient elapsed time, this indicates a data quality issue that could compromise route planning and dispatching decisions."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is above a certain threshold, and the time difference between the timestamps of v2 and v1 is above a certain lower bound, then the spatial distance between the GPS locations of v1 and v2 exceeds a certain lower bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1) and bfunc4(v1, v2))) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is above a certain threshold",
+        "implementation": "v1.speed > 50.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between the timestamps of v2 and v1 is above a certain lower bound",
+        "implementation": "v2.timestamp - v1.timestamp > 10.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 exceeds a certain lower bound",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > 0.1",
+        "restrictions": []
+      }
+    ]
+  }
+}

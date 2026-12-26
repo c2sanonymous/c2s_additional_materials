@@ -1,0 +1,85 @@
+======================= 20261112135338_1111_50/template_49 (5000_11_solve) instantiation starts =======================
+- scenario: taxi
+- template: 20261112135338_1111_50/template_49
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.00471043586730957 seconds
+Constructed ctx data in 7.152557373046875e-05 seconds
+Loaded data field types in 0.0003571510314941406 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 2 bfunc implementations
+    - processed comparison expressions for 4 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-998817515.4256141, 999686218.4306254]
+        - final range for threshold symbol 'NTHRESHOLD1': [-998817515.4256141, 999686218.4306254]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+    - computing range for threshold symbol 'NTHRESHOLD3' with 1 field expressions
+        - field expression v2_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD3': [0.0, 250.0]
+    - computing range for threshold symbol 'NTHRESHOLD4' with 1 field expressions
+        - field expression Abs(Mod(1.0*v1_direction - 180.0*atan2(sin(pi*(-v1_longitude/180 + v2_longitude/180))*cos(pi*v2_latitude/180), -sin(pi*v1_latitude/180)*cos(pi*v2_latitude/180)*cos(pi*(-v1_longitude/180 + v2_longitude/180)) + sin(pi*v2_latitude/180)*cos(pi*v1_latitude/180))/pi + 180.0, 360.0) - 180.0) → range [2.114575181622058e-11, 179.99999999739657]
+        - final range for threshold symbol 'NTHRESHOLD4': [2.114575181622058e-11, 179.99999999739657]
+Approximate computed ranges for 4 threshold symbols in 1.42 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 2 bfunc implementations
+    - processed comparison expressions for 4 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v2_timestamp → range [-1000000000.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-1000000000.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 1 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD3' with 1 field expressions
+        - field expression v2_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD3': [0.0, 250.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD4' with 1 field expressions
+Function '_solve_gradient' [thread] timed out (10s), main thread has given up waiting. Background thread is still running.
+Function '_solve_critical_expr' [thread] timed out (5s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+        - field expression Abs(Mod(1.0*v1_direction - 180.0*atan2(sin(pi*(-v1_longitude/180 + v2_longitude/180))*cos(pi*v2_latitude/180), -sin(pi*v1_latitude/180)*cos(pi*v2_latitude/180)*cos(pi*(-v1_longitude/180 + v2_longitude/180)) + sin(pi*v2_latitude/180)*cos(pi*v1_latitude/180))/pi + 180.0, 360.0) - 180.0) → range [nan, nan]
+        - empty intersection for threshold symbol 'NTHRESHOLD4': nan > nan
+Theoretical computed ranges for 3 threshold symbols in 35.91 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-1000000000.0, 1000000000.0), '_N_THRESHOLD_2': (0.0, 250.0), '_N_THRESHOLD_3': (0.0, 250.0), '_N_THRESHOLD_4': (2.114575181622058e-11, 179.99999999739657)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.0027811527252197266 seconds
+Set solve data in 0.0015904903411865234 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 2, 1): ('and_7', 'bfunc_2_c1')
+Found Eformulas in 0.0010700225830078125 seconds
+Constructed main constraint in 48.145766258239746 seconds
+Constructed VE constraints in 0.009676218032836914 seconds
+Constructed symbol domain constraints in 0.057045698165893555 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 11
+        - (<, _N_THRESHOLD_2): 38
+        - (>, _N_THRESHOLD_3): 8
+        - (>=, _N_THRESHOLD_4): 88
+    - symbol domains:
+        - _N_THRESHOLD_1: 12
+        - _N_THRESHOLD_2: 39
+        - _N_THRESHOLD_3: 9
+        - _N_THRESHOLD_4: 89
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_3': Fraction(9000001, 1000000), '_N_THRESHOLD_2': Fraction(32, 1), '_N_THRESHOLD_1': Fraction(55, 1), '_N_THRESHOLD_4': Fraction(7984332147286127, 70368744177664)}
+        - objective value: 22 out of 25
+        - solved in 0.020174264907836914 seconds
+20261112135338_1111_50/template_49 (5000_11_solve) has 1 valid models
+********************************************* Solving process completes *********************************************
+====================== 20261112135338_1111_50/template_49 (5000_11_solve) instantiation completes =====================
+Total instantiation time: 86.38 seconds

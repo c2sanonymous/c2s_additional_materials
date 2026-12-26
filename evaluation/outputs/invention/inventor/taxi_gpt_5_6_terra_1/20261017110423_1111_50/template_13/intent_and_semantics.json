@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that two consecutive records for the same taxi do not report sustained high speed and nearly unchanged heading while showing an implausibly small geographic displacement.",
+    "goal": "Detect inconsistent combinations of speed, direction, timestamps, and GPS positions that may indicate a frozen or erroneous location report.",
+    "design_rationale": "A taxi that is moving at sufficiently high speed over a reporting interval and maintains approximately the same heading should make meaningful progress in that direction. Very little displacement under these conditions is unlikely during normal city driving and can undermine dispatching and route-planning decisions."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid of v1 equals the carid of v2, the grpid of v2 is exactly one greater than the grpid of v1, the speeds recorded in v1 and v2 are both sufficiently high, and the smallest circular angular difference between the directions recorded in v1 and v2 is within a small tolerance, then the geographic displacement from the longitude and latitude of v1 to those of v2 is not significantly lower than the distance reasonably expected from the recorded speeds and the timestamp difference between v1 and v2."
+}

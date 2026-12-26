@@ -1,0 +1,29 @@
+{
+  "intent": {
+    "content": "The speed recorded in a taxi driving context must be non-negative and must not exceed a reasonable upper bound for urban taxi operation.",
+    "goal": "Detect contexts where the speed value is physically impossible (negative) or implausibly high, which may indicate sensor malfunctions, odometer errors, or data corruption in the telemetry pipeline.",
+    "design_rationale": "Speed is explicitly defined in this schema as a scalar quantity representing magnitude without direction, making any negative value physically impossible by definition. Beyond the lower bound, taxis operate within urban environments subject to road infrastructure and traffic conditions; a speed value far exceeding what is achievable on city roads is operationally implausible and is a strong signal of a sensor fault or transmission error rather than legitimate vehicle behavior. Constraining both ends of the speed range on a per-context basis provides a first-line sanity check before any cross-context analysis is performed."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is greater than or equal to zero and does not exceed a certain reasonable upper bound for urban taxi driving.",
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed recorded in v1 is non-negative (greater than or equal to zero).",
+      "implementation": "v1.speed >= 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed recorded in v1 does not exceed a reasonable upper bound for urban taxi driving.",
+      "implementation": "v1.speed <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

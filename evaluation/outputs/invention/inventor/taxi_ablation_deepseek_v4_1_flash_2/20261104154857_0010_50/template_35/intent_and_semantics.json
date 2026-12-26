@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The turning curvature (heading change per unit distance) between two consecutive contexts of the same taxi is bounded when both speeds are high.",
+    "goal": "Detect physically implausible sharp turns at high speed, which may indicate GPS errors or sensor anomalies.",
+    "design_rationale": "At high speeds, a taxi cannot change its heading drastically over a short distance due to physical turning radius limits. Normalizing heading change by distance rather than time provides a speed-independent measure of path curvature; a large value suggests inconsistent position or direction readings."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid equals v1's grpid plus one, the timestamp difference between v2 and v1 is positive and within a certain short time window, both the speed recorded in v1 and the speed recorded in v2 are sufficiently high, and the geographic positions of v1 and v2 are distinct, the smaller angular difference between the direction recorded in v1 and the direction recorded in v2, divided by the haversine distance computed from v1's and v2's longitudes and latitudes, does not exceed a certain maximum curvature bound."
+}

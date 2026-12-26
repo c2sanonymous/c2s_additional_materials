@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The timestamp in each taxi driving context must be a finite and plausible UNIX time value for the SmartCity data-collection period.",
+    "goal": "Detect contexts whose timestamps are malformed, stale beyond the supported collection period, or implausibly future-dated, so that unreliable driving records are not used for dispatching, route planning, or traffic analysis.",
+    "design_rationale": "Each context represents an instantaneous observed driving state, and its timestamp establishes when that observation occurred. A plausible timestamp is therefore necessary to interpret the location, speed, and direction as a usable real-time taxi state."
+  },
+  "semantics": "For any context v1, the timestamp recorded in v1 is finite and lies within a plausible UNIX timestamp range for the SmartCity system's data-collection period."
+}

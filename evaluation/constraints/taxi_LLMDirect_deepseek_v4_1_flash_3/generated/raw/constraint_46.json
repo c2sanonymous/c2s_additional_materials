@@ -1,0 +1,513 @@
+{
+  "constraint_id": 46,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 380.045480966568,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 144.1626121250447,
+      "structure_and_signatures": 107.1466100839898,
+      "symbolic_implementations": 40.353619707981125,
+      "symbol_instantiations": 84.12451312504709
+    },
+    "request_elapsed_seconds": 375.7873550420627,
+    "unattributed_elapsed_seconds": 4.258125924505293,
+    "token_usage": {
+      "input": {
+        "total_tokens": 253087,
+        "details": {
+          "cached_tokens": 13184
+        }
+      },
+      "output": {
+        "total_tokens": 47592,
+        "details": {
+          "reasoning_tokens": 36579
+        }
+      },
+      "total_tokens": 300679
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8115,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 17129,
+            "details": {
+              "reasoning_tokens": 16778
+            }
+          },
+          "total_tokens": 25244
+        },
+        "elapsed_seconds": 144.1626121250447,
+        "raw_usage": {
+          "input_tokens": [
+            8115
+          ],
+          "output_tokens": [
+            17129
+          ],
+          "total_tokens": [
+            25244
+          ],
+          "prompt_tokens": [
+            8115
+          ],
+          "completion_tokens": [
+            17129
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 16778
+            }
+          ],
+          "time": [
+            142.52684812503867
+          ]
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9477,
+            "details": {
+              "cached_tokens": 1024
+            }
+          },
+          "output": {
+            "total_tokens": 13567,
+            "details": {
+              "reasoning_tokens": 3551
+            }
+          },
+          "total_tokens": 23044
+        },
+        "elapsed_seconds": 98.52903149998747,
+        "raw_usage": {
+          "input_tokens": [
+            8115,
+            9477
+          ],
+          "output_tokens": [
+            17129,
+            13567
+          ],
+          "total_tokens": [
+            25244,
+            23044
+          ],
+          "prompt_tokens": [
+            8115,
+            9477
+          ],
+          "completion_tokens": [
+            17129,
+            13567
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 16778
+            },
+            {
+              "reasoning_tokens": 3551
+            }
+          ],
+          "time": [
+            142.52684812503867,
+            96.56525512505323
+          ]
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 19540,
+            "details": {
+              "cached_tokens": 9472
+            }
+          },
+          "output": {
+            "total_tokens": 1000,
+            "details": {
+              "reasoning_tokens": 782
+            }
+          },
+          "total_tokens": 20540
+        },
+        "elapsed_seconds": 8.617578584002331,
+        "raw_usage": {
+          "input_tokens": [
+            8115,
+            9477,
+            19540
+          ],
+          "output_tokens": [
+            17129,
+            13567,
+            1000
+          ],
+          "total_tokens": [
+            25244,
+            23044,
+            20540
+          ],
+          "prompt_tokens": [
+            8115,
+            9477,
+            19540
+          ],
+          "completion_tokens": [
+            17129,
+            13567,
+            1000
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 9472
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 16778
+            },
+            {
+              "reasoning_tokens": 3551
+            },
+            {
+              "reasoning_tokens": 782
+            }
+          ],
+          "time": [
+            142.52684812503867,
+            96.56525512505323,
+            7.094393208157271
+          ]
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 21759,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 6316,
+            "details": {
+              "reasoning_tokens": 5975
+            }
+          },
+          "total_tokens": 28075
+        },
+        "elapsed_seconds": 40.353619707981125,
+        "raw_usage": {
+          "input_tokens": [
+            8115,
+            9477,
+            19540,
+            21759
+          ],
+          "output_tokens": [
+            17129,
+            13567,
+            1000,
+            6316
+          ],
+          "total_tokens": [
+            25244,
+            23044,
+            20540,
+            28075
+          ],
+          "prompt_tokens": [
+            8115,
+            9477,
+            19540,
+            21759
+          ],
+          "completion_tokens": [
+            17129,
+            13567,
+            1000,
+            6316
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 9472
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 16778
+            },
+            {
+              "reasoning_tokens": 3551
+            },
+            {
+              "reasoning_tokens": 782
+            },
+            {
+              "reasoning_tokens": 5975
+            }
+          ],
+          "time": [
+            142.52684812503867,
+            96.56525512505323,
+            7.094393208157271,
+            38.441669709049165
+          ]
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 194196,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 9580,
+            "details": {
+              "reasoning_tokens": 9493
+            }
+          },
+          "total_tokens": 203776
+        },
+        "elapsed_seconds": 84.12451312504709,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            8115,
+            9477,
+            19540,
+            21759,
+            194196
+          ],
+          "output_tokens": [
+            17129,
+            13567,
+            1000,
+            6316,
+            9580
+          ],
+          "total_tokens": [
+            25244,
+            23044,
+            20540,
+            28075,
+            203776
+          ],
+          "prompt_tokens": [
+            8115,
+            9477,
+            19540,
+            21759,
+            194196
+          ],
+          "completion_tokens": [
+            17129,
+            13567,
+            1000,
+            6316,
+            9580
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 9472
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 16778
+            },
+            {
+              "reasoning_tokens": 3551
+            },
+            {
+              "reasoning_tokens": 782
+            },
+            {
+              "reasoning_tokens": 5975
+            },
+            {
+              "reasoning_tokens": 9493
+            }
+          ],
+          "time": [
+            142.52684812503867,
+            96.56525512505323,
+            7.094393208157271,
+            38.441669709049165,
+            82.52289220807143
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "For three consecutive contexts of the same taxi with short time intervals, the GPS displacement from the first to the third should be consistent with the distance estimated by trapezoidal integration of the reported speeds.",
+      "goal": "Detect inconsistencies between GPS location changes and reported instantaneous speeds that may indicate sensor errors, GPS jumps, or data corruption.",
+      "design_rationale": "Over a short sampling interval, the GPS-derived path length of a taxi should approximate the time integral of its reported speed. Using three consecutive samples and trapezoidal integration provides a smooth consistency check that tolerates normal acceleration while flagging implausible combinations of speed readings and positional displacement."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1.carid, v2.carid, and v3.carid are all equal, v2.grpid equals v1.grpid plus 1, v3.grpid equals v2.grpid plus 1, v2.timestamp is later than v1.timestamp, v3.timestamp is later than v2.timestamp, the time difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the time difference between v3.timestamp and v2.timestamp is positive and sufficiently small, then the absolute difference between the haversine distance between the location (longitude and latitude) reported in v1 and the location (longitude and latitude) reported in v3 and the distance computed by trapezoidal integration from the speeds reported in v1, v2, and v3 over the two time intervals does not exceed a certain small distance threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to different vehicles",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute time difference between v1.timestamp and v2.timestamp is within a certain small time threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute speed difference between v1 and v2 does not exceed a speed threshold that increases with the haversine distance between the GPS locations of v1 and v2",
+        "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD2 + NTHRESHOLD3 × 6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 1.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 15.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 60.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "For three consecutive contexts of the same taxi with short time intervals, the GPS displacement from the first to the third should be consistent with the distance estimated by trapezoidal integration of the reported speeds.",
+      "goal": "Detect inconsistencies between GPS location changes and reported instantaneous speeds that may indicate sensor errors, GPS jumps, or data corruption.",
+      "design_rationale": "Over a short sampling interval, the GPS-derived path length of a taxi should approximate the time integral of its reported speed. Using three consecutive samples and trapezoidal integration provides a smooth consistency check that tolerates normal acceleration while flagging implausible combinations of speed readings and positional displacement."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1.carid, v2.carid, and v3.carid are all equal, v2.grpid equals v1.grpid plus 1, v3.grpid equals v2.grpid plus 1, v2.timestamp is later than v1.timestamp, v3.timestamp is later than v2.timestamp, the time difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the time difference between v3.timestamp and v2.timestamp is positive and sufficiently small, then the absolute difference between the haversine distance between the location (longitude and latitude) reported in v1 and the location (longitude and latitude) reported in v3 and the distance computed by trapezoidal integration from the speeds reported in v1, v2, and v3 over the two time intervals does not exceed a certain small distance threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to different vehicles",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute time difference between v1.timestamp and v2.timestamp is within a certain small time threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute speed difference between v1 and v2 does not exceed a speed threshold that increases with the haversine distance between the GPS locations of v1 and v2",
+        "implementation": "abs(v1.speed - v2.speed) <= 15.0 + 60.0 × 6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))",
+        "restrictions": []
+      }
+    ]
+  }
+}

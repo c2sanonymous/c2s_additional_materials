@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 has the immediately subsequent grpid after v1, v3 has the immediately subsequent grpid after v2, v2 occurs after v1 in time, v3 occurs after v2 in time, and the speeds recorded in all three contexts are sufficiently greater than zero, then the smallest absolute angular difference between the geographic bearing from the position in v1 to the position in v2 and the geographic bearing from the position in v2 to the position in v3, accounting for wraparound at 360 degrees, is not greater than a certain physically plausible turning threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <bfunc id="1"/>
+              <bfunc id="2"/>
+            </and>
+            <bfunc id="3"/>
+          </and>
+          <bfunc id="4"/>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

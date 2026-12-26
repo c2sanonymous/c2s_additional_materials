@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Every taxi context has at least one other context from a different taxi that is both temporally close and spatially nearby.",
+    "goal": "Detect isolated records whose GPS location is implausibly far from all other taxis at approximately the same time, which may indicate GPS errors, data corruption, or transmission failures.",
+    "design_rationale": "In a city-wide taxi fleet, vehicles are sampled frequently and should not be completely isolated in space and time. Requiring a different taxi with both close timestamps and a moderate spatial proximity is stronger than checking time proximity alone, because a temporally nearby record from a taxi far across the city would not validate the original record's location."
+  },
+  "semantics": "For any context v1, there exists a context v2 such that v1 and v2 belong to different taxis, the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed 10 seconds, and the haversine distance between the GPS locations of v1 and v2 does not exceed a certain moderate proximity bound.",
+  "structure": "forall v1 in dataset (exists v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed 10 seconds",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 10",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS locations of v1 and v2 does not exceed a certain moderate proximity bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

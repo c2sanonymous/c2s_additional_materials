@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Every taxi context reports a geographic location that lies within the SmartCity's valid operating area.",
+    "goal": "Detect GPS coordinate errors, missing-location defaults, or corrupted records that place a taxi outside the city's plausible spatial domain.",
+    "design_rationale": "Taxis are assumed to operate within the city; coordinates outside a bounded geographic region indicate sensor, transmission, or geolocation faults and can distort dispatching and route planning."
+  },
+  "semantics": "For any context v1, the latitude recorded in v1 lies within a certain valid latitude interval and the longitude recorded in v1 lies within a certain valid longitude interval that together define the SmartCity's plausible operating area."
+}

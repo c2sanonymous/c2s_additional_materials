@@ -1,0 +1,32 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) implies bfunc3(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi, v2 is the consecutive context after v1, and v3 is the consecutive context after v2."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speeds recorded in v1, v2, and v3 are sufficiently high, and the timestamp differences between v2 and v1 and between v3 and v2 are positive."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the angular difference of the directions recorded in v1 and v2 and the angular difference of the bearings computed from the GPS locations of v1, v2 and v2, v3 does not exceed a certain upper bound."
+    }
+  ]
+}

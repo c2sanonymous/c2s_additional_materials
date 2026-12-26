@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "During a hard-braking event of a taxi, the average speed implied by the GPS displacement between the high-speed record and the subsequent stopped record must not exceed the pre-braking reported speed.",
+    "goal": "Detect impossible GPS displacement or timing errors in transitions where a taxi suddenly reports near-zero speed after high speed.",
+    "design_rationale": "When a taxi goes from a high speed to a stop between two consecutive samples, its path-averaged speed over that interval cannot plausibly exceed the high speed reported at the start of the interval. If the straight-line GPS displacement divided by the sampled time is larger than that starting speed, the data imply an unrealistically fast movement during a braking event and should be flagged."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid = v2.carid, v2.grpid = v1.grpid + 1, v2.timestamp > v1.timestamp, v1.speed is above a certain high-speed threshold, and v2.speed is below a certain near-zero speed threshold, then the haversine distance between the GPS position (longitude, latitude) recorded in v1 and the GPS position (longitude, latitude) recorded in v2, divided by (v2.timestamp - v1.timestamp), does not exceed v1.speed (after converting distance and time units to be consistent with the speed unit).",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid (belong to the same taxi).",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the immediate successor of v1 in the same taxi (v2.grpid = v1.grpid + 1).",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp.",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is above a certain high-speed threshold.",
+      "implementation": "v1.speed > 60.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.speed is below a certain near-zero speed threshold.",
+      "implementation": "v2.speed < 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the GPS speed from v1 to v2, computed as the haversine distance between the GPS positions of v1 and v2 divided by (v2.timestamp - v1.timestamp), does not exceed v1.speed after unit conversion.",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) ÷ ((v2.timestamp - v1.timestamp) ÷ 3600) <= v1.speed",
+      "restrictions": []
+    }
+  ]
+}

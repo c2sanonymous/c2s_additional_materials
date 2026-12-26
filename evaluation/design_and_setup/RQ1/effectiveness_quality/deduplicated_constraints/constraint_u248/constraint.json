@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "Checks that no two contexts from different taxis, occurring within a close time window and spatial proximity, exhibit a large speed disparity (one taxi moving at a sufficiently high speed and the other nearly stationary) while their headings differ significantly.",
+    "goal": "Detect dangerous crossing or intersection scenarios where a fast-moving taxi and a nearly stationary taxi are very close but oriented in divergent directions, which may indicate a near-miss, collision risk, or sensor anomaly.",
+    "design_rationale": "In urban taxi traffic, a high-speed vehicle crossing the path of a stopped or very slow vehicle at a very short distance is physically hazardous. Existing constraints cover two high-speed vehicles with divergent headings and two moving vehicles nearly coinciding at the same location, but they do not address the asymmetric case of one fast and one almost stationary vehicle with significantly different directions. This constraint fills that gap while remaining grounded in the available fields (timestamp, GPS position, speed, direction)."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that v1 and v2 belong to different taxis, v1 and v2 are within the same time period (their timestamps differ by no more than a certain value), the distance between their GPS positions does not exceed a certain value, v1's instantaneous speed is sufficiently high, v2's instantaneous speed is sufficiently low, and the absolute angular difference between their directions exceeds a certain threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies not bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are within the same time period (their timestamps differ by no more than a certain value)",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the distance between the GPS positions of v1 and v2 does not exceed a certain value",
+      "implementation": "pow(abs(v1.latitude - v2.latitude), 2) + pow(abs(v1.longitude - v2.longitude), 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 0.0001"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the instantaneous speed of v1 is sufficiently high",
+      "implementation": "v1.speed >= NTHRESHOLD3",
+      "restrictions": [
+        "NTHRESHOLD3 >= 30"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the instantaneous speed of v2 is sufficiently low",
+      "implementation": "v2.speed <= NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD4 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the directions of v1 and v2 exceeds a certain threshold",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) > NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

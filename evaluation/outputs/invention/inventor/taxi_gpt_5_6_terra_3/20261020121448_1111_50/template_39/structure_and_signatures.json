@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid; v2.grpid equals v1.grpid plus two; v2.timestamp minus v1.timestamp is positive and within a configured short interval; v2.speed is nonnegative; v2.direction is at least 0 and less than 360 degrees; and their positions are sufficiently close for a local east-north projection."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The magnitude of the difference between the observed displacement from v1 to v2 and the displacement predicted by v2's final velocity multiplied by the elapsed time is at most one half of a configured plausible acceleration-magnitude bound multiplied by the squared elapsed time, plus a configured allowance for GPS and local projection error. Compute the observed displacement in a common local east-north plane from the recorded positions, and compute the final velocity from v2.speed converted to meters per second and v2.direction measured clockwise from true north. Elapsed time is in seconds, acceleration in meters per second squared, and displacement and the allowance in meters."
+    }
+  ]
+}

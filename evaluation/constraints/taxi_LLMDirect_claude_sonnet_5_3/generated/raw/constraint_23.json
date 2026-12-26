@@ -1,0 +1,397 @@
+{
+  "constraint_id": 23,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 9,
+    "generation_seconds": 146.59022498130798,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 43.96395995793864,
+      "structure_and_signatures": 12.284557540901005,
+      "symbolic_implementations": 12.396136125084013,
+      "symbol_instantiations": 73.04278516583145
+    },
+    "request_elapsed_seconds": 141.6874387897551,
+    "unattributed_elapsed_seconds": 4.902786191552877,
+    "token_usage": {
+      "input": {
+        "details": {
+          "cache_creation_input_tokens": 415493,
+          "cache_read_input_tokens": 783
+        },
+        "total_tokens": 205385
+      },
+      "output": {
+        "total_tokens": 2220
+      },
+      "total_tokens": 207605
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "details": {
+              "cache_creation_input_tokens": 3264
+            }
+          },
+          "output": {
+            "total_tokens": 289
+          },
+          "total_tokens": 289
+        },
+        "elapsed_seconds": 10.675841875141487,
+        "raw_usage": {
+          "cache_creation_input_tokens": 3264,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 0,
+          "kiro_actual_input_tokens": 9920,
+          "kiro_billable_input_tokens": 3264,
+          "kiro_excluded_input_tokens": 6656,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 1777,
+          "kiro_total_ms": 5607,
+          "kiro_upstream_response_ms": 1776,
+          "output_tokens": 289,
+          "kiro_credits": 0.06411602242122719,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3264
+          }
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is sufficiently high, and the haversine distance between the GPS locations of v1 and v2 is sufficiently large, then the absolute difference between the direction in v2 and the bearing computed from v1 to v2 does not exceed a certain threshold."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3964,
+            "details": {
+              "cache_creation_input_tokens": 10,
+              "cache_read_input_tokens": 221
+            }
+          },
+          "output": {
+            "total_tokens": 209
+          },
+          "total_tokens": 4173
+        },
+        "elapsed_seconds": 10.289918832946569,
+        "raw_usage": {
+          "cache_creation_input_tokens": 10,
+          "cache_read_input_tokens": 221,
+          "input_tokens": 3964,
+          "output_tokens": 209
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is sufficiently high and the speed in v2 is sufficiently low, then the time difference between v2 and v1 is sufficiently large."
+      },
+      {
+        "request_index": 3,
+        "phase": "intent_and_semantics",
+        "attempt": 3,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4532,
+            "details": {
+              "cache_creation_input_tokens": 10,
+              "cache_read_input_tokens": 221
+            }
+          },
+          "output": {
+            "total_tokens": 208
+          },
+          "total_tokens": 4740
+        },
+        "elapsed_seconds": 10.075730792013928,
+        "raw_usage": {
+          "cache_creation_input_tokens": 10,
+          "cache_read_input_tokens": 221,
+          "input_tokens": 4532,
+          "output_tokens": 208
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the absolute difference in direction between v1 and v2 exceeds a certain threshold, then the speed in v2 is sufficiently lower than the speed in v1 or both speeds are sufficiently low."
+      },
+      {
+        "request_index": 4,
+        "phase": "intent_and_semantics",
+        "attempt": 4,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 370,
+            "details": {
+              "cache_creation_input_tokens": 4622,
+              "cache_read_input_tokens": 89
+            }
+          },
+          "output": {
+            "total_tokens": 208
+          },
+          "total_tokens": 578
+        },
+        "elapsed_seconds": 12.922468457836658,
+        "raw_usage": {
+          "cache_creation_input_tokens": 4622,
+          "cache_read_input_tokens": 89,
+          "input_tokens": 370,
+          "output_tokens": 208
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 5221,
+              "cache_read_input_tokens": 38
+            }
+          },
+          "output": {
+            "total_tokens": 272
+          },
+          "total_tokens": 1553
+        },
+        "elapsed_seconds": 12.284557540901005,
+        "raw_usage": {
+          "cache_creation_input_tokens": 5221,
+          "cache_read_input_tokens": 38,
+          "input_tokens": 1281,
+          "output_tokens": 272
+        }
+      },
+      {
+        "request_index": 6,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 6671,
+              "cache_read_input_tokens": 67
+            }
+          },
+          "output": {
+            "total_tokens": 364
+          },
+          "total_tokens": 2847
+        },
+        "elapsed_seconds": 12.396136125084013,
+        "raw_usage": {
+          "cache_creation_input_tokens": 6671,
+          "cache_read_input_tokens": 67,
+          "input_tokens": 2483,
+          "output_tokens": 364
+        }
+      },
+      {
+        "request_index": 7,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192227,
+            "details": {
+              "cache_creation_input_tokens": 9364,
+              "cache_read_input_tokens": 85
+            }
+          },
+          "output": {
+            "total_tokens": 576
+          },
+          "total_tokens": 192803
+        },
+        "elapsed_seconds": 42.40265908301808,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 9364,
+          "cache_read_input_tokens": 85,
+          "input_tokens": 192227,
+          "output_tokens": 576
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 8,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 259,
+            "details": {
+              "cache_creation_input_tokens": 193031,
+              "cache_read_input_tokens": 23
+            }
+          },
+          "output": {
+            "total_tokens": 38
+          },
+          "total_tokens": 297
+        },
+        "elapsed_seconds": 16.78014133288525,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 193031,
+          "cache_read_input_tokens": 23,
+          "input_tokens": 259,
+          "output_tokens": 38
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2'], got ['NTHRESHOLD1']."
+      },
+      {
+        "request_index": 9,
+        "phase": "symbol_instantiations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 269,
+            "details": {
+              "cache_creation_input_tokens": 193300,
+              "cache_read_input_tokens": 39
+            }
+          },
+          "output": {
+            "total_tokens": 56
+          },
+          "total_tokens": 325
+        },
+        "elapsed_seconds": 13.859984749928117,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 193300,
+          "cache_read_input_tokens": 39,
+          "input_tokens": 269,
+          "output_tokens": 56
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi has a large displacement between consecutive contexts, the time difference between those contexts should be sufficiently large.",
+      "goal": "Detect temporal anomalies where a large spatial displacement occurs in an implausibly short time interval.",
+      "design_rationale": "Even at maximum legal urban speeds, covering a large distance requires a minimum amount of time; if two consecutive GPS points are far apart but the timestamps are too close, this indicates timestamp errors, GPS jumps, or missing intermediate records that compromise the integrity of the trajectory data."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the haversine distance between the GPS locations of v1 and v2 is sufficiently large, then the time difference between v2 and v1 is sufficiently large.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 is sufficiently large",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) >= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between v2 and v1 is sufficiently large",
+        "implementation": "v2.timestamp - v1.timestamp >= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 1.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi has a large displacement between consecutive contexts, the time difference between those contexts should be sufficiently large.",
+      "goal": "Detect temporal anomalies where a large spatial displacement occurs in an implausibly short time interval.",
+      "design_rationale": "Even at maximum legal urban speeds, covering a large distance requires a minimum amount of time; if two consecutive GPS points are far apart but the timestamps are too close, this indicates timestamp errors, GPS jumps, or missing intermediate records that compromise the integrity of the trajectory data."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the haversine distance between the GPS locations of v1 and v2 is sufficiently large, then the time difference between v2 and v1 is sufficiently large.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 is sufficiently large",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) >= 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between v2 and v1 is sufficiently large",
+        "implementation": "v2.timestamp - v1.timestamp >= 1.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

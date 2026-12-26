@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "For any three consecutive contexts of the same taxi, if all three are from a moving taxi, the reported direction of the middle context should be close to the straight-line bearing from the first GPS position to the third GPS position.",
+    "goal": "Detect trajectory sequences where the middle context's reported heading disagrees with the actual GPS displacement across the surrounding short interval, suggesting GPS jumps, direction sensor errors, or implausible data.",
+    "design_rationale": "Over a short sequence of consecutive moving taxi records, the direction of travel at the middle observation should closely match the chord direction defined by the positions before and after it; a large mismatch indicates physically inconsistent trajectory data."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if v1.carid = v2.carid and v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v1.timestamp < v2.timestamp < v3.timestamp, v2.timestamp - v1.timestamp is less than a certain maximum time gap, v3.timestamp - v2.timestamp is less than a certain maximum time gap, v1.speed, v2.speed, and v3.speed are all above a certain moving-speed threshold, and the haversine distance between the GPS location (longitude, latitude) in v1 and the GPS location (longitude, latitude) in v3 is greater than a certain minimum spatial separation, then the smaller angular difference between v2.direction and the azimuth from the GPS location of v1 to the GPS location of v3 does not exceed a certain angular consistency threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1,v2) and bfunc2(v1,v2) implies bfunc3(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (v1.carid equals v2.carid)",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= 180.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 occurs later than v1 (v2.timestamp > v1.timestamp) and the time gap v2.timestamp - v1.timestamp is less than a certain small duration",
+      "implementation": "v1.speed > 5.0 && v2.speed > 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute rate of speed change between v1 and v2, |(v2.speed - v1.speed) / (v2.timestamp - v1.timestamp)|, does not exceed a certain maximum plausible acceleration rate",
+      "implementation": "abs((v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp)) <= 10.0",
+      "restrictions": []
+    }
+  ]
+}

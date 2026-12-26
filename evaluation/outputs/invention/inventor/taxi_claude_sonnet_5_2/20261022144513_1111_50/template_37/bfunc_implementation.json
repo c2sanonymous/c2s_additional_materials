@@ -1,0 +1,13 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + NTHRESHOLD1 && v2.grpid <= v1.grpid + NTHRESHOLD2 && v1.speed >= NTHRESHOLD3 && v2.speed >= NTHRESHOLD4"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "min( abs( v1.direction - ( ( degrees( atan2( sin( radians( v2.longitude - v1.longitude ) ) × cos( radians( v2.latitude ) ) , cos( radians( v1.latitude ) ) × sin( radians( v2.latitude ) ) - sin( radians( v1.latitude ) ) × cos( radians( v2.latitude ) ) × cos( radians( v2.longitude - v1.longitude ) ) ) ) + 360 ) % 360 ) ) , 360 - abs( v1.direction - ( ( degrees( atan2( sin( radians( v2.longitude - v1.longitude ) ) × cos( radians( v2.latitude ) ) , cos( radians( v1.latitude ) ) × sin( radians( v2.latitude ) ) - sin( radians( v1.latitude ) ) × cos( radians( v2.latitude ) ) × cos( radians( v2.longitude - v1.longitude ) ) ) ) + 360 ) % 360 ) ) ) <= NTHRESHOLD5"
+    }
+  ],
+  "reason": null
+}

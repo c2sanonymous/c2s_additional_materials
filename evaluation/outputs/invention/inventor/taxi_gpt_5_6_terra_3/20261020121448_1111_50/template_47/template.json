@@ -1,0 +1,68 @@
+{
+  "intent": {
+    "content": "Check that the combined displacement across two consecutive intervals is consistent with the speed recorded at their shared middle context.",
+    "goal": "Detect stationary or insufficiently moving GPS traces that conflict with a substantial recorded speed.",
+    "design_rationale": "A taxi moving quickly at the middle observation cannot have been arbitrarily close to that position throughout both short adjoining intervals if its acceleration magnitude is physically bounded. Combining the two displacements provides a consistency check while allowing for turns, speed changes, and GPS error."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if their carid values are equal, the grpid of v2 is exactly one greater than that of v1, the grpid of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both elapsed intervals are sufficiently short, the speed in v2 is sufficiently high, and all three positions have valid latitude and longitude values, then the sum of the haversine distances from v1 to v2 and from v2 to v3 is at least the maximum of zero and the following quantity: the speed in v2 multiplied by the elapsed time from v1 to v3, minus one half of a plausible upper bound on acceleration magnitude multiplied by the sum of the squares of the two elapsed intervals, minus an allowance for GPS position error across the three readings. The speed is converted to meters per second, elapsed times are measured in seconds, acceleration is measured in meters per second squared, and distances and the allowance are measured in meters.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v2) and bfunc4(v1, v2, v3)) implies bfunc5(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The three contexts have the same carid, v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one.",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The timestamps are strictly increasing from v1 to v2 to v3, and each of the two elapsed intervals is within a configured short-time range.",
+      "implementation": "v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v3.timestamp - v2.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "The speed recorded in v2 is sufficiently high.",
+      "implementation": "v2.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "30 <= NTHRESHOLD2 <= 80"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "Each context's latitude is between -90 and 90 degrees inclusive, and each context's longitude is between -180 and 180 degrees inclusive.",
+      "implementation": "v1.latitude >= -90 && v1.latitude <= 90 && v1.longitude >= -180 && v1.longitude <= 180 && v2.latitude >= -90 && v2.latitude <= 90 && v2.longitude >= -180 && v2.longitude <= 180 && v3.latitude >= -90 && v3.latitude <= 90 && v3.longitude >= -180 && v3.longitude <= 180",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "Let dt1 be v2.timestamp minus v1.timestamp and dt2 be v3.timestamp minus v2.timestamp, both in seconds. The sum of the haversine distances from v1 to v2 and from v2 to v3, in meters, is at least max(0, (v2.speed / 3.6) * (dt1 + dt2) - 0.5 * A * (dt1 squared + dt2 squared) - E), where A is a configured plausible upper bound on acceleration magnitude in meters per second squared and E is a configured GPS position error allowance across the three readings in meters.",
+      "implementation": "12742000 × asin(sqrt(min(1, max(0, pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) + 12742000 × asin(sqrt(min(1, max(0, pow(sin(radians(v3.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v2.longitude) ÷ 2), 2))))) >= (v2.speed ÷ 3.6) × (v3.timestamp - v1.timestamp) - 0.5 × NTHRESHOLD3 × (pow(v2.timestamp - v1.timestamp, 2) + pow(v3.timestamp - v2.timestamp, 2)) - NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

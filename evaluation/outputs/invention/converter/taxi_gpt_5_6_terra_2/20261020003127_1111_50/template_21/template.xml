@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, v2.timestamp is greater than v1.timestamp, the elapsed time is within a certain short reporting window, the speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially, the circular absolute difference between v1.direction and v2.direction is sufficiently small, and the haversine distance between their positions is sufficiently large for GPS displacement to be reliable, the haversine distance between the positions in v1 and v2 is within a certain tolerance of the distance obtained by multiplying v2.timestamp minus v1.timestamp by the average of v1.speed and v2.speed, with appropriate unit conversion.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <and>
+                <bfunc id="4"/>
+                <and>
+                  <bfunc id="5"/>
+                  <bfunc id="6"/>
+                </and>
+              </and>
+            </and>
+          </and>
+        </and>
+        <bfunc id="7"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

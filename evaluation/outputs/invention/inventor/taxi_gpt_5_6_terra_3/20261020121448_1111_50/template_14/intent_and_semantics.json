@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Bound the rate of change in recorded direction between consecutive contexts when both report a high taxi speed.",
+    "goal": "Detect implausibly abrupt heading changes that may indicate corrupted direction or timestamp measurements.",
+    "design_rationale": "A taxi traveling at high speed cannot normally change its heading sharply over a short interval. Using both speed readings limits the check to transitions where heading is more likely to be meaningful, and using circular angular difference handles the wraparound at north."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid, the grpid of v2 is exactly one greater than that of v1, the timestamp of v2 is greater than that of v1 by a sufficiently short interval, and both recorded speeds are sufficiently high, then the smaller circular difference between their recorded directions, divided by the elapsed time, does not exceed a certain plausible upper bound on heading change rate."
+}

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is greater than the grpid recorded in v1 by between two and four, the timestamp recorded in v2 is later than the timestamp recorded in v1, the elapsed time between them is within a short-to-moderate reporting window, the speeds recorded in v1 and v2 are both sufficiently high, and the smallest circular angular difference between their recorded directions is within a small tolerance, the geographic displacement between the locations recorded in v1 and v2 is not significantly lower than a conservative distance expected from the average of their recorded speeds and the elapsed time, after converting units consistently.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

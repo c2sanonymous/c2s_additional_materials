@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks whether the net travel direction between two non-consecutive contexts of the same taxi is consistent with the taxi's average recorded heading over that interval.",
+    "goal": "Detect inconsistent position, direction, or timestamp data that would imply a taxi traveled in a direction substantially different from the headings recorded at the endpoints.",
+    "design_rationale": "A taxi traveling at sufficiently high speed should generally have a displacement bearing that agrees with its combined heading over a short multi-sample interval. Comparing contexts exactly two sequence positions apart focuses on a non-consecutive span while remaining short enough that the average heading is a meaningful approximation of the taxi's overall travel direction. Using the circular mean of the endpoint headings accommodates moderate heading changes and avoids requiring the headings to be nearly identical."
+  },
+  "semantics": "For any two contexts v1 and v2 from the same taxi, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is exactly two greater than the grpid recorded in v1, the timestamp recorded in v2 is later than the timestamp recorded in v1, the speeds recorded in both contexts are sufficiently high, and the geographic displacement between their recorded positions is sufficiently substantial, the smallest circular angular difference between the geographic bearing from the position in v1 to the position in v2 and the circular mean direction of the directions recorded in v1 and v2 does not exceed a reasonable directional-consistency tolerance."
+}

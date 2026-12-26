@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Consecutive contexts of the same vehicle should not exhibit an implausibly high turning rate.",
+    "goal": "Detect adjacent contexts with unrealistically rapid direction changes.",
+    "design_rationale": "The rate of change in direction between consecutive observations should remain within plausible vehicle turning behavior."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are two consecutive contexts of that vehicle, then the absolute heading change divided by the signed time difference (v1.timestamp minus v2.timestamp) must not exceed the turning-rate bound."
+}

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus 2, v3.grpid equals v2.grpid plus 2, and v3.timestamp minus v1.timestamp is positive and within a certain short collection window, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, and the absolute difference between the mean reporting interval from v1 to v2, computed as (v2.timestamp minus v1.timestamp) divided by 2, and the mean reporting interval from v2 to v3, computed as (v3.timestamp minus v2.timestamp) divided by 2, does not exceed a configured cadence-consistency tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <bfunc id="3"/>
+          </and>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

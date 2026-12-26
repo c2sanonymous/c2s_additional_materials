@@ -1,0 +1,213 @@
+{
+  "constraint_id": 15,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 3,
+    "generation_seconds": 39.4509220123291,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 15.0706254998222,
+      "structure_and_signatures": 18.00198941701092,
+      "symbolic_implementations": 5.134102375013754
+    },
+    "request_elapsed_seconds": 38.20671729184687,
+    "unattributed_elapsed_seconds": 1.2442047204822302,
+    "token_usage": {
+      "input": {
+        "total_tokens": 12401,
+        "details": {
+          "cached_tokens": 2816
+        }
+      },
+      "output": {
+        "total_tokens": 1178,
+        "details": {
+          "reasoning_tokens": 773
+        }
+      },
+      "total_tokens": 13579
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2516
+          },
+          "output": {
+            "total_tokens": 684,
+            "details": {
+              "reasoning_tokens": 516
+            }
+          },
+          "total_tokens": 3200
+        },
+        "elapsed_seconds": 15.0706254998222,
+        "raw_usage": {
+          "input_tokens": 2516,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 684,
+          "output_tokens_details": {
+            "reasoning_tokens": 516
+          },
+          "total_tokens": 3200
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3846
+          },
+          "output": {
+            "total_tokens": 362,
+            "details": {
+              "reasoning_tokens": 192
+            }
+          },
+          "total_tokens": 4208
+        },
+        "elapsed_seconds": 18.00198941701092,
+        "raw_usage": {
+          "input_tokens": 3846,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 362,
+          "output_tokens_details": {
+            "reasoning_tokens": 192
+          },
+          "total_tokens": 4208
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6039,
+            "details": {
+              "cached_tokens": 2816
+            }
+          },
+          "output": {
+            "total_tokens": 132,
+            "details": {
+              "reasoning_tokens": 65
+            }
+          },
+          "total_tokens": 6171
+        },
+        "elapsed_seconds": 5.134102375013754,
+        "raw_usage": {
+          "input_tokens": 6039,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2816
+          },
+          "output_tokens": 132,
+          "output_tokens_details": {
+            "reasoning_tokens": 65
+          },
+          "total_tokens": 6171
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Timestamps of consecutive driving-state contexts from the same taxi increase with the taxi's sequence order.",
+      "goal": "Detect out-of-order, duplicated, or temporally inconsistent records that could corrupt trajectory reconstruction and downstream dispatch or route-planning analyses.",
+      "design_rationale": "The grpid field represents the continuous sequence of contexts within a taxi, so a later sequence entry should describe a driving state recorded after its predecessor. Enforcing strictly increasing timestamps ensures that reconstructed taxi trajectories follow real temporal order."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the group identifier of v2 is exactly one greater than the group identifier of v1, then the timestamp recorded in v2 is later than the timestamp recorded in v1.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the group identifier of v2 is exactly one greater than the group identifier of v1, so v2 is the next context of the same taxi in sequence order",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": []
+  },
+  "constraint": {
+    "intent": {
+      "content": "Timestamps of consecutive driving-state contexts from the same taxi increase with the taxi's sequence order.",
+      "goal": "Detect out-of-order, duplicated, or temporally inconsistent records that could corrupt trajectory reconstruction and downstream dispatch or route-planning analyses.",
+      "design_rationale": "The grpid field represents the continuous sequence of contexts within a taxi, so a later sequence entry should describe a driving state recorded after its predecessor. Enforcing strictly increasing timestamps ensures that reconstructed taxi trajectories follow real temporal order."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the group identifier of v2 is exactly one greater than the group identifier of v1, then the timestamp recorded in v2 is later than the timestamp recorded in v1.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the group identifier of v2 is exactly one greater than the group identifier of v1, so v2 is the next context of the same taxi in sequence order",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "content": "The average rate of heading change between non-consecutive contexts of the same taxi is bounded within a short time window.",
+    "goal": "Detect implausibly rapid heading changes across a short span of multiple records of the same taxi, which may indicate GPS heading errors, timestamp anomalies, or sensor corruption.",
+    "design_rationale": "A taxi's yaw rate is physically limited, so even across several sampling points the average angular change per unit time should not exceed a plausible bound. Comparing non-consecutive contexts with a grpid difference of 2 to 4 checks heading consistency over a wider span without relying on only one pair of adjacent records."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4, and the timestamp difference between v2 and v1 is positive and within a certain short time window, the smaller angular difference between the direction recorded in v1 and the direction recorded in v2, divided by the timestamp difference between v2 and v1, does not exceed a certain maximum angular rate bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4, and the timestamp difference between v2 and v1 is positive and within a certain short time window.",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the smaller angular difference between the direction recorded in v1 and the direction recorded in v2, divided by the timestamp difference between v2 and v1, does not exceed a certain maximum angular rate bound.",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

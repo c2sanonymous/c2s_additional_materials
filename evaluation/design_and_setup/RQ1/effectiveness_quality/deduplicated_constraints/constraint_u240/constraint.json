@@ -1,0 +1,91 @@
+{
+  "intent": {
+    "content": "The constraint checks that when one taxi is positioned behind another taxi (a follower-leader arrangement determined by comparing each vehicle's heading with the bearing to the other vehicle), the follower's speed does not significantly exceed the leader's speed.",
+    "goal": "To detect unsafe closing scenarios where a following vehicle is approaching the vehicle ahead at an excessive relative speed, which could lead to rear-end collisions in urban traffic.",
+    "design_rationale": "In urban taxi traffic, vehicles frequently follow each other in a leader-follower configuration. The bearing between two vehicles' positions, compared with their heading directions, can determine which vehicle is ahead and which is behind. This spatial information cannot be derived from heading direction alone, which only indicates travel direction, not relative position. When a follower is significantly faster than the leader, the gap closes at a dangerous rate. This constraint leverages bearing computation to identify the leader-follower arrangement and bounds the follower's excess speed, capturing a safety-critical aspect of car-following behavior that direction-difference-based or speed-difference-based constraints alone cannot express."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 differs from the carid of v2, the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small temporal threshold, the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain moderate proximity threshold, both the speed recorded in v1 and the speed recorded in v2 exceed a certain moderate threshold, the minimum angular difference between the direction recorded in v1 and the initial bearing from the geographic position of v1 to the geographic position of v2 does not exceed a certain small threshold, and the minimum angular difference between the direction recorded in v2 and the initial bearing from the geographic position of v2 to the geographic position of v1 exceeds a certain large threshold, the speed recorded in v1 does not exceed the speed recorded in v2 by more than a certain reasonable margin.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) and bfunc6(v1, v2) implies bfunc7(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 differs from the carid of v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small temporal threshold",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain moderate proximity threshold",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 0.5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both the speed recorded in v1 and the speed recorded in v2 exceed a certain moderate threshold",
+      "implementation": "v1.speed > NTHRESHOLD3 && v2.speed > NTHRESHOLD3",
+      "restrictions": [
+        "10 <= NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimum angular difference between the direction recorded in v1 and the initial bearing from the geographic position of v1 to the geographic position of v2 does not exceed a certain small threshold, indicating that v1 is headed toward v2 and is therefore behind v2",
+      "implementation": "min(abs(v1.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360)), 360 - abs(v1.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360))) <= NTHRESHOLD4",
+      "restrictions": [
+        "0 < NTHRESHOLD4 <= 45"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimum angular difference between the direction recorded in v2 and the initial bearing from the geographic position of v2 to the geographic position of v1 exceeds a certain large threshold, indicating that v2 is headed away from v1 and is therefore ahead of v1",
+      "implementation": "min(abs(v2.direction - ((degrees(atan2(sin(radians(v1.longitude - v2.longitude)) × cos(radians(v1.latitude)), cos(radians(v2.latitude)) × sin(radians(v1.latitude)) - sin(radians(v2.latitude)) × cos(radians(v1.latitude)) × cos(radians(v1.longitude - v2.longitude)))) + 360) % 360)), 360 - abs(v2.direction - ((degrees(atan2(sin(radians(v1.longitude - v2.longitude)) × cos(radians(v1.latitude)), cos(radians(v2.latitude)) × sin(radians(v1.latitude)) - sin(radians(v2.latitude)) × cos(radians(v1.latitude)) × cos(radians(v1.longitude - v2.longitude)))) + 360) % 360))) > NTHRESHOLD5",
+      "restrictions": [
+        "180 > NTHRESHOLD5 >= 90"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 does not exceed the speed recorded in v2 by more than a certain reasonable margin",
+      "implementation": "v1.speed - v2.speed <= NTHRESHOLD6",
+      "restrictions": []
+    }
+  ]
+}

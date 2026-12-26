@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Each context's GPS coordinates (latitude and longitude) must lie within the valid geographic ranges for planet Earth.",
+    "goal": "Detect invalid GPS readings that fall outside the valid coordinate ranges, which may indicate sensor calibration errors, data corruption, or transmission errors.",
+    "design_rationale": "Latitude is bounded by -90 and 90 degrees, and longitude by -180 and 180 degrees. Any context with coordinates outside these ranges is physically impossible and should be treated as an anomaly in the SmartCity taxi monitoring system."
+  },
+  "semantics": "For any context v1, the latitude recorded in v1 is greater than or equal to -90 degrees and less than or equal to 90 degrees, and the longitude recorded in v1 is greater than or equal to -180 degrees and less than or equal to 180 degrees.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v1 is less than the timestamp of v2",
+      "implementation": "v1.timestamp < v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v1 is less than the grpid of v2",
+      "implementation": "v1.grpid < v2.grpid",
+      "restrictions": []
+    }
+  ]
+}

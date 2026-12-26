@@ -1,0 +1,1262 @@
+{
+  "check_seconds": 242.86410224623978,
+  "templates_generated_by_base_variant": 50,
+  "templates_retained_after_unit_validation": 48,
+  "templates_removed_after_unit_validation": 2,
+  "retained_base_template_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    47,
+    48,
+    49,
+    50
+  ],
+  "removed_base_template_ids": [
+    36,
+    46
+  ],
+  "validation_results": [
+    {
+      "base_template_id": 1,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a sufficiently short interval, the speed recorded in v1 is sufficiently high, and the GPS locations of v1 and v2 are distinct, then the circular absolute difference between the taxi's recorded heading at the start of the interval (v1) and the bearing from v1 to v2 does not exceed a certain angular bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 2,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a sufficiently short interval, and the sum of the squared differences in latitude and longitude between v1 and v2 does not exceed a sufficiently small distance bound, then the speed recorded in v1 and the speed recorded in v2 both do not exceed a sufficiently low speed bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 3,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is 2 to 4 contexts after v1 (i.e., their grpid values differ by an integer from 2 to 4), and v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a certain short interval, then the average speed computed from the haversine distance between the GPS locations of v1 and v2 divided by the elapsed time does not exceed the larger of the instantaneous speeds recorded in v1 and v2 by more than a certain tolerance.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 4,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, whenever v2 immediately follows v1 in the same taxi's sequence, v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a sufficiently short interval, and the speeds recorded in v1 and v2 are both sufficiently low, the haversine distance between the GPS locations of v1 and v2 does not exceed a sufficiently small distance bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 5,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a sufficiently short interval, and the haversine distance between the GPS locations of v1 and v2 does not exceed a sufficiently small distance bound, then the speed recorded in v1 and the speed recorded in v2 both do not exceed a sufficiently low speed bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 6,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is 2 to 4 contexts after v1 such that their grpid values differ by an integer from 2 to 4, v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high, then the haversine distance between the GPS locations of v1 and v2 is at least a certain minimum distance bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 7,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the grpid of v1 is less than the grpid of v2, then the timestamp of v1 is strictly earlier than the timestamp of v2.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 8,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a sufficiently short interval, and the speeds recorded in v1 and v2 are both sufficiently high, then the circular absolute difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain angular bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 9,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is 2 to 4 contexts after v1, v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently low, the haversine distance between the GPS locations of v1 and v2 does not exceed a certain small distance bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 10,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), and the elapsed time from the timestamp of v1 to the timestamp of v2 is positive and within a certain short interval, the absolute difference between the speed recorded in v1 and the speed recorded in v2 divided by that elapsed time does not exceed a certain maximum plausible acceleration bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 11,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to different taxis and the timestamps of v1 and v2 differ by a sufficiently small amount (they are approximately simultaneous), the haversine distance between the GPS locations of v1 and v2 is greater than a sufficiently small positive distance bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 12,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), the elapsed time from the timestamp of v1 to the timestamp of v2 is positive and within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high, the absolute difference between the haversine distance between the GPS locations of v1 and v2 and the product of the average of the two recorded speeds and the elapsed time, after converting units consistently, does not exceed a certain tolerance.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 13,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to different taxis, the absolute difference between their timestamps does not exceed a sufficiently small time tolerance, the haversine distance between their GPS locations does not exceed a certain moderate proximity bound, the circular absolute difference between the directions recorded in v1 and v2 does not exceed a certain same-direction angular bound, and the speeds recorded in v1 and v2 are both significantly high, the absolute difference between the speeds recorded in v1 and v2 does not exceed a certain speed tolerance.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 14,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high, the circular absolute difference between the directions recorded in v1 and v2 divided by the elapsed time from v1 to v2 does not exceed a certain maximum plausible turn-rate bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 15,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediately following context of v1, the elapsed time from the timestamp of v1 to the timestamp of v2 is positive and within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high, the product of the average of the two recorded speeds and the circular absolute difference between the directions recorded in v1 and v2 divided by that elapsed time, after converting angular and speed units consistently, does not exceed a certain maximum plausible lateral acceleration bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 16,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi and v2 is the immediately following context of v1 (their grpid values differ by 1), the elapsed time from the timestamp of v1 to the timestamp of v2 is positive and does not exceed a certain maximum sampling interval.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 17,
+      "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) and ((bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3)) and bfunc5(v1, v2, v3))) implies bfunc6(v1, v2, v3))))",
+      "semantics": "For any three contexts v1, v2 and v3 such that v1, v2 and v3 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the grpid of v3 is exactly one greater than the grpid of v2, the time gaps from v1 to v2 and from v2 to v3 are positive and each is within its own short time limit, each recorded speed exceeds its respective high-speed threshold, and the GPS locations of v1, v2 and v3 are pairwise distinct, the circular absolute difference between the bearing from the GPS location of v1 to the GPS location of v2 and the bearing from the GPS location of v2 to the GPS location of v3 does not exceed a certain angular bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 18,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, the circular absolute difference between the direction recorded in v1 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 19,
+      "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1))",
+      "semantics": "For any context v1, the speed recorded in v1 is greater than or equal to zero and does not exceed a certain maximum plausible speed bound for taxis in the city.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 20,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2)) implies (forall v3 in dataset ((bfunc5(v1, v3) and bfunc6(v1, v2, v3)) implies bfunc7(v3)))))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently low, then for any context v3 that belongs to the same taxi and whose grpid lies strictly between the grpids of v1 and v2, the speed recorded in v3 is also sufficiently low (does not exceed a certain low speed bound).",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 21,
+      "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) implies bfunc3(v1, v2, v3))))",
+      "semantics": "For any three contexts v1, v2 and v3 such that v1, v2 and v3 belong to the same taxi, v2 is the immediately following context of v1, v3 is the immediately following context of v2, the timestamp of v1 is earlier than the timestamp of v2, the timestamp of v2 is earlier than the timestamp of v3, and both elapsed times from v1 to v2 and from v2 to v3 are positive and within a certain short interval, the absolute difference between the elapsed time from v1 to v2 and the elapsed time from v2 to v3 does not exceed a certain small sampling-jitter bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 22,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (exists v3 in dataset (bfunc2(v1, v2, v3)))))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is greater than the grpid of v1 by more than one, there exists a context v3 such that v3 belongs to the same taxi and the grpid of v3 is strictly between the grpid of v1 and the grpid of v2.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 23,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, the circular absolute difference between the directions recorded in v1 and v2 divided by the haversine distance between the GPS locations of v1 and v2, after converting angular and distance units consistently, does not exceed a certain maximum plausible turn-curvature bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 24,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high, the absolute difference between the speed recorded in v1 and the speed recorded in v2 divided by the elapsed time from v1 to v2, after converting speed and time units consistently, does not exceed a certain maximum plausible acceleration bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 25,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (forall v3 in dataset (bfunc2(v3, v1, v2) implies bfunc3(v3, v1, v2)))))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, for any context v3 such that v3 belongs to the same taxi and the grpid of v3 lies strictly between the grpids of v1 and v2, the perpendicular distance from the GPS location of v3 to the straight line segment joining the GPS locations of v1 and v2 does not exceed a certain small corridor bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 26,
+      "structure": "forall v1 in dataset (bfunc1(v1))",
+      "semantics": "For every context v1, its latitude and longitude lie within respective lower and upper bounds appropriate to the city's operating area.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 27,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the grpid of v1 is equal to the grpid of v2, then the id of v1 is equal to the id of v2.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 28,
+      "structure": "forall v1 in dataset (bfunc1(v1))",
+      "semantics": "For any context v1, the direction recorded in v1 is greater than or equal to 0 degrees and strictly less than 360 degrees.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 29,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (forall v3 in dataset (bfunc2(v1, v2, v3) implies bfunc3(v1, v2, v3)))))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, for any context v3 that belongs to the same taxi, has a grpid strictly between the grpids of v1 and v2, and has a sufficiently high speed, the circular absolute difference between the direction recorded in v3 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 30,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, the circular absolute difference between the direction recorded in v2 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 31,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, then the average speed computed from the haversine distance between the GPS locations of v1 and v2 divided by the elapsed time from v1 to v2, after converting distance and time units consistently, is not less than the smaller of the instantaneous speeds recorded in v1 and v2 by more than a certain tolerance.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 32,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the grpid of v1 is equal to the grpid of v2, then the id of v1 is equal to the id of v2.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 33,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between their timestamps does not exceed a sufficiently small time tolerance, the haversine distance between the GPS locations of v1 and v2 does not exceed a sufficiently small proximity bound, and the speeds recorded in v1 and v2 are both sufficiently high, the circular absolute difference between the directions recorded in v1 and v2 does not exceed a certain angular bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 34,
+      "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v3) and bfunc6(v1, v2, v3)) implies bfunc7(v3))))",
+      "semantics": "For any three contexts v1, v2, and v3 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, v3 belongs to the same taxi, and the grpid of v3 lies strictly between the grpids of v1 and v2, the speed recorded in v3 is also sufficiently high (exceeds a certain high speed bound).",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 35,
+      "structure": "forall v1 in dataset (bfunc1(v1))",
+      "semantics": "For any context v1, the absolute value of its recorded speed does not exceed a certain speed upper bound, and the absolute value of its recorded direction does not exceed a separate direction upper bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 36,
+      "structure": "forall v1 in dataset (bfunc1(v1))",
+      "semantics": "For every context v1, the absolute difference between v1.timestamp and v1.grpid must not exceed a selected bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": false,
+          "error": "Unit check failed for bfunc1: Implementation Semantic Error for bfunc1:\nSubtraction unit compatibility error: ([time], second) and ([group_id], group_id) are not compatible\nLocation: Line 1, Column 5\nContext: prod_num_sub\n  prod_num_factor_single\n    prod_num_factor_field\n      prod_num_field\n        1\n        timestamp\n  prod_num_term_single\n    prod_num_factor_single\n      prod_num_factor_field\n        prod_num_field\n          1\n          grpid\n"
+        }
+      },
+      "overall_passed": false
+    },
+    {
+      "base_template_id": 37,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the second, third, or fourth observation after v1 in that taxi's sequence, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, the circular absolute difference between the direction recorded in v2 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 38,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, and either (the speed recorded in v1 is sufficiently low and the speed recorded in v2 is sufficiently high) or (the speed recorded in v1 is sufficiently high and the speed recorded in v2 is sufficiently low), the absolute difference between the speed recorded in v1 and the speed recorded in v2 divided by the elapsed time from v1 to v2, after converting speed and time units consistently, does not exceed a certain maximum plausible acceleration bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 39,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by an integer from 2 to 4, and the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time, the average elapsed time per context between v1 and v2, computed as the elapsed time divided by the difference in their grpid values, lies within a certain plausible sampling-interval range (not smaller than a certain minimum positive interval and not larger than a certain maximum interval).",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 40,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) or bfunc4(v1, v2))) implies bfunc5(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, and either (the speed recorded in v1 is sufficiently low and the speed recorded in v2 is sufficiently high) or (the speed recorded in v1 is sufficiently high and the speed recorded in v2 is sufficiently low), the average speed computed from the haversine distance between the GPS locations of v1 and v2 divided by the elapsed time from v1 to v2, after converting distance and time units consistently, is not less than the smaller of the two recorded speeds by more than a certain tolerance and does not exceed the larger of the two recorded speeds by more than a certain tolerance.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 41,
+      "structure": "forall v1 in dataset (exists v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2)))",
+      "semantics": "For any context v1, there exists a context v2 such that v1 and v2 belong to different taxis and the absolute difference between the timestamp of v1 and the timestamp of v2 is within a sufficiently small time tolerance.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 42,
+      "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+      "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the grpid of v3 is exactly one greater than the grpid of v2, the timestamp of v1 is earlier than the timestamp of v2 and the timestamp of v2 is earlier than the timestamp of v3, both elapsed times from v1 to v2 and from v2 to v3 are positive and within a certain short interval, and the speeds recorded in v1, v2, and v3 are all sufficiently high, the absolute difference between the signed turn rate from v1 to v2, computed as the signed circular difference from the direction recorded in v1 to the direction recorded in v2 divided by the elapsed time from v1 to v2, and the signed turn rate from v2 to v3, computed similarly using the directions recorded in v2 and v3 and the elapsed time from v2 to v3, after converting angular and time units consistently, does not exceed a certain maximum plausible yaw-acceleration bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 43,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (forall v3 in dataset (bfunc2(v1, v2, v3) implies bfunc3(v1, v2, v3)))))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high, and for any context v3 such that v3 belongs to the same taxi and the grpid of v3 lies strictly between the grpids of v1 and v2, the speed recorded in v3 is not significantly lower than the smaller of the speeds recorded in v1 and v2 and not significantly higher than the larger of the speeds recorded in v1 and v2.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 44,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1) and bfunc4(v2))) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi, v2 is the second, third, or fourth observation after v1 in that taxi's sequence, the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time within a certain short interval, the speed recorded in v1 is sufficiently low, the speed recorded in v2 is sufficiently high, and the haversine distance between the GPS locations of v1 and v2 is greater than a certain small distance bound, the circular absolute difference between the direction recorded in v2 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 45,
+      "structure": "forall v1 in dataset (bfunc1(v1))",
+      "semantics": "For any context v1, the timestamp recorded in v1 is positive and lies within a certain plausible operational time range (not earlier than a certain minimum valid timestamp and not later than a certain maximum valid timestamp).",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 46,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+      "semantics": "For two adjacent contexts v1 and v2 belonging to the same vehicle, the absolute difference between the bearing of their coordinate change and the mean of v1.direction and v2.direction must remain below an appropriate bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": false,
+          "error": "Unit check failed for bfunc3: Implementation Semantic Error for bfunc3:\nFunction degrees requires radian unit input, but got (dimensionless, degree)\nLocation: Line 1, Column 239\nContext: prod_math_func_degrees\n  prod_num_term_single\n    prod_num_div\n      prod_num_factor_paren\n        prod_num_add\n          prod_num_factor_single\n            prod_num_factor_field\n              prod_num_field\n                1\n                direction\n          prod_num_term_single\n            prod_num_factor_single\n              prod_num_factor_field\n                prod_num_field\n                  2\n                  direction\n      prod_num_factor_single\n        prod_num_factor_literal\t2\n"
+        }
+      },
+      "overall_passed": false
+    },
+    {
+      "base_template_id": 47,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and bfunc4(v1, v2))) and (bfunc5(v1, v2) and bfunc6(v1, v2))) implies bfunc7(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between the timestamps of v1 and v2 does not exceed a sufficiently small time tolerance, the speeds recorded in v1 and v2 are both sufficiently high, the circular absolute difference between the directions recorded in v1 and v2 does not exceed a certain small angular bound, the GPS locations of v1 and v2 are distinct, and the circular absolute difference between the bearing computed from the GPS location of v1 to the GPS location of v2 and the direction recorded in v1 does not exceed a certain small angular bound, the haversine distance between the GPS locations of v1 and v2 is at least a certain minimum safe following-distance bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 48,
+      "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2)) and (bfunc4(v1, v2) or bfunc5(v1, v2))) implies (bfunc6(v1, v2) and bfunc7(v1, v2))))",
+      "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, and either the speed recorded in v1 is sufficiently low and the speed recorded in v2 is sufficiently high, or the speed recorded in v1 is sufficiently high and the speed recorded in v2 is sufficiently low, the average speed computed as the haversine distance between the GPS locations of v1 and v2 divided by the elapsed time from v1 to v2, after converting distance and time units consistently, is not less than the smaller of the two recorded speeds by more than a certain tolerance and does not exceed the larger of the two recorded speeds by more than a certain tolerance.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 49,
+      "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a sufficiently short interval, and the speeds recorded in v1 and v2 are both sufficiently high, the square root of the sum of the squared longitudinal acceleration and the squared lateral acceleration does not exceed a certain maximum plausible combined acceleration bound, where the longitudinal acceleration is the absolute difference between the speeds recorded in v1 and v2 divided by the elapsed time from v1 to v2, and the lateral acceleration is the product of the average of the two recorded speeds and the circular absolute difference between the directions recorded in v1 and v2 divided by that elapsed time, after converting distance, speed, time, and angular units consistently.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    },
+    {
+      "base_template_id": 50,
+      "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+      "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, the circular absolute difference between the directions recorded in v1 and v2 divided by the haversine distance between the GPS locations of v1 and v2, after converting angular and distance units consistently, does not exceed a certain maximum plausible turn-curvature bound.",
+      "checks": {
+        "1.1_param_scope": {
+          "passed": true,
+          "error": ""
+        },
+        "1.2_signature_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.1_impl_consistency": {
+          "passed": true,
+          "error": ""
+        },
+        "2.2_unit_compatibility": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "overall_passed": true
+    }
+  ]
+}

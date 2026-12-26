@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any context v1, if the geographic distance from the position recorded by the longitude and latitude in v1 to a certain fixed central reference point of the city is less than a certain central-region radius, then the speed recorded in v1 does not exceed a certain central-area speed threshold that is lower than the speed threshold applicable outside the central region.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <implies>
+      <bfunc id="1"/>
+      <bfunc id="2"/>
+    </implies>
+  </forall>
+</formula>

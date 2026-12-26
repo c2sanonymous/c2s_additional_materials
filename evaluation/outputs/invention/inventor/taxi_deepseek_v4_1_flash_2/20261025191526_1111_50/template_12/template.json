@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "The heading change per unit distance (curvature) between two consecutive contexts of the same taxi is bounded when the distance traveled is sufficiently large.",
+    "goal": "Detect physically implausible sharp turns that imply an impossibly small turning radius, which may indicate GPS heading noise, sensor errors, or data corruption.",
+    "design_rationale": "A vehicle has a minimum turning radius determined by its steering geometry, so the ratio of heading change to distance traveled cannot exceed a physical limit. This constraint complements existing constraints on lateral acceleration by bounding curvature independently and is robust even at low speeds where lateral acceleration constraints are less restrictive."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi (i.e., carid of v1 equals carid of v2), the grpid of v2 is exactly one greater than the grpid of v1, and the geographic distance between the positions recorded in v1 and v2 is sufficiently large, then the absolute angular difference between the direction recorded in v1 and the direction recorded in v2 divided by the geographic distance between the positions recorded in v1 and v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (i.e., the carid of v1 equals the carid of v2)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v2 is exactly one greater than the grpid of v1, i.e., v2 is the immediate next context of v1 within the same taxi",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between the positions recorded in v1 and v2 is sufficiently large",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) >= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 0.05"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the directions recorded in v1 and v2 divided by the geographic distance between the positions recorded in v1 and v2 does not exceed a certain upper bound",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) ÷ (6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

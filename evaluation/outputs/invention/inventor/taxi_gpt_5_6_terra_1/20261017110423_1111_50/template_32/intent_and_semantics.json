@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The straight-line average travel rate between two nearby non-consecutive reports from the same taxi is bounded by a physically plausible maximum travel rate.",
+    "goal": "Detect implausible location jumps, swapped positions, or corrupted timestamps across a short span of a taxi's trajectory.",
+    "design_rationale": "Although intermediate reports are not directly used, a taxi cannot traverse a geographic displacement faster than a physically reasonable maximum rate. Comparing reports separated by a small fixed number of sequence positions detects trajectory inconsistencies that may not be evident from any single report."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid of v1 equals the carid of v2, the grpid of v2 is greater than the grpid of v1 by between two and four, and the timestamp of v2 is later than the timestamp of v1, the geographic displacement between the locations recorded in v1 and v2 divided by the timestamp difference between v2 and v1 does not exceed a physically reasonable maximum taxi travel rate after allowing for positional measurement uncertainty."
+}

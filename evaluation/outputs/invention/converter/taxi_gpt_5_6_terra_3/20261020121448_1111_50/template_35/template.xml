@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly two greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, and the speed recorded in v1 is sufficiently high, then the haversine distance between their recorded positions is at least the maximum of zero and the initial speed multiplied by the elapsed time minus one half of a plausible upper bound on acceleration magnitude multiplied by the square of the elapsed time minus an allowance for GPS position error. The initial speed is converted to meters per second, elapsed time is measured in seconds, acceleration is measured in meters per second squared, and distance and the allowance are measured in meters.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

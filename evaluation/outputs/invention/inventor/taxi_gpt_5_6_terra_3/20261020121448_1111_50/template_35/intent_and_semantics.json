@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that a taxi moving sufficiently fast has traveled at least a physically plausible straight-line distance between two non-consecutive observations over a short interval.",
+    "goal": "Detect inconsistent position, speed, or timestamp measurements that imply an implausibly small displacement.",
+    "design_rationale": "A moving taxi cannot stop or reverse its velocity instantaneously. A conservative acceleration bound therefore gives a lower bound on its displacement over a short interval, while an allowance for GPS error avoids treating small position inaccuracies as violations."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly two greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, and the speed recorded in v1 is sufficiently high, then the haversine distance between their recorded positions is at least the maximum of zero and the initial speed multiplied by the elapsed time minus one half of a plausible upper bound on acceleration magnitude multiplied by the square of the elapsed time minus an allowance for GPS position error. The initial speed is converted to meters per second, elapsed time is measured in seconds, acceleration is measured in meters per second squared, and distance and the allowance are measured in meters."
+}

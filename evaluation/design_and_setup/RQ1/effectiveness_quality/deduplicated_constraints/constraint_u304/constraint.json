@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The mean reporting interval across a fixed non-consecutive span of contexts for the same taxi is within the SmartCity collector's feasible reporting-interval range.",
+    "goal": "Detect timestamp gaps or compressed timestamp sequences that indicate missing, delayed, duplicated, or incorrectly timestamped taxi driving-state reports over several collection intervals.",
+    "design_rationale": "A four-context span provides an aggregate view of one taxi's reporting cadence while remaining local enough that the collector's configured timing expectations apply. Evaluating the mean interval over the span can reveal multi-record timing anomalies in SmartCity data even when examining only an individual context would not expose them."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 4 and v2.timestamp is greater than v1.timestamp, the difference between v2.timestamp and v1.timestamp divided by 4 lies within a certain configured feasible range for the mean reporting interval of SmartCity taxi collectors.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid equals v2.carid and v2.grpid equals v1.grpid plus 4",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp, and the difference between v2.timestamp and v1.timestamp divided by 4 lies within a certain configured feasible range for the mean reporting interval of SmartCity taxi collectors",
+      "implementation": "v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) ÷ 4 >= NTHRESHOLD1 && (v2.timestamp - v1.timestamp) ÷ 4 <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

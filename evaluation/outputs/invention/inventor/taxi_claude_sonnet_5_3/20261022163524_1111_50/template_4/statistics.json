@@ -1,0 +1,157 @@
+{
+  "success": true,
+  "total_time": 26.950513124465942,
+  "reimagine_rollback_count": 0,
+  "model": {
+    "provider": "lemon",
+    "model_id": "claude-sonnet-5",
+    "config": "lemon:claude-sonnet-5",
+    "output_mode": "json",
+    "reasoning_effort": "high",
+    "effective_reasoning_effort": "high"
+  },
+  "token_usage": {
+    "input": {
+      "total_tokens": 1457,
+      "details": {
+        "cache_creation_input_tokens": 9224,
+        "cache_read_input_tokens": 37871
+      }
+    },
+    "output": {
+      "total_tokens": 651
+    },
+    "total_tokens": 2108
+  },
+  "llm_requests": [
+    {
+      "request_index": 1,
+      "response_model": "IntentAndSemantics",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 325,
+          "details": {
+            "cache_creation_input_tokens": 2057,
+            "cache_read_input_tokens": 8445
+          }
+        },
+        "output": {
+          "total_tokens": 490
+        },
+        "total_tokens": 815
+      },
+      "raw_usage": {
+        "cache_creation_input_tokens": 2057,
+        "cache_read_input_tokens": 8445,
+        "input_tokens": 325,
+        "output_tokens": 490
+      }
+    },
+    {
+      "request_index": 2,
+      "response_model": "StructureAndSignatures",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 215,
+          "details": {
+            "cache_creation_input_tokens": 1358,
+            "cache_read_input_tokens": 5576
+          }
+        },
+        "output": {
+          "total_tokens": 83
+        },
+        "total_tokens": 298
+      },
+      "raw_usage": {
+        "cache_creation_input_tokens": 1358,
+        "cache_read_input_tokens": 5576,
+        "input_tokens": 215,
+        "output_tokens": 83
+      }
+    },
+    {
+      "request_index": 3,
+      "response_model": "BfuncImplementationWithCheck",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 449,
+          "details": {
+            "cache_creation_input_tokens": 2845,
+            "cache_read_input_tokens": 11681
+          }
+        },
+        "output": {
+          "total_tokens": 33
+        },
+        "total_tokens": 482
+      },
+      "raw_usage": {
+        "cache_creation_input_tokens": 2845,
+        "cache_read_input_tokens": 11681,
+        "input_tokens": 449,
+        "output_tokens": 33
+      }
+    },
+    {
+      "request_index": 4,
+      "response_model": "Units",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 468,
+          "details": {
+            "cache_creation_input_tokens": 2964,
+            "cache_read_input_tokens": 12169
+          }
+        },
+        "output": {
+          "total_tokens": 45
+        },
+        "total_tokens": 513
+      },
+      "raw_usage": {
+        "cache_creation_input_tokens": 2964,
+        "cache_read_input_tokens": 12169,
+        "input_tokens": 468,
+        "output_tokens": 45
+      }
+    }
+  ],
+  "reimagine_attempts": [
+    {
+      "attempt_number": 1,
+      "result": "success",
+      "duplicate_with": null,
+      "time_cost": 26.9501850605011,
+      "ias": {
+        "time_cost": 14.033054113388062,
+        "semantic_duplicate_count": 0,
+        "llm_call_count": 1
+      },
+      "rewrites": [
+        {
+          "attempt_number": 1,
+          "result": "success",
+          "time_cost": 12.844791173934937,
+          "sas_stats": {
+            "time_cost": 4.224853992462158,
+            "syntax_error_count": 0,
+            "semantic_error_count": 0,
+            "llm_call_count": 1
+          },
+          "impl_stats": {
+            "time_cost": 8.619847059249878,
+            "syntax_error_count": 0,
+            "consistency_error_count": 0,
+            "unit_error_count": 0,
+            "llm_call_count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

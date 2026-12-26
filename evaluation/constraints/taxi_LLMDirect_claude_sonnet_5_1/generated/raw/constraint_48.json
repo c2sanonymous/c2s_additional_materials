@@ -1,0 +1,330 @@
+{
+  "constraint_id": 48,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 77.64270520210266,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 9.067208957858384,
+      "structure_and_signatures": 7.960947375046089,
+      "symbolic_implementations": 6.5351318751927465,
+      "symbol_instantiations": 51.01316316681914
+    },
+    "request_elapsed_seconds": 74.57645137491636,
+    "unattributed_elapsed_seconds": 3.0662538271863014,
+    "token_usage": {
+      "input": {
+        "total_tokens": 201583,
+        "details": {
+          "cache_creation_input_tokens": 203915,
+          "cache_read_input_tokens": 204826
+        }
+      },
+      "output": {
+        "total_tokens": 1223
+      },
+      "total_tokens": 202806
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5172,
+            "details": {
+              "cache_creation_input_tokens": 388,
+              "cache_read_input_tokens": 14
+            }
+          },
+          "output": {
+            "total_tokens": 191
+          },
+          "total_tokens": 5363
+        },
+        "elapsed_seconds": 9.067208957858384,
+        "raw_usage": {
+          "cache_creation_input_tokens": 388,
+          "cache_read_input_tokens": 14,
+          "input_tokens": 5172,
+          "output_tokens": 191
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 183,
+              "cache_read_input_tokens": 5328
+            }
+          },
+          "output": {
+            "total_tokens": 342
+          },
+          "total_tokens": 1623
+        },
+        "elapsed_seconds": 7.960947375046089,
+        "raw_usage": {
+          "cache_creation_input_tokens": 183,
+          "cache_read_input_tokens": 5328,
+          "input_tokens": 1281,
+          "output_tokens": 342
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 326,
+              "cache_read_input_tokens": 6731
+            }
+          },
+          "output": {
+            "total_tokens": 197
+          },
+          "total_tokens": 2680
+        },
+        "elapsed_seconds": 6.5351318751927465,
+        "raw_usage": {
+          "cache_creation_input_tokens": 326,
+          "cache_read_input_tokens": 6731,
+          "input_tokens": 2483,
+          "output_tokens": 197
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192117,
+            "details": {
+              "cache_creation_input_tokens": 9532,
+              "cache_read_input_tokens": 80
+            }
+          },
+          "output": {
+            "total_tokens": 402
+          },
+          "total_tokens": 192519
+        },
+        "elapsed_seconds": 31.19654649985023,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 9532,
+          "cache_read_input_tokens": 80,
+          "input_tokens": 192117,
+          "output_tokens": 402
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 259,
+            "details": {
+              "cache_creation_input_tokens": 366,
+              "cache_read_input_tokens": 192581
+            }
+          },
+          "output": {
+            "total_tokens": 15
+          },
+          "total_tokens": 274
+        },
+        "elapsed_seconds": 9.639457291923463,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 366,
+          "cache_read_input_tokens": 192581,
+          "input_tokens": 259,
+          "output_tokens": 15
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2', 'NTHRESHOLD3'], got []."
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 271,
+            "details": {
+              "cache_creation_input_tokens": 193120,
+              "cache_read_input_tokens": 92
+            }
+          },
+          "output": {
+            "total_tokens": 76
+          },
+          "total_tokens": 347
+        },
+        "elapsed_seconds": 10.177159375045449,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 193120,
+          "cache_read_input_tokens": 92,
+          "input_tokens": 271,
+          "output_tokens": 76
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi is stationary or nearly stationary at consecutive records, its reported longitude and latitude should remain nearly identical.",
+      "goal": "Detect GPS drift or coordinate anomalies when the vehicle is not moving.",
+      "design_rationale": "A stationary or nearly stationary taxi should not exhibit significant changes in its GPS coordinates between consecutive records; such changes indicate GPS sensor instability, signal bounce, or data corruption that must be flagged."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and both contexts report speeds below a certain very low threshold, then the absolute difference between their longitude values does not exceed a certain small threshold and the absolute difference between their latitude values does not exceed a certain small threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2) and bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "both v1 and v2 report speeds below a certain very low threshold",
+        "implementation": "v1.speed < NTHRESHOLD1 && v2.speed < NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the longitude values of v1 and v2 does not exceed a certain small threshold",
+        "implementation": "abs(v1.longitude - v2.longitude) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the latitude values of v1 and v2 does not exceed a certain small threshold",
+        "implementation": "abs(v1.latitude - v2.latitude) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 1.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 2.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi is stationary or nearly stationary at consecutive records, its reported longitude and latitude should remain nearly identical.",
+      "goal": "Detect GPS drift or coordinate anomalies when the vehicle is not moving.",
+      "design_rationale": "A stationary or nearly stationary taxi should not exhibit significant changes in its GPS coordinates between consecutive records; such changes indicate GPS sensor instability, signal bounce, or data corruption that must be flagged."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and both contexts report speeds below a certain very low threshold, then the absolute difference between their longitude values does not exceed a certain small threshold and the absolute difference between their latitude values does not exceed a certain small threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2) and bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "both v1 and v2 report speeds below a certain very low threshold",
+        "implementation": "v1.speed < 0.0 && v2.speed < 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the longitude values of v1 and v2 does not exceed a certain small threshold",
+        "implementation": "abs(v1.longitude - v2.longitude) <= 1.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the latitude values of v1 and v2 does not exceed a certain small threshold",
+        "implementation": "abs(v1.latitude - v2.latitude) <= 2.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

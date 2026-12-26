@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that any two non-consecutive contexts of the same taxi, when separated by a positive elapsed time within a certain window, do not imply an average ground speed above a plausible upper bound for taxis.",
+    "goal": "To detect GPS positioning errors, impossible jumps, or inconsistent location and timestamp records that would cause the straight-line displacement over time to exceed physically feasible taxi speeds.",
+    "design_rationale": "Non-consecutive contexts span multiple sampling steps, so accumulated position errors or impossible relocation events become more evident than between adjacent contexts. Using the straight-line distance and elapsed time avoids dependence on intermediate contexts and provides a simple physical feasibility check for the SmartCity taxi monitoring system."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi (v1.carid = v2.carid) and v2 is non-consecutive after v1 (v2.grpId - v1.grpId ≥ 2), then if the difference of their timestamps is positive and within a certain time window, the straight-line distance between their positions (computed from longitude and latitude) divided by the elapsed time does not exceed a sufficiently high upper bound."
+}

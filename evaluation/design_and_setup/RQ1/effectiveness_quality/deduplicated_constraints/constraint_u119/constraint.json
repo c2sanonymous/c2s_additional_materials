@@ -1,0 +1,64 @@
+{
+  "intent": {
+    "content": "Check whether the displacement between two non-consecutive states of the same taxi is consistent with its initial velocity and a plausible acceleration bound.",
+    "goal": "Detect position, speed, direction, or timestamp inconsistencies that imply an implausible change in motion.",
+    "design_rationale": "Over a short interval, a taxi's displacement should remain near the displacement predicted by its initial velocity, with the permitted deviation increasing with the square of elapsed time. Comparing non-consecutive contexts checks motion over multiple reporting intervals while allowing for GPS and local projection error."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly three greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, the speed in v1 is nonnegative, the direction in v1 is valid, and their recorded positions are sufficiently close for a local east-north projection, then the magnitude of the difference between the observed displacement from v1 to v2 and the displacement predicted by the velocity in v1 multiplied by the elapsed time does not exceed one half of a plausible upper bound on acceleration magnitude multiplied by the square of the elapsed time, plus an allowance for GPS and local projection error. The observed displacement is computed from their latitude and longitude in a common local east-north plane. The initial velocity is computed from v1's speed and direction, with speed converted to meters per second and direction measured clockwise from true north; elapsed time is measured in seconds, acceleration in meters per second squared, and displacement and the error allowance in meters.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, and the grpid of v2 is exactly three greater than that of v1.",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 3",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is later than that of v1 by a sufficiently short interval.",
+      "implementation": "v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed in v1 is nonnegative, and its direction is at least 0 degrees and less than 360 degrees.",
+      "implementation": "v1.speed >= 0 && v1.direction >= 0 && v1.direction < 360",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The positions recorded in v1 and v2 are sufficiently close for a local east-north projection.",
+      "implementation": "sqrt(pow(6371000 × cos(radians((v1.latitude + v2.latitude) ÷ 2)) × atan2(sin(radians(v2.longitude - v1.longitude)), cos(radians(v2.longitude - v1.longitude))), 2) + pow(6371000 × radians(v2.latitude - v1.latitude), 2)) <= NTHRESHOLD2",
+      "restrictions": [
+        "100 <= NTHRESHOLD2 <= 10000"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The magnitude of the difference between the observed displacement from v1 to v2 and the displacement predicted by v1's initial velocity multiplied by elapsed time does not exceed one half of a plausible upper bound on acceleration magnitude multiplied by the squared elapsed time, plus an allowance for GPS and local projection error. Compute observed displacement from the recorded latitudes and longitudes in a common local east-north plane, and compute initial velocity from v1's speed and direction, converting speed to meters per second and interpreting direction clockwise from true north. Measure elapsed time in seconds, acceleration in meters per second squared, and displacement and the error allowance in meters.",
+      "implementation": "sqrt(pow((6371000 × cos(radians((v1.latitude + v2.latitude) ÷ 2)) × atan2(sin(radians(v2.longitude - v1.longitude)), cos(radians(v2.longitude - v1.longitude)))) - ((v1.speed ÷ 3.6) × sin(radians(v1.direction)) × (v2.timestamp - v1.timestamp)), 2) + pow((6371000 × radians(v2.latitude - v1.latitude)) - ((v1.speed ÷ 3.6) × cos(radians(v1.direction)) × (v2.timestamp - v1.timestamp)), 2)) <= (0.5 × NTHRESHOLD3 × pow(v2.timestamp - v1.timestamp, 2)) + NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

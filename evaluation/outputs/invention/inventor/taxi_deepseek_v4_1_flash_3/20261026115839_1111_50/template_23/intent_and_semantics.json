@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "In a cluster of three different taxis that are spatially close and moving in similar directions within the same time period, their instantaneous speeds should be mutually similar (the maximum speed difference among them does not exceed a certain value).",
+    "goal": "Detect anomalous speed dispersion in dense, same-direction traffic where nearby vehicles are expected to travel at comparable speeds; such dispersion may indicate sensor errors, reckless driving, or inconsistent traffic states.",
+    "design_rationale": "Taxis in close spatial proximity and moving in the same direction experience similar traffic conditions, so their speeds should be comparable. A large speed spread among three such vehicles suggests that at least one record is unreliable or that a vehicle is behaving anomalously relative to the local flow, making it a useful collective anomaly indicator."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, it is not the case that v1, v2, and v3 have pairwise different carid, v1, v2, and v3 are pairwise within the same time period (their timestamps differ by no more than a certain value), the distance between any two of them does not exceed a certain value, the absolute angular difference between the directions of any two of them does not exceed a certain small value, and the absolute difference between the instantaneous speeds of at least one pair among v1, v2, and v3 exceeds a certain value."
+}

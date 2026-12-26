@@ -1,0 +1,293 @@
+{
+  "constraint_id": 30,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 96.21744894981384,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 57.11336624994874,
+      "structure_and_signatures": 8.069077500142157,
+      "symbolic_implementations": 6.8355192500166595,
+      "symbol_instantiations": 21.87390875001438
+    },
+    "request_elapsed_seconds": 93.89187175012194,
+    "unattributed_elapsed_seconds": 2.3255771996919066,
+    "token_usage": {
+      "input": {
+        "total_tokens": 2489,
+        "details": {
+          "cache_creation_input_tokens": 212625,
+          "cache_read_input_tokens": 13042
+        }
+      },
+      "output": {
+        "total_tokens": 4954
+      },
+      "total_tokens": 7443
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 5439
+            }
+          },
+          "output": {
+            "total_tokens": 3718
+          },
+          "total_tokens": 3720
+        },
+        "elapsed_seconds": 57.11336624994874,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 5439,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 5439
+          },
+          "output_tokens": 3718,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 3375
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 2081,
+              "cache_read_input_tokens": 5439
+            }
+          },
+          "output": {
+            "total_tokens": 468
+          },
+          "total_tokens": 470
+        },
+        "elapsed_seconds": 8.069077500142157,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2081,
+          "cache_read_input_tokens": 5439,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2081
+          },
+          "output_tokens": 468,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 5593,
+              "cache_read_input_tokens": 83
+            }
+          },
+          "output": {
+            "total_tokens": 194
+          },
+          "total_tokens": 2677
+        },
+        "elapsed_seconds": 6.8355192500166595,
+        "raw_usage": {
+          "cache_creation_input_tokens": 5593,
+          "cache_read_input_tokens": 83,
+          "input_tokens": 2483,
+          "output_tokens": 194
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 199512,
+              "cache_read_input_tokens": 7520
+            }
+          },
+          "output": {
+            "total_tokens": 574
+          },
+          "total_tokens": 576
+        },
+        "elapsed_seconds": 21.87390875001438,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 199512,
+          "cache_read_input_tokens": 7520,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 199512
+          },
+          "output_tokens": 574,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi decelerates from a significant speed to a low speed in consecutive contexts, the direction reported at the low speed should remain consistent with the direction when moving at the higher speed.",
+      "goal": "Detect erroneous or unreliable direction readings that occur during deceleration transitions, where the direction sensor might become unstable or the reported direction might incorrectly jump to an arbitrary value as speed drops.",
+      "design_rationale": "A taxi braking or slowing down maintains its heading during deceleration; the vehicle's orientation does not change arbitrarily when speed decreases. The direction field at the lower speed should still reflect the direction of travel from the higher-speed state, ensuring continuity of direction across the deceleration transition."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, v1 reports a speed above a certain threshold, and v2 reports a speed below a certain low threshold, then the absolute angular difference between their reported directions does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1) and bfunc4(v2))) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "v1 reports a speed above a certain threshold",
+        "implementation": "v1.speed > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "v2 reports a speed below a certain low threshold",
+        "implementation": "v2.speed < NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the directions reported in v1 and v2 does not exceed a certain threshold",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 40.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 10.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 45.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi decelerates from a significant speed to a low speed in consecutive contexts, the direction reported at the low speed should remain consistent with the direction when moving at the higher speed.",
+      "goal": "Detect erroneous or unreliable direction readings that occur during deceleration transitions, where the direction sensor might become unstable or the reported direction might incorrectly jump to an arbitrary value as speed drops.",
+      "design_rationale": "A taxi braking or slowing down maintains its heading during deceleration; the vehicle's orientation does not change arbitrarily when speed decreases. The direction field at the lower speed should still reflect the direction of travel from the higher-speed state, ensuring continuity of direction across the deceleration transition."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, v1 reports a speed above a certain threshold, and v2 reports a speed below a certain low threshold, then the absolute angular difference between their reported directions does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1) and bfunc4(v2))) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "v1 reports a speed above a certain threshold",
+        "implementation": "v1.speed > 40.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "v2 reports a speed below a certain low threshold",
+        "implementation": "v2.speed < 10.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the directions reported in v1 and v2 does not exceed a certain threshold",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= 45.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

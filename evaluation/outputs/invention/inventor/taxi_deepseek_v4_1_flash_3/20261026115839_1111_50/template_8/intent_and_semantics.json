@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two consecutive contexts of the same taxi, if the speed recorded in the first context is significantly low (near zero), then the geographic distance between the two positions is within a small upper bound.",
+    "goal": "Detect GPS drift or erroneous position jumps when a taxi is stationary or moving very slowly.",
+    "design_rationale": "A taxi with near-zero speed should not move far between consecutive records; a large displacement indicates a GPS anomaly, sensor error, or data corruption rather than actual vehicle movement."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid and v2.grpid = v1.grpid + 1, and the speed recorded in v1 is significantly lower than a certain threshold (i.e., close to zero), the haversine distance between the geographic position of v1 (given by v1.longitude and v1.latitude) and the geographic position of v2 (given by v2.longitude and v2.latitude) does not exceed a certain upper bound."
+}

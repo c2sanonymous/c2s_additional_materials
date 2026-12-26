@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Neighboring observations of one taxi should not differ excessively in their reported speed.",
+    "goal": "Flag unusually large speed jumps across adjacent contexts from the same vehicle.",
+    "design_rationale": "A step-to-step speed difference beyond a reasonable bound can indicate an inconsistent sensor reading."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive contexts of that vehicle, then the absolute speed difference between v1 and v2 does not exceed a certain reasonable range."
+}

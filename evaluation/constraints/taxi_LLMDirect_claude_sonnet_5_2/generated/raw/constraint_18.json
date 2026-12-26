@@ -1,0 +1,393 @@
+{
+  "constraint_id": 18,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 7,
+    "generation_seconds": 174.95108604431152,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 87.05941587476991,
+      "structure_and_signatures": 9.14763216697611,
+      "symbolic_implementations": 10.500356999924406,
+      "symbol_instantiations": 64.23289437498897
+    },
+    "request_elapsed_seconds": 170.9402994166594,
+    "unattributed_elapsed_seconds": 4.010786627652124,
+    "token_usage": {
+      "input": {
+        "total_tokens": 14,
+        "details": {
+          "cache_creation_input_tokens": 208469,
+          "cache_read_input_tokens": 42333
+        }
+      },
+      "output": {
+        "total_tokens": 9043
+      },
+      "total_tokens": 9057
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 4191
+            }
+          },
+          "output": {
+            "total_tokens": 3190
+          },
+          "total_tokens": 3192
+        },
+        "elapsed_seconds": 53.78778816689737,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4191,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4191,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 3190,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 2905
+          }
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v2 exceeds the speed in v1 by more than a certain threshold, then the angular difference in direction between v1 and v2 does not exceed a certain upper bound."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 802,
+              "cache_read_input_tokens": 4191
+            }
+          },
+          "output": {
+            "total_tokens": 304
+          },
+          "total_tokens": 306
+        },
+        "elapsed_seconds": 10.425231292145327,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 802,
+          "cache_read_input_tokens": 4191,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 802,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 304,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is below a certain threshold and the speed in v2 is below a certain threshold, then the spatial distance between the GPS locations of v1 and v2 does not exceed a certain upper bound."
+      },
+      {
+        "request_index": 3,
+        "phase": "intent_and_semantics",
+        "attempt": 3,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 769,
+              "cache_read_input_tokens": 4993
+            }
+          },
+          "output": {
+            "total_tokens": 280
+          },
+          "total_tokens": 282
+        },
+        "elapsed_seconds": 13.156226415885612,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 769,
+          "cache_read_input_tokens": 4993,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 769,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 280,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is below a certain threshold, and the spatial distance between the GPS locations of v1 and v2 exceeds a certain threshold, then the speed in v2 exceeds a certain lower bound."
+      },
+      {
+        "request_index": 4,
+        "phase": "intent_and_semantics",
+        "attempt": 4,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 746,
+              "cache_read_input_tokens": 5762
+            }
+          },
+          "output": {
+            "total_tokens": 276
+          },
+          "total_tokens": 278
+        },
+        "elapsed_seconds": 9.6901699998416,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 746,
+          "cache_read_input_tokens": 5762,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 746,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 276,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 2005,
+              "cache_read_input_tokens": 6508
+            }
+          },
+          "output": {
+            "total_tokens": 369
+          },
+          "total_tokens": 371
+        },
+        "elapsed_seconds": 9.14763216697611,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2005,
+          "cache_read_input_tokens": 6508,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2005,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 369,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 6,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 3853,
+              "cache_read_input_tokens": 8513
+            }
+          },
+          "output": {
+            "total_tokens": 579
+          },
+          "total_tokens": 581
+        },
+        "elapsed_seconds": 10.500356999924406,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3853,
+          "cache_read_input_tokens": 8513,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3853,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 579,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 7,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 196103,
+              "cache_read_input_tokens": 12366
+            }
+          },
+          "output": {
+            "total_tokens": 4045
+          },
+          "total_tokens": 4047
+        },
+        "elapsed_seconds": 64.23289437498897,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 196103,
+          "cache_read_input_tokens": 12366,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 196103,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 4045,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 3827
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a vehicle travels a significant distance between consecutive records, the time interval between those records must exceed a minimum duration.",
+      "goal": "Detect timestamp errors or GPS jumps where large spatial displacements occur within implausibly short time intervals.",
+      "design_rationale": "In normal taxi operation, covering a large distance requires a corresponding amount of time; if consecutive records show a substantial spatial displacement but have timestamps that are too close together, this indicates either timestamp recording errors, GPS coordinate jumps, or data transmission issues rather than genuine vehicle movement."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the spatial distance between the GPS locations of v1 and v2 exceeds a certain threshold, then the time difference between the timestamps of v2 and v1 exceeds a certain lower bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 exceeds a certain threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between the timestamps of v2 and v1 exceeds a certain lower bound",
+        "implementation": "v2.timestamp - v1.timestamp > NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.5
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 10.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a vehicle travels a significant distance between consecutive records, the time interval between those records must exceed a minimum duration.",
+      "goal": "Detect timestamp errors or GPS jumps where large spatial displacements occur within implausibly short time intervals.",
+      "design_rationale": "In normal taxi operation, covering a large distance requires a corresponding amount of time; if consecutive records show a substantial spatial displacement but have timestamps that are too close together, this indicates either timestamp recording errors, GPS coordinate jumps, or data transmission issues rather than genuine vehicle movement."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the spatial distance between the GPS locations of v1 and v2 exceeds a certain threshold, then the time difference between the timestamps of v2 and v1 exceeds a certain lower bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 exceeds a certain threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > 0.5",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between the timestamps of v2 and v1 exceeds a certain lower bound",
+        "implementation": "v2.timestamp - v1.timestamp > 10.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

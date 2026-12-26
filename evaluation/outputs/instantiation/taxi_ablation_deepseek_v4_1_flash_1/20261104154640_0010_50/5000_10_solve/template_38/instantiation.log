@@ -1,0 +1,37 @@
+======================================================= 20261104154640_0010_50/template_38 (5000_10_solve) instantiation starts =======================================================
+- scenario: taxi
+- template: 20261104154640_0010_50/template_38
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: disabled
+********************************************************************************** Preparation starts *********************************************************************************
+Decomposed template in 0.0027425289154052734 seconds
+Constructed ctx data in 5.984306335449219e-05 seconds
+Loaded data field types in 0.00024771690368652344 seconds
+******************************************************************************** Preparation completes ********************************************************************************
+******************************************************************************** Solving process starts *******************************************************************************
+Parsed template in 0.003194570541381836 seconds
+Set solve data in 0.001954793930053711 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas: {}
+Found Eformulas in 0.000576019287109375 seconds
+Constructed main constraint in 56.57950305938721 seconds
+Constructed symbol domain constraints in 0.09288930892944336 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 56
+        - (<=, _N_THRESHOLD_3): 1000
+        - (<=, _N_THRESHOLD_4): 101
+    - symbol domains:
+        - _N_THRESHOLD_1: 57
+        - _N_THRESHOLD_3: 1001
+        - _N_THRESHOLD_4: 102
+        - _N_THRESHOLD_2: 5
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_3': Fraction(86809, 25000), '_N_THRESHOLD_2': Fraction(1, 1), '_N_THRESHOLD_4': Fraction(114000001, 1000000), '_N_THRESHOLD_1': Fraction(60, 1)}
+        - solved in 0.10174965858459473 seconds
+20261104154640_0010_50/template_38 (5000_10_solve) has 1 valid models
+****************************************************************************** Solving process completes ******************************************************************************
+====================================================== 20261104154640_0010_50/template_38 (5000_10_solve) instantiation completes =====================================================
+Total instantiation time: 56.83 seconds

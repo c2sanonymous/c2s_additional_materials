@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high, the product of the average of the two recorded speeds and the circular absolute difference between the directions recorded in v1 and v2 divided by the elapsed time from v1 to v2, after converting speed, angle, and time units consistently, does not exceed a certain maximum plausible average lateral acceleration bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

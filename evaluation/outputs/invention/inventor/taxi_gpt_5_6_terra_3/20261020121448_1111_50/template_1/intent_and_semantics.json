@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that the instantaneous speed in each taxi driving context is nonnegative and does not exceed a reasonable upper limit for taxi travel.",
+    "goal": "Identify potentially corrupted or implausible speed measurements before they affect dispatching and route-planning services.",
+    "design_rationale": "Speed is a scalar magnitude, so a negative value is invalid. An exceptionally high value may indicate a sensor or transmission error; the upper limit should allow for plausible taxi travel in the monitored area."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is nonnegative and is at or below a reasonable upper limit for taxi travel."
+}

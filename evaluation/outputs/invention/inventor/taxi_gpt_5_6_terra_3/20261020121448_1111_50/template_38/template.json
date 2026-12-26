@@ -1,0 +1,43 @@
+{
+  "intent": {
+    "content": "Check that the elapsed time between two non-consecutive reports from the same taxi is long enough to accommodate the change in their recorded speeds.",
+    "goal": "Detect implausible speed changes or timestamp inconsistencies across several reports.",
+    "design_rationale": "A taxi's speed cannot increase or decrease instantaneously. Comparing reports three sequence numbers apart checks a wider span than adjacent-report checks without assuming how the taxi moved between the endpoints. Separate acceleration and deceleration bounds allow for their differing physical limits."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly three greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, and both recorded speeds are nonnegative, then the speed of v2 minus the speed of v1, converted to meters per second, does not exceed a plausible upper bound on acceleration multiplied by the elapsed time, and the speed of v1 minus the speed of v2, converted to meters per second, does not exceed a plausible upper bound on deceleration multiplied by the elapsed time. Elapsed time is measured in seconds and the acceleration and deceleration bounds in meters per second squared.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (bfunc2(v1, v2) and bfunc3(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have equal carid values, v2.grpid equals v1.grpid plus three, the elapsed time v2.timestamp minus v1.timestamp is positive and within a sufficiently short interval, and both recorded speeds are nonnegative.",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 3 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v1.speed >= 0 && v2.speed >= 0",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The difference v2.speed minus v1.speed, converted from kilometers per hour to meters per second, does not exceed a plausible upper bound on acceleration in meters per second squared multiplied by the elapsed time in seconds.",
+      "implementation": "(v2.speed - v1.speed) ÷ 3.6 <= NTHRESHOLD2 × (v2.timestamp - v1.timestamp)",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The difference v1.speed minus v2.speed, converted from kilometers per hour to meters per second, does not exceed a plausible upper bound on deceleration in meters per second squared multiplied by the elapsed time in seconds.",
+      "implementation": "(v1.speed - v2.speed) ÷ 3.6 <= NTHRESHOLD3 × (v2.timestamp - v1.timestamp)",
+      "restrictions": []
+    }
+  ]
+}

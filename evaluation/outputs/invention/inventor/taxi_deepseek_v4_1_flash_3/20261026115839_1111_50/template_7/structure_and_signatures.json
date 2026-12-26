@@ -1,0 +1,28 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1) implies bfunc3(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle and v2 is the next context of v1 in that vehicle's context sequence (i.e., v1.carid = v2.carid and v2.grpid = v1.grpid + 1)"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is significantly high (above a certain threshold)"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the direction recorded in v1 and the geographic bearing from v1.longitude/v1.latitude to v2.longitude/v2.latitude is within a certain upper bound"
+    }
+  ]
+}

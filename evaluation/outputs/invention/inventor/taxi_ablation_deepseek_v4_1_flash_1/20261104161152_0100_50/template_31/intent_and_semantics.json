@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Consecutive driving-state records from the same taxi must have a timestamp gap that falls within a plausible consecutive-sampling interval, bounded below by a small positive minimum and above by a finite maximum.",
+    "goal": "Detect duplicated, missing, or corrupted context records by checking whether the time elapsed between immediately consecutive contexts of one taxi is physically plausible for the taxi's data collector.",
+    "design_rationale": "Each taxi collector reports driving states as a sequence of timestamped contexts. If two records that are consecutive within a taxi's sequence have zero or extremely small time gaps, they likely represent duplicate samples; if the gap is excessively large, it may indicate lost records, communication outage, or timestamp corruption. In the SmartCity scenario, such anomalies can distort dispatching and route-planning services, so the sampling interval between consecutive contexts should remain within a realistic positive lower bound and a reasonable upper bound."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp difference from v1 to v2 is positive and lies within a certain plausible consecutive-sampling interval bounded below by a small positive minimum and above by a finite maximum."
+}

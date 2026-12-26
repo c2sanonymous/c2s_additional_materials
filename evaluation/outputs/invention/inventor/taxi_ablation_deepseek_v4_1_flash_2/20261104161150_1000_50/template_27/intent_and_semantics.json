@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average rate of heading change between non-consecutive contexts of the same taxi is bounded within a short time window.",
+    "goal": "Detect implausibly rapid heading changes across a short span of multiple records of the same taxi, which may indicate GPS heading errors, timestamp anomalies, or sensor corruption.",
+    "design_rationale": "A taxi's yaw rate is physically limited, so even across several sampling points the average angular change per unit time should not exceed a plausible bound. Comparing non-consecutive contexts with a grpid difference of 2 to 4 checks heading consistency over a wider span without relying on only one pair of adjacent records."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4, and the timestamp difference between v2 and v1 is positive and within a certain short time window, the smaller angular difference between the direction recorded in v1 and the direction recorded in v2, divided by the timestamp difference between v2 and v1, does not exceed a certain maximum angular rate bound."
+}

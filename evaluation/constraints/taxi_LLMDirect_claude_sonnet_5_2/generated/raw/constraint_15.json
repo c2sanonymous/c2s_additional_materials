@@ -1,0 +1,305 @@
+{
+  "constraint_id": 15,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 129.85347890853882,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 49.6519608751405,
+      "structure_and_signatures": 9.753976958803833,
+      "symbolic_implementations": 8.27126129111275,
+      "symbol_instantiations": 60.7912405829411
+    },
+    "request_elapsed_seconds": 128.4684397079982,
+    "unattributed_elapsed_seconds": 1.385039200540632,
+    "token_usage": {
+      "input": {
+        "total_tokens": 8,
+        "details": {
+          "cache_creation_input_tokens": 205298,
+          "cache_read_input_tokens": 19463
+        }
+      },
+      "output": {
+        "total_tokens": 7614
+      },
+      "total_tokens": 7622
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 3841
+            }
+          },
+          "output": {
+            "total_tokens": 2867
+          },
+          "total_tokens": 2869
+        },
+        "elapsed_seconds": 49.6519608751405,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3841,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3841,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2867,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 2604
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 2000,
+              "cache_read_input_tokens": 3841
+            }
+          },
+          "output": {
+            "total_tokens": 464
+          },
+          "total_tokens": 466
+        },
+        "elapsed_seconds": 9.753976958803833,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2000,
+          "cache_read_input_tokens": 3841,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2000,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 464,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 3940,
+              "cache_read_input_tokens": 5841
+            }
+          },
+          "output": {
+            "total_tokens": 287
+          },
+          "total_tokens": 289
+        },
+        "elapsed_seconds": 8.27126129111275,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3940,
+          "cache_read_input_tokens": 5841,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3940,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 287,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 195517,
+              "cache_read_input_tokens": 9781
+            }
+          },
+          "output": {
+            "total_tokens": 3996
+          },
+          "total_tokens": 3998
+        },
+        "elapsed_seconds": 60.7912405829411,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 195517,
+          "cache_read_input_tokens": 9781,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 195517,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 3996,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 3858
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When both consecutive contexts of the same vehicle show high speeds, the direction change between them should be small.",
+      "goal": "Detect sharp turns or direction anomalies during sustained high-speed travel, which are physically implausible for normal taxi operation.",
+      "design_rationale": "Taxis maintaining high speed across consecutive records are typically traveling on straight roads or highways where sharp turns are not possible; significant direction changes at sustained high speeds would indicate dangerous driving behavior or sensor errors."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 exceeds a certain threshold and the speed in v2 exceeds a certain threshold, then the angular difference in direction between v1 and v2 does not exceed a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v2) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 exceeds a certain threshold",
+        "implementation": "v1.speed > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 exceeds a certain threshold",
+        "implementation": "v2.speed > NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference in direction between v1 and v2 does not exceed a certain upper bound",
+        "implementation": "abs(v2.direction - v1.direction) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 40.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 40.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 45.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When both consecutive contexts of the same vehicle show high speeds, the direction change between them should be small.",
+      "goal": "Detect sharp turns or direction anomalies during sustained high-speed travel, which are physically implausible for normal taxi operation.",
+      "design_rationale": "Taxis maintaining high speed across consecutive records are typically traveling on straight roads or highways where sharp turns are not possible; significant direction changes at sustained high speeds would indicate dangerous driving behavior or sensor errors."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 exceeds a certain threshold and the speed in v2 exceeds a certain threshold, then the angular difference in direction between v1 and v2 does not exceed a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v2) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 exceeds a certain threshold",
+        "implementation": "v1.speed > 40.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 exceeds a certain threshold",
+        "implementation": "v2.speed > 40.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference in direction between v1 and v2 does not exceed a certain upper bound",
+        "implementation": "abs(v2.direction - v1.direction) <= 45.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

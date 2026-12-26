@@ -1,0 +1,763 @@
+{
+  "constraint_id": 11,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 51.34786319732666,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 29.989304375834763,
+      "structure_and_signatures": 4.368630750104785,
+      "symbolic_implementations": 4.287392291938886,
+      "symbol_instantiations": 11.383804667042568
+    },
+    "request_elapsed_seconds": 50.029132084921,
+    "unattributed_elapsed_seconds": 1.3187311124056578,
+    "token_usage": {
+      "input": {
+        "total_tokens": 194230,
+        "details": {
+          "cached_tokens": 10496
+        }
+      },
+      "output": {
+        "total_tokens": 1781,
+        "details": {
+          "reasoning_tokens": 1311
+        }
+      },
+      "total_tokens": 196011
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2395
+          },
+          "output": {
+            "total_tokens": 498,
+            "details": {
+              "reasoning_tokens": 285
+            }
+          },
+          "total_tokens": 2893
+        },
+        "elapsed_seconds": 11.330091458978131,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_080b9ee22f8846f9016a9eb7f60ff087d080b9c8c4b5fdbe03": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2236,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2236,
+                "output_tokens": 0
+              },
+              "rs_080b9ee22f8846f9016a9eb7f68ecc87d0aea7db9d06958713": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 285
+              },
+              "msg_080b9ee22f8846f9016a9eb7fbb9f087d0b5d2274a4f56bb81": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 213
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 213
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 2395,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 498,
+          "output_tokens_details": {
+            "reasoning_tokens": 285
+          },
+          "total_tokens": 2893
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same taxi, v2 is the consecutive context after v1 for that taxi, v2 has a later timestamp than v1, the timestamp interval between them is sufficiently short, both recorded speeds are sufficiently high, and the displacement between their GPS positions is sufficiently large, then the absolute circular difference between the bearing from the position in v1 to the position in v2 and the direction recorded in v1 is within a certain angular tolerance."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2992,
+            "details": {
+              "cached_tokens": 1792
+            }
+          },
+          "output": {
+            "total_tokens": 870,
+            "details": {
+              "reasoning_tokens": 735
+            }
+          },
+          "total_tokens": 3862
+        },
+        "elapsed_seconds": 18.65921291685663,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_024e180fa7ab7e13016a9eb8023db087d08ee0e6c2165dcd95": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 1635,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 1635,
+                    "input_tokens": 2236,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2236,
+                "output_tokens": 0
+              },
+              "msg_024e180fa7ab7e13016a9eb8023dd087d088a683e7a4d7f6e0": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 213,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 213,
+                "output_tokens": 0
+              },
+              "msg_024e180fa7ab7e13016a9eb8023de487d09dc2ec09bfc56fdb": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 384,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 384,
+                "output_tokens": 0
+              },
+              "rs_024e180fa7ab7e13016a9eb802ef4887d08819b9aeb90f1c59": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_024e180fa7ab7e13016a9eb80c744087d08c6f908311008276": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 219
+              },
+              "msg_024e180fa7ab7e13016a9eb810320887d0aa9fc494b8e721a1": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 135
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 135
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 157,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 2992,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 1792
+          },
+          "output_tokens": 870,
+          "output_tokens_details": {
+            "reasoning_tokens": 735
+          },
+          "total_tokens": 3862
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4289,
+            "details": {
+              "cached_tokens": 2816
+            }
+          },
+          "output": {
+            "total_tokens": 89,
+            "details": {
+              "reasoning_tokens": 24
+            }
+          },
+          "total_tokens": 4378
+        },
+        "elapsed_seconds": 4.368630750104785,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_0d234efa4ae3f6b7016a9eb815712887d0902f1b97fcdce4a4": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 2236,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 2236,
+                    "input_tokens": 2236,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2236,
+                "output_tokens": 0
+              },
+              "msg_0d234efa4ae3f6b7016a9eb815714887d0a5789e1a3bac227b": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 213,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 213,
+                    "input_tokens": 213,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 213,
+                "output_tokens": 0
+              },
+              "msg_0d234efa4ae3f6b7016a9eb815716087d0b6de0cb13b600e23": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 210,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 210,
+                    "input_tokens": 384,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 384,
+                "output_tokens": 0
+              },
+              "msg_0d234efa4ae3f6b7016a9eb815717c87d0aee711f60aa8a147": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 135,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 135,
+                "output_tokens": 0
+              },
+              "msg_0d234efa4ae3f6b7016a9eb815719087d0b1a0c9f997db8b76": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "rs_0d234efa4ae3f6b7016a9eb8162b8087d09d2829872847f1dd": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 24
+              },
+              "msg_0d234efa4ae3f6b7016a9eb816a31887d0a9efae8c8f7d2627": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 65
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 65
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 157,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 4289,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2816
+          },
+          "output_tokens": 89,
+          "output_tokens_details": {
+            "reasoning_tokens": 24
+          },
+          "total_tokens": 4378
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6377
+          },
+          "output": {
+            "total_tokens": 49,
+            "details": {
+              "reasoning_tokens": 19
+            }
+          },
+          "total_tokens": 6426
+        },
+        "elapsed_seconds": 4.287392291938886,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_0e695931c1e6f047016a9eb819c58087d0b3c64b3bb92c3c97": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2236,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2236,
+                "output_tokens": 0
+              },
+              "msg_0e695931c1e6f047016a9eb819c5a887d0a99a1c7ab40aa9af": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 213,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 213,
+                "output_tokens": 0
+              },
+              "msg_0e695931c1e6f047016a9eb819c5c487d09242ec2797dd049f": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 384,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 384,
+                "output_tokens": 0
+              },
+              "msg_0e695931c1e6f047016a9eb819c5e487d0a1e6de1fe415adc0": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 135,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 135,
+                "output_tokens": 0
+              },
+              "msg_0e695931c1e6f047016a9eb819c60087d0aebab543d5cce1d7": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_0e695931c1e6f047016a9eb819c61c87d091a6f3e6c033245a": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 65,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 65,
+                "output_tokens": 0
+              },
+              "msg_0e695931c1e6f047016a9eb819c63887d086c22dc0056cb208": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2023,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2023,
+                "output_tokens": 0
+              },
+              "rs_0e695931c1e6f047016a9eb81a611887d09584e3a300f25599": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 19
+              },
+              "msg_0e695931c1e6f047016a9eb81ac1e087d0b586e62a22e1e01b": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 30
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 30
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 6377,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 49,
+          "output_tokens_details": {
+            "reasoning_tokens": 19
+          },
+          "total_tokens": 6426
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 178177,
+            "details": {
+              "cached_tokens": 5888
+            }
+          },
+          "output": {
+            "total_tokens": 275,
+            "details": {
+              "reasoning_tokens": 248
+            }
+          },
+          "total_tokens": 178452
+        },
+        "elapsed_seconds": 11.383804667042568,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_04cf6b800402662c016a9eb821236c87d0a1d8648506b3a780": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 2236,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 2236,
+                    "input_tokens": 2236,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2236,
+                "output_tokens": 0
+              },
+              "msg_04cf6b800402662c016a9eb821238887d0bc5fc0ee8a2a689d": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 213,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 213,
+                    "input_tokens": 213,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 213,
+                "output_tokens": 0
+              },
+              "msg_04cf6b800402662c016a9eb821239887d09a57e39174fc54b2": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 384,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 384,
+                    "input_tokens": 384,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 384,
+                "output_tokens": 0
+              },
+              "msg_04cf6b800402662c016a9eb82123ac87d0a163d630ca3ba0a5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 135,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 135,
+                    "input_tokens": 135,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 135,
+                "output_tokens": 0
+              },
+              "msg_04cf6b800402662c016a9eb82123bc87d0b53369c9bd645348": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 1162,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 1162,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_04cf6b800402662c016a9eb82123c887d0be134d8b3cfa34ed": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 65,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 65,
+                    "input_tokens": 65,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 65,
+                "output_tokens": 0
+              },
+              "msg_04cf6b800402662c016a9eb82123d887d09231b283e74b6789": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 1536,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 1536,
+                    "input_tokens": 2023,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2023,
+                "output_tokens": 0
+              },
+              "msg_04cf6b800402662c016a9eb82123e887d08198a3d2c37f5ec6": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 30,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 30,
+                "output_tokens": 0
+              },
+              "msg_04cf6b800402662c016a9eb82123f887d0ad51666a294f670f": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 171770,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 171770,
+                "output_tokens": 0
+              },
+              "rs_04cf6b800402662c016a9eb822904087d086de42d4efef4456": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 248
+              },
+              "msg_04cf6b800402662c016a9eb827123087d0af0f839566a7f3cd": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 27
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 27
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 157,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 178177,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5888
+          },
+          "output_tokens": 275,
+          "output_tokens_details": {
+            "reasoning_tokens": 248
+          },
+          "total_tokens": 178452
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Each taxi's recorded instantaneous speed does not exceed a maximum plausible speed for urban taxi travel.",
+      "goal": "Detect implausibly high speed readings that may result from sensor malfunctions, unit conversion errors, or corrupted driving-state data.",
+      "design_rationale": "Taxis operating in a city are subject to physical vehicle limits and urban road conditions. A speed substantially above a plausible urban-taxi maximum is inconsistent with normal operation even when no neighboring context is available for comparison."
+    },
+    "semantics": "For any context v1, the speed recorded in v1 does not exceed a certain maximum plausible speed for a taxi operating in the city.",
+    "structure": "forall v1 in dataset (bfunc1(v1))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "The speed recorded in v1 does not exceed a certain maximum plausible speed for a taxi operating in the city.",
+        "implementation": "v1.speed <= NTHRESHOLD1",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 114.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "Each taxi's recorded instantaneous speed does not exceed a maximum plausible speed for urban taxi travel.",
+      "goal": "Detect implausibly high speed readings that may result from sensor malfunctions, unit conversion errors, or corrupted driving-state data.",
+      "design_rationale": "Taxis operating in a city are subject to physical vehicle limits and urban road conditions. A speed substantially above a plausible urban-taxi maximum is inconsistent with normal operation even when no neighboring context is available for comparison."
+    },
+    "semantics": "For any context v1, the speed recorded in v1 does not exceed a certain maximum plausible speed for a taxi operating in the city.",
+    "structure": "forall v1 in dataset (bfunc1(v1))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "The speed recorded in v1 does not exceed a certain maximum plausible speed for a taxi operating in the city.",
+        "implementation": "v1.speed <= 114.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

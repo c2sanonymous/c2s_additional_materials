@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "content": "The constraint checks that any two non-consecutive contexts of the same taxi, when separated by a positive elapsed time within a certain window, do not imply an average ground speed above a plausible upper bound for taxis.",
+    "goal": "To detect GPS positioning errors, impossible jumps, or inconsistent location and timestamp records that would cause the straight-line displacement over time to exceed physically feasible taxi speeds.",
+    "design_rationale": "Non-consecutive contexts span multiple sampling steps, so accumulated position errors or impossible relocation events become more evident than between adjacent contexts. Using the straight-line distance and elapsed time avoids dependence on intermediate contexts and provides a simple physical feasibility check for the SmartCity taxi monitoring system."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi (v1.carid = v2.carid) and v2 is non-consecutive after v1 (v2.grpId - v1.grpId ≥ 2), then if the difference of their timestamps is positive and within a certain time window, the straight-line distance between their positions (computed from longitude and latitude) divided by the elapsed time does not exceed a sufficiently high upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2 is non-consecutive after v1 (i.e., v2.grpId - v1.grpId is at least 2), and the difference of their timestamps is positive and within a certain time window",
+      "implementation": "v1.carid == v2.carid && v2.grpid - v1.grpid >= 2 && v2.timestamp - v1.timestamp > 0 && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 300"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the straight-line distance between the positions represented by v1 and v2, computed from their longitudes and latitudes, divided by their elapsed time does not exceed a sufficiently high upper bound",
+      "implementation": "6371 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

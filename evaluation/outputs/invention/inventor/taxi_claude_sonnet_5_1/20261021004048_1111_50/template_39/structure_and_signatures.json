@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, both the speed recorded in v1 and the speed recorded in v2 exceed a certain moderate threshold indicating the vehicle is actively in motion, and the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain small threshold indicating a consistent heading across the span"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain moderate upper bound"
+    }
+  ]
+}

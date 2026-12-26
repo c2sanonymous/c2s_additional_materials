@@ -1,0 +1,795 @@
+{
+  "constraint_id": 14,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 7,
+    "generation_seconds": 561.9428000450134,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 74.75281391688623,
+      "structure_and_signatures": 158.25260604196228,
+      "symbolic_implementations": 282.4513076671865,
+      "symbol_instantiations": 44.44006787496619
+    },
+    "request_elapsed_seconds": 559.8967955010012,
+    "unattributed_elapsed_seconds": 2.0460045440122485,
+    "token_usage": {
+      "input": {
+        "total_tokens": 218408,
+        "details": {
+          "cached_tokens": 23680
+        }
+      },
+      "output": {
+        "total_tokens": 78704,
+        "details": {
+          "reasoning_tokens": 63673
+        }
+      },
+      "total_tokens": 297112
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3238,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 8807,
+            "details": {
+              "reasoning_tokens": 8515
+            }
+          },
+          "total_tokens": 12045
+        },
+        "elapsed_seconds": 74.75281391688623,
+        "raw_usage": {
+          "input_tokens": [
+            3238
+          ],
+          "output_tokens": [
+            8807
+          ],
+          "total_tokens": [
+            12045
+          ],
+          "prompt_tokens": [
+            3238
+          ],
+          "completion_tokens": [
+            8807
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8515
+            }
+          ],
+          "time": [
+            70.68542174994946
+          ]
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4541,
+            "details": {
+              "cached_tokens": 1024
+            }
+          },
+          "output": {
+            "total_tokens": 13642,
+            "details": {
+              "reasoning_tokens": 545
+            }
+          },
+          "total_tokens": 18183
+        },
+        "elapsed_seconds": 94.32818887499161,
+        "raw_usage": {
+          "input_tokens": [
+            3238,
+            4541
+          ],
+          "output_tokens": [
+            8807,
+            13642
+          ],
+          "total_tokens": [
+            12045,
+            18183
+          ],
+          "prompt_tokens": [
+            3238,
+            4541
+          ],
+          "completion_tokens": [
+            8807,
+            13642
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8515
+            },
+            {
+              "reasoning_tokens": 545
+            }
+          ],
+          "time": [
+            70.68542174994946,
+            92.19427433377132
+          ]
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5193,
+            "details": {
+              "cached_tokens": 4480
+            }
+          },
+          "output": {
+            "total_tokens": 8298,
+            "details": {
+              "reasoning_tokens": 7942
+            }
+          },
+          "total_tokens": 13491
+        },
+        "elapsed_seconds": 63.92441716697067,
+        "raw_usage": {
+          "input_tokens": [
+            3238,
+            4541,
+            5193
+          ],
+          "output_tokens": [
+            8807,
+            13642,
+            8298
+          ],
+          "total_tokens": [
+            12045,
+            18183,
+            13491
+          ],
+          "prompt_tokens": [
+            3238,
+            4541,
+            5193
+          ],
+          "completion_tokens": [
+            8807,
+            13642,
+            8298
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 4480
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8515
+            },
+            {
+              "reasoning_tokens": 545
+            },
+            {
+              "reasoning_tokens": 7942
+            }
+          ],
+          "time": [
+            70.68542174994946,
+            92.19427433377132,
+            61.35891533293761
+          ]
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7550,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 13359,
+            "details": {
+              "reasoning_tokens": 12963
+            }
+          },
+          "total_tokens": 20909
+        },
+        "elapsed_seconds": 93.77647620788775,
+        "raw_usage": {
+          "input_tokens": [
+            3238,
+            4541,
+            5193,
+            7550
+          ],
+          "output_tokens": [
+            8807,
+            13642,
+            8298,
+            13359
+          ],
+          "total_tokens": [
+            12045,
+            18183,
+            13491,
+            20909
+          ],
+          "prompt_tokens": [
+            3238,
+            4541,
+            5193,
+            7550
+          ],
+          "completion_tokens": [
+            8807,
+            13642,
+            8298,
+            13359
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 4480
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8515
+            },
+            {
+              "reasoning_tokens": 545
+            },
+            {
+              "reasoning_tokens": 7942
+            },
+            {
+              "reasoning_tokens": 12963
+            }
+          ],
+          "time": [
+            70.68542174994946,
+            92.19427433377132,
+            61.35891533293761,
+            92.13321208395064
+          ]
+        },
+        "error": "bfunc5 implementation is not valid under the required grammar: No terminal matches ')' in the current parser context, at line 1 col 580\n\n - v1.longitude)))) + 360.0) % 360.0))))) <= NTHRESHOLD3\n                                        ^\nExpected one of: \n\t* __ANON_4\n\t* PLUS\n\t* __ANON_3\n\t* NUM_CMP_OP\n\t* MINUS\n\t* PERCENT\n"
+      },
+      {
+        "request_index": 5,
+        "phase": "symbolic_implementations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8083,
+            "details": {
+              "cached_tokens": 7424
+            }
+          },
+          "output": {
+            "total_tokens": 17336,
+            "details": {
+              "reasoning_tokens": 16942
+            }
+          },
+          "total_tokens": 25419
+        },
+        "elapsed_seconds": 107.83501066709869,
+        "raw_usage": {
+          "input_tokens": [
+            3238,
+            4541,
+            5193,
+            7550,
+            8083
+          ],
+          "output_tokens": [
+            8807,
+            13642,
+            8298,
+            13359,
+            17336
+          ],
+          "total_tokens": [
+            12045,
+            18183,
+            13491,
+            20909,
+            25419
+          ],
+          "prompt_tokens": [
+            3238,
+            4541,
+            5193,
+            7550,
+            8083
+          ],
+          "completion_tokens": [
+            8807,
+            13642,
+            8298,
+            13359,
+            17336
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 4480
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 7424
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8515
+            },
+            {
+              "reasoning_tokens": 545
+            },
+            {
+              "reasoning_tokens": 7942
+            },
+            {
+              "reasoning_tokens": 12963
+            },
+            {
+              "reasoning_tokens": 16942
+            }
+          ],
+          "time": [
+            70.68542174994946,
+            92.19427433377132,
+            61.35891533293761,
+            92.13321208395064,
+            106.21148554095998
+          ]
+        },
+        "error": "bfunc5 implementation is not valid under the required grammar: No terminal matches ')' in the current parser context, at line 1 col 572\n\nde - v1.longitude)))) + 360.0) % 360.0))) <= NTHRESHOLD3\n                                        ^\nExpected one of: \n\t* __ANON_4\n\t* PLUS\n\t* __ANON_3\n\t* NUM_CMP_OP\n\t* MINUS\n\t* PERCENT\n"
+      },
+      {
+        "request_index": 6,
+        "phase": "symbolic_implementations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8614,
+            "details": {
+              "cached_tokens": 8064
+            }
+          },
+          "output": {
+            "total_tokens": 12880,
+            "details": {
+              "reasoning_tokens": 12462
+            }
+          },
+          "total_tokens": 21494
+        },
+        "elapsed_seconds": 80.83982079220004,
+        "raw_usage": {
+          "input_tokens": [
+            3238,
+            4541,
+            5193,
+            7550,
+            8083,
+            8614
+          ],
+          "output_tokens": [
+            8807,
+            13642,
+            8298,
+            13359,
+            17336,
+            12880
+          ],
+          "total_tokens": [
+            12045,
+            18183,
+            13491,
+            20909,
+            25419,
+            21494
+          ],
+          "prompt_tokens": [
+            3238,
+            4541,
+            5193,
+            7550,
+            8083,
+            8614
+          ],
+          "completion_tokens": [
+            8807,
+            13642,
+            8298,
+            13359,
+            17336,
+            12880
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 4480
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 7424
+            },
+            {
+              "cached_tokens": 8064
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8515
+            },
+            {
+              "reasoning_tokens": 545
+            },
+            {
+              "reasoning_tokens": 7942
+            },
+            {
+              "reasoning_tokens": 12963
+            },
+            {
+              "reasoning_tokens": 16942
+            },
+            {
+              "reasoning_tokens": 12462
+            }
+          ],
+          "time": [
+            70.68542174994946,
+            92.19427433377132,
+            61.35891533293761,
+            92.13321208395064,
+            106.21148554095998,
+            79.247269165935
+          ]
+        }
+      },
+      {
+        "request_index": 7,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 181189,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 4382,
+            "details": {
+              "reasoning_tokens": 4304
+            }
+          },
+          "total_tokens": 185571
+        },
+        "elapsed_seconds": 44.44006787496619,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            3238,
+            4541,
+            5193,
+            7550,
+            8083,
+            8614,
+            181189
+          ],
+          "output_tokens": [
+            8807,
+            13642,
+            8298,
+            13359,
+            17336,
+            12880,
+            4382
+          ],
+          "total_tokens": [
+            12045,
+            18183,
+            13491,
+            20909,
+            25419,
+            21494,
+            185571
+          ],
+          "prompt_tokens": [
+            3238,
+            4541,
+            5193,
+            7550,
+            8083,
+            8614,
+            181189
+          ],
+          "completion_tokens": [
+            8807,
+            13642,
+            8298,
+            13359,
+            17336,
+            12880,
+            4382
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 4480
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 7424
+            },
+            {
+              "cached_tokens": 8064
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 8515
+            },
+            {
+              "reasoning_tokens": 545
+            },
+            {
+              "reasoning_tokens": 7942
+            },
+            {
+              "reasoning_tokens": 12963
+            },
+            {
+              "reasoning_tokens": 16942
+            },
+            {
+              "reasoning_tokens": 12462
+            },
+            {
+              "reasoning_tokens": 4304
+            }
+          ],
+          "time": [
+            70.68542174994946,
+            92.19427433377132,
+            61.35891533293761,
+            92.13321208395064,
+            106.21148554095998,
+            79.247269165935,
+            41.89470695797354
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "For consecutive high-speed records of the same taxi, the reported heading at the later record must align with the bearing from the earlier GPS location to the later GPS location.",
+      "goal": "Detect heading sensor errors or GPS location inconsistencies where a taxi moving quickly is reported to face a direction that is not supported by the observed displacement from the previous record.",
+      "design_rationale": "At high speeds and short sampling intervals, vehicle motion is nearly rectilinear; therefore, the direction reported at the end of a segment should be consistent with the chord direction between the two sampled locations. This check complements the existing forward-alignment constraint and catches cases where the direction sensor is corrupted or the GPS location is noisy."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, the difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the speed reported in v2 is sufficiently high, then the absolute angular difference between the direction reported in v2 and the bearing angle from the location (longitude and latitude) reported in v1 to the location (longitude and latitude) reported in v2 does not exceed a certain angular threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 refer to different taxis (v1.carid != v2.carid)",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The haversine distance between the GPS location (longitude, latitude) of v1 and the GPS location of v2 is within a certain small distance threshold",
+        "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The speed reported in v1 and the speed reported in v2 are both above a certain sufficiently high speed threshold",
+        "implementation": "v1.speed >= NTHRESHOLD3 && v2.speed >= NTHRESHOLD3",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The absolute angular difference between v1.direction and v2.direction is within a certain small angular threshold",
+        "implementation": "min(abs(v1.direction - v2.direction), 360.0 - abs(v1.direction - v2.direction)) <= NTHRESHOLD4",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 1.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.1
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 40.0
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 45.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "For consecutive high-speed records of the same taxi, the reported heading at the later record must align with the bearing from the earlier GPS location to the later GPS location.",
+      "goal": "Detect heading sensor errors or GPS location inconsistencies where a taxi moving quickly is reported to face a direction that is not supported by the observed displacement from the previous record.",
+      "design_rationale": "At high speeds and short sampling intervals, vehicle motion is nearly rectilinear; therefore, the direction reported at the end of a segment should be consistent with the chord direction between the two sampled locations. This check complements the existing forward-alignment constraint and catches cases where the direction sensor is corrupted or the GPS location is noisy."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, the difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the speed reported in v2 is sufficiently high, then the absolute angular difference between the direction reported in v2 and the bearing angle from the location (longitude and latitude) reported in v1 to the location (longitude and latitude) reported in v2 does not exceed a certain angular threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 refer to different taxis (v1.carid != v2.carid)",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The haversine distance between the GPS location (longitude, latitude) of v1 and the GPS location of v2 is within a certain small distance threshold",
+        "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= 0.1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The speed reported in v1 and the speed reported in v2 are both above a certain sufficiently high speed threshold",
+        "implementation": "v1.speed >= 40.0 && v2.speed >= 40.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "The absolute angular difference between v1.direction and v2.direction is within a certain small angular threshold",
+        "implementation": "min(abs(v1.direction - v2.direction), 360.0 - abs(v1.direction - v2.direction)) <= 45.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

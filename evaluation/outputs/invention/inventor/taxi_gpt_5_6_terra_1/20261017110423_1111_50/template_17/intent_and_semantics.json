@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that the initial recorded heading of a taxi is consistent with the geographic bearing of its movement between two consecutive contexts when the taxi is moving quickly with an approximately unchanged heading.",
+    "goal": "Detect heading readings that are inconsistent with the taxi's observed trajectory, which could impair route planning, map matching, and dispatch decisions.",
+    "design_rationale": "For a taxi travelling at sufficiently high speed without materially changing direction, the displacement between consecutive GPS positions should generally follow the heading recorded at the earlier context. Comparing the initial heading with the position-derived bearing complements checks based only on the later heading and helps identify stale, reversed, or erroneous direction measurements."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is exactly one greater than the grpid recorded in v1, the speeds recorded in v1 and v2 are both sufficiently high, the geographic displacement from the longitude and latitude of v1 to those of v2 is sufficiently substantial, and the smallest circular angular difference between the directions recorded in v1 and v2 is within a small tolerance, then the smallest circular angular difference between the direction recorded in v1 and the geographic bearing from v1 to v2 is within a reasonable tolerance."
+}

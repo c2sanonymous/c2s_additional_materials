@@ -1,0 +1,76 @@
+{
+  "intent": {
+    "content": "Two nearby high-speed taxis with similar headings and comparable speeds at two corresponding short-time samples remain spatially close after a short interval.",
+    "goal": "Detect inconsistent trajectories or GPS jumps between two taxis that are moving together, by checking spatial coherence across consecutive contexts of each taxi.",
+    "design_rationale": "In urban traffic, taxis traveling alongside each other at similar high speed and heading should not suddenly be far apart after only a few seconds. A large separation in the later aligned contexts indicates a positioning, timestamp, or speed/heading measurement error for one of the vehicles rather than plausible driving."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4 such that v1 and v2 are successive observations of one taxi and v3 and v4 are successive observations of a different taxi, with grpid increasing by one in each pair, the timestamp gaps from v1 to v2 and from v3 to v4 are both positive and within a certain short time range, the timestamp of v1 and the timestamp of v3 are within a certain very short time interval, the timestamp of v2 and the timestamp of v4 are within a certain very short time interval, the geographic distance computed from the latitude and longitude of v1 and v3 does not exceed a certain small upper bound, the speeds recorded in v1 and v3 are both sufficiently high and their absolute difference does not exceed a certain small upper bound, the circular wrap-around angular difference between the direction recorded in v1 and the direction recorded in v3 does not exceed a certain small upper bound, the speeds recorded in v2 and v4 are both sufficiently high and their absolute difference does not exceed a certain small upper bound, and the circular wrap-around angular difference between the direction recorded in v2 and the direction recorded in v4 does not exceed a certain small upper bound, the geographic distance computed from the latitude and longitude of v2 and v4 does not exceed a certain moderate upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (((bfunc1(v1, v2) and bfunc2(v3, v4)) and bfunc3(v1, v3)) and bfunc4(v2, v4)) implies bfunc5(v2, v4))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), and the timestamp difference from v1 to v2 is positive and within a certain short time range.",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1 && v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3 and v4 belong to the same taxi, v4 immediately follows v3 in that taxi's sequence (their grpid values differ by exactly 1), and the timestamp difference from v3 to v4 is positive and within a certain short time range.",
+      "implementation": "v3.carid == v4.carid && v4.grpid == v3.grpid + 1 && v4.timestamp > v3.timestamp && (v4.timestamp - v3.timestamp) <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v1 and v3 belong to different taxis; their timestamps are within a certain very short time interval; the geographic distance between v1 and v3 does not exceed a certain small upper bound; the speeds recorded in v1 and v3 are both sufficiently high and their absolute difference does not exceed a certain small upper bound; and the circular wrap-around angular difference between the direction recorded in v1 and the direction recorded in v3 does not exceed a certain small upper bound.",
+      "implementation": "v1.carid != v3.carid && abs(v1.timestamp - v3.timestamp) <= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2))))) <= NTHRESHOLD4 && v1.speed > NTHRESHOLD5 && v3.speed > NTHRESHOLD5 && abs(v1.speed - v3.speed) <= NTHRESHOLD6 && min(abs(v1.direction - v3.direction), 360 - abs(v1.direction - v3.direction)) <= NTHRESHOLD7",
+      "restrictions": [
+        "NTHRESHOLD3 <= 5",
+        "NTHRESHOLD4 <= 0.2",
+        "NTHRESHOLD5 >= 30",
+        "NTHRESHOLD6 <= 5",
+        "NTHRESHOLD7 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the timestamps of v2 and v4 are within a certain very short time interval; the speeds recorded in v2 and v4 are both sufficiently high and their absolute difference does not exceed a certain small upper bound; and the circular wrap-around angular difference between the direction recorded in v2 and the direction recorded in v4 does not exceed a certain small upper bound.",
+      "implementation": "abs(v2.timestamp - v4.timestamp) <= NTHRESHOLD8 && v2.speed > NTHRESHOLD9 && v4.speed > NTHRESHOLD9 && abs(v2.speed - v4.speed) <= NTHRESHOLD10 && min(abs(v2.direction - v4.direction), 360 - abs(v2.direction - v4.direction)) <= NTHRESHOLD11",
+      "restrictions": [
+        "NTHRESHOLD8 <= 5",
+        "NTHRESHOLD9 >= 30",
+        "NTHRESHOLD10 <= 5",
+        "NTHRESHOLD11 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the geographic distance computed from the latitude and longitude of v2 and v4 does not exceed a certain moderate upper bound.",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2))))) <= NTHRESHOLD12",
+      "restrictions": []
+    }
+  ]
+}

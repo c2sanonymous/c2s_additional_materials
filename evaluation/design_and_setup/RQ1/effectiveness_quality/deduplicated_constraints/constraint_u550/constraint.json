@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "For consecutive records of the same taxi, the average speed implied by the displacement between the two positions should be consistent with the taxi's reported instantaneous speeds.",
+    "goal": "Detect inconsistencies between GPS-derived displacement and reported speed readings that suggest GPS jumps, timestamp errors, or speed sensor faults.",
+    "design_rationale": "A taxi moving between two consecutive recorded positions over a short time interval has a physically meaningful average speed; if both instantaneous speed readings are high and reliable, this average speed should lie near their mean. Large deviations indicate that one of the sensing modalities is corrupted."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid + 1, the absolute difference between v2.timestamp and v1.timestamp is sufficiently small, and both v1.speed and v2.speed are sufficiently high, then the absolute difference between the average speed obtained by dividing the geographic distance between the positions recorded in v1 and v2 by the time difference and the arithmetic mean of v1.speed and v2.speed does not exceed a certain threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1,v2) and bfunc2(v1,v2)) and bfunc3(v1,v2)) and bfunc4(v1,v2)) implies bfunc5(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid equals v2.carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid + 1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between v2.timestamp and v1.timestamp is sufficiently small",
+      "implementation": "abs(v2.timestamp - v1.timestamp) <= 3.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both v1.speed and v2.speed are sufficiently high",
+      "implementation": "v1.speed >= 50.0 && v2.speed >= 50.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the average speed obtained by dividing the geographic distance between the positions recorded in v1 and v2 by the time difference and the arithmetic mean of v1.speed and v2.speed does not exceed a certain threshold",
+      "implementation": "abs(((6371.0 × 2 × atan2(sqrt((sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2)) + (cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))), sqrt(1 - ((sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2)) + (cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))))) ÷ ((v2.timestamp - v1.timestamp) ÷ (60 × 60))) - ((v1.speed + v2.speed) ÷ 2)) <= 15.0",
+      "restrictions": []
+    }
+  ]
+}

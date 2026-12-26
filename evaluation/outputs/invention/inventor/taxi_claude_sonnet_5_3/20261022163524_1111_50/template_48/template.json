@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "content": "Checks that the GPS position recorded in the middle context of three consecutive contexts from the same taxi is close to the position obtained by linearly interpolating, in time, between the positions recorded in the first and third contexts.",
+    "goal": "Detect single-point GPS outliers or jumps within a short consecutive window that distort the taxi's trajectory shape, independent of the recorded speed or direction fields.",
+    "design_rationale": "Over three closely spaced consecutive samples, a taxi's path can be reasonably approximated as locally straight and its motion as roughly steady, so the time-weighted interpolated position between the first and third samples should be close to the actual middle sample's position. A large deviation suggests the middle sample's coordinates are corrupted or erroneously fixed, a geometric inconsistency that speed-based or bearing-based checks on adjacent pairs may fail to catch if the errors partially cancel between pairs."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if the carid recorded in v1 equals the carid recorded in v2 and equals the carid recorded in v3, and the grpid recorded in v2 equals the grpid recorded in v1 plus one, and the grpid recorded in v3 equals the grpid recorded in v2 plus one, then the haversine distance between the longitude and latitude recorded in v2 and the longitude and latitude obtained by linearly interpolating between the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3, using the fraction of elapsed time from v1 to v2 relative to the elapsed time from v1 to v3, does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2 and equals the carid recorded in v3, the grpid recorded in v2 equals the grpid recorded in v1 plus one, and the grpid recorded in v3 equals the grpid recorded in v2 plus one",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the haversine distance between the longitude and latitude recorded in v2 and the longitude and latitude obtained by linearly interpolating between the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3, using the fraction of elapsed time from v1 to v2 relative to the elapsed time from v1 to v3, does not exceed a certain upper bound",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - (v1.latitude + ((v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp)) × (v3.latitude - v1.latitude))) ÷ 2) × sin(radians(v2.latitude - (v1.latitude + ((v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp)) × (v3.latitude - v1.latitude))) ÷ 2) + cos(radians(v1.latitude + ((v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp)) × (v3.latitude - v1.latitude))) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - (v1.longitude + ((v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp)) × (v3.longitude - v1.longitude))) ÷ 2) × sin(radians(v2.longitude - (v1.longitude + ((v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp)) × (v3.longitude - v1.longitude))) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - (v1.latitude + ((v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp)) × (v3.latitude - v1.latitude))) ÷ 2) × sin(radians(v2.latitude - (v1.latitude + ((v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp)) × (v3.latitude - v1.latitude))) ÷ 2) + cos(radians(v1.latitude + ((v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp)) × (v3.latitude - v1.latitude))) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - (v1.longitude + ((v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp)) × (v3.longitude - v1.longitude))) ÷ 2) × sin(radians(v2.longitude - (v1.longitude + ((v2.timestamp - v1.timestamp) ÷ (v3.timestamp - v1.timestamp)) × (v3.longitude - v1.longitude))) ÷ 2)))) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

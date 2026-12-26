@@ -1,0 +1,91 @@
+{
+  "intent": {
+    "content": "Contexts that carry the same unique context identifier must represent the same taxi record and therefore have identical taxi, sequence, time, position, speed, and direction values.",
+    "goal": "Detect identifier collisions, corrupted duplicate records, or inconsistent retransmissions that could cause SmartCity services to associate conflicting driving states with one context id.",
+    "design_rationale": "The id field is defined as the unique identifier of a context. Reusing an id for differing driving-state data would make dispatching, route planning, and historical trajectory analysis unreliable because one record identity would ambiguously describe multiple observations."
+  },
+  "semantics": "For any two contexts v1 and v2 whose recorded ids are equal, the carids, grpids, timestamps, longitudes, latitudes, speeds, and directions recorded in v1 and v2 are respectively equal.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) and bfunc6(v1, v2) and bfunc7(v1, v2) and bfunc8(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The ids recorded in v1 and v2 are equal.",
+      "implementation": "v1.id == v2.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carids recorded in v1 and v2 are equal.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpids recorded in v1 and v2 are equal.",
+      "implementation": "v1.grpid == v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamps recorded in v1 and v2 are equal.",
+      "implementation": "v1.timestamp == v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The longitudes recorded in v1 and v2 are equal.",
+      "implementation": "v1.longitude == v2.longitude",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The latitudes recorded in v1 and v2 are equal.",
+      "implementation": "v1.latitude == v2.latitude",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in v1 and v2 are equal.",
+      "implementation": "v1.speed == v2.speed",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The directions recorded in v1 and v2 are equal.",
+      "implementation": "v1.direction == v2.direction",
+      "restrictions": []
+    }
+  ]
+}

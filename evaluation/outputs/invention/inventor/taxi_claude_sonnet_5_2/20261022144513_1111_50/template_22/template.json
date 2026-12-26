@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "For any two contexts from different taxis that are spatially close and occur at nearly the same time, if one taxi's recorded speed is sufficiently low, the other taxi's recorded speed should not be sufficiently high.",
+    "goal": "Detect physically implausible speed readings among co-located taxis, flagging cases where sensor noise or GPS drift causes a taxi to appear to be moving fast while another taxi right next to it, at essentially the same moment, is reported as moving very slowly or stopped.",
+    "design_rationale": "Taxis that are in the same place at the same time necessarily share the same local traffic conditions, such as congestion, a red light, or a narrow street. If one taxi is crawling or stationary, it is physically impossible for another taxi occupying essentially the same road space at the same instant to be traveling at high speed, since it would have to pass through or around the slow taxi almost instantaneously. This constraint captures that collective traffic-flow constraint across vehicles, which is distinct from constraints that merely require similar speeds or that forbid two cars from occupying the same point."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2, and the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2, and the speed recorded in v1 is sufficiently low, then the speed recorded in v2 is not sufficiently high.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1)) implies (not bfunc5(v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2",
+      "implementation": "pow(abs(v1.latitude - v2.latitude), 2) + pow(abs(v1.longitude - v2.longitude), 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 0.0001"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently low",
+      "implementation": "v1.speed <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is sufficiently high",
+      "implementation": "v2.speed >= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

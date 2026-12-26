@@ -1,0 +1,30 @@
+{
+  "intent": {
+    "content": "The constraint checks that for any context of a taxi, if its grpid is greater than zero, then there exists another context of the same taxi with a grpid exactly one less. In other words, the grpid sequence for each taxi is contiguous without gaps.",
+    "goal": "To detect gaps in the sequence numbering of contexts for a taxi, which may indicate data loss, transmission errors, or corruption in the data collection process.",
+    "design_rationale": "The schema specifies that the grpid is a sequence number that is continuous within each taxi. Therefore, any gap in the grpid sequence violates this expectation and suggests that some contexts were not recorded or were lost. This constraint helps ensure data integrity and completeness."
+  },
+  "semantics": "For any context v1, if the grpid of v1 is greater than zero, then there exists a context v2 such that the carid of v1 equals the carid of v2 and the grpid of v2 is exactly one less than the grpid of v1.",
+  "structure": "forall v1 in dataset (bfunc1(v1) implies (exists v2 in dataset (bfunc2(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the grpid of v1 is greater than zero",
+      "implementation": "v1.grpid > 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2 and the grpid of v2 is exactly one less than the grpid of v1",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid - 1",
+      "restrictions": []
+    }
+  ]
+}

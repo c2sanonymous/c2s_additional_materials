@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Check that consecutive records of the same taxi have strictly increasing timestamps in sequence-number order.",
+    "goal": "Detect timestamp errors or misordered driving-state records that could corrupt downstream analysis.",
+    "design_rationale": "The sequence number identifies the order of a taxi's records, so their timestamps should advance in that same order. Equal or decreasing timestamps make elapsed-time calculations and reconstruction of the taxi's trajectory unreliable."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid and the grpid of v2 is exactly one greater than the grpid of v1, then the timestamp of v2 is strictly greater than the timestamp of v1.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid of v2 is exactly one greater than the grpid of v1.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is strictly greater than the timestamp of v1.",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "intent": {
+    "content": "For any two contexts from different taxis, if they occur within a close time window and their geographic positions are spatially close, then their instantaneous speeds are similar (the absolute speed difference does not exceed a certain bound).",
+    "goal": "Detect speed inconsistencies among nearby vehicles in the same time window, which may indicate sensor errors, GPS anomalies, or data corruption.",
+    "design_rationale": "In a smart city taxi fleet, vehicles in close spatial proximity during the same time period are typically subject to similar traffic conditions, so their speeds should be comparable. A large speed discrepancy between nearby taxis suggests that at least one of the speed measurements is unreliable."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between the timestamps of v1 and v2 is within a certain time window, and the geographic distance between the positions recorded in v1 and v2 is within a certain spatial bound, the absolute difference between the speeds recorded in v1 and v2 does not exceed a certain speed bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis (carid of v1 is not equal to carid of v2)",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 is within a certain time window",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between the positions recorded in v1 and v2 is within a certain spatial bound",
+      "implementation": "pow(abs(v1.latitude - v2.latitude), 2) + pow(abs(v1.longitude - v2.longitude), 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 0.0001"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speeds recorded in v1 and v2 does not exceed a certain speed bound",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

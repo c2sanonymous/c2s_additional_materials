@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The rate of change in a taxi's recorded speed between two nearby but non-consecutive contexts is bounded.",
+    "goal": "Detect implausible acceleration or braking measurements that may not be apparent when assessing only consecutive context pairs.",
+    "design_rationale": "A taxi cannot change its speed arbitrarily quickly over a short multi-report interval. Comparing contexts separated by a small fixed number of records provides an independent consistency check over a wider portion of the taxi trajectory while avoiding comparisons between unrelated distant trips."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid is from 2 to 4 greater than v1.grpid and v2.timestamp minus v1.timestamp is positive and within a certain short time window, the absolute difference between v2.speed and v1.speed divided by v2.timestamp minus v1.timestamp does not exceed a certain physically plausible upper bound for taxi acceleration or braking."
+}

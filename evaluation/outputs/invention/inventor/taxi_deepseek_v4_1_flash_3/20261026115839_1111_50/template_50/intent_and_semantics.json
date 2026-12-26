@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average rate of heading change between two non-consecutive contexts of the same taxi is bounded when both contexts are recorded at high speeds.",
+    "goal": "Detect physically implausible sustained turning at high speed over a longer interval, which could indicate GPS errors or sensor faults.",
+    "design_rationale": "While consecutive contexts already have a heading change rate bound, a longer interval between non-consecutive contexts can reveal accumulated heading drift or anomalies that might be missed by pairwise consecutive checks. A taxi traveling at high speed cannot continuously turn sharply over multiple seconds without exceeding physical limits."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, the grpid recorded in v2 is greater than the grpid recorded in v1 plus 1, the timestamp recorded in v2 is later than the timestamp recorded in v1, and the speeds recorded in v1 and v2 are both sufficiently high, then the absolute angular difference between the directions recorded in v1 and v2 divided by the difference between the timestamps recorded in v2 and v1 does not exceed a certain upper bound."
+}

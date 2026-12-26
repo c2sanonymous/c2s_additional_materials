@@ -1,0 +1,25 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid != v2.carid"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "((v2.longitude - v1.longitude) × 111320 × cos(radians(v1.latitude)) × ((v2.speed × 1000 ÷ 3600 × sin(radians(v2.direction))) - (v1.speed × 1000 ÷ 3600 × sin(radians(v1.direction)))) + (v2.latitude - v1.latitude) × 110540 × ((v2.speed × 1000 ÷ 3600 × cos(radians(v2.direction))) - (v1.speed × 1000 ÷ 3600 × cos(radians(v1.direction))))) < 0 && 0 - ((v2.longitude - v1.longitude) × 111320 × cos(radians(v1.latitude)) × ((v2.speed × 1000 ÷ 3600 × sin(radians(v2.direction))) - (v1.speed × 1000 ÷ 3600 × sin(radians(v1.direction)))) + (v2.latitude - v1.latitude) × 110540 × ((v2.speed × 1000 ÷ 3600 × cos(radians(v2.direction))) - (v1.speed × 1000 ÷ 3600 × cos(radians(v1.direction))))) <= NTHRESHOLD3 × (pow((v2.speed × 1000 ÷ 3600 × sin(radians(v2.direction))) - (v1.speed × 1000 ÷ 3600 × sin(radians(v1.direction))), 2) + pow((v2.speed × 1000 ÷ 3600 × cos(radians(v2.direction))) - (v1.speed × 1000 ÷ 3600 × cos(radians(v1.direction))), 2))"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "sqrt(pow((v2.longitude - v1.longitude) × 111320 × cos(radians(v1.latitude)), 2) + pow((v2.latitude - v1.latitude) × 110540, 2) - pow((v2.longitude - v1.longitude) × 111320 × cos(radians(v1.latitude)) × ((v2.speed × 1000 ÷ 3600 × sin(radians(v2.direction))) - (v1.speed × 1000 ÷ 3600 × sin(radians(v1.direction)))) + (v2.latitude - v1.latitude) × 110540 × ((v2.speed × 1000 ÷ 3600 × cos(radians(v2.direction))) - (v1.speed × 1000 ÷ 3600 × cos(radians(v1.direction)))), 2) ÷ (pow((v2.speed × 1000 ÷ 3600 × sin(radians(v2.direction))) - (v1.speed × 1000 ÷ 3600 × sin(radians(v1.direction))), 2) + pow((v2.speed × 1000 ÷ 3600 × cos(radians(v2.direction))) - (v1.speed × 1000 ÷ 3600 × cos(radians(v1.direction))), 2))) < NTHRESHOLD4"
+    }
+  ],
+  "reason": null
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Consecutive contexts of the same taxi are temporally close, meaning the time difference between two immediate successive records does not exceed a certain maximum.",
+    "goal": "Detect gaps or missing data in the driving state sequence for a taxi, ensuring the continuity and completeness of data collection.",
+    "design_rationale": "A taxi's collector is expected to send driving states at regular, short intervals. If two consecutive records of the same taxi are separated by a large time gap, it indicates data loss, transmission delay, or a malfunctioning collector, which could degrade smart city services such as vehicle dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi (i.e., carid of v1 equals carid of v2) and the grpid of v2 is exactly one greater than the grpid of v1, the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain upper bound."
+}

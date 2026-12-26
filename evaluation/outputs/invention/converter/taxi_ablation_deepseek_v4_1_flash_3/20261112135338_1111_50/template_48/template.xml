@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a sufficiently short interval, the speed recorded in v1 is sufficiently low, the speed recorded in v2 is sufficiently high, and the haversine distance between the GPS locations of v1 and v2 exceeds a certain small positive distance bound, the circular absolute difference between the direction recorded in v2 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </and>
+        <bfunc id="3"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

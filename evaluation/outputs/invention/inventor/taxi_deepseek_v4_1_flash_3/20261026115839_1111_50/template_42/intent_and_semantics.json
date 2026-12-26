@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Two vehicles recorded at similar times and moving in similar directions should not have widely different speeds.",
+    "goal": "Flag cross-vehicle observations whose speed gap is excessive despite close timestamps and headings.",
+    "design_rationale": "When observation times and travel directions are close, the associated speeds are expected to differ by no more than a reasonable amount."
+  },
+  "semantics": "For any two vehicle records v1 and v2, if they belong to different vehicles, their timestamps are close (the absolute time difference does not exceed some value), and their direction difference is significantly less than some value (i.e., the two vehicles are traveling in similar directions), then their speed difference is significantly less than some value (i.e., the two vehicles have similar speeds)."
+}

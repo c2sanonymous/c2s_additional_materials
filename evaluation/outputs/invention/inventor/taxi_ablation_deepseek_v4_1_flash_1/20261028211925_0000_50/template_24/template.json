@@ -1,0 +1,55 @@
+{
+  "intent": {
+    "content": "The change in acceleration between two consecutive short intervals of the same taxi is bounded.",
+    "goal": "Detect implausible jerk or abrupt changes in acceleration across three consecutive taxi contexts.",
+    "design_rationale": "While the speed change between adjacent records may itself be bounded, a real vehicle cannot instantaneously change its acceleration. A large discrepancy between the acceleration over one short interval and the acceleration over the next short interval indicates sensor noise, timestamp jitter, or GPS errors rather than plausible taxi behavior."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1), and the timestamp gaps from v1 to v2 and from v2 to v3 are both positive and within a certain short time range, the absolute difference between the acceleration computed from the speeds and timestamps of v1 and v2 and the acceleration computed from the speeds and timestamps of v2 and v3 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2) and bfunc2(v2, v3) and bfunc3(v1, v2, v3)) implies bfunc4(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1)",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v2",
+        "v3"
+      ],
+      "semantics": "v2 and v3 belong to the same taxi and v3 immediately follows v2 in that taxi's sequence (their grpid values differ by exactly 1)",
+      "implementation": "v2.carid == v3.carid && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the timestamp gaps from v1 to v2 and from v2 to v3 are both positive and within a certain short time range",
+      "implementation": "v2.timestamp - v1.timestamp > 0 && v3.timestamp - v2.timestamp > 0 && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v3.timestamp - v2.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the acceleration computed from the speeds and timestamps of v1 and v2 and the acceleration computed from the speeds and timestamps of v2 and v3 does not exceed a certain upper bound",
+      "implementation": "abs(((v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp)) - ((v3.speed - v2.speed) ÷ (v3.timestamp - v2.timestamp))) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

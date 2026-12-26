@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "Nearby taxis observed at nearly the same time, traveling in nearly the same direction at appreciable speeds, should have compatible instantaneous speeds.",
+    "goal": "Detect anomalous speed measurements that are inconsistent with the local traffic flow represented by other taxis in the same vicinity.",
+    "design_rationale": "Taxis traveling close together in the same direction are exposed to similar road conditions, speed limits, congestion, and traffic signals. Although their speeds need not be identical, a substantially different reported speed under these conditions can indicate a faulty speed measurement or an inaccurate location or direction record."
+  },
+  "semantics": "For any two contexts v1 and v2, where v1.carid and v2.carid are different, v1.timestamp and v2.timestamp are within the same sufficiently short time period, the haversine distance between the positions of v1 and v2 is sufficiently small, v1.speed and v2.speed are both sufficiently high, and the circular absolute difference between v1.direction and v2.direction is sufficiently small, the absolute difference between v1.speed and v2.speed does not exceed a certain traffic-consistent range.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and (bfunc2(v1, v2) and (bfunc3(v1, v2) and (bfunc4(v1, v2) and bfunc5(v1, v2))))) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid and v2.carid are different.",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between v1.timestamp and v2.timestamp is within the same sufficiently short time period.",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 300"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the longitude-latitude positions of v1 and v2 is sufficiently small.",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin((radians(v2.latitude) - radians(v1.latitude)) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin((radians(v2.longitude) - radians(v1.longitude)) ÷ 2), 2))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 0.5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed and v2.speed are both sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD3 && v2.speed >= NTHRESHOLD3",
+      "restrictions": [
+        "10 <= NTHRESHOLD3 <= 50"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The circular absolute difference between v1.direction and v2.direction is sufficiently small.",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD4",
+      "restrictions": [
+        "0 <= NTHRESHOLD4 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between v1.speed and v2.speed does not exceed a certain traffic-consistent range.",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

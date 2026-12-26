@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average geographic distance per context step between any two contexts of the same taxi does not exceed a plausible maximum.",
+    "goal": "Detect anomalies where a taxi appears to have moved an implausibly large distance relative to the number of recorded steps, indicating GPS jumps, missing records, or corruption in the grpid sequence.",
+    "design_rationale": "In the SmartCity taxi monitoring system, each taxi's movement is recorded as a sequence of contexts with consecutive grpid values. Given the maximum plausible speed of a taxi and the maximum time between consecutive records, there is a maximum distance the taxi can travel per step. If the distance between two records is too large compared to the number of steps between them, it suggests a data anomaly such as a GPS error or a missing record that breaks the continuity of the trajectory."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is greater than the grpid of v1, the geographic distance between the positions recorded in v1 and v2 divided by the difference between the grpid of v2 and the grpid of v1 does not exceed a certain maximum plausible distance per step."
+}

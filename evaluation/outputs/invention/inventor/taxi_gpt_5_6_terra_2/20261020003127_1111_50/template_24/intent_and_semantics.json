@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Detect pairs of distinct taxi context streams that exhibit an implausibly coincident high-speed trajectory across two consecutive reports.",
+    "goal": "Identify likely duplicated, cloned, or incorrectly associated collector data that make two different taxis appear to occupy and move through essentially the same physical space at the same times.",
+    "design_rationale": "Although taxis can temporarily travel near one another in the same traffic flow, two distinct taxis should not repeatedly have nearly identical positions, speeds, and headings while moving at high speed. Persistence across consecutive reports distinguishes suspicious duplicate trajectories from ordinary brief proximity, traffic queues, or neighboring lanes."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, where v1.carid and v2.carid are different, v3.carid equals v1.carid, v4.carid equals v2.carid, v3.grpid equals v1.grpid plus one, v4.grpid equals v2.grpid plus one, v1 and v2 are within the same sufficiently short time period, v3 and v4 are within the same sufficiently short time period, and the speeds in all four contexts are sufficiently high, it is not the case that the haversine distances between the positions in v1 and v2 and between the positions in v3 and v4 are both within an unrealistically small physical separation, the absolute speed differences between v1 and v2 and between v3 and v4 are both sufficiently small, and the circular absolute direction differences between v1 and v2 and between v3 and v4 are both sufficiently small."
+}

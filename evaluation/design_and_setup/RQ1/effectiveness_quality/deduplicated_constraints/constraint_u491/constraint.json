@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The instantaneous speed recorded for each taxi context remains below a plausible maximum speed for urban taxi operation.",
+    "goal": "Detect driving-state records with unrealistically high taxi speeds that may indicate sensor faults, unit errors, or corrupted data.",
+    "design_rationale": "Taxis operating in a city are subject to road and traffic limitations, so an exceptionally high instantaneous speed is unlikely to reflect genuine driving and should be flagged as anomalous."
+  },
+  "semantics": "For any context v1, if v1 records a driving state of a taxi, then the speed recorded in v1 does not exceed a plausible upper bound for an urban taxi.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 does not exceed a plausible upper bound for an urban taxi",
+      "implementation": "v1.speed <= 114.0",
+      "restrictions": []
+    }
+  ]
+}

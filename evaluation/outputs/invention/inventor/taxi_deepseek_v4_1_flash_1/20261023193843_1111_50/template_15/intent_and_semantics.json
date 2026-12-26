@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The sequence number (grpid) of a context within a taxi is unique; two contexts from the same taxi cannot share the same grpid.",
+    "goal": "Detect duplicate or conflicting sequence numbers within the same taxi, which indicate data duplication, mislabeling, or collection errors that can corrupt ordering-based analyses.",
+    "design_rationale": "In the SmartCity taxi monitoring system, each taxi's driving states are numbered continuously and uniquely, and this numbering is used to identify consecutive records and temporal order. A duplicated grpid for the same taxi violates the sequential numbering scheme and can lead to incorrect ordering, consecutive-pair reasoning, and anomaly detection. Ensuring grpid uniqueness preserves the integrity of the context sequence."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v1 equals the grpid of v2, the id of v1 equals the id of v2."
+}

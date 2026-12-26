@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "content": "The average speed implied by the displacement between two consecutive contexts of the same taxi is consistent, within a tolerance, with the mean of the two recorded instantaneous speeds.",
+    "goal": "Detect mismatches between reported speed and GPS displacement for adjacent records, which may indicate GPS jumps, timestamp errors, or speed sensor faults.",
+    "design_rationale": "Over a very short interval, a taxi's change in position should approximately reflect its speed. Comparing the haversine-based average speed with the average of the two endpoint speeds captures this consistency without assuming perfectly constant acceleration. Restricting the check to consecutive contexts of the same taxi keeps the interval focused and reduces ambiguity from turns or longer route changes."
+  },
+  "semantics": "For any two contexts v1 and v2 belonging to the same taxi, with v2.grpid equal to v1.grpid plus one and the timestamp difference between v2 and v1 positive and within a certain short time window, the average speed computed from the haversine distance between v1's and v2's longitudes and latitudes and the timestamp difference between v2 and v1 differs from the average of the speed recorded in v1 and the speed recorded in v2 by at most a certain speed tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2's grpid equals v1's grpid plus one, and the timestamp difference between v2 and v1 is positive and within a certain short time window",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 300"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the average speed computed from the haversine distance between v1's and v2's longitudes and latitudes and the timestamp difference between v2 and v1, and the average of the speed recorded in v1 and the speed recorded in v2, does not exceed a certain speed tolerance",
+      "implementation": "abs((6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) × 3600 ÷ (v2.timestamp - v1.timestamp) - (v1.speed + v2.speed) ÷ 2) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

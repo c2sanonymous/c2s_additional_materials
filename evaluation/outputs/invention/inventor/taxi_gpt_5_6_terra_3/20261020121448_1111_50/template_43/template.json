@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Check that contexts sharing a record identifier agree on all their driving-state and sequence fields.",
+    "goal": "Detect identifier collisions or conflicting copies of a taxi driving-state record.",
+    "design_rationale": "The context identifier is defined as unique, so records bearing the same identifier must represent the same observed state. Conflicting values could otherwise corrupt trajectory reconstruction, dispatching, or route planning."
+  },
+  "semantics": "For any two contexts v1 and v2, either their id values differ, or their carid, grpid, timestamp, longitude, latitude, speed, and direction values are respectively equal.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The id values of v1 and v2 are equal.",
+      "implementation": "v1.id == v2.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid, grpid, timestamp, longitude, latitude, speed, and direction values of v1 and v2 are respectively equal.",
+      "implementation": "v1.carid == v2.carid && v1.grpid == v2.grpid && v1.timestamp == v2.timestamp && v1.longitude == v2.longitude && v1.latitude == v2.latitude && v1.speed == v2.speed && v1.direction == v2.direction",
+      "restrictions": []
+    }
+  ]
+}

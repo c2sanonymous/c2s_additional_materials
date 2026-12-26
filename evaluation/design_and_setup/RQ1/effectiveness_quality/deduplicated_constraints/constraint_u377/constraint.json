@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "This constraint checks whether the actual position recorded in a context is consistent with the position predicted by dead-reckoning from the immediately preceding context of the same vehicle, using that preceding context's reported speed and direction together with the elapsed time between the two contexts.",
+    "goal": "To detect inconsistencies between a vehicle's reported kinematic state (speed and direction) and its subsequently observed position, which may indicate sensor faults, GPS drift, or corrupted readings that would not necessarily be caught by checking speed or direction in isolation.",
+    "design_rationale": "In normal taxi operation, knowing the speed and heading at one moment should allow a reasonably accurate prediction of where the vehicle will be a short time later, since the vehicle travels roughly along its reported heading at its reported speed. Existing constraints separately validate the consistency between consecutive positions and speed, and between consecutive positions and direction, but neither jointly validates that the reported speed and direction at one instant together explain the actual displacement to the next recorded position. Combining speed and direction into a single predicted position captures compensating errors (e.g., a direction error offset by a speed error) that isolated checks could miss, giving a stronger physical sanity check on the dead-reckoning consistency of the trajectory."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 immediately follows the grpid recorded in v1, then the haversine distance between the longitude and latitude recorded in v2 and the geographic position obtained by projecting from the longitude and latitude recorded in v1 along the direction recorded in v1 for a distance equal to the speed recorded in v1 multiplied by the timestamp difference between v2 and v1, does not exceed a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 immediately follows the grpid recorded in v1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the longitude and latitude recorded in v2 and the geographic position obtained by projecting from the longitude and latitude recorded in v1 along the direction recorded in v1 for a distance equal to the speed recorded in v1 multiplied by the timestamp difference between v2 and v1, does not exceed a certain tolerance",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians((v2.latitude - (v1.latitude + ((v1.speed × ((v2.timestamp - v1.timestamp) ÷ 3600)) × cos(radians(v1.direction)) ÷ 111.32)))) ÷ 2) × sin(radians((v2.latitude - (v1.latitude + ((v1.speed × ((v2.timestamp - v1.timestamp) ÷ 3600)) × cos(radians(v1.direction)) ÷ 111.32)))) ÷ 2) + cos(radians((v1.latitude + ((v1.speed × ((v2.timestamp - v1.timestamp) ÷ 3600)) × cos(radians(v1.direction)) ÷ 111.32)))) × cos(radians(v2.latitude)) × sin(radians((v2.longitude - (v1.longitude + ((v1.speed × ((v2.timestamp - v1.timestamp) ÷ 3600)) × sin(radians(v1.direction)) ÷ (111.32 × cos(radians(v1.latitude))))))) ÷ 2) × sin(radians((v2.longitude - (v1.longitude + ((v1.speed × ((v2.timestamp - v1.timestamp) ÷ 3600)) × sin(radians(v1.direction)) ÷ (111.32 × cos(radians(v1.latitude))))))) ÷ 2)), sqrt(1 - (sin(radians((v2.latitude - (v1.latitude + ((v1.speed × ((v2.timestamp - v1.timestamp) ÷ 3600)) × cos(radians(v1.direction)) ÷ 111.32)))) ÷ 2) × sin(radians((v2.latitude - (v1.latitude + ((v1.speed × ((v2.timestamp - v1.timestamp) ÷ 3600)) × cos(radians(v1.direction)) ÷ 111.32)))) ÷ 2) + cos(radians((v1.latitude + ((v1.speed × ((v2.timestamp - v1.timestamp) ÷ 3600)) × cos(radians(v1.direction)) ÷ 111.32)))) × cos(radians(v2.latitude)) × sin(radians((v2.longitude - (v1.longitude + ((v1.speed × ((v2.timestamp - v1.timestamp) ÷ 3600)) × sin(radians(v1.direction)) ÷ (111.32 × cos(radians(v1.latitude))))))) ÷ 2) × sin(radians((v2.longitude - (v1.longitude + ((v1.speed × ((v2.timestamp - v1.timestamp) ÷ 3600)) × sin(radians(v1.direction)) ÷ (111.32 × cos(radians(v1.latitude))))))) ÷ 2)))) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

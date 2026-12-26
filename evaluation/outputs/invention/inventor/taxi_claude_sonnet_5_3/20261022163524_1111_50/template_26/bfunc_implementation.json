@@ -1,0 +1,41 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid != v2.carid"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "2 × 6371 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))) <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "v1.speed >= NTHRESHOLD4"
+    },
+    {
+      "id": "bfunc6",
+      "implementation": "v2.speed >= NTHRESHOLD5"
+    },
+    {
+      "id": "bfunc7",
+      "implementation": "v1.carid == v3.carid && v3.grpid == v1.grpid + 1"
+    },
+    {
+      "id": "bfunc8",
+      "implementation": "v2.carid == v4.carid && v4.grpid == v2.grpid + 1"
+    },
+    {
+      "id": "bfunc9",
+      "implementation": "abs((v3.speed - v1.speed) - (v4.speed - v2.speed)) <= NTHRESHOLD6"
+    }
+  ],
+  "reason": null
+}

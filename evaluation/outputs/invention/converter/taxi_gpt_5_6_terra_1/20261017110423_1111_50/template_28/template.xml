@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, where the three contexts belong to different taxis, the timestamps of v1, v2, and v3 are within the same short time period, the geographic distance between every pair of their recorded positions is within a local traffic range, the smallest circular angular difference between the recorded directions of every pair is within a small tolerance, and the speeds recorded in all three contexts are sufficiently high, the difference between the greatest and smallest of the three recorded speeds does not exceed a small traffic-flow consistency tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <and>
+              <and>
+                <and>
+                  <bfunc id="1"/>
+                  <bfunc id="2"/>
+                </and>
+                <bfunc id="3"/>
+              </and>
+              <bfunc id="4"/>
+            </and>
+            <bfunc id="5"/>
+          </and>
+          <bfunc id="6"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

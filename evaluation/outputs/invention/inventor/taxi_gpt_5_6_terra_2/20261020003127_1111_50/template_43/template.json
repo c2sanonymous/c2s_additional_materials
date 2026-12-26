@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Each sequence number (grpid) must identify at most one context for a given taxi.",
+    "goal": "Detect duplicate, replayed, or incorrectly merged driving-state records that assign the same sequence number to multiple contexts of one taxi.",
+    "design_rationale": "Within a taxi's context sequence, grpid is the continuous sequence number of its collected contexts. Reusing one grpid for different records makes temporal ordering ambiguous and can corrupt downstream dispatching, route planning, and motion analysis."
+  },
+  "semantics": "For any two contexts v1 and v2, where v1.carid equals v2.carid and v1.grpid equals v2.grpid, v1.id equals v2.id.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid and the same grpid",
+      "implementation": "v1.carid == v2.carid && v1.grpid == v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same id",
+      "implementation": "v1.id == v2.id",
+      "restrictions": []
+    }
+  ]
+}

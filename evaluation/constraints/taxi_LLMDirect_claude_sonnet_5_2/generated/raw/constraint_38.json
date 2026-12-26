@@ -1,0 +1,329 @@
+{
+  "constraint_id": 38,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 179.46383595466614,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 121.99896904197522,
+      "structure_and_signatures": 10.018818542128429,
+      "symbolic_implementations": 10.24383300007321,
+      "symbol_instantiations": 34.597144291969016
+    },
+    "request_elapsed_seconds": 176.85876487614587,
+    "unattributed_elapsed_seconds": 2.605071078520268,
+    "token_usage": {
+      "input": {
+        "total_tokens": 8,
+        "details": {
+          "cache_creation_input_tokens": 208587,
+          "cache_read_input_tokens": 26915
+        }
+      },
+      "output": {
+        "total_tokens": 10682
+      },
+      "total_tokens": 10690
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 6232
+            }
+          },
+          "output": {
+            "total_tokens": 7918
+          },
+          "total_tokens": 7920
+        },
+        "elapsed_seconds": 121.99896904197522,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6232,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6232,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 7918,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 7581
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 2079,
+              "cache_read_input_tokens": 6232
+            }
+          },
+          "output": {
+            "total_tokens": 585
+          },
+          "total_tokens": 587
+        },
+        "elapsed_seconds": 10.018818542128429,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2079,
+          "cache_read_input_tokens": 6232,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2079,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 585,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 4061,
+              "cache_read_input_tokens": 8311
+            }
+          },
+          "output": {
+            "total_tokens": 603
+          },
+          "total_tokens": 605
+        },
+        "elapsed_seconds": 10.24383300007321,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4061,
+          "cache_read_input_tokens": 8311,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4061,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 603,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 196215,
+              "cache_read_input_tokens": 12372
+            }
+          },
+          "output": {
+            "total_tokens": 1576
+          },
+          "total_tokens": 1578
+        },
+        "elapsed_seconds": 34.597144291969016,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 196215,
+          "cache_read_input_tokens": 12372,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 196215,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1576,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 1436
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When consecutive contexts of the same vehicle show small spatial displacement combined with large direction change, both speeds must be very low.",
+      "goal": "Detect GPS anomalies or sensor errors where small displacement is incorrectly paired with large direction change at moderate or high speeds.",
+      "design_rationale": "Large direction changes over small distances are physically realistic only during low-speed maneuvering such as parking, three-point turns, or navigating tight spaces. If a taxi reports minimal displacement with significant direction change while traveling at moderate or high speed, this indicates either GPS drift, heading sensor error, or data corruption, as vehicles cannot execute sharp turns at speed without traveling substantial distance."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the spatial distance between the GPS locations of v1 and v2 is below a certain threshold, and the angular difference in direction between v1 and v2 exceeds a certain threshold, then both the speed in v1 and the speed in v2 do not exceed a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and bfunc4(v1, v2))) implies (bfunc5(v1, v2) and bfunc6(v1, v2))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 is below a certain threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference in direction between v1 and v2 exceeds a certain threshold",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed in v1 does not exceed a certain upper bound",
+        "implementation": "v1.speed <= NTHRESHOLD3",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed in v2 does not exceed a certain upper bound",
+        "implementation": "v2.speed <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.05
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 45.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 20.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When consecutive contexts of the same vehicle show small spatial displacement combined with large direction change, both speeds must be very low.",
+      "goal": "Detect GPS anomalies or sensor errors where small displacement is incorrectly paired with large direction change at moderate or high speeds.",
+      "design_rationale": "Large direction changes over small distances are physically realistic only during low-speed maneuvering such as parking, three-point turns, or navigating tight spaces. If a taxi reports minimal displacement with significant direction change while traveling at moderate or high speed, this indicates either GPS drift, heading sensor error, or data corruption, as vehicles cannot execute sharp turns at speed without traveling substantial distance."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the spatial distance between the GPS locations of v1 and v2 is below a certain threshold, and the angular difference in direction between v1 and v2 exceeds a certain threshold, then both the speed in v1 and the speed in v2 do not exceed a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and bfunc4(v1, v2))) implies (bfunc5(v1, v2) and bfunc6(v1, v2))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the spatial distance between the GPS locations of v1 and v2 is below a certain threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) <= 0.05",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the angular difference in direction between v1 and v2 exceeds a certain threshold",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) >= 45.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed in v1 does not exceed a certain upper bound",
+        "implementation": "v1.speed <= 20.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed in v2 does not exceed a certain upper bound",
+        "implementation": "v2.speed <= 20.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

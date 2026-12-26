@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Two moving taxis that are close in time and space and heading in a similar direction should report comparable speeds.",
+    "goal": "Detect speed inconsistencies between nearby, similarly oriented taxis that may indicate sensor errors, GPS drift, or faulty speed readings.",
+    "design_rationale": "In a city, taxis traveling in the same direction and passing near each other usually experience similar traffic conditions; a large speed discrepancy within a short time window is unlikely to be genuine and suggests one record's speed is unreliable. The direction condition avoids flagging taxis on crossing or opposite routes, and requiring sufficiently high speeds avoids normal parked-versus-moving situations."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between their timestamps is within a certain short time window, the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain moderate distance bound, the smaller angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain angular bound, and both the speed recorded in v1 and the speed recorded in v2 are sufficiently high, the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain speed tolerance."
+}

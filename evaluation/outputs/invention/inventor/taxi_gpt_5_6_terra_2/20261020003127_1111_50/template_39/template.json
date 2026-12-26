@@ -1,0 +1,46 @@
+{
+  "intent": {
+    "content": "The reporting cadence over two adjacent non-consecutive spans of the same taxi remains reasonably consistent.",
+    "goal": "Detect collector delays, bursts, or timestamp irregularities that cause substantially different average reporting intervals over nearby portions of one taxi's context sequence.",
+    "design_rationale": "Taxi collectors are expected to transmit driving states at a relatively stable configured cadence. Comparing two successive spans of two group-sequence steps each uses non-consecutive contexts while reducing sensitivity to a single minor timing variation, and it can reveal irregular collection behavior not visible from only one span's average interval."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 with the same carid, where v2.grpid equals v1.grpid plus 2, v3.grpid equals v2.grpid plus 2, and v3.timestamp minus v1.timestamp is positive and within a certain short collection window, v2.timestamp is greater than v1.timestamp, v3.timestamp is greater than v2.timestamp, and the absolute difference between the mean reporting interval from v1 to v2, computed as (v2.timestamp minus v1.timestamp) divided by 2, and the mean reporting interval from v2 to v3, computed as (v3.timestamp minus v2.timestamp) divided by 2, does not exceed a configured cadence-consistency tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1,v2,v3) implies (bfunc2(v1,v2,v3) and bfunc3(v1,v2,v3)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 have the same carid, v2.grpid equals v1.grpid plus 2, v3.grpid equals v2.grpid plus 2, and v3.timestamp minus v1.timestamp is positive and within a certain short collection window",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 2 && v3.grpid == v2.grpid + 2 && v3.timestamp - v1.timestamp > 0 && v3.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 300"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp and v3.timestamp is greater than v2.timestamp",
+      "implementation": "v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between (v2.timestamp minus v1.timestamp) divided by 2 and (v3.timestamp minus v2.timestamp) divided by 2 does not exceed a configured cadence-consistency tolerance",
+      "implementation": "abs(((v2.timestamp - v1.timestamp) ÷ 2) - ((v3.timestamp - v2.timestamp) ÷ 2)) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

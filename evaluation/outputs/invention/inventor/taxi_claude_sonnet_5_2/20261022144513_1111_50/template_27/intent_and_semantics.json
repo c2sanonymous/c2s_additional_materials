@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that for any two contexts from different taxis that occur at nearly the same time, are located in nearly the same place, and show nearly the same heading direction, the reported speeds of the two contexts are close to each other.",
+    "goal": "To detect localized speed anomalies within a shared traffic flow, such as a sensor glitch producing an implausible speed reading or a vehicle driving abnormally fast or slow relative to the surrounding traffic moving in the same direction on the same road segment.",
+    "design_rationale": "When two taxis are co-located in space and time and are heading in the same direction, they are effectively sharing the same road segment, lane, and traffic conditions (e.g., same congestion level, same signal phase, same road geometry). Under these shared physical constraints, their instantaneous speeds should be comparable; a large discrepancy is not explained by normal traffic dynamics and more likely indicates a faulty measurement or an unsafe, anomalous driving behavior that the SmartCity system should surface for further analysis."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2, and the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2, and the direction recorded in v1 is sufficiently close to the direction recorded in v2, then the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain tolerance."
+}

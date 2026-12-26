@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The geographic distance from each context's location to the city center does not exceed a certain maximum operational radius.",
+    "goal": "Detect contexts with GPS coordinates that are implausibly far from the city center, which may indicate sensor errors, data corruption, or out-of-area operation.",
+    "design_rationale": "In the SmartCity system, taxis are expected to operate within a bounded urban area around the city center. A context located beyond a reasonable radius from the center is physically inconsistent with the service area and can distort dispatching and route planning services."
+  },
+  "semantics": "For any context v1, the geographic distance between the location of v1 (computed from its longitude and latitude) and the city center does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the geographic distance between the location of v1 (computed from its longitude and latitude) and the city center does not exceed a certain upper bound",
+      "implementation": "((v1.latitude - NTHRESHOLD1) × (v1.latitude - NTHRESHOLD1) + (v1.longitude - NTHRESHOLD2) × (v1.longitude - NTHRESHOLD2)) - NTHRESHOLD3 <= 0",
+      "restrictions": []
+    }
+  ]
+}

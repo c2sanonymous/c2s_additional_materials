@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The average time interval between successive contexts of the same taxi, over a span of two to four contexts, lies within a plausible range.",
+    "goal": "Detect anomalies in the sampling rate of taxi driving states, such as missing contexts, duplicate timestamps, or irregular data collection, which can distort downstream analysis like speed and trajectory estimation.",
+    "design_rationale": "The collector is expected to sample driving states at a roughly constant rate. The grpid indicates the sequence number within a taxi, so the time difference divided by the grpid difference yields the average sampling interval. If this average is too small or too large, it suggests data integrity issues (e.g., timestamp errors or missed records) rather than normal driving behavior, making it a useful consistency check."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4, and the timestamp difference between v2 and v1 is positive, the average time per grpid step, computed as (v2.timestamp - v1.timestamp) / (v2.grpid - v1.grpid), is within a certain plausible range (i.e., at least a certain minimum positive value and at most a certain maximum value).",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, and v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp difference between v2 and v1 is positive",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the average time per grpid step, computed as (v2.timestamp - v1.timestamp) / (v2.grpid - v1.grpid), is within a certain plausible range (at least a certain minimum positive value and at most a certain maximum value)",
+      "implementation": "(v2.timestamp - v1.timestamp) ÷ (v2.grpid - v1.grpid) >= NTHRESHOLD1 && (v2.timestamp - v1.timestamp) ÷ (v2.grpid - v1.grpid) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

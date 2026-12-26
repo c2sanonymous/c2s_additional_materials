@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The constraint checks that, for two consecutive contexts belonging to the same taxi (i.e., the second context's grpid is exactly one greater than the first's), the unique context identifier (id) of the second context is strictly greater than the id of the first context.",
+    "goal": "Detect data integrity anomalies in the SmartCity backend, such as out-of-order ingestion, duplicate or replayed records, or corrupted/misassigned identifiers, which could otherwise silently break any downstream logic (e.g., deduplication, incremental processing, or audit trails) that assumes ids reflect arrival order.",
+    "design_rationale": "Each context is assigned a unique id when it is received and recorded by the SmartCity system, while grpid reflects the logical, chronological ordering of a given taxi's own data stream as reported by its collector. Since a taxi's collector streams its driving states sequentially and the backend assigns ids upon receipt, the id of a later record (one position ahead in grpid) should normally be larger than the id of its immediate predecessor for the same taxi. A violation of this monotonic relationship indicates an ingestion-order problem or an identifier inconsistency that is independent of, and complementary to, the already-checked timestamp ordering, since id and timestamp are assigned by different parts of the pipeline and could diverge if something goes wrong during transmission or storage."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 equals the grpid recorded in v1 plus one, then the id recorded in v2 is strictly greater than the id recorded in v1.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 equals the grpid recorded in v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the id recorded in v2 is strictly greater than the id recorded in v1",
+      "implementation": "v2.id > v1.id",
+      "restrictions": []
+    }
+  ]
+}

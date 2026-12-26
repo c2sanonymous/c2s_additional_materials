@@ -1,0 +1,79 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (bfunc1(v1, v3) and bfunc2(v2, v4) and bfunc3(v1, v2) and bfunc4(v1, v3) and bfunc5(v2, v4) and bfunc6(v1, v2) and bfunc7(v1, v2) and bfunc8(v1, v2) implies bfunc9(v1, v2, v3, v4)))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v3"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the carid recorded in v2 is the same as the carid recorded in v4"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the grpid recorded in v3 immediately follows the grpid recorded in v1"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the grpid recorded in v4 immediately follows the grpid recorded in v2"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2"
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2"
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the direction recorded in v1 is sufficiently close to the direction recorded in v2"
+    },
+    {
+      "id": "bfunc9",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the spatial distance between the position recorded in v3 and the position recorded in v4 is sufficiently close to the spatial distance between the position recorded in v1 and the position recorded in v2"
+    }
+  ]
+}

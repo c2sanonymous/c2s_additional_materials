@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Two contexts from different taxis that have the exact same timestamp cannot share the exact same geographic coordinates; their spatial distance must be greater than zero.",
+    "goal": "Detect physically impossible situations where two different taxis are recorded at the same location at the same instant, which may indicate GPS errors, data duplication, or sensor faults.",
+    "design_rationale": "In a SmartCity taxi monitoring system, each context represents the instantaneous state of a taxi. Two different taxis cannot occupy the same physical point at the same instant. If their longitude and latitude are identical at the same timestamp, it is a clear anomaly that must be flagged to maintain data integrity."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that v1 and v2 belong to different taxis, the timestamps of v1 and v2 are equal, and the geographic distance between v1 and v2 is zero.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (not (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamps of v1 and v2 are equal",
+      "implementation": "v1.timestamp == v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between v1 and v2 computed from their longitude and latitude is zero",
+      "implementation": "v1.longitude == v2.longitude && v1.latitude == v2.latitude",
+      "restrictions": []
+    }
+  ]
+}

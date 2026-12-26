@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The GPS location of every taxi context is contained within the municipal boundary of the city in which the SmartCity system operates.",
+    "goal": "Detect individual context records whose reported longitude and latitude fall outside the valid service area, indicating GPS errors, sensor spoofing, or taxis operating beyond the monitored city region.",
+    "design_rationale": "Since the SmartCity system monitors taxis operating within a single city, any context reporting a location outside that city cannot represent a valid taxi state under normal conditions and should be flagged for review."
+  },
+  "semantics": "For any context v1, the longitude and latitude fields of v1 represent a GPS position that lies within the city boundary.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "v1's GPS position (longitude and latitude) lies within the city boundary",
+      "implementation": "v1.latitude >= 22.50502 && v1.latitude <= 22.76425 && v1.longitude >= 113.79545 && v1.longitude <= 114.65385",
+      "restrictions": []
+    }
+  ]
+}

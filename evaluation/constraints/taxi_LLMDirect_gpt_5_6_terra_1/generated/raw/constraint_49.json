@@ -1,0 +1,316 @@
+{
+  "constraint_id": 49,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 104.77793717384338,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 35.42259666696191,
+      "structure_and_signatures": 17.02291779196821,
+      "symbolic_implementations": 11.293444874929264,
+      "symbol_instantiations": 37.772714249789715
+    },
+    "request_elapsed_seconds": 101.5116735836491,
+    "unattributed_elapsed_seconds": 3.266263590194285,
+    "token_usage": {
+      "input": {
+        "total_tokens": 211642,
+        "details": {
+          "cached_tokens": 26624
+        }
+      },
+      "output": {
+        "total_tokens": 4630,
+        "details": {
+          "reasoning_tokens": 3855
+        }
+      },
+      "total_tokens": 216272
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5597
+          },
+          "output": {
+            "total_tokens": 1621,
+            "details": {
+              "reasoning_tokens": 1429
+            }
+          },
+          "total_tokens": 7218
+        },
+        "elapsed_seconds": 35.42259666696191,
+        "raw_usage": {
+          "input_tokens": 5597,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1621,
+          "output_tokens_details": {
+            "reasoning_tokens": 1429
+          },
+          "total_tokens": 7218
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6951,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 354,
+            "details": {
+              "reasoning_tokens": 156
+            }
+          },
+          "total_tokens": 7305
+        },
+        "elapsed_seconds": 8.760945667047054,
+        "raw_usage": {
+          "input_tokens": 6951,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 4864
+          },
+          "output_tokens": 354,
+          "output_tokens_details": {
+            "reasoning_tokens": 156
+          },
+          "total_tokens": 7305
+        },
+        "error": "The bfunc ids in the structure and signature list do not match."
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7494,
+            "details": {
+              "cached_tokens": 5888
+            }
+          },
+          "output": {
+            "total_tokens": 326,
+            "details": {
+              "reasoning_tokens": 111
+            }
+          },
+          "total_tokens": 7820
+        },
+        "elapsed_seconds": 8.261972124921158,
+        "raw_usage": {
+          "input_tokens": 7494,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5888
+          },
+          "output_tokens": 326,
+          "output_tokens_details": {
+            "reasoning_tokens": 111
+          },
+          "total_tokens": 7820
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9732,
+            "details": {
+              "cached_tokens": 6912
+            }
+          },
+          "output": {
+            "total_tokens": 474,
+            "details": {
+              "reasoning_tokens": 341
+            }
+          },
+          "total_tokens": 10206
+        },
+        "elapsed_seconds": 11.293444874929264,
+        "raw_usage": {
+          "input_tokens": 9732,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 6912
+          },
+          "output_tokens": 474,
+          "output_tokens_details": {
+            "reasoning_tokens": 341
+          },
+          "total_tokens": 10206
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 181868,
+            "details": {
+              "cached_tokens": 8960
+            }
+          },
+          "output": {
+            "total_tokens": 1855,
+            "details": {
+              "reasoning_tokens": 1818
+            }
+          },
+          "total_tokens": 183723
+        },
+        "elapsed_seconds": 37.772714249789715,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 181868,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 8960
+          },
+          "output_tokens": 1855,
+          "output_tokens_details": {
+            "reasoning_tokens": 1818
+          },
+          "total_tokens": 183723
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The average reporting interval across multiple records of the same taxi remains within the expected collector sampling period.",
+      "goal": "Detect irregular or missing time spacing in a taxi's reported driving-state stream, which may indicate delayed transmissions, dropped contexts, or timestamp anomalies.",
+      "design_rationale": "The taxi collector is expected to provide driving states at a reasonably regular cadence. Comparing timestamp elapsed time with the number of group-identifier steps avoids treating a long multi-record span as a single interval and reveals disruptions in telemetry timing."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, the group identifier of v2 is greater than that of v1 by more than one, and the timestamp recorded in v2 is later than the timestamp recorded in v1, then the elapsed time between their timestamps divided by the difference between their group identifiers is within a certain expected reporting-interval range.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the group identifier of v2 is greater than the group identifier of v1 by more than one",
+        "implementation": "v2.grpid - v1.grpid > 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the elapsed time between the timestamps of v1 and v2 divided by the difference between their group identifiers is within a certain expected reporting-interval range",
+        "implementation": "(v2.timestamp - v1.timestamp) ÷ (v2.grpid - v1.grpid) >= NTHRESHOLD1 && (v2.timestamp - v1.timestamp) ÷ (v2.grpid - v1.grpid) <= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 15.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 25.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The average reporting interval across multiple records of the same taxi remains within the expected collector sampling period.",
+      "goal": "Detect irregular or missing time spacing in a taxi's reported driving-state stream, which may indicate delayed transmissions, dropped contexts, or timestamp anomalies.",
+      "design_rationale": "The taxi collector is expected to provide driving states at a reasonably regular cadence. Comparing timestamp elapsed time with the number of group-identifier steps avoids treating a long multi-record span as a single interval and reveals disruptions in telemetry timing."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, the group identifier of v2 is greater than that of v1 by more than one, and the timestamp recorded in v2 is later than the timestamp recorded in v1, then the elapsed time between their timestamps divided by the difference between their group identifiers is within a certain expected reporting-interval range.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the group identifier of v2 is greater than the group identifier of v1 by more than one",
+        "implementation": "v2.grpid - v1.grpid > 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the elapsed time between the timestamps of v1 and v2 divided by the difference between their group identifiers is within a certain expected reporting-interval range",
+        "implementation": "(v2.timestamp - v1.timestamp) ÷ (v2.grpid - v1.grpid) >= 15.0 && (v2.timestamp - v1.timestamp) ÷ (v2.grpid - v1.grpid) <= 25.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

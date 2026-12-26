@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "When a taxi transitions from high speed to near-stop between two consecutive contexts, the spatial displacement between those contexts must satisfy a physically plausible minimum braking distance.",
+    "goal": "Detect physically impossible instantaneous stops that would indicate GPS coordinate errors, timestamp anomalies, or data corruption in consecutive taxi records.",
+    "design_rationale": "A vehicle traveling at high speed cannot halt instantaneously; physics dictates a minimum stopping distance governed by the vehicle's initial speed and its braking capability. If consecutive records show a high-speed-to-near-stop transition with negligible spatial displacement, the data violates basic kinematics and is almost certainly erroneous. This constraint targets specifically the high-to-low speed transition, complementing existing constraints that bound displacement when both records show low speeds or both show high speeds, and that address direction consistency during hard deceleration — none of which impose a lower bound on displacement across a speed-collapse transition."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, the timestamp of v2 is strictly greater than the timestamp of v1, the speed recorded in v1 exceeds a certain sufficiently high threshold indicating fast travel, and the speed recorded in v2 does not exceed a certain sufficiently low threshold indicating near-stop, the haversine distance computed from the geographic coordinates of v1 and v2 is not less than a certain minimum braking distance threshold."
+}

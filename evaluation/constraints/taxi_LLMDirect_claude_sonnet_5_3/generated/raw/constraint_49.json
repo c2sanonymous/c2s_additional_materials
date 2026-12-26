@@ -1,0 +1,372 @@
+{
+  "constraint_id": 49,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 113.3944981098175,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 17.16256995894946,
+      "structure_and_signatures": 14.460982875199988,
+      "symbolic_implementations": 13.545167666859925,
+      "symbol_instantiations": 64.63334529194981
+    },
+    "request_elapsed_seconds": 109.80206579295918,
+    "unattributed_elapsed_seconds": 3.5924323168583214,
+    "token_usage": {
+      "input": {
+        "total_tokens": 202010,
+        "details": {
+          "cache_creation_input_tokens": 405852,
+          "cache_read_input_tokens": 7494
+        }
+      },
+      "output": {
+        "total_tokens": 2024
+      },
+      "total_tokens": 204034
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5537,
+            "details": {
+              "cache_creation_input_tokens": 433,
+              "cache_read_input_tokens": 23
+            }
+          },
+          "output": {
+            "total_tokens": 364
+          },
+          "total_tokens": 5901
+        },
+        "elapsed_seconds": 17.16256995894946,
+        "raw_usage": {
+          "cache_creation_input_tokens": 433,
+          "cache_read_input_tokens": 23,
+          "input_tokens": 5537,
+          "output_tokens": 364,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 433
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 6004,
+              "cache_read_input_tokens": 61
+            }
+          },
+          "output": {
+            "total_tokens": 545
+          },
+          "total_tokens": 1826
+        },
+        "elapsed_seconds": 14.460982875199988,
+        "raw_usage": {
+          "cache_creation_input_tokens": 6004,
+          "cache_read_input_tokens": 61,
+          "input_tokens": 1281,
+          "output_tokens": 545,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6004
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 7781,
+              "cache_read_input_tokens": 16
+            }
+          },
+          "output": {
+            "total_tokens": 395
+          },
+          "total_tokens": 2878
+        },
+        "elapsed_seconds": 13.545167666859925,
+        "raw_usage": {
+          "cache_creation_input_tokens": 7781,
+          "cache_read_input_tokens": 16,
+          "input_tokens": 2483,
+          "output_tokens": 395,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 7781
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192171,
+            "details": {
+              "cache_creation_input_tokens": 3254,
+              "cache_read_input_tokens": 7285
+            }
+          },
+          "output": {
+            "total_tokens": 588
+          },
+          "total_tokens": 192759
+        },
+        "elapsed_seconds": 33.76767091709189,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 3254,
+          "cache_read_input_tokens": 7285,
+          "input_tokens": 192171,
+          "output_tokens": 588,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3254
+          }
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 259,
+            "details": {
+              "cache_creation_input_tokens": 194086,
+              "cache_read_input_tokens": 16
+            }
+          },
+          "output": {
+            "total_tokens": 36
+          },
+          "total_tokens": 295
+        },
+        "elapsed_seconds": 14.640921707963571,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 194086,
+          "cache_read_input_tokens": 16,
+          "input_tokens": 259,
+          "output_tokens": 36,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 194086
+          }
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2', 'NTHRESHOLD3', 'NTHRESHOLD4'], got ['NTHRESHOLD1']."
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 279,
+            "details": {
+              "cache_creation_input_tokens": 194294,
+              "cache_read_input_tokens": 93
+            }
+          },
+          "output": {
+            "total_tokens": 96
+          },
+          "total_tokens": 375
+        },
+        "elapsed_seconds": 16.224752666894346,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 194294,
+          "cache_read_input_tokens": 93,
+          "input_tokens": 279,
+          "output_tokens": 96,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 194294
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a vehicle transitions from moving to stationary, the time interval to the next context should not be significantly shorter than the time interval from the previous context.",
+      "goal": "Detect anomalous temporal reporting patterns where a decelerating or stopping vehicle suddenly increases its reporting frequency, which may indicate sensor malfunction or data duplication.",
+      "design_rationale": "Taxi data collectors typically maintain consistent or decreasing reporting rates as vehicles slow down or stop; an unexpected increase in reporting frequency during deceleration suggests timestamp errors, duplicate transmissions, or collector misconfiguration that should be flagged."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if they belong to the same vehicle and v1, v2, v3 are consecutive records of that vehicle in sequence, and the speed in v1 is sufficiently high and the speed in v2 is sufficiently low and the speed in v3 is sufficiently low, then the time difference from v2 to v3 is not significantly smaller than the time difference from v1 to v2.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (((((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) and bfunc3(v1)) and bfunc4(v2)) and bfunc5(v3)) implies bfunc6(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, v3 are consecutive records of that vehicle in sequence",
+        "implementation": "v2.grpid - v1.grpid == 1 && v3.grpid - v2.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently high",
+        "implementation": "v1.speed >= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is sufficiently low",
+        "implementation": "v2.speed <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v3"
+        ],
+        "semantics": "the speed in v3 is sufficiently low",
+        "implementation": "v3.speed <= NTHRESHOLD3",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the time difference from v2 to v3 is not significantly smaller than the time difference from v1 to v2",
+        "implementation": "v3.timestamp - v2.timestamp >= (v2.timestamp - v1.timestamp) × NTHRESHOLD4",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 1.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 2.0
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 3.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a vehicle transitions from moving to stationary, the time interval to the next context should not be significantly shorter than the time interval from the previous context.",
+      "goal": "Detect anomalous temporal reporting patterns where a decelerating or stopping vehicle suddenly increases its reporting frequency, which may indicate sensor malfunction or data duplication.",
+      "design_rationale": "Taxi data collectors typically maintain consistent or decreasing reporting rates as vehicles slow down or stop; an unexpected increase in reporting frequency during deceleration suggests timestamp errors, duplicate transmissions, or collector misconfiguration that should be flagged."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if they belong to the same vehicle and v1, v2, v3 are consecutive records of that vehicle in sequence, and the speed in v1 is sufficiently high and the speed in v2 is sufficiently low and the speed in v3 is sufficiently low, then the time difference from v2 to v3 is not significantly smaller than the time difference from v1 to v2.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (((((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) and bfunc3(v1)) and bfunc4(v2)) and bfunc5(v3)) implies bfunc6(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, v3 are consecutive records of that vehicle in sequence",
+        "implementation": "v2.grpid - v1.grpid == 1 && v3.grpid - v2.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently high",
+        "implementation": "v1.speed >= 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is sufficiently low",
+        "implementation": "v2.speed <= 1.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v3"
+        ],
+        "semantics": "the speed in v3 is sufficiently low",
+        "implementation": "v3.speed <= 2.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the time difference from v2 to v3 is not significantly smaller than the time difference from v1 to v2",
+        "implementation": "v3.timestamp - v2.timestamp >= (v2.timestamp - v1.timestamp) × 3.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

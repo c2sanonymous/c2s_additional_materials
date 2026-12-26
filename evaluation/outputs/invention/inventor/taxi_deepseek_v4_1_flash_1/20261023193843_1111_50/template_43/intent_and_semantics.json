@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The unique identifier (id) of each context is a positive integer.",
+    "goal": "Detect context records with invalid non-positive identifiers, which may indicate data corruption, insertion errors, or misassigned records in the SmartCity context sequence.",
+    "design_rationale": "In the SmartCity system, every context is assigned a unique identifier that is expected to be a positive integer (e.g., starting from 1). Non-positive IDs are semantically invalid and can disrupt indexing, retrieval, and analysis. This constraint enforces basic data integrity for the context sequence."
+  },
+  "semantics": "For any context v1, the id recorded in v1 is greater than zero."
+}

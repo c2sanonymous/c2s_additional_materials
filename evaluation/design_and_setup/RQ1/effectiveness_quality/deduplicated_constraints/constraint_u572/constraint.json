@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "Two taxis that are simultaneously driving at high speed in opposite directions while abeam of one another must maintain a safe lateral separation.",
+    "goal": "Detect high-speed opposite-direction encounters in which the two reported GPS locations are dangerously close laterally, which may indicate a near miss or a GPS/sensor anomaly.",
+    "design_rationale": "For two vehicles with nearly opposite headings, a connecting line nearly perpendicular to both headings means they are passing side-by-side rather than approaching head-on. In such a configuration, a sufficiently large lateral clearance is required for safety; the required clearance should grow with the faster of the two vehicles."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold, the speed reported in v1 is sufficiently high, the speed reported in v2 is sufficiently high, the haversine distance between the locations reported in v1 and v2 is larger than zero, the absolute angular difference between the direction reported in v1 and the direction reported in v2 is close to 180 degrees, the absolute angular difference between the direction reported in v1 and the bearing angle from the location reported in v1 to the location reported in v2 is close to 90 degrees, and the absolute angular difference between the direction reported in v2 and the same bearing angle is close to 90 degrees, then the haversine distance between the locations reported in v1 and v2 is larger than a certain opposite-direction lateral separation threshold, where that threshold is larger when the higher of the two reported speeds is higher.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are contexts of different vehicles (v1.carid is not equal to v2.carid)",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 2.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS locations reported in v1 and v2 is below a certain small spatial radius",
+      "implementation": "6371.0 × 2 × atan2(sqrt((sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2)) + (cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))), sqrt(1 - ((sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2)) + (cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= 0.2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both the speed reported in v1 and the speed reported in v2 are sufficiently high",
+      "implementation": "v1.speed >= 60.0 && v2.speed >= 60.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the direction reported in v1 and the direction reported in v2 is within a certain small angular tolerance",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= 30.0",
+      "restrictions": []
+    }
+  ]
+}

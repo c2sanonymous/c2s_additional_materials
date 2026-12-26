@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "If two contexts belong to the same taxi and have exactly the same timestamp, their recorded GPS positions must be spatially consistent, i.e., nearly identical.",
+    "goal": "Detect duplicated or corrupted records for a taxi that report different positions at the same instant, thereby ensuring spatiotemporal consistency of the taxi's driving states.",
+    "design_rationale": "A physical vehicle can occupy only one location at a given time. If two contexts for the same taxi share a timestamp but have different coordinates, at least one record is erroneous due to sensor glitch, transmission error, or data duplication. This constraint helps maintain reliable data for dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the timestamp recorded in v1 equals the timestamp recorded in v2, the haversine distance between the GPS locations (longitude and latitude) of v1 and v2 does not exceed a certain small upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, and the timestamp recorded in v1 equals the timestamp recorded in v2",
+      "implementation": "v1.carid == v2.carid && v1.timestamp == v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS locations (longitude and latitude) of v1 and v2 does not exceed a certain small upper bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

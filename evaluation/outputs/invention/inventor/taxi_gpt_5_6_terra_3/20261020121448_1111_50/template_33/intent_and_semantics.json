@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that the change in velocity vector between two non-consecutive contexts of the same taxi is consistent with a plausible acceleration bound over a short interval.",
+    "goal": "Detect implausible changes in speed or heading across multiple taxi reports.",
+    "design_rationale": "A taxi cannot change its velocity vector instantaneously. Comparing non-consecutive reports checks the combined effect of speed and direction changes over a wider span without assuming a particular path through the intermediate positions."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly two greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, both speeds are nonnegative, and both directions are valid, then the magnitude of the difference between their velocity vectors does not exceed a plausible upper bound on acceleration magnitude multiplied by the elapsed time. Each velocity vector is computed from its context's speed and direction, with speed converted to meters per second and direction measured clockwise from true north; elapsed time is measured in seconds and acceleration in meters per second squared."
+}

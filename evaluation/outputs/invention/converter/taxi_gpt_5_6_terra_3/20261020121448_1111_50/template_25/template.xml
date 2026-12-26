@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if v1 and v2 have the same carid, v3 and v4 have the same carid, the carid of v1 differs from that of v3, v2 has the next grpid after v1, v4 has the next grpid after v3, v1 and v3 have the same timestamp, v2 and v4 have the same timestamp, that later timestamp is greater than the earlier timestamp by a sufficiently short interval, all four positions are within a sufficiently small geographic area, and the speeds in v1 and v3 are nonnegative, then the magnitude of the difference between the observed change in relative position and the change predicted from the initial relative velocity does not exceed a plausible upper bound on relative acceleration multiplied by one half of the squared elapsed time, plus an allowance for GPS and local projection error. The observed change in relative position is the displacement from v3 to v4 minus the displacement from v1 to v2, with positions projected into a common local east-north plane. The initial relative velocity is the velocity vector computed from v3's speed and direction minus that computed from v1's speed and direction. Speeds are converted to meters per second, directions are measured clockwise from north, elapsed time is measured in seconds, relative acceleration is measured in meters per second squared, and displacements and the error allowance are measured in meters.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <bfunc id="1"/>
+              <and>
+                <bfunc id="2"/>
+                <and>
+                  <bfunc id="3"/>
+                  <and>
+                    <bfunc id="4"/>
+                    <and>
+                      <bfunc id="5"/>
+                      <bfunc id="6"/>
+                    </and>
+                  </and>
+                </and>
+              </and>
+            </and>
+            <bfunc id="7"/>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

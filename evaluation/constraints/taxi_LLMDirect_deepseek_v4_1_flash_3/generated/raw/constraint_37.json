@@ -1,0 +1,267 @@
+{
+  "constraint_id": 37,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 3,
+    "generation_seconds": 263.3818359375,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 138.4789968749974,
+      "structure_and_signatures": 26.696949209086597,
+      "symbolic_implementations": 94.93154570809565
+    },
+    "request_elapsed_seconds": 260.10749179217964,
+    "unattributed_elapsed_seconds": 3.274344145320356,
+    "token_usage": {
+      "input": {
+        "total_tokens": 23864,
+        "details": {
+          "cached_tokens": 2816
+        }
+      },
+      "output": {
+        "total_tokens": 31999,
+        "details": {
+          "reasoning_tokens": 31777
+        }
+      },
+      "total_tokens": 55863
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6512,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 16249,
+            "details": {
+              "reasoning_tokens": 16121
+            }
+          },
+          "total_tokens": 22761
+        },
+        "elapsed_seconds": 138.4789968749974,
+        "raw_usage": {
+          "input_tokens": [
+            6512
+          ],
+          "output_tokens": [
+            16249
+          ],
+          "total_tokens": [
+            22761
+          ],
+          "prompt_tokens": [
+            6512
+          ],
+          "completion_tokens": [
+            16249
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 16121
+            }
+          ],
+          "time": [
+            136.862523333868
+          ]
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7647,
+            "details": {
+              "cached_tokens": 1024
+            }
+          },
+          "output": {
+            "total_tokens": 3343,
+            "details": {
+              "reasoning_tokens": 3286
+            }
+          },
+          "total_tokens": 10990
+        },
+        "elapsed_seconds": 26.696949209086597,
+        "raw_usage": {
+          "input_tokens": [
+            6512,
+            7647
+          ],
+          "output_tokens": [
+            16249,
+            3343
+          ],
+          "total_tokens": [
+            22761,
+            10990
+          ],
+          "prompt_tokens": [
+            6512,
+            7647
+          ],
+          "completion_tokens": [
+            16249,
+            3343
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 16121
+            },
+            {
+              "reasoning_tokens": 3286
+            }
+          ],
+          "time": [
+            136.862523333868,
+            25.15341104194522
+          ]
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9705,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 12407,
+            "details": {
+              "reasoning_tokens": 12370
+            }
+          },
+          "total_tokens": 22112
+        },
+        "elapsed_seconds": 94.93154570809565,
+        "raw_usage": {
+          "input_tokens": [
+            6512,
+            7647,
+            9705
+          ],
+          "output_tokens": [
+            16249,
+            3343,
+            12407
+          ],
+          "total_tokens": [
+            22761,
+            10990,
+            22112
+          ],
+          "prompt_tokens": [
+            6512,
+            7647,
+            9705
+          ],
+          "completion_tokens": [
+            16249,
+            3343,
+            12407
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 16121
+            },
+            {
+              "reasoning_tokens": 3286
+            },
+            {
+              "reasoning_tokens": 12370
+            }
+          ],
+          "time": [
+            136.862523333868,
+            25.15341104194522,
+            93.38756191614084
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Individual speed readings must not be negative.",
+      "goal": "Detect contexts with negative speed values, which indicate sensor errors or data corruption.",
+      "design_rationale": "Speed is a scalar magnitude representing the taxi's rate of motion; a negative value is physically impossible. Since SmartCity relies on these driving states for dispatching and route planning, any negative speed should be flagged as invalid data."
+    },
+    "semantics": "For any context v1, the speed reported in v1 is greater than or equal to zero.",
+    "structure": "forall v1 in dataset (bfunc1(v1))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "v1's speed is greater than or equal to zero",
+        "implementation": "v1.speed >= 0",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": []
+  },
+  "constraint": {
+    "intent": {
+      "content": "Individual speed readings must not be negative.",
+      "goal": "Detect contexts with negative speed values, which indicate sensor errors or data corruption.",
+      "design_rationale": "Speed is a scalar magnitude representing the taxi's rate of motion; a negative value is physically impossible. Since SmartCity relies on these driving states for dispatching and route planning, any negative speed should be flagged as invalid data."
+    },
+    "semantics": "For any context v1, the speed reported in v1 is greater than or equal to zero.",
+    "structure": "forall v1 in dataset (bfunc1(v1))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "v1's speed is greater than or equal to zero",
+        "implementation": "v1.speed >= 0",
+        "restrictions": []
+      }
+    ]
+  }
+}

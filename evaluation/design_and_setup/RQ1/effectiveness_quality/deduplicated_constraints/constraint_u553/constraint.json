@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "Consecutive records of the same taxi must not show a high reported speed while the reported GPS displacement is negligibly small.",
+    "goal": "Detect context pairs that combine an unrealistic high-speed reading with almost no spatial movement, which may indicate GPS location freezing, duplicate records, or timestamp errors.",
+    "design_rationale": "A taxi traveling at high speed should traverse a non-negligible geographic distance over a short time interval. If consecutive high-speed contexts are nearly collocated, the speed and location fields contradict each other and the corresponding data are unreliable."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, the difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the speed reported in v1 is sufficiently high, then the geographic distance computed from v1.longitude and v1.latitude and v2.longitude and v2.latitude is larger than a certain minimum distance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid equals v2.carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus 1",
+      "implementation": "v1.grpid + 1 == v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is later than v1.timestamp",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference between v2.timestamp and v1.timestamp is sufficiently small",
+      "implementation": "abs(v2.timestamp - v1.timestamp) <= 10.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed reported in v1 is sufficiently high",
+      "implementation": "v1.speed >= 60.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance computed from v1's longitude and latitude and v2's longitude and latitude is larger than a certain minimum distance",
+      "implementation": "6371.0 × 2 × atan2(sqrt((sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > 0.01",
+      "restrictions": []
+    }
+  ]
+}

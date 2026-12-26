@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "The heading recorded at the later of two consecutive contexts of the same taxi is consistent with the actual direction of travel when the average speed computed from their GPS displacement and timestamp difference is sufficiently high.",
+    "goal": "Detect heading sensor errors or GPS anomalies by checking that, during fast movement, the taxi's reported direction at the arrival context matches the bearing of the observed displacement.",
+    "design_rationale": "In the SmartCity taxi monitoring scenario, consecutive contexts of the same taxi represent a short movement segment. When the computed average speed over this segment is high, the taxi is clearly moving, so the direction reported at the later context should align with the bearing from the earlier position to the later position. A large mismatch indicates sensor calibration issues, data corruption, or GPS displacement errors."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediate successor of v1 (their grpid values differ by one), the timestamp difference between v2 and v1 is positive and within a certain range, and the average speed computed as the geographic distance between v1 and v2 (derived from their longitude and latitude) divided by the timestamp difference is sufficiently high, the minimal absolute angular difference between the direction recorded in v2 and the bearing computed from the longitude and latitude of v1 and v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the immediate successor of v1 (their grpid values differ by one)",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp difference between v2 and v1 is positive and within a certain range",
+      "implementation": "v2.timestamp - v1.timestamp > 0 && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the average speed computed as the geographic distance between v1 and v2 (derived from their longitude and latitude) divided by the timestamp difference between v2 and v1 is sufficiently high",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) ÷ ((v2.timestamp - v1.timestamp) ÷ (60 × 60)) >= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 20"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimal absolute angular difference between the direction recorded in v2 and the bearing computed from the longitude and latitude of v1 and v2 does not exceed a certain upper bound",
+      "implementation": "min(abs(v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360)), 360 - abs(v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360))) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

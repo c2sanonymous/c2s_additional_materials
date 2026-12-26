@@ -1,0 +1,91 @@
+{
+  "intent": {
+    "content": "Two contexts from different vehicles in the same time period, located side-by-side (i.e., close in distance and not significantly ahead or behind along the direction of motion), and moving in the same direction with non-negligible speeds, should have similar instantaneous speeds.",
+    "goal": "Detect unsafe side-by-side driving situations where vehicles moving in parallel have significant speed discrepancies, which could lead to collisions or indicate sensor errors.",
+    "design_rationale": "In urban traffic, vehicles traveling side-by-side in the same direction should maintain comparable speeds to ensure safe lateral separation. A large speed difference between side-by-side vehicles may suggest one vehicle is accelerating or decelerating abruptly, or that a sensor reading is erroneous. This constraint helps identify such anomalies for further investigation."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that v1 and v2 belong to different taxis, v1 and v2 are within the same time period (their timestamps differ by no more than a certain value), the distance between their GPS positions does not exceed a certain value, the absolute angular difference between their directions does not exceed a certain small value, the absolute value of the projection of the vector from v1 to v2 onto v1's direction does not exceed a certain small value, both v1 and v2 have non-negligible motion (their instantaneous speeds exceed a certain low threshold), and the absolute difference between their instantaneous speeds exceeds a certain value.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (not (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) and bfunc6(v1, v2) and bfunc7(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are within the same time period (their timestamps differ by no more than a certain value)",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the distance between the GPS positions of v1 and v2 does not exceed a certain value",
+      "implementation": "pow(abs(v1.latitude - v2.latitude), 2) + pow(abs(v1.longitude - v2.longitude), 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 0.00000001"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the directions of v1 and v2 does not exceed a certain small value",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "NTHRESHOLD3 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute value of the projection of the vector from v1 to v2 onto the direction of v1 does not exceed a certain small value (the two contexts are approximately side-by-side along v1's direction)",
+      "implementation": "abs((v2.latitude - v1.latitude) × cos(radians(v1.direction)) + (v2.longitude - v1.longitude) × cos(radians(v1.latitude)) × sin(radians(v1.direction))) <= NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD4 <= 0.0001"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both v1 and v2 have non-negligible motion (their instantaneous speeds exceed a certain low threshold)",
+      "implementation": "v1.speed > NTHRESHOLD5 && v2.speed > NTHRESHOLD5",
+      "restrictions": [
+        "NTHRESHOLD5 >= 5"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the instantaneous speeds of v1 and v2 exceeds a certain value",
+      "implementation": "abs(v1.speed - v2.speed) > NTHRESHOLD6",
+      "restrictions": []
+    }
+  ]
+}

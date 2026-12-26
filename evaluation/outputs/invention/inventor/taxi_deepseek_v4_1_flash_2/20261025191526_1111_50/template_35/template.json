@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "For any two contexts that belong to the same taxi, if one context has a smaller per-taxi sequence number (grpid) than the other, then it must also carry a smaller global record identifier (id), i.e., the per-taxi ordering and the global ordering of the taxi's driving-state records must coincide.",
+    "goal": "Guarantee that each taxi's driving-state trace is stored in a single consistent, monotone order, so that trajectory reconstruction, dispatching, and route-planning services in the SmartCity system operate on correctly sequenced records.",
+    "design_rationale": "Within a taxi the grpid increases monotonically with driving time (one record after another), while the id reflects the global order in which the collectors' records were produced and stored; because both identifiers are monotone with respect to the true sampling time, they must agree with one another. A disagreement between the two orderings is a strong signal of out-of-order insertion, a mis-assigned or duplicated grpid, or a corrupted record stream, any of which would scramble the reconstructed per-taxi trajectory that the SmartCity services depend on. This relationship between the two identifier fields is not captured by the existing checks, which only link identifiers to timestamps."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi (i.e., carid of v1 equals carid of v2) and the grpid of v1 is less than the grpid of v2, the id of v1 is less than the id of v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, i.e., the carid of v1 equals the carid of v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v1 is less than the grpid of v2",
+      "implementation": "v1.grpid < v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the id of v1 is less than the id of v2",
+      "implementation": "v1.id < v2.id",
+      "restrictions": []
+    }
+  ]
+}

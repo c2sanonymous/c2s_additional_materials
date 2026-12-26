@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The order of contexts within the same taxi as indicated by grpid is consistent with their timestamps.",
+    "goal": "Detect contexts of the same taxi whose timestamps are out of order with respect to their sequence numbers, indicating clock errors, data corruption, or misordered records.",
+    "design_rationale": "Within a taxi, grpid is a continuous sequence number and timestamps are expected to be non-decreasing as the sequence progresses. A timestamp that moves backward relative to a larger grpid violates the temporal ordering of the collected driving states and can distort downstream analyses such as speed and route reconstruction."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid recorded in v1 is less than the grpid recorded in v2, the timestamp recorded in v1 is not later than the timestamp recorded in v2."
+}

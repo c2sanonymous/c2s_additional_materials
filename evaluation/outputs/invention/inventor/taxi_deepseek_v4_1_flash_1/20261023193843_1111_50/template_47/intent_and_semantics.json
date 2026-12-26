@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two contexts from the same taxi, if both record a speed of zero, then their recorded directions are similar (the minimal absolute angular difference does not exceed a certain upper bound), regardless of the time difference between them.",
+    "goal": "Detect inconsistencies in the heading of a stationary taxi over time, which may indicate sensor drift, data corruption, or erroneous direction updates while the vehicle is not moving.",
+    "design_rationale": "A stationary vehicle's heading should not change because the vehicle is not moving; while existing constraints ensure this for consecutive records, a taxi could be stationary for an extended period, and its direction should remain consistent across all such records. This constraint extends the consistency check to non-consecutive records within the same stationary period."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, the timestamps of v1 and v2 are different, and both the speed recorded in v1 and the speed recorded in v2 are zero, then the minimal absolute angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain upper bound."
+}

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small, and the speed recorded in v1 is significantly greater than zero, and the speed recorded in v2 is significantly greater than zero, and the angular difference between the direction recorded in v1 and the bearing computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small, and the angular difference between the direction recorded in v2 and the bearing computed from the longitude and latitude recorded in v2 and the longitude and latitude recorded in v1 is sufficiently small, then the haversine distance computed from the longitude and latitude recorded in v1 and v2 is not less than a value proportional to the sum of the speed recorded in v1 and the speed recorded in v2.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <bfunc id="1"/>
+              <bfunc id="2"/>
+            </and>
+            <and>
+              <bfunc id="3"/>
+              <bfunc id="4"/>
+            </and>
+          </and>
+          <and>
+            <bfunc id="5"/>
+            <bfunc id="6"/>
+          </and>
+        </and>
+        <bfunc id="7"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

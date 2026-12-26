@@ -1,0 +1,34 @@
+{
+  "intent": {
+    "content": "Checks that when a taxi's net geographic displacement across 2 to 4 non-consecutive records is negligibly small and a sufficient amount of time has elapsed, the instantaneous speeds recorded at both endpoint contexts are also low.",
+    "goal": "Detect sensor inconsistencies in which GPS coordinates indicate near-zero movement while the speed field simultaneously reports a significant value over a multi-record span for the same taxi.",
+    "design_rationale": "In an urban taxi environment, a near-zero net displacement over multiple consecutive recording intervals — combined with sufficient elapsed time — strongly implies the vehicle was stationary or nearly stationary throughout the span. A substantially high speed reading alongside negligible positional change is physically implausible and indicates a faulty speed sensor or corrupted data. Examining non-consecutive contexts spanning 2 to 4 records broadens the detection window beyond a single interval, making the stationarity inference more reliable and harder to obscure with a single anomalous reading. This constraint is the logical complement of the existing 'both speeds low implies small displacement' rule: it enforces the reverse direction of that physical relationship."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, the timestamp of v2 is strictly greater than the timestamp of v1, the difference between the timestamp of v2 and the timestamp of v1 exceeds a certain minimum elapsed time, and the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain sufficiently small threshold indicating the taxi has barely moved, the speed recorded in v1 does not exceed a certain sufficiently low threshold and the speed recorded in v2 does not exceed a certain sufficiently low threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, the timestamp of v2 is strictly greater than the timestamp of v1, the difference between the timestamp of v2 and the timestamp of v1 exceeds a certain minimum elapsed time threshold, and the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain sufficiently small threshold indicating the taxi has barely moved",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp > NTHRESHOLD1 && 2 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD1 < 60",
+        "0 < NTHRESHOLD2 < 0.0001"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 does not exceed a certain sufficiently low threshold and the speed recorded in v2 does not exceed a certain sufficiently low threshold",
+      "implementation": "v1.speed <= NTHRESHOLD3 && v2.speed <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

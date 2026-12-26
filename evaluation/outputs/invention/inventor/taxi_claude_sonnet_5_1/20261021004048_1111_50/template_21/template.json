@@ -1,0 +1,43 @@
+{
+  "intent": {
+    "content": "Checks that no two contexts from different vehicles with nearly simultaneous timestamps report GPS positions closer than a minimum physical vehicle separation.",
+    "goal": "Detect records where two distinct taxis appear to occupy the same physical location at the same time, indicating GPS spoofing, vehicle ID duplication, or severe sensor error in at least one of the records.",
+    "design_rationale": "Two distinct physical vehicles cannot occupy the same space simultaneously. In a city taxi fleet, if two different taxi identifiers report essentially the same GPS coordinates within a very short time window, at least one record is anomalous. This cross-vehicle spatial exclusion constraint is especially important for the SmartCity dispatch system, which relies on accurate, non-overlapping vehicle positions to make correct routing and vehicle assignment decisions; a duplicated or spoofed position would cause the system to miscount available vehicles or misroute dispatch requests."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 differs from the carid of v2 and the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small threshold, the haversine distance computed from the geographic coordinates of v1 and v2 exceeds a certain minimum physical separation bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 differs from the carid of v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small threshold",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the geographic coordinates (longitude and latitude) of v1 and v2 exceeds a certain minimum physical separation bound",
+      "implementation": "6371 × (2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) > NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

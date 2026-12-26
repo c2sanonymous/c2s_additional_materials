@@ -1,0 +1,34 @@
+{
+  "intent": {
+    "content": "Check whether the displacement between two non-consecutive contexts of the same taxi is consistent with its final recorded velocity and a plausible acceleration bound.",
+    "goal": "Detect implausible combinations of position, speed, direction, and elapsed time that could undermine route planning or dispatching.",
+    "design_rationale": "Over a short interval, a taxi cannot change its velocity arbitrarily. Comparing the observed displacement with the displacement predicted from the final velocity can reveal inconsistent measurements across a span of multiple reports, while allowing for acceleration and positioning error."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly two greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, the speed in v2 is nonnegative, the direction in v2 is valid, and their recorded positions are sufficiently close for a local east-north projection, then the magnitude of the difference between the observed displacement from v1 to v2 and the displacement predicted by the velocity in v2 multiplied by the elapsed time does not exceed one half of a plausible upper bound on acceleration magnitude multiplied by the square of the elapsed time, plus an allowance for GPS and local projection error. The observed displacement is computed from the two positions in a common local east-north plane. The final velocity is computed from v2's speed and direction, with speed converted to meters per second and direction measured clockwise from true north; elapsed time is measured in seconds, acceleration in meters per second squared, and displacement and the allowance in meters.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid; v2.grpid equals v1.grpid plus two; v2.timestamp minus v1.timestamp is positive and within a configured short interval; v2.speed is nonnegative; v2.direction is at least 0 and less than 360 degrees; and their positions are sufficiently close for a local east-north projection.",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 2 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v2.speed >= 0 && v2.direction >= 0 && v2.direction < 360 && sqrt(pow(6371000 × cos(radians((v1.latitude + v2.latitude) ÷ 2)) × atan2(sin(radians(v2.longitude - v1.longitude)), cos(radians(v2.longitude - v1.longitude))), 2) + pow(6371000 × radians(v2.latitude - v1.latitude), 2)) <= NTHRESHOLD2",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 60",
+        "100 <= NTHRESHOLD2 <= 10000"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The magnitude of the difference between the observed displacement from v1 to v2 and the displacement predicted by v2's final velocity multiplied by the elapsed time is at most one half of a configured plausible acceleration-magnitude bound multiplied by the squared elapsed time, plus a configured allowance for GPS and local projection error. Compute the observed displacement in a common local east-north plane from the recorded positions, and compute the final velocity from v2.speed converted to meters per second and v2.direction measured clockwise from true north. Elapsed time is in seconds, acceleration in meters per second squared, and displacement and the allowance in meters.",
+      "implementation": "sqrt(pow(6371000 × cos(radians((v1.latitude + v2.latitude) ÷ 2)) × atan2(sin(radians(v2.longitude - v1.longitude)), cos(radians(v2.longitude - v1.longitude))) - (v2.speed ÷ 3.6) × sin(radians(v2.direction)) × (v2.timestamp - v1.timestamp), 2) + pow(6371000 × radians(v2.latitude - v1.latitude) - (v2.speed ÷ 3.6) × cos(radians(v2.direction)) × (v2.timestamp - v1.timestamp), 2)) <= 0.5 × NTHRESHOLD3 × pow(v2.timestamp - v1.timestamp, 2) + NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

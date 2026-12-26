@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For consecutive contexts of the same taxi, if the speed recorded at the earlier context is sufficiently high and the elapsed time between the two contexts is at least a certain minimum, then the GPS distance between them must be at least a certain lower bound, meaning the taxi must have actually moved a non-trivial distance.",
+    "goal": "Detect GPS freeze, stale position, or data dropout situations where the speed sensor reports high speed but the location remains almost unchanged between consecutive records.",
+    "design_rationale": "In a SmartCity taxi monitoring system, high speed implies that the vehicle is moving. If the reported location does not change accordingly over a non-negligible time interval, the location data is likely erroneous (e.g., GPS signal loss or stale sample). Such inconsistencies can disrupt vehicle dispatching and route planning, so they should be flagged as anomalies."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the consecutive context after v1, the speed recorded in v1 is sufficiently high, and the difference between the timestamps recorded in v2 and v1 is at least a certain minimum positive duration, the haversine distance between the GPS locations of v1 and v2 is not less than a certain lower bound."
+}

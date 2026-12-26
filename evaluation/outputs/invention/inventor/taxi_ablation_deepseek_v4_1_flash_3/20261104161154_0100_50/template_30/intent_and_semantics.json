@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The heading recorded at the current context should agree with the bearing of the segment just traveled from the immediately preceding context of the same taxi when the taxi is moving at high speed.",
+    "goal": "Detect arrival-heading inconsistencies in which the current recorded direction is incompatible with the recent displacement of the taxi, indicating possible GPS drift, heading sensor error, or data corruption.",
+    "design_rationale": "For a taxi moving at high speed over a short sampling interval, the direction at the end of that interval should be close to the bearing from the previous GPS location to the current GPS location. This complements departure-heading checks by validating the heading after the movement segment rather than only before it; low-speed cases are excluded because heading is less reliable and position changes may be dominated by noise."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, the circular absolute difference between the direction recorded in v2 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound."
+}

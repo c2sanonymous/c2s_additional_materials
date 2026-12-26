@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Every context has at least one other context from a different taxi that is spatially close within the same time period.",
+    "goal": "To detect isolated records that are unreachably far from all other vehicles during the same time period, which may indicate GPS errors or data anomalies.",
+    "design_rationale": "In a taxi fleet operating in a city, vehicles should not be completely isolated in space at any given time. If a record has no other vehicle within a reasonable distance during the same time period, it likely indicates a GPS error or an outlier."
+  },
+  "semantics": "For any context v1, there exists a context v2 such that v1 and v2 belong to different taxis, the absolute difference between the timestamps of v1 and v2 is within a certain range, and the geographic distance between v1 and v2 computed from their longitude and latitude does not exceed a certain threshold."
+}

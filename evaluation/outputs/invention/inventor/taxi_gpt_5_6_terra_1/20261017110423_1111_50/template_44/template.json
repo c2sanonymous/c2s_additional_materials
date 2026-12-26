@@ -1,0 +1,62 @@
+{
+  "intent": {
+    "content": "The sequence numbers for each taxi must be continuous: whenever two contexts of the same taxi have group identifiers separated by at least two, an intermediate context with the immediately next group identifier must be present and temporally positioned between them.",
+    "goal": "Detect missing, dropped, or incorrectly assigned taxi contexts that create gaps in an individual taxi's reported driving-state sequence.",
+    "design_rationale": "Each taxi collector is expected to assign continuous grpid values to its successive reports. A gap between observed sequence numbers without the corresponding intermediate context undermines reconstruction of the taxi's trajectory and can lead to unreliable dispatching, route planning, and driving-behavior analysis. Requiring the intermediate context and its consistent timestamp preserves both sequence completeness and temporal coherence."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 is at least two greater than the grpid recorded in v1, then there exists a context v3 such that the carid recorded in v3 equals the carid recorded in v1, the grpid recorded in v3 is exactly one greater than the grpid recorded in v1, and the timestamp recorded in v3 is later than the timestamp recorded in v1 and earlier than the timestamp recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies (exists v3 in dataset ((bfunc3(v1, v3) and bfunc4(v1, v3)) and bfunc5(v1, v2, v3)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid recorded in v2 is at least two greater than the grpid recorded in v1.",
+      "implementation": "v2.grpid >= v1.grpid + 2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v1 and v3 belong to the same taxi.",
+      "implementation": "v1.carid == v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "The grpid recorded in v3 is exactly one greater than the grpid recorded in v1.",
+      "implementation": "v3.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The timestamp recorded in v3 is later than the timestamp recorded in v1 and earlier than the timestamp recorded in v2.",
+      "implementation": "v3.timestamp > v1.timestamp && v3.timestamp < v2.timestamp",
+      "restrictions": []
+    }
+  ]
+}

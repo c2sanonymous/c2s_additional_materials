@@ -1,0 +1,57 @@
+{
+  "intent": {
+    "content": "Checks that for two non-consecutive contexts of the same taxi within a short time window, if both instantaneous speeds are sufficiently high and the directions are sufficiently similar, then the average displacement speed between their positions is at least a certain lower bound.",
+    "goal": "Detect inconsistencies where a taxi reports high speed and stable heading but its GPS coordinates show little or no movement over a non-consecutive interval, indicating sensor faults, GPS errors, or data integrity issues.",
+    "design_rationale": "Instantaneous speed and direction are direct measurements, while displacement derived from longitude and latitude should be consistent with them over short spans. Using non-consecutive contexts allows checking across data gaps, but restricting to short time windows and similar headings avoids false positives caused by turns, stops, or detours between the two contexts."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid and v2.grpid - v1.grpid ≥ 2, whenever v2.timestamp - v1.timestamp is positive and within a certain time window, and v1.speed is sufficiently high and v2.speed is sufficiently high, and the smaller angular difference between v1.direction and v2.direction modulo 360 degrees is sufficiently small, the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) divided by v2.timestamp - v1.timestamp is at least a certain lower bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (v1.carid = v2.carid) and v2 is non-consecutive after v1 (v2.grpid - v1.grpid >= 2)",
+      "implementation": "v1.carid == v2.carid && v2.grpid - v1.grpid >= 2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp - v1.timestamp is positive and within a certain time window",
+      "implementation": "v2.timestamp - v1.timestamp > 0 && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 300"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is sufficiently high and v2.speed is sufficiently high, and the smaller angular difference between v1.direction and v2.direction modulo 360 degrees is sufficiently small",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD3 && min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD2 >= 20",
+        "NTHRESHOLD3 >= 20",
+        "NTHRESHOLD4 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) divided by v2.timestamp - v1.timestamp is at least a certain lower bound",
+      "implementation": "(6371 × sqrt(pow(radians(v2.longitude) - radians(v1.longitude), 2) × pow(cos((radians(v1.latitude) + radians(v2.latitude)) ÷ 2), 2) + pow(radians(v2.latitude) - radians(v1.latitude), 2))) ÷ (v2.timestamp - v1.timestamp) >= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

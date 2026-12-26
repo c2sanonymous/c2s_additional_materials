@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Check that within each taxi, contexts ordered by increasing grpid also have strictly increasing timestamps.",
+    "goal": "Detect out-of-order, duplicated, or inconsistent timestamp records in a taxi's context sequence.",
+    "design_rationale": "The grpid field is defined as a continuous sequence number within a taxi, so it should reflect the chronological collection order of that taxi's contexts. If a context with a larger grpid has an earlier or equal timestamp than a context with a smaller grpid, the sequence is chronologically inconsistent, indicating clock skew, timestamp corruption, or record-ordering errors that could distort trajectory and dispatching analysis."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the grpid of v1 is less than the grpid of v2, then the timestamp of v1 is strictly earlier than the timestamp of v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v1 is less than the grpid of v2",
+      "implementation": "v1.grpid < v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v1 is strictly earlier than the timestamp of v2",
+      "implementation": "v1.timestamp < v2.timestamp",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For two contexts from the same taxi that are separated by a few records, if the later context has a sufficiently high instantaneous speed, then the direction recorded at that later context should be consistent with the overall bearing from the earlier context's position to the later context's position.",
+    "goal": "Detect heading/GPS inconsistencies in short non-consecutive spans of a taxi traveling at high speed, which may indicate direction sensor errors or position jumps.",
+    "design_rationale": "At high speed over a short 2-to-4-context span, a taxi's heading at the later moment should roughly match the direction of its net displacement from the earlier context; a large discrepancy suggests that the later heading or position is unreliable."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, the grpid value of v2 is 2 to 4 greater than the grpid value of v1, the timestamp of v2 is later than the timestamp of v1 by a positive amount within a certain short time range, and the speed recorded in v2 is sufficiently high, then the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v2 and the bearing computed from the latitude and longitude of v1 to the latitude and longitude of v2 does not exceed a certain small upper bound."
+}

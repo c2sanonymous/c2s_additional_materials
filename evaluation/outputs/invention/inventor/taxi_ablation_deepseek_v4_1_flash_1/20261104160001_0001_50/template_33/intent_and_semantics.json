@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average speed implied by the displacement between two consecutive contexts of the same taxi is not significantly lower than the smaller of the two recorded instantaneous speeds.",
+    "goal": "Detect cases where the recorded positions or timestamps imply an implausibly low travel distance over a sampling interval, even though both endpoint speeds indicate that the taxi was moving quickly.",
+    "design_rationale": "For short consecutive sampling intervals, the average speed over the interval should be comparable to the endpoint speeds. If both endpoints report high speed but the GPS displacement implies a much lower average speed, the record likely contains a GPS positioning error, timestamp error, or speed sensor inconsistency. This complements the existing upper-bound check that average speed not exceed the larger recorded speed."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp difference from v1 to v2 is positive and within a certain short time range, and the speeds recorded in v1 and v2 are both sufficiently high, the average speed in kilometers per hour computed from the great-circle distance and elapsed time between v1 and v2 is at least the smaller of the two recorded speeds minus a certain small tolerance."
+}

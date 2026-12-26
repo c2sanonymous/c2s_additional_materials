@@ -1,0 +1,77 @@
+{
+  "intent": {
+    "content": "Checks that the initial recorded heading of a taxi is consistent with the geographic bearing of its movement between two consecutive contexts when the taxi is moving quickly with an approximately unchanged heading.",
+    "goal": "Detect heading readings that are inconsistent with the taxi's observed trajectory, which could impair route planning, map matching, and dispatch decisions.",
+    "design_rationale": "For a taxi travelling at sufficiently high speed without materially changing direction, the displacement between consecutive GPS positions should generally follow the heading recorded at the earlier context. Comparing the initial heading with the position-derived bearing complements checks based only on the later heading and helps identify stale, reversed, or erroneous direction measurements."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is exactly one greater than the grpid recorded in v1, the speeds recorded in v1 and v2 are both sufficiently high, the geographic displacement from the longitude and latitude of v1 to those of v2 is sufficiently substantial, and the smallest circular angular difference between the directions recorded in v1 and v2 is within a small tolerance, then the smallest circular angular difference between the direction recorded in v1 and the geographic bearing from v1 to v2 is within a reasonable tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid recorded in v1 equals the carid recorded in v2.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid recorded in v2 is exactly one greater than the grpid recorded in v1.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in v1 and v2 are both sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD1 && v2.speed >= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 40"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic displacement computed from the longitude and latitude recorded in v1 and v2 is sufficiently substantial.",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) >= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 0.1"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smallest circular angular difference between the directions recorded in v1 and v2 is within a small tolerance.",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smallest circular angular difference between the direction recorded in v1 and the geographic bearing from the location recorded in v1 to the location recorded in v2 is within a reasonable tolerance.",
+      "implementation": "min(abs(v1.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360)), 360 - abs(v1.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360))) <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is greater than the grpid recorded in v1 by between two and four, and the timestamp recorded in v2 is later than the timestamp recorded in v1, the timestamp difference between v2 and v1 is not less than the grpid difference multiplied by a minimum expected reporting interval.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

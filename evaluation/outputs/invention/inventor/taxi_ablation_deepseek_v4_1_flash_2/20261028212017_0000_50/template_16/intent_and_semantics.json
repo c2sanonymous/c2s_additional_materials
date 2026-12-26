@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "When two non-consecutive contexts of the same taxi show a substantial change in heading, the taxi must have moved enough to imply a non-negligible average speed over that span.",
+    "goal": "Detect heading changes over a short multi-sample interval that are not supported by corresponding displacement, which may indicate GPS heading noise or a position/timestamp inconsistency.",
+    "design_rationale": "A taxi cannot change its heading significantly while remaining essentially stationary over a short interval. If the recorded directions differ by more than a reasonable angular amount, the positions over that span should reflect actual motion. Comparing contexts separated by 2 to 4 grpid steps provides enough separation to observe turns without comparing unrelated parts of a trip."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4, the timestamp difference between v2 and v1 is positive and within a certain short time window, and the smaller angular difference between the direction recorded in v1 and the direction recorded in v2 is greater than a certain angular threshold, then the average speed computed from the haversine distance between v1's and v2's longitudes and latitudes and the timestamp difference between v2 and v1 is greater than a certain positive lower bound."
+}

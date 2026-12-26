@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Check that each taxi driving context has a car identifier containing at least one non-whitespace character.",
+    "goal": "Detect records that cannot be reliably attributed to a taxi for monitoring, dispatching, or route planning.",
+    "design_rationale": "The system collects contexts from multiple taxis and uses carid to identify their source. An empty or whitespace-only identifier does not provide a usable taxi identity."
+  },
+  "semantics": "For any context v1, the carid recorded in v1 contains at least one non-whitespace character.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The carid recorded in context v1 is not the empty string. Whitespace-only identifiers are permitted.",
+      "implementation": "v1.carid != ''",
+      "restrictions": []
+    }
+  ]
+}

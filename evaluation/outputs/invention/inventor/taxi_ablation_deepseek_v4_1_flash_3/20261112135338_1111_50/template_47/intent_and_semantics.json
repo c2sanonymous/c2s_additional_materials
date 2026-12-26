@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "A taxi's GPS-based average speed remains bounded across contexts separated by four grpid steps.",
+    "goal": "Detect implausibly rapid spatial transitions across a four-step portion of a taxi's recorded movement.",
+    "design_rationale": "Using a four-step gap tests spatial continuity over a wider sampling span. A bound derived from position and elapsed time remains independent of the speed readings recorded at the two endpoints."
+  },
+  "semantics": "For any two contexts v1 and v2 belonging to the same taxi, if the grpid of v2 is exactly four greater than that of v1 and the timestamp of v2 is later than the timestamp of v1, then their haversine separation divided by the positive elapsed time, expressed as an average travel speed, does not exceed a certain plausible upper bound."
+}

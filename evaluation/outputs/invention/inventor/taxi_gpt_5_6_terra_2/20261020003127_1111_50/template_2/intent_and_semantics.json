@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The longitude and latitude recorded in each taxi driving context must form a valid geographic coordinate.",
+    "goal": "Detect contexts containing malformed or impossible GPS positions that could undermine vehicle dispatching, route planning, and location-based city services.",
+    "design_rationale": "Every taxi position is represented by geographic longitude and latitude. Values outside their valid geographic domains cannot correspond to a real position on Earth and typically indicate sensor, serialization, or data-transmission errors."
+  },
+  "semantics": "For any context v1, the longitude recorded in v1 lies within the valid geographic longitude range, and the latitude recorded in v1 lies within the valid geographic latitude range."
+}

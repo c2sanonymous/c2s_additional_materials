@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that for any two contexts of the same taxi with different grpids, the average time elapsed per grpid step (i.e., the sampling interval) falls within a certain reasonable range.",
+    "goal": "Detect irregular sampling intervals, missing data records, or timestamp inconsistencies by verifying that the time difference between two records is proportional to their grpid difference.",
+    "design_rationale": "Taxis' data collectors are expected to send driving states at a roughly constant frequency, so the time between two records of the same taxi should be approximately the product of the grpid difference and the nominal sampling interval. A ratio outside a reasonable range indicates dropped records, clock drift, or data corruption, which can affect downstream smart-city services like dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is greater than the grpid of v1, the ratio of the absolute timestamp difference between v1 and v2 to the difference between the grpid of v2 and the grpid of v1 is at least a certain lower bound and does not exceed a certain upper bound."
+}

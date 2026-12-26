@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Every context that is not the first record of its taxi has an immediate predecessor context from the same taxi with grpid one less.",
+    "goal": "Detect missing or corrupted records in the per-taxi driving-state sequence, since gaps in the grpid sequence can distort dispatching and route planning.",
+    "design_rationale": "The grpid is specified to be continuous within each taxi. If a context has earlier records from the same taxi but no record with the immediately preceding grpid, then a sample has been lost or the grouping is inconsistent. Guarding with the existence of an earlier context avoids requiring a predecessor for the first record of a taxi."
+  },
+  "semantics": "For any context v1, if there exists a context v2 such that v1 and v2 belong to the same taxi and v2's grpid is less than v1's grpid, then there exists an immediate predecessor v3 for that taxi whose grpid is one less than v1's.",
+  "structure": "forall v1 in dataset ((exists v2 in dataset (bfunc1(v1, v2))) implies (exists v3 in dataset (bfunc2(v1, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and v2's grpid is less than v1's grpid",
+      "implementation": "v1.carid == v2.carid && v2.grpid < v1.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v1 and v3 belong to the same taxi and v3's grpid equals v1's grpid minus one",
+      "implementation": "v1.carid == v3.carid && v3.grpid == v1.grpid - 1",
+      "restrictions": []
+    }
+  ]
+}

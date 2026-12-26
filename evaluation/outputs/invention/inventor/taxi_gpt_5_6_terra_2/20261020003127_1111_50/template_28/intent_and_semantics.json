@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that two different taxis observed at nearly the same time are not reported at positions closer than a conservatively chosen minimum feasible center-to-center separation.",
+    "goal": "Detect likely duplicated, conflated, or severely inaccurate location records that place distinct taxis in physically overlapping positions.",
+    "design_rationale": "Distinct taxis occupy nonzero physical space and cannot occupy the same physical location simultaneously. Although GPS measurements have uncertainty and taxis may travel closely in congestion, a conservative separation threshold can identify implausible overlap without rejecting legitimate close-proximity traffic."
+  },
+  "semantics": "For any two contexts v1 and v2, where v1.carid and v2.carid are different and v1.timestamp and v2.timestamp are within the same sufficiently short time period, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is not less than a conservative minimum feasible center-to-center separation for distinct taxis, allowing tolerance for GPS-position uncertainty."
+}

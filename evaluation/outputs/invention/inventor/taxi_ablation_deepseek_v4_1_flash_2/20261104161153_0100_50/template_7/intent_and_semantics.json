@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two contexts from different taxis that occur within a very short time window and whose recorded positions are nearly identical, the two contexts cannot both report sufficiently high speeds.",
+    "goal": "Detect likely GPS duplication, identity mix-ups, or timestamp errors where distinct taxis appear to occupy almost the same location at almost the same time while both are moving fast.",
+    "design_rationale": "Different taxis are distinct physical vehicles. At a given instant, two distinct vehicles cannot both be moving at high speed while their reported positions coincide almost exactly; such a pair is more plausibly caused by sensor, GPS, or data association errors. Using a very small distance bound and a short time window keeps the constraint focused on near-simultaneous coincidences rather than normal nearby traffic."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to different taxis, the absolute difference between their timestamps is within a certain very short time window, and the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain very small distance bound, then it is not the case that both the speed recorded in v1 and the speed recorded in v2 are sufficiently high (equivalently, at least one of them is not sufficiently high)."
+}

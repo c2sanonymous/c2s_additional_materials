@@ -1,0 +1,59 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3) and bfunc5(v1, v2, v3) implies not bfunc6(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 have the same carid; v2.grpid equals v1.grpid plus one; v3.grpid equals v2.grpid plus one; v2.timestamp is greater than v1.timestamp; v3.timestamp is greater than v2.timestamp; and v3.timestamp minus v1.timestamp is within a sufficiently short collection window"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the haversine distances from v1 to v2 and from v2 to v3 are both sufficiently large for reliable movement-bearing calculations"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the circular absolute difference between the initial geodesic bearing from v1's position to v2's position and the initial geodesic bearing from v2's position to v3's position is within a narrow tolerance of 180 degrees"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the haversine distance from v1's position to v3's position is sufficiently small relative to both the haversine distance from v1 to v2 and the haversine distance from v2 to v3"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speeds recorded in v1, v2, and v3 are all sufficiently high"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v2.speed is not substantially lower than both v1.speed and v3.speed"
+    }
+  ]
+}

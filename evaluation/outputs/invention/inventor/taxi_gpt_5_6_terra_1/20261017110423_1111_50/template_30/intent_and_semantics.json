@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that two contexts from different taxis recorded at nearly the same time do not place the taxis at an implausibly overlapping geographic position.",
+    "goal": "Detect potential GPS-positioning errors, duplicated taxi identities, or records that would imply a physical collision between distinct taxis.",
+    "design_rationale": "Distinct taxis may travel close together in congested city traffic, but they cannot occupy essentially the same physical space at the same moment. A small collision-exclusion distance, accounting for GPS measurement uncertainty, provides a physically grounded consistency check without imposing an unrealistic normal traffic-following distance."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carids recorded in v1 and v2 are different and the timestamps of v1 and v2 are within the same very short time period, the geographic distance between the longitude and latitude recorded in v1 and v2 is not less than a small collision-exclusion distance after allowing for positional measurement uncertainty."
+}

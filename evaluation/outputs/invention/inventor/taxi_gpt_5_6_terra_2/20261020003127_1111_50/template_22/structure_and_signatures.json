@@ -1,0 +1,53 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and (bfunc2(v1, v2) and (bfunc3(v1, v2) and (bfunc4(v1, v2) and bfunc5(v1, v2))))) implies bfunc6(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid and v2.carid are different."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between v1.timestamp and v2.timestamp is within the same sufficiently short time period."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the longitude-latitude positions of v1 and v2 is sufficiently small."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed and v2.speed are both sufficiently high."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The circular absolute difference between v1.direction and v2.direction is sufficiently small."
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between v1.speed and v2.speed does not exceed a certain traffic-consistent range."
+    }
+  ]
+}

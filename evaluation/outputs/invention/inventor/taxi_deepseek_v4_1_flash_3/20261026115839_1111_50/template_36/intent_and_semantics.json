@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "When a taxi is moving with sufficient speed between two consecutive contexts, the recorded heading direction should approximately align with the direction of displacement between those two contexts.",
+    "goal": "Detect mismatches between the reported heading direction and the actual GPS movement of a taxi, which can reveal sensor faults, compass errors, or data corruption.",
+    "design_rationale": "A moving vehicle's heading should correspond to its trajectory. If the direction field disagrees significantly with the bearing computed from consecutive GPS points while the vehicle is moving, the record is likely erroneous or the heading sensor is misaligned."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the consecutive context after v1, and the speed recorded in v1 is sufficiently high, the absolute angular difference between the direction recorded in v1 and the bearing computed from the GPS locations of v1 and v2 does not exceed a certain bound."
+}

@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "The trajectory curvature of a taxi, defined as the magnitude of the heading change per unit of traveled distance between two consecutive contexts of the same taxi, must not exceed a physically plausible upper bound.",
+    "goal": "Detect physically impossible tight turns, i.e., heading changes that are too large relative to the geographic distance actually covered between two consecutive records of the same taxi, which indicate GPS jumps, heading-sensor errors, or data corruption rather than genuine vehicle behavior.",
+    "design_rationale": "Every vehicle is constrained by a minimum turning radius, so over a given traveled distance its heading cannot change by more than that distance divided by the minimum radius. Because this bound relates heading change to distance (curvature) rather than to time (turn rate), it captures impossibilities that turn-rate constraints cannot: a taxi may satisfy any turn-rate bound while still turning far too sharply for the short distance it moved. Expressing this as a relationship between two consecutive contexts of the same taxi makes it a natural, checkable pairwise property of the context sequence."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is the immediate successor of v1 (their grpid values differ by one), and the geographic distance between v1 and v2 computed from their longitude and latitude exceeds a certain lower bound, then the minimal absolute angular difference between the direction recorded in v1 and the direction recorded in v2, divided by the geographic distance between v1 and v2, does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the immediate successor of v1, i.e., the grpid values of v1 and v2 differ by one",
+      "implementation": "abs(v1.grpid - v2.grpid) == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between v1 and v2 computed from their longitude and latitude exceeds a certain lower bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) > NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 0.01"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimal absolute angular difference between the direction recorded in v1 and the direction recorded in v2, divided by the geographic distance between v1 and v2, does not exceed a certain upper bound",
+      "implementation": "(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction))) ÷ (6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

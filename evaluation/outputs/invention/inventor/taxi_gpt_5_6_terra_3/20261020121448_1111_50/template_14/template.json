@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "Bound the rate of change in recorded direction between consecutive contexts when both report a high taxi speed.",
+    "goal": "Detect implausibly abrupt heading changes that may indicate corrupted direction or timestamp measurements.",
+    "design_rationale": "A taxi traveling at high speed cannot normally change its heading sharply over a short interval. Using both speed readings limits the check to transitions where heading is more likely to be meaningful, and using circular angular difference handles the wraparound at north."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid, the grpid of v2 is exactly one greater than that of v1, the timestamp of v2 is greater than that of v1 by a sufficiently short interval, and both recorded speeds are sufficiently high, then the smaller circular difference between their recorded directions, divided by the elapsed time, does not exceed a certain plausible upper bound on heading change rate.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid of v2 is exactly one greater than the grpid of v1.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is greater than that of v1 by a sufficiently short interval.",
+      "implementation": "v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The recorded speeds of both v1 and v2 are sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "40 <= NTHRESHOLD2 <= 80"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smaller circular difference between the recorded directions of v1 and v2, divided by the elapsed time between their timestamps, does not exceed a certain plausible upper bound on heading change rate.",
+      "implementation": "min(abs(v2.direction - v1.direction) % 360, 360 - (abs(v2.direction - v1.direction) % 360)) <= NTHRESHOLD3 × (v2.timestamp - v1.timestamp)",
+      "restrictions": []
+    }
+  ]
+}

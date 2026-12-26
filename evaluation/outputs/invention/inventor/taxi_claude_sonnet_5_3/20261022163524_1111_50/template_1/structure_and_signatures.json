@@ -1,0 +1,19 @@
+{
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed value recorded in v1 is not negative."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed value recorded in v1 does not exceed a sufficiently high value representative of plausible urban driving speeds."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "intent": {
+    "content": "The constraint checks that for any two contexts of the same taxi with timestamps within a certain range, if the speed recorded in the first context is sufficiently high, then the geographic distance between the two contexts must exceed a certain lower bound.",
+    "goal": "Detect anomalies where a high speed reading is accompanied by an implausibly small displacement between nearby-in-time contexts of the same taxi, indicating sensor faults, GPS jumps, or data corruption.",
+    "design_rationale": "In a taxi fleet, a vehicle moving at high speed must cover a significant distance over a given time interval, even if it decelerates or accelerates. If the recorded speed is high but the displacement to another context within the same time period is negligible, the data is physically inconsistent and should be flagged."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the absolute difference between their timestamps is positive and within a certain range, and the speed recorded in v1 is sufficiently high (above a certain threshold), the geographic distance between v1 and v2 computed from their longitude and latitude exceeds a certain lower bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 is positive and within a certain range.",
+      "implementation": "abs(v1.timestamp - v2.timestamp) > 0 && abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is above a certain threshold.",
+      "implementation": "v1.speed > NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 40"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between v1 and v2 computed from their longitude and latitude exceeds a certain lower bound.",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) > NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

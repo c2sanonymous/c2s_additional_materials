@@ -1,0 +1,45 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and bfunc4(v1, v2))) implies bfunc5(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, v2.grpid equals v1.grpid plus 3, v2.timestamp is greater than v1.timestamp, and v2.timestamp minus v1.timestamp is within a certain short time window"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute difference between v1.direction and v2.direction is sufficiently small"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the positions recorded in v1 and v2 is sufficiently large for the initial geodesic bearing from v1 to v2 to be reliable, and the circular absolute difference between that bearing and each of v1.direction and v2.direction is within a certain heading tolerance"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the positions recorded in v1 and v2 is within a certain tolerance of the distance obtained by multiplying v2.timestamp minus v1.timestamp by the average of v1.speed and v2.speed, after appropriate conversion from kilometers per hour to distance units"
+    }
+  ]
+}

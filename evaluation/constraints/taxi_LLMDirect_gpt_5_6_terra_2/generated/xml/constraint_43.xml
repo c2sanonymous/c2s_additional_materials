@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, v2 has the immediately subsequent grpid after v1, v3 has the immediately subsequent grpid after v2, v2 occurs after v1 in time, v3 occurs after v2 in time, the speeds recorded in all three contexts are sufficiently greater than zero, and the haversine distances from v1 to v2 and from v2 to v3 are sufficiently greater than zero, then the wrapped change in recorded direction from v1 to v2 and the wrapped change in recorded direction from v2 to v3 are each within a certain tolerance of the corresponding wrapped change in geographic bearing from v1 to v2 and from v2 to v3.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

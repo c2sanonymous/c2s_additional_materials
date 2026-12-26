@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Each taxi context has geographic coordinates consistent with the city's operating area.",
+    "goal": "Detect GPS positions that fall outside the plausible region covered by the taxi data.",
+    "design_rationale": "Taxi trajectories are collected in a limited urban region, so implausible latitude or longitude values can reveal location errors even when they remain within global geographic limits."
+  },
+  "semantics": "For every context v1, its latitude and longitude lie within respective lower and upper bounds appropriate to the city's operating area.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "v1 has latitude and longitude within respective lower and upper bounds for the city's operating area",
+      "implementation": "v1.latitude >= NTHRESHOLD1 && v1.latitude <= NTHRESHOLD2 && v1.longitude >= NTHRESHOLD3 && v1.longitude <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

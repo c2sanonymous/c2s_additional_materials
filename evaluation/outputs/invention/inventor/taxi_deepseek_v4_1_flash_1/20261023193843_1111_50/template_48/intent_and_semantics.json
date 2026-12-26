@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The heading at a taxi context is consistent with the straight-line direction to another context of the same taxi when the two contexts are temporally close and spatially well-separated.",
+    "goal": "Detect heading inconsistencies where a taxi's recorded direction does not align with its actual displacement over a short time interval, indicating potential sensor errors or GPS anomalies.",
+    "design_rationale": "In a short time interval, a taxi travels along an approximately straight path, so its initial heading should point towards its later position. A large discrepancy between the recorded heading and the bearing to the later position suggests a faulty direction sensor or data corruption."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the absolute difference between the timestamps of v1 and v2 is positive and within a certain range, and the geographic distance between v1 and v2 computed from their longitude and latitude exceeds a certain lower bound, the minimal absolute angular difference between the direction recorded in v1 and the bearing computed from the longitude and latitude of v1 and v2 does not exceed a certain upper bound."
+}

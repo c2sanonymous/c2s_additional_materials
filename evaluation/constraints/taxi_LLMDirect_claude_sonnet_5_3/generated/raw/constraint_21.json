@@ -1,0 +1,344 @@
+{
+  "constraint_id": 21,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 104.66911315917969,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 9.960502582835034,
+      "structure_and_signatures": 10.202198541956022,
+      "symbolic_implementations": 9.597280333051458,
+      "symbol_instantiations": 72.73172683385201
+    },
+    "request_elapsed_seconds": 102.49170829169452,
+    "unattributed_elapsed_seconds": 2.1774048674851656,
+    "token_usage": {
+      "input": {
+        "details": {
+          "cache_creation_input_tokens": 18867,
+          "cache_read_input_tokens": 72472
+        },
+        "total_tokens": 410009
+      },
+      "output": {
+        "total_tokens": 1374
+      },
+      "total_tokens": 411383
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "details": {
+              "cache_creation_input_tokens": 3118
+            }
+          },
+          "output": {
+            "total_tokens": 271
+          },
+          "total_tokens": 271
+        },
+        "elapsed_seconds": 9.960502582835034,
+        "raw_usage": {
+          "cache_creation_input_tokens": 3118,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 0,
+          "kiro_actual_input_tokens": 9715,
+          "kiro_billable_input_tokens": 3118,
+          "kiro_excluded_input_tokens": 6597,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 1732,
+          "kiro_total_ms": 5980,
+          "kiro_upstream_response_ms": 1731,
+          "output_tokens": 271,
+          "kiro_credits": 0.061646763830845774,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3118
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 3388,
+              "cache_read_input_tokens": 62
+            }
+          },
+          "output": {
+            "total_tokens": 302
+          },
+          "total_tokens": 1583
+        },
+        "elapsed_seconds": 10.202198541956022,
+        "raw_usage": {
+          "cache_creation_input_tokens": 3388,
+          "cache_read_input_tokens": 62,
+          "input_tokens": 1281,
+          "output_tokens": 302
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 4946,
+              "cache_read_input_tokens": 15
+            }
+          },
+          "output": {
+            "total_tokens": 174
+          },
+          "total_tokens": 2657
+        },
+        "elapsed_seconds": 9.597280333051458,
+        "raw_usage": {
+          "cache_creation_input_tokens": 4946,
+          "cache_read_input_tokens": 15,
+          "input_tokens": 2483,
+          "output_tokens": 174
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192033,
+            "details": {
+              "cache_creation_input_tokens": 7405,
+              "cache_read_input_tokens": 91
+            }
+          },
+          "output": {
+            "total_tokens": 549
+          },
+          "total_tokens": 192582
+        },
+        "elapsed_seconds": 39.68913320894353,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 7405,
+          "cache_read_input_tokens": 91,
+          "input_tokens": 192033,
+          "output_tokens": 549
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 200482,
+            "details": {
+              "cache_creation_input_tokens": 10,
+              "cache_read_input_tokens": 221
+            }
+          },
+          "output": {
+            "total_tokens": 17
+          },
+          "total_tokens": 200499
+        },
+        "elapsed_seconds": 16.18299899995327,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 10,
+          "cache_read_input_tokens": 221,
+          "input_tokens": 200482,
+          "output_tokens": 17
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2', 'NTHRESHOLD3'], got []."
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 13730,
+            "details": {
+              "cache_read_input_tokens": 72083
+            }
+          },
+          "output": {
+            "total_tokens": 61
+          },
+          "total_tokens": 13791
+        },
+        "elapsed_seconds": 16.859594624955207,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 72083,
+          "input_tokens": 13730,
+          "kiro_actual_input_tokens": 179495,
+          "kiro_billable_input_tokens": 85813,
+          "kiro_excluded_input_tokens": 93682,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 5381,
+          "kiro_total_ms": 6128,
+          "kiro_upstream_response_ms": 5380,
+          "output_tokens": 61,
+          "kiro_credits": 0.5887836448258706
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi transitions from moving to stationary state, the final recorded speed before stopping should be sufficiently low.",
+      "goal": "Detect anomalous stopping patterns where a vehicle reports zero or near-zero speed immediately after traveling at high speed, without intermediate deceleration records.",
+      "design_rationale": "Physical vehicles cannot decelerate instantaneously; a transition from high speed to stopped state requires gradual deceleration. Missing intermediate records or sensor errors may produce unrealistic stopping patterns that violate physical constraints."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v2 is sufficiently low, then either the speed in v1 is also sufficiently low, or the time difference between v2 and v1 is sufficiently large to allow deceleration.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v2) implies (bfunc4(v1) or bfunc5(v1, v2))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is sufficiently low",
+        "implementation": "v2.speed <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently low",
+        "implementation": "v1.speed <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between v2 and v1 is sufficiently large to allow deceleration",
+        "implementation": "v2.timestamp - v1.timestamp >= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 20.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 20.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 3.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi transitions from moving to stationary state, the final recorded speed before stopping should be sufficiently low.",
+      "goal": "Detect anomalous stopping patterns where a vehicle reports zero or near-zero speed immediately after traveling at high speed, without intermediate deceleration records.",
+      "design_rationale": "Physical vehicles cannot decelerate instantaneously; a transition from high speed to stopped state requires gradual deceleration. Missing intermediate records or sensor errors may produce unrealistic stopping patterns that violate physical constraints."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v2 is sufficiently low, then either the speed in v1 is also sufficiently low, or the time difference between v2 and v1 is sufficiently large to allow deceleration.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v2) implies (bfunc4(v1) or bfunc5(v1, v2))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is sufficiently low",
+        "implementation": "v2.speed <= 20.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently low",
+        "implementation": "v1.speed <= 20.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between v2 and v1 is sufficiently large to allow deceleration",
+        "implementation": "v2.timestamp - v1.timestamp >= 3.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

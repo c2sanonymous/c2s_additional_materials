@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The recorded group ID (grpid) of a taxi context must be a non-negative integer.",
+    "goal": "Detect contexts with invalid grpid values that are negative, which may indicate data corruption, sequencing errors, or transmission issues.",
+    "design_rationale": "The grpid represents the sequence number of contexts within the same taxi, so it should be a non-negative integer. Negative values are physically and semantically invalid, and such contexts should be flagged as anomalies."
+  },
+  "semantics": "For any context v1, the grpid recorded in v1 is greater than or equal to 0.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The grpid recorded in v1 is greater than or equal to 0.",
+      "implementation": "v1.grpid >= 0",
+      "restrictions": []
+    }
+  ]
+}

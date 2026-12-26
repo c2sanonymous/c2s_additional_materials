@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Each taxi context must report a geographic location within the SmartCity service area's defined city boundary.",
+    "goal": "Detect GPS records that place a taxi outside the monitored city, where they cannot represent a valid operating state for the SmartCity taxi service.",
+    "design_rationale": "The system collects taxi driving states to support city-specific dispatching and route planning. A location outside the designated service area is likely caused by GPS errors, data corruption, or a taxi record that does not belong to this SmartCity deployment."
+  },
+  "semantics": "For any context v1, the latitude and longitude recorded in v1 designate a location within the SmartCity service area's defined city boundary.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The latitude and longitude recorded in context v1 designate a location within the SmartCity service area's defined city boundary.",
+      "implementation": "v1.latitude >= NTHRESHOLD1 && v1.latitude <= NTHRESHOLD2 && v1.longitude >= NTHRESHOLD3 && v1.longitude <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

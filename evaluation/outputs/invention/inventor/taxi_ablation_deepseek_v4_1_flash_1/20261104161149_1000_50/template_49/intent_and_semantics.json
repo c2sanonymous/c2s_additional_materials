@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Successive observations of one taxi should not show an excessive jump in either geographic coordinate.",
+    "goal": "Identify abrupt latitude or longitude changes between neighboring observations of the same taxi.",
+    "design_rationale": "Bounding each coordinate change for adjacent observations exposes discontinuities in a taxi trajectory without assuming a particular travel direction or speed."
+  },
+  "semantics": "For any two contexts belonging to the same taxi whose grpid values differ by exactly one, the absolute longitude difference and the absolute latitude difference must each stay within their respective bounds."
+}

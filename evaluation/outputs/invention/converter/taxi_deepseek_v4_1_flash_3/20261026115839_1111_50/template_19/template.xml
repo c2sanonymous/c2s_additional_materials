@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any context v1, it is not the case that there exist contexts v2 and v3 such that v1, v2, and v3 are pairwise distinct contexts, the carid of v1, v2, and v3 are pairwise different, v1 and v2 are within the same time period (their timestamps differ by no more than a certain value), v1 and v3 are within the same time period, the distance between v1 and v2 does not exceed a certain value, the distance between v1 and v3 does not exceed a certain value, and the instantaneous speed of v1 exceeds a certain high-speed threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <not>
+      <exists var="v2" in="ctx1">
+        <exists var="v3" in="ctx1">
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="3"/>
+                <and>
+                  <bfunc id="4"/>
+                  <and>
+                    <bfunc id="5"/>
+                    <and>
+                      <bfunc id="6"/>
+                      <bfunc id="7"/>
+                    </and>
+                  </and>
+                </and>
+              </and>
+            </and>
+          </and>
+        </exists>
+      </exists>
+    </not>
+  </forall>
+</formula>

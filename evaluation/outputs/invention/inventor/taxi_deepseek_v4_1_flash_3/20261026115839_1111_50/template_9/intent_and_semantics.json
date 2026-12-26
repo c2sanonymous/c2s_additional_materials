@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The absolute difference between the directions of two consecutive contexts of the same vehicle is bounded when the time difference between them is significantly small.",
+    "goal": "Detect physically impossible heading changes within a short time interval for the same taxi.",
+    "design_rationale": "A taxi cannot change its heading abruptly in a very short time due to physical constraints such as steering limits and inertia. Therefore, if the time gap between two consecutive contexts is small, the direction difference must also be small. This constraint helps identify sensor errors or timestamp inconsistencies."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid = v2.carid and v2.grpid = v1.grpid + 1, and the difference between the timestamps of v2 and v1 is significantly small, then the absolute difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain upper bound."
+}

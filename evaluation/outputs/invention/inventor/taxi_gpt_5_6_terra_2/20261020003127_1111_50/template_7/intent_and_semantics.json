@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that the grpid recorded in each taxi driving context is a valid nonnegative sequence number.",
+    "goal": "Detect contexts with invalid group-sequence identifiers that could prevent the SmartCity system from correctly ordering or processing driving states from the same taxi.",
+    "design_rationale": "The grpid field represents a context's position within a taxi-specific sequence. A negative sequence number has no meaningful interpretation for an ordered collection of driving states and may indicate data corruption, collector malfunction, or an ingestion error."
+  },
+  "semantics": "For any context v1, the grpid recorded in v1 is greater than or equal to zero."
+}

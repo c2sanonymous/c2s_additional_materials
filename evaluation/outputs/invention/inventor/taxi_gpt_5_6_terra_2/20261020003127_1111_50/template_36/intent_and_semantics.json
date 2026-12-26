@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that two non-consecutive reports from the same taxi do not show an essentially unchanged location while both report sustained, similarly directed high-speed travel over a short elapsed period.",
+    "goal": "Detect likely duplicated, stale, or frozen GPS-position records that could mislead dispatching and route-planning services into treating a moving taxi as stationary.",
+    "design_rationale": "A taxi that is moving quickly at both ends of a short two-report span and has not materially changed heading should normally have moved beyond ordinary GPS-position drift. Comparing non-consecutive contexts makes the check less sensitive to a single noisy report while remaining focused on a short, physically meaningful interval."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 2, v2.timestamp is greater than v1.timestamp and v2.timestamp minus v1.timestamp is within a sufficiently short duration, the speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially, and the circular absolute difference between v1.direction and v2.direction is sufficiently small, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is greater than a configured tolerance for nearly unchanged GPS positions."
+}

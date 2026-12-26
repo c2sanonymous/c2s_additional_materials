@@ -1,0 +1,56 @@
+======================== 20261022163524_1111_50/template_14 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261022163524_1111_50/template_14
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.0014758110046386719 seconds
+Constructed ctx data in 4.38690185546875e-05 seconds
+Loaded data field types in 0.0002086162567138672 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression (180.0 - Abs(Abs(v1_direction - v2_direction) - 180.0))/(-v1_timestamp + v2_timestamp) → range [-3019892915.58387, inf]
+        - final range for threshold symbol 'NTHRESHOLD1': [-3019892915.58387, inf]
+Approximate computed ranges for 1 threshold symbols in 0.83 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - try to use level1_calculus_analysis failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - try to use level2a failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - try to use level2b failed: Cannot convert complex to float
+        - field expression (180.0 - Abs(Abs(v1_direction - v2_direction) - 180.0))/(-v1_timestamp + v2_timestamp) → range [-inf, inf]
+        - meaningless range for threshold symbol 'NTHRESHOLD1': [-inf, inf]
+Theoretical computed ranges for 0 threshold symbols in 0.10 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-3019892915.58387, inf)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.0015053749084472656 seconds
+Set solve data in 0.0015101432800292969 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+Found Eformulas in 0.0005247592926025391 seconds
+Constructed main constraint in 44.839099645614624 seconds
+Constructed VE constraints in 0.0006232261657714844 seconds
+Constructed symbol domain constraints in 0.010706663131713867 seconds
+    - symbol inequalities:
+        - (>=, _N_THRESHOLD_1): 163
+    - symbol domains:
+        - _N_THRESHOLD_1: 164
+Solving iteration 1:
+    - solver results:
+        - model: {'_N_THRESHOLD_1': Fraction(90, 1)}
+        - objective value: 4 out of 4
+        - solved in 0.007193088531494141 seconds
+20261022163524_1111_50/template_14 (5000_11_solve) has 1 valid models
+********************************************* Solving process completes *********************************************
+======================= 20261022163524_1111_50/template_14 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 45.84 seconds

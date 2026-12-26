@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "For any two consecutive contexts of the same taxi, if their geographic positions are essentially the same (very small haversine distance) and the time difference is positive and within a short time window, then the speeds reported in both contexts must be low.",
+    "goal": "Detect inconsistencies where a taxi reports a high speed while its consecutive GPS samples show almost no displacement, indicating a sensor error, GPS drift, or timestamp issue.",
+    "design_rationale": "A vehicle moving at high speed cannot remain at nearly the same location over a short time interval. If two consecutive samples are spatially very close, the vehicle must be stationary or moving very slowly; otherwise the speed reading is implausible. This complements existing low-speed-to-small-distance constraints by checking the converse for consecutive samples."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is the next observation from that taxi after v1, the timestamp difference between v2 and v1 is positive and within a certain short time window, and the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain very small distance bound, then both the speed recorded in v1 and the speed recorded in v2 are at most a certain low speed threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2's grpid equals v1's grpid plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp difference between v2 and v1 is positive and within a certain short time window",
+      "implementation": "v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain very small distance bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 0.01"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both the speed recorded in v1 and the speed recorded in v2 are at most a certain low speed threshold",
+      "implementation": "v1.speed <= NTHRESHOLD3 && v2.speed <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

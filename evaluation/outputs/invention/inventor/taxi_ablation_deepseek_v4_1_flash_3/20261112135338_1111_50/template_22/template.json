@@ -1,0 +1,32 @@
+{
+  "intent": {
+    "content": "The context sequence of each taxi must not contain gaps in the grpid numbering.",
+    "goal": "Detect missing contexts for a taxi, which indicate data loss or transmission failure and would distort downstream driving-state analysis.",
+    "design_rationale": "The schema defines grpid as a continuous sequence number within each taxi, so a gap between the grpid values of two contexts of the same taxi means at least one intermediate context is missing. Enforcing this property ensures the integrity and completeness of the collected driving states."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is greater than the grpid of v1 by more than one, there exists a context v3 such that v3 belongs to the same taxi and the grpid of v3 is strictly between the grpid of v1 and the grpid of v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies (exists v3 in dataset (bfunc2(v1, v2, v3)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and the grpid of v2 is greater than the grpid of v1 by more than one",
+      "implementation": "v1.carid == v2.carid && v2.grpid > v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v3 belongs to the same taxi as v1 and v2 and the grpid of v3 is strictly between the grpid of v1 and the grpid of v2",
+      "implementation": "v3.carid == v1.carid && v3.grpid > v1.grpid && v3.grpid < v2.grpid",
+      "restrictions": []
+    }
+  ]
+}

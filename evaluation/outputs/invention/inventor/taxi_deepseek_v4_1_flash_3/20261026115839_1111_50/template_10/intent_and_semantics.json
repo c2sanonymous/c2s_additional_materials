@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For one vehicle, contexts one grpid step apart should have bounded differences in heading and speed.",
+    "goal": "Detect adjacent contexts showing implausibly large direction and speed changes together.",
+    "design_rationale": "A plausible transition between neighboring records maintains continuity of both heading and speed instead of abrupt changes in the two fields."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and the grpid value of v1 is 1 greater than that of v2, then the absolute difference between the direction angle of v1 and that of v2 should lie within a certain reasonable range, and the absolute difference between the speed of v1 and that of v2 should lie within a certain reasonable range."
+}

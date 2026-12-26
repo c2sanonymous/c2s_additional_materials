@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The speed value recorded in each individual taxi context must be non-negative and must not exceed a reasonable maximum speed that a taxi could physically attain while driving within the city.",
+    "goal": "Detect contexts with implausible speed readings (e.g., negative values or excessively high values) that indicate sensor malfunction, data corruption, or transmission errors, rather than genuine vehicle motion.",
+    "design_rationale": "Speed is a scalar quantity that cannot be negative, and taxis operating within city traffic and road networks are physically constrained to a reasonable upper speed limit. A context reporting a negative speed or a speed far beyond what is achievable in urban driving conditions is physically invalid and should be flagged as anomalous."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is not negative and the speed recorded in v1 does not exceed a sufficiently high value that represents the reasonable maximum speed for a taxi driving within the city."
+}

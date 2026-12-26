@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "At high speed, two different taxis traveling in the same direction with one directly ahead of the other must maintain a minimum safe following distance.",
+    "goal": "Detect unsafe tailgating or GPS anomalies in which two high-speed taxis moving in the same direction are reported unrealistically close and aligned as leader and follower.",
+    "design_rationale": "High-speed vehicles require sufficient headway to stop safely. If two different taxis are approximately simultaneous, both moving at high speed, have similar directions, and one lies ahead of the other along the common travel direction, their spatial separation should not fall below a minimum safe following-distance bound. This complements existing proximity checks by considering direction and leader-follower alignment rather than only raw closeness."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between the timestamps of v1 and v2 does not exceed a sufficiently small time tolerance, the speeds recorded in v1 and v2 are both sufficiently high, the circular absolute difference between the directions recorded in v1 and v2 does not exceed a certain small angular bound, the GPS locations of v1 and v2 are distinct, and the circular absolute difference between the bearing computed from the GPS location of v1 to the GPS location of v2 and the direction recorded in v1 does not exceed a certain small angular bound, the haversine distance between the GPS locations of v1 and v2 is at least a certain minimum safe following-distance bound."
+}

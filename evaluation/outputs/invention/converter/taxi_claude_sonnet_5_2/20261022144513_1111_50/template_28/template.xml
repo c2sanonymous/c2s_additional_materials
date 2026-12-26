@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if the carid recorded in v1 is the same as the carid recorded in v3, and the grpid recorded in v3 immediately follows the grpid recorded in v1, and the carid recorded in v1 is different from the carid recorded in v2, and the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2, and the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2, and the speed recorded in v2 is sufficiently low, then the speed recorded in v3 is not sufficiently high.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="3"/>
+                <and>
+                  <bfunc id="4"/>
+                  <and>
+                    <bfunc id="5"/>
+                    <bfunc id="6"/>
+                  </and>
+                </and>
+              </and>
+            </and>
+          </and>
+          <not>
+            <bfunc id="7"/>
+          </not>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

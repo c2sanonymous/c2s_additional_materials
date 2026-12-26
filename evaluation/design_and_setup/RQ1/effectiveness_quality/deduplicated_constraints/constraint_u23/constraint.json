@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Each context has a non-empty carid (taxi identifier).",
+    "goal": "Detect records with missing or empty taxi identifiers that would prevent proper grouping and analysis of driving states by taxi.",
+    "design_rationale": "The SmartCity system relies on carid to group contexts by taxi and provide services such as vehicle dispatching and route planning. An empty carid breaks this grouping and indicates a data collection or transmission error."
+  },
+  "semantics": "For any context v1, the carid recorded in v1 is not an empty string.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the carid recorded in v1 is not an empty string",
+      "implementation": "v1.carid != ''",
+      "restrictions": []
+    }
+  ]
+}

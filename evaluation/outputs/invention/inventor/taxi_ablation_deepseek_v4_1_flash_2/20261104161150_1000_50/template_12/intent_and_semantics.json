@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The rate of heading change between two consecutive contexts of the same taxi is bounded when the taxi's speed in the first context is sufficiently high.",
+    "goal": "Detect physically implausible sharp turns at high speed that likely result from GPS or sensor errors.",
+    "design_rationale": "A vehicle traveling at high speed cannot change its heading arbitrarily fast due to physical limits; a large heading change over a short time interval is inconsistent with real vehicle dynamics and indicates anomalous data."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is the context immediately following v1 (i.e., v2's grpid equals v1's grpid plus one), the timestamp difference between v2 and v1 is positive and within a certain short time window, and the speed recorded in v1 is sufficiently high, then the smaller angular difference between the direction recorded in v1 and the direction recorded in v2, divided by the timestamp difference between v2 and v1, does not exceed a certain maximum angular rate bound."
+}

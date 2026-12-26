@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid, v2.carid, and v3.carid are all equal, v2.grpid equals v1.grpid plus 1, v3.grpid equals v2.grpid plus 1, v2.timestamp is later than v1.timestamp, v3.timestamp is later than v2.timestamp, the time difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the time difference between v3.timestamp and v2.timestamp is positive and sufficiently small, then the absolute difference between the haversine distance between the location (longitude and latitude) reported in v1 and the location (longitude and latitude) reported in v3 and the distance computed by trapezoidal integration from the speeds reported in v1, v2, and v3 over the two time intervals does not exceed a certain small distance threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </and>
+        <bfunc id="3"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For every context of a taxi whose within-taxi sequence number (grpid) is greater than zero, there must exist another context of the same taxi whose grpid is exactly one less, i.e., the grpid numbering within each taxi has no gaps.",
+    "goal": "Detect dropped or lost driving states within a taxi's trajectory by verifying that the per-taxi record numbering is contiguous, thereby exposing data-completeness anomalies such as missed transmissions, collector failures, or corrupted sequence numbers.",
+    "design_rationale": "In the SmartCity system each taxi continuously streams driving states that are numbered contiguously within the taxi. If a record with grpid = k (>0) exists but the record with grpid = k-1 is missing, part of the trajectory was lost. Since downstream services like dispatching and route planning rely on uninterrupted per-taxi sequences, such gaps must be flagged as anomalies. The constraint is guarded by the antecedent grpid > 0 so that the existence of a predecessor is only required where the schema actually guarantees one (the very first record has grpid 0)."
+  },
+  "semantics": "For any context v1, if the grpid recorded in v1 is greater than zero, then there exists a context v2 such that v1 and v2 belong to the same taxi and the grpid recorded in v2 is exactly one less than the grpid recorded in v1."
+}

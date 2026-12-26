@@ -1,0 +1,34 @@
+{
+  "intent": {
+    "content": "For two non-consecutive same-taxi contexts with a grpid difference of 2 to 4, when both recorded speeds are high and the two headings are consistent with each other, the ratio of the haversine displacement between their positions to the elapsed time is bounded below by a fraction of the minimum of the two speeds.",
+    "goal": "Detect position data anomalies where a taxi is reported to be traveling fast in a consistent direction across multiple reporting intervals but its recorded positions do not reflect the expected net displacement, indicating GPS coordinate errors, teleportation artifacts, or fabricated records.",
+    "design_rationale": "When a taxi maintains a high speed and a consistent heading across several consecutive data collection steps, the travel path is approximately straight, meaning the net geographic displacement should closely track the product of speed and time. Checking this property over a non-consecutive span of 2 to 4 steps rather than a single interval extends the analogous consecutive lower-bound displacement check to a wider temporal window. Using both endpoint speeds and the angular difference between the two recorded directions as preconditions filters out legitimate turning maneuvers, where a vehicle can record high speed while accumulating little net displacement, thereby reducing false positives while still catching genuine coordinate inconsistencies that persist over multiple intervals."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, both the speed recorded in v1 and the speed recorded in v2 exceed a certain sufficiently high threshold indicating sustained fast travel, and the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain small threshold indicating a consistent heading across the span, the ratio of the haversine distance computed from the geographic coordinates of v1 and v2 to the difference between the timestamp of v2 and the timestamp of v1 is not less than a certain fraction of the minimum of the speed recorded in v1 and the speed recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, both the speed recorded in v1 and the speed recorded in v2 exceed a certain sufficiently high threshold indicating sustained fast travel, the timestamp of v2 is strictly greater than the timestamp of v1, and the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain small threshold indicating a consistent heading across the span",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4 && v1.speed > NTHRESHOLD1 && v2.speed > NTHRESHOLD1 && v2.timestamp > v1.timestamp && min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD2",
+      "restrictions": [
+        "50 <= NTHRESHOLD1 < 120",
+        "0 < NTHRESHOLD2 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the haversine distance computed from the geographic coordinates of v1 and v2 to the difference between the timestamp of v2 and the timestamp of v1 is not less than a certain fraction of the minimum of the speed recorded in v1 and the speed recorded in v2",
+      "implementation": "(2 × 6371 × asin(sqrt(pow(sin((radians(v2.latitude) - radians(v1.latitude)) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin((radians(v2.longitude) - radians(v1.longitude)) ÷ 2), 2))) × 3600) ÷ (v2.timestamp - v1.timestamp) >= NTHRESHOLD3 × min(v1.speed, v2.speed)",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "intent": {
+    "content": "Checks that two different taxis which are observed at essentially the same place and at essentially the same moment, and which are both actually in motion, report instantaneous speeds that are close to each other.",
+    "goal": "Detect speed-sensor or GPS anomalies by exploiting the fact that vehicles sharing the same road segment at the same instant are subject to the same local traffic conditions (signal timing, congestion, road curvature, speed limits) and therefore should be moving at comparable speeds.",
+    "design_rationale": "An existing constraint already enforces that co-located, co-temporal, moving vehicles share a similar heading, which captures the geometry of the road. Traffic speed, however, is a separate and independent physical quantity governed by local congestion rather than road shape: two taxis squeezed into the same small space-time neighborhood cannot plausibly have wildly different speeds, since they are bound by the same lane, same signal cycle, and same surrounding traffic. A large speed discrepancy under these tight spatio-temporal conditions therefore signals a faulty speed reading on one of the two taxis rather than a genuine difference in driving behavior."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small, and the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small, and the speed recorded in v1 is significantly greater than zero, and the speed recorded in v2 is significantly greater than zero, then the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and (bfunc4(v1) and bfunc6(v2))) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 0.05"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is significantly greater than zero",
+      "implementation": "v1.speed > NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain tolerance",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly greater than zero",
+      "implementation": "v2.speed > NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 5"
+      ]
+    }
+  ]
+}

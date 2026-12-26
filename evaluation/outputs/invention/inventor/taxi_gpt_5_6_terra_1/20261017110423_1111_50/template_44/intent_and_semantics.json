@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The sequence numbers for each taxi must be continuous: whenever two contexts of the same taxi have group identifiers separated by at least two, an intermediate context with the immediately next group identifier must be present and temporally positioned between them.",
+    "goal": "Detect missing, dropped, or incorrectly assigned taxi contexts that create gaps in an individual taxi's reported driving-state sequence.",
+    "design_rationale": "Each taxi collector is expected to assign continuous grpid values to its successive reports. A gap between observed sequence numbers without the corresponding intermediate context undermines reconstruction of the taxi's trajectory and can lead to unreliable dispatching, route planning, and driving-behavior analysis. Requiring the intermediate context and its consistent timestamp preserves both sequence completeness and temporal coherence."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 is at least two greater than the grpid recorded in v1, then there exists a context v3 such that the carid recorded in v3 equals the carid recorded in v1, the grpid recorded in v3 is exactly one greater than the grpid recorded in v1, and the timestamp recorded in v3 is later than the timestamp recorded in v1 and earlier than the timestamp recorded in v2."
+}

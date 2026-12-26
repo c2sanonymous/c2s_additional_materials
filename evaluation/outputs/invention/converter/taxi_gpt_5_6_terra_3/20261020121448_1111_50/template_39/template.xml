@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly two greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, the speed in v2 is nonnegative, the direction in v2 is valid, and their recorded positions are sufficiently close for a local east-north projection, then the magnitude of the difference between the observed displacement from v1 to v2 and the displacement predicted by the velocity in v2 multiplied by the elapsed time does not exceed one half of a plausible upper bound on acceleration magnitude multiplied by the square of the elapsed time, plus an allowance for GPS and local projection error. The observed displacement is computed from the two positions in a common local east-north plane. The final velocity is computed from v2's speed and direction, with speed converted to meters per second and direction measured clockwise from true north; elapsed time is measured in seconds, acceleration in meters per second squared, and displacement and the allowance in meters.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

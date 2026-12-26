@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The constraint checks that, across all contexts regardless of which taxi they belong to, a context with a smaller globally assigned id does not carry a timestamp that is significantly later than the timestamp of a context with a larger id.",
+    "goal": "Detect anomalies in the system's global ingestion ordering, such as clock desynchronization on a taxi's collector, data corruption, or backend misassignment of ids, by verifying that the monotonically increasing id sequence is consistent with the temporal order of the events it represents across the whole fleet.",
+    "design_rationale": "In the SmartCity system, the backend assigns the id field sequentially as contexts arrive from the network of taxi collectors, independent of which taxi sent them. Because contexts generally arrive in roughly the same order as they were generated (modulo small, bounded network and transmission delays), a context ingested earlier (smaller id) should not report an event time that is substantially later than one ingested afterward (larger id). A large violation of this ordering, beyond a reasonable tolerance for network jitter, signals a timestamp or ingestion anomaly rather than normal operation."
+  },
+  "semantics": "For any two contexts v1 and v2, if the id recorded in v1 is strictly less than the id recorded in v2, then the timestamp recorded in v1 does not exceed the timestamp recorded in v2 by more than a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the id recorded in v1 is strictly less than the id recorded in v2",
+      "implementation": "v1.id < v2.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 does not exceed the timestamp recorded in v2 by more than a certain tolerance",
+      "implementation": "v1.timestamp - v2.timestamp <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

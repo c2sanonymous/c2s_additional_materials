@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if they are consecutive records of the same taxi (v1.carid = v2.carid and v2.grpid = v1.grpid + 1), the time difference v2.timestamp - v1.timestamp is positive and no larger than a certain small value, and both v1.speed and v2.speed are below a certain near-zero speed threshold, then the smaller angular difference between v1.direction and v2.direction does not exceed a certain small angular threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <bfunc id="3"/>
+          </and>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

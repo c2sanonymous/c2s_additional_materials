@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The constraint checks that no two distinct contexts originating from the same taxi are ever assigned the same grpid value.",
+    "goal": "Detect duplicated, corrupted, or erroneously reassigned sequence numbers within a single taxi's context stream, which would otherwise break the continuous ordering of that taxi's driving-state records.",
+    "design_rationale": "The grpid field is defined as a per-taxi sequence number that increases continuously to represent the chronological order of a taxi's reported states. If two different contexts of the same taxi carried the same grpid, the SmartCity system could not reliably reconstruct the taxi's trajectory order, dispatch logic relying on sequence position could misfire, and it would signal an upstream bug such as duplicate transmission, buffer replay, or faulty ID assignment by the collector."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2 and the id of v1 does not equal the id of v2, the grpid of v1 does not equal the grpid of v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies (not bfunc3(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the id of v1 does not equal the id of v2",
+      "implementation": "v1.id != v2.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v1 equals the grpid of v2",
+      "implementation": "v1.grpid == v2.grpid",
+      "restrictions": []
+    }
+  ]
+}

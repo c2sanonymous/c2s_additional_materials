@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The change in longitudinal acceleration across three consecutive contexts of the same taxi is bounded over a short observation window.",
+    "goal": "Detect implausibly abrupt changes from acceleration to braking, or vice versa, that indicate inconsistent speed measurements, timestamp errors, or collector faults.",
+    "design_rationale": "A taxi can change its acceleration in response to traffic conditions, but its acceleration cannot change without physical limits over a short interval. Evaluating the difference between the speed-change rates of two successive intervals captures unrealistic longitudinal jerk that may not be detected by checking either interval's acceleration independently."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, where the carid recorded in v1, v2, and v3 is equal, the grpid recorded in v2 is exactly one greater than that in v1, the grpid recorded in v3 is exactly one greater than that in v2, the timestamps recorded in v1, v2, and v3 are strictly increasing, and the elapsed time from v1 to v3 is within a short observation window, the absolute difference between the longitudinal acceleration computed from the speed and timestamp differences of v1 and v2 and the longitudinal acceleration computed from the speed and timestamp differences of v2 and v3, divided by a representative duration of the two intervals, does not exceed a physically reasonable longitudinal-jerk upper bound."
+}

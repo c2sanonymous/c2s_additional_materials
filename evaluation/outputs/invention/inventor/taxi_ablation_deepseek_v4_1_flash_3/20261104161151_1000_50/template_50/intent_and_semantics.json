@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average lateral acceleration implied by the net heading change between two non-consecutive contexts of the same taxi over a short interval is bounded.",
+    "goal": "Detect sustained or averaged lateral acceleration that is physically implausible for a taxi, even when no single adjacent pair reveals an excessive value.",
+    "design_rationale": "A taxi's centripetal acceleration is limited by tire-road friction and passenger comfort. Comparing contexts separated by 2 to 4 samples captures cumulative turning at speed over a short span and smooths single-sample GPS heading noise, while avoiding unrelated long-range pairs."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently high, the product of the average of the two recorded speeds and the circular absolute difference between the directions recorded in v1 and v2 divided by the elapsed time from v1 to v2, after converting speed, angle, and time units consistently, does not exceed a certain maximum plausible average lateral acceleration bound."
+}

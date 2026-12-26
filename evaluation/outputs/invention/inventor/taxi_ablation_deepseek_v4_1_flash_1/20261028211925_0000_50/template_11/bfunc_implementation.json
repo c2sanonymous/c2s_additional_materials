@@ -1,0 +1,20 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v1.speed > NTHRESHOLD2 && v2.speed > NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "min(abs(v1.direction - v2.direction) % 360, 360 - abs(v1.direction - v2.direction) % 360) <= NTHRESHOLD3"
+    }
+  ]
+}

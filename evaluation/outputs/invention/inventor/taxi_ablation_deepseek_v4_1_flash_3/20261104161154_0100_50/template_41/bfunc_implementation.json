@@ -1,0 +1,12 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1 && v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp && (v2.timestamp - v1.timestamp) > 0 && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1 && (v3.timestamp - v2.timestamp) > 0 && (v3.timestamp - v2.timestamp) <= NTHRESHOLD1 && v1.speed > NTHRESHOLD2 && v2.speed > NTHRESHOLD2 && v3.speed > NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "abs((degrees(atan2(sin(radians(v2.direction - v1.direction)), cos(radians(v2.direction - v1.direction)))) ÷ (v2.timestamp - v1.timestamp)) - (degrees(atan2(sin(radians(v3.direction - v2.direction)), cos(radians(v3.direction - v2.direction)))) ÷ (v3.timestamp - v2.timestamp))) <= NTHRESHOLD3"
+    }
+  ]
+}

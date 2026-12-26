@@ -1,0 +1,52 @@
+{
+  "intent": {
+    "content": "The constraint checks that, for two consecutive contexts of the same taxi, when the vehicle is moving at a non-negligible speed, the direction (heading) recorded in the later context is consistent with the bearing implied by the change in GPS position between the two contexts.",
+    "goal": "Detect inconsistencies between the reported heading sensor value and the actual trajectory inferred from positional data, which could otherwise mislead route planning and dispatching decisions that rely on the direction field.",
+    "design_rationale": "In the SmartCity system, the direction field is used alongside position to plan routes and dispatch nearby vehicles toward passengers. If the heading reported by a taxi's sensor diverges substantially from the direction actually traveled (as computed from consecutive GPS fixes), the discrepancy signals a faulty compass/heading sensor, GPS noise, or data corruption. However, when the vehicle's speed is very low, the bearing computed from two nearby GPS points is dominated by positioning noise and is not a reliable reference, so the consistency check should only be enforced when the vehicle is moving at a meaningful speed."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 equals the grpid recorded in v1 plus one and the speed recorded in v2 is significantly greater than zero, then the angular difference between the direction recorded in v2 and the bearing computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 does not exceed a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v2) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 equals the grpid recorded in v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly greater than zero",
+      "implementation": "v2.speed > NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the angular difference between the direction recorded in v2 and the bearing computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 does not exceed a certain tolerance",
+      "implementation": "min(abs(v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360)), 360 - abs(v2.direction - ((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360))) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

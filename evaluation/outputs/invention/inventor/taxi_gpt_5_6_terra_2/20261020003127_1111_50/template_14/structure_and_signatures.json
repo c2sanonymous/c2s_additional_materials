@@ -1,0 +1,53 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and (bfunc2(v1, v2) and (bfunc3(v1, v2) and (bfunc4(v1, v2) and bfunc5(v1, v2))))) implies bfunc6(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus one, so v2 is the consecutive context after v1 in the same taxi's context sequence"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in both v1 and v2 are sufficiently high"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the longitude-latitude positions recorded in v1 and v2 is sufficiently large for an initial geodesic bearing to be reliable"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute difference between the directions recorded in v1 and v2 is sufficiently small"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute difference between the initial geodesic bearing from the longitude-latitude position in v1 to that in v2 and the direction in v1 is within a certain tolerance, and the circular absolute difference between that bearing and the direction in v2 is within the same tolerance"
+    }
+  ]
+}

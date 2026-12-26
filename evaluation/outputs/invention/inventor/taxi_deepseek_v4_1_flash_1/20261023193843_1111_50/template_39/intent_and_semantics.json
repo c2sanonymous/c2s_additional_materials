@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The change in heading between two contexts of the same taxi that are close in time is bounded.",
+    "goal": "Detect sudden and implausible changes in heading within a short time window for the same taxi, which may indicate sensor errors, GPS anomalies, or data corruption.",
+    "design_rationale": "A taxi cannot change its heading drastically within a very short time interval under normal driving conditions. Large heading differences between temporally close records of the same taxi suggest data quality issues such as GPS noise or transmission errors. This constraint complements existing ones by not restricting to consecutive records or specific speed ranges, providing broader coverage for anomaly detection."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the absolute difference between the timestamps of v1 and v2 is positive and within a certain range, then the minimal absolute angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain upper bound."
+}

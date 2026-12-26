@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "For any two contexts v1 and v2 belonging to the same taxi, if v1 has a smaller grpid than v2, then the difference between their global id values is at least the difference between their grpid values.",
+    "goal": "Ensure that the global context identifier and the per-taxi sequence number are consistent, so that missing or misordered contexts of a taxi can be detected.",
+    "design_rationale": "In a multi-taxi SmartCity system, contexts from different taxis are interleaved in a single global sequence. The grpid increases by 1 for each new context of the same taxi, while the global id may increase by more than 1 because of contexts from other taxis. Therefore, the id difference between two contexts of the same taxi must be at least their grpid difference; a smaller id difference would imply that some contexts of that taxi are missing or that the numbering is corrupted."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v1 is less than the grpid of v2, the difference between the id of v2 and the id of v1 is greater than or equal to the difference between the grpid of v2 and the grpid of v1.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (i.e., the carid of v1 equals the carid of v2)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v1 is less than the grpid of v2",
+      "implementation": "v1.grpid < v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference between the id of v2 and the id of v1 is greater than or equal to the difference between the grpid of v2 and the grpid of v1",
+      "implementation": "(v2.id - v1.id) ÷ (v2.grpid - v1.grpid) >= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

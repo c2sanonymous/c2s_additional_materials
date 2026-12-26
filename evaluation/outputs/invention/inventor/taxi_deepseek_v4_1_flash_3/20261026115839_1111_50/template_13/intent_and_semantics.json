@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that when two consecutive contexts of the same taxi both report a significantly high speed, the geographic displacement between them over the elapsed time is consistent with that high speed, i.e., the implied average speed is not too low.",
+    "goal": "To detect GPS anomalies or speed sensor errors where a taxi reports high speed but its position barely changes, or where the timestamp difference is large but the taxi did not move accordingly.",
+    "design_rationale": "In the SmartCity taxi monitoring system, speed and location are independent sensor readings. A high speed reading should be accompanied by a corresponding displacement over the elapsed time. If both consecutive speed readings are high but the haversine distance is too small, it indicates a possible GPS drift, signal loss, or data corruption, which could mislead dispatching and route planning. This constraint complements existing low-speed constraints by enforcing a lower bound on displacement for high-speed states."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same vehicle (v1.carid = v2.carid) and v2 is the next context of v1 in that vehicle's context sequence (v2.grpid = v1.grpid + 1), and the speed recorded in v1 is significantly high and the speed recorded in v2 is significantly high, then the haversine distance between the geographic position of v1 (given by v1.longitude and v1.latitude) and the geographic position of v2 (given by v2.longitude and v2.latitude) is at least a certain lower bound proportional to the difference between the timestamp of v2 and the timestamp of v1."
+}

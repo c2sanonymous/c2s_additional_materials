@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For neighboring contexts of one taxi, the bearing inferred from their positions should agree with the heading reported in the later context.",
+    "goal": "Flag disagreement between a recorded heading and the direction implied by the corresponding GPS transition.",
+    "design_rationale": "An adjacent pair provides a coordinate-based direction that can be compared with the taxi's later heading reading."
+  },
+  "semantics": "For any contexts v1 and v2 of the same vehicle with v1.grpid equal to v2.grpid plus one, the absolute difference between their coordinate-derived displacement direction and the direction recorded in v1 is bounded by a suitable threshold."
+}

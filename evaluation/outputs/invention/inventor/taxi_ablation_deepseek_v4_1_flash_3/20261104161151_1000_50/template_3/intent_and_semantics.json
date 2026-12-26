@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average speed implied by the displacement between two non-consecutive contexts of the same taxi is consistent with the taxi's recorded instantaneous speeds at those endpoints.",
+    "goal": "Detect GPS jumps, timestamp inconsistencies, or position errors over multi-record spans by checking that the displacement-derived average speed is not implausibly high relative to the observed endpoint speeds.",
+    "design_rationale": "Consecutive-context checks may miss errors that become evident only across a few records. Comparing contexts 2 to 4 steps apart captures a short multi-record span while allowing for intermediate motion; using the larger endpoint speed as a reference keeps the check robust to normal speed variation within that span."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is 2 to 4 contexts after v1 (i.e., their grpid values differ by an integer from 2 to 4), and v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a certain short interval, then the average speed computed from the haversine distance between the GPS locations of v1 and v2 divided by the elapsed time does not exceed the larger of the instantaneous speeds recorded in v1 and v2 by more than a certain tolerance."
+}

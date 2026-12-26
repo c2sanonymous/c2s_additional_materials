@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that two different taxis traveling rapidly in the same direction and along the same local path maintain at least a minimum longitudinal separation when observed at nearly the same time.",
+    "goal": "Detect potentially unsafe or physically implausible records in which fast-moving taxis appear to occupy nearly the same position in a following configuration, indicating a collision, localization error, or inconsistent context data.",
+    "design_rationale": "Taxis traveling at high speed in the same direction require a nonzero safety gap. Using temporal proximity, directional agreement, and the bearing from the rear taxi toward the front taxi identifies a likely following relationship, while a minimum separation threshold accounts for vehicle dimensions, reaction distance, and positioning uncertainty."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carids are different, their timestamps are within a short time interval, the speeds recorded in both contexts are sufficiently high, the smallest circular angular difference between their directions is within a small tolerance, and the geographic bearing from the position in v1 to the position in v2 is within a small angular tolerance of the direction recorded in v1, then the geographic distance between their positions is not less than a minimum safe separation distance for fast-moving taxis."
+}

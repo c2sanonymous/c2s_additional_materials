@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that the GPS position recorded in the middle context of three consecutive contexts from the same taxi is close to the position obtained by linearly interpolating, in time, between the positions recorded in the first and third contexts.",
+    "goal": "Detect single-point GPS outliers or jumps within a short consecutive window that distort the taxi's trajectory shape, independent of the recorded speed or direction fields.",
+    "design_rationale": "Over three closely spaced consecutive samples, a taxi's path can be reasonably approximated as locally straight and its motion as roughly steady, so the time-weighted interpolated position between the first and third samples should be close to the actual middle sample's position. A large deviation suggests the middle sample's coordinates are corrupted or erroneously fixed, a geometric inconsistency that speed-based or bearing-based checks on adjacent pairs may fail to catch if the errors partially cancel between pairs."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if the carid recorded in v1 equals the carid recorded in v2 and equals the carid recorded in v3, and the grpid recorded in v2 equals the grpid recorded in v1 plus one, and the grpid recorded in v3 equals the grpid recorded in v2 plus one, then the haversine distance between the longitude and latitude recorded in v2 and the longitude and latitude obtained by linearly interpolating between the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3, using the fraction of elapsed time from v1 to v2 relative to the elapsed time from v1 to v3, does not exceed a certain upper bound."
+}

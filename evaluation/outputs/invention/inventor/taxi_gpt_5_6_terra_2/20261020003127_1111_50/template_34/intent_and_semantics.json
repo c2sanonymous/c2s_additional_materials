@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The circular heading-change rate between two contexts separated by exactly one intermediate context from the same taxi is bounded when the taxi is moving at sufficiently high speeds at both endpoints.",
+    "goal": "Detect implausible direction measurements or timestamp inconsistencies that imply a taxi rotated its travel heading unrealistically quickly across a short multi-context span.",
+    "design_rationale": "A moving taxi has a physically limited ability to change its heading. Checking contexts two sequence positions apart complements adjacent-context validation and can expose anomalous heading changes that become evident only over a slightly longer observation interval."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 2, v2.timestamp is greater than v1.timestamp, and the speeds recorded in v1 and v2 are both sufficiently high, the circular absolute difference between v1.direction and v2.direction divided by v2.timestamp minus v1.timestamp does not exceed a certain physically plausible upper bound for taxi heading-change rate."
+}

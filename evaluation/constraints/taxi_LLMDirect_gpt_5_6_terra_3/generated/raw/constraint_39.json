@@ -1,0 +1,962 @@
+{
+  "constraint_id": 39,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 147.1070258617401,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 61.67798616597429,
+      "structure_and_signatures": 54.741530417930335,
+      "symbolic_implementations": 18.344050084007904,
+      "symbol_instantiations": 9.869367791805416
+    },
+    "request_elapsed_seconds": 144.63293445971794,
+    "unattributed_elapsed_seconds": 2.474091402022168,
+    "token_usage": {
+      "input": {
+        "total_tokens": 207900,
+        "details": {
+          "cached_tokens": 13824
+        }
+      },
+      "output": {
+        "total_tokens": 6910,
+        "details": {
+          "reasoning_tokens": 5747
+        }
+      },
+      "total_tokens": 214810
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4662
+          },
+          "output": {
+            "total_tokens": 3255,
+            "details": {
+              "reasoning_tokens": 2986
+            }
+          },
+          "total_tokens": 7917
+        },
+        "elapsed_seconds": 61.67798616597429,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_05cc3e148c098319016a9ecb86ebc087d090dbd4f37d1eceb5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 4503,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 4503,
+                "output_tokens": 0
+              },
+              "rs_05cc3e148c098319016a9ecb87eaa487d093c72324a7703800": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_05cc3e148c098319016a9ecb917a2087d0bc4080ebab80c507": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_05cc3e148c098319016a9ecb9a951887d0a0c014869e83df7a": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_05cc3e148c098319016a9ecba3e43487d0923c1474ffc28342": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_05cc3e148c098319016a9ecbad385c87d0b24c65676cc1069f": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_05cc3e148c098319016a9ecbb68a9c87d0a0e60978fb43bb36": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 398
+              },
+              "msg_05cc3e148c098319016a9ecbbdb72087d093d53ef1020454f1": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 269
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 269
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 4662,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 3255,
+          "output_tokens_details": {
+            "reasoning_tokens": 2986
+          },
+          "total_tokens": 7917
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6093
+          },
+          "output": {
+            "total_tokens": 1023,
+            "details": {
+              "reasoning_tokens": 1007
+            }
+          },
+          "total_tokens": 7116
+        },
+        "elapsed_seconds": 23.171697958838195,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_0e264e369a81260a016a9ecbc7029087d0943806833182c577": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 4503,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 4503,
+                "output_tokens": 0
+              },
+              "msg_0e264e369a81260a016a9ecbc702a487d0a115c47bf0e747c9": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 269,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 269,
+                "output_tokens": 0
+              },
+              "msg_0e264e369a81260a016a9ecbc702b887d0b838d673fd8e86fb": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "rs_0e264e369a81260a016a9ecbc7d75c87d08f7b35346fdceef5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_0e264e369a81260a016a9ecbd12b4087d098a8bf9a87e115cc": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 491
+              },
+              "msg_0e264e369a81260a016a9ecbdae61887d08c57cd582f1c612b": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 16
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 16
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 6093,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1023,
+          "output_tokens_details": {
+            "reasoning_tokens": 1007
+          },
+          "total_tokens": 7116
+        },
+        "error": "The structure and non-empty bfunc signature list are required."
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6452
+          },
+          "output": {
+            "total_tokens": 1470,
+            "details": {
+              "reasoning_tokens": 982
+            }
+          },
+          "total_tokens": 7922
+        },
+        "elapsed_seconds": 31.56983245909214,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_001a6a4c8822ca01016a9ecbdfc12087d0878cc2a82423e439": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 4503,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 4503,
+                "output_tokens": 0
+              },
+              "msg_001a6a4c8822ca01016a9ecbdfc14087d0a88450529b1a301c": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 269,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 269,
+                "output_tokens": 0
+              },
+              "msg_001a6a4c8822ca01016a9ecbdfc15c87d0a211eec4d7402b00": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_001a6a4c8822ca01016a9ecbdfc17487d0915ec285118f47ac": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 16,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 16,
+                "output_tokens": 0
+              },
+              "msg_001a6a4c8822ca01016a9ecbdfc18c87d08004fa20166d5b0e": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 343,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 343,
+                "output_tokens": 0
+              },
+              "rs_001a6a4c8822ca01016a9ecbe0ce6c87d080f02f58847f3c62": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_001a6a4c8822ca01016a9ecbea29d887d09a05c0de847d580a": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 466
+              },
+              "msg_001a6a4c8822ca01016a9ecbf2838087d0b7a98843ef4811da": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 488
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 488
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 6452,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1470,
+          "output_tokens_details": {
+            "reasoning_tokens": 982
+          },
+          "total_tokens": 7922
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8963,
+            "details": {
+              "cached_tokens": 5888
+            }
+          },
+          "output": {
+            "total_tokens": 857,
+            "details": {
+              "reasoning_tokens": 516
+            }
+          },
+          "total_tokens": 9820
+        },
+        "elapsed_seconds": 18.344050084007904,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_009fd4fa6dfbb4bf016a9ecbfdd48087d0b96d3d1edc5986ee": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 4503,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 4503,
+                    "input_tokens": 4503,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 4503,
+                "output_tokens": 0
+              },
+              "msg_009fd4fa6dfbb4bf016a9ecbfdd4a487d0b0827bb7d164e015": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 269,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 269,
+                    "input_tokens": 269,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 269,
+                "output_tokens": 0
+              },
+              "msg_009fd4fa6dfbb4bf016a9ecbfdd4b887d0b52664ac16ad9103": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 959,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 959,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_009fd4fa6dfbb4bf016a9ecbfdd4d487d0b0e7453f05b8a2b9": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 16,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 16,
+                "output_tokens": 0
+              },
+              "msg_009fd4fa6dfbb4bf016a9ecbfdd4ec87d09596f6a3a1210cff": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 343,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 343,
+                "output_tokens": 0
+              },
+              "msg_009fd4fa6dfbb4bf016a9ecbfdd50487d0aa1ff913ad0734c3": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 488,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 488,
+                "output_tokens": 0
+              },
+              "msg_009fd4fa6dfbb4bf016a9ecbfdd51c87d0b0cbf9853a54c5ac": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2023,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2023,
+                "output_tokens": 0
+              },
+              "rs_009fd4fa6dfbb4bf016a9ecbfe80c487d0909ccfa2d58718ca": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "msg_009fd4fa6dfbb4bf016a9ecc07d33c87d0824d80d618bafd5f": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 341
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 341
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 157,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 8963,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5888
+          },
+          "output_tokens": 857,
+          "output_tokens_details": {
+            "reasoning_tokens": 516
+          },
+          "total_tokens": 9820
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 181730,
+            "details": {
+              "cached_tokens": 7936
+            }
+          },
+          "output": {
+            "total_tokens": 305,
+            "details": {
+              "reasoning_tokens": 256
+            }
+          },
+          "total_tokens": 182035
+        },
+        "elapsed_seconds": 9.869367791805416,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_015d758e480da34a016a9ecc10c6d887d0a9d4e331e404db4c": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 4503,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 4503,
+                    "input_tokens": 4503,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 4503,
+                "output_tokens": 0
+              },
+              "msg_015d758e480da34a016a9ecc10c6f887d0bb05bd8a6ad62dbe": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 269,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 269,
+                    "input_tokens": 269,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 269,
+                "output_tokens": 0
+              },
+              "msg_015d758e480da34a016a9ecc10c70c87d08351ca61b349e5ff": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 1162,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 1162,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_015d758e480da34a016a9ecc10c71c87d0af71beca78872c1d": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 16,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 16,
+                    "input_tokens": 16,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 16,
+                "output_tokens": 0
+              },
+              "msg_015d758e480da34a016a9ecc10c73087d0ab629fd01aa7bad8": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 343,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 343,
+                    "input_tokens": 343,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 343,
+                "output_tokens": 0
+              },
+              "msg_015d758e480da34a016a9ecc10c74087d09691e13e5a626427": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 488,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 488,
+                    "input_tokens": 488,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 488,
+                "output_tokens": 0
+              },
+              "msg_015d758e480da34a016a9ecc10c75487d0ac614b446d14cee4": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 998,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 998,
+                    "input_tokens": 2023,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2023,
+                "output_tokens": 0
+              },
+              "msg_015d758e480da34a016a9ecc10c76887d0ba901a52705b1109": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 341,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 341,
+                "output_tokens": 0
+              },
+              "msg_015d758e480da34a016a9ecc10c77c87d0ac76ab92472d5e3b": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 172426,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 172426,
+                "output_tokens": 0
+              },
+              "rs_015d758e480da34a016a9ecc126eb087d088707ae9fd4a4773": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 256
+              },
+              "msg_015d758e480da34a016a9ecc17155887d08b697917f59b4bb2": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 49
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 49
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 157,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 181730,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 7936
+          },
+          "output_tokens": 305,
+          "output_tokens_details": {
+            "reasoning_tokens": 256
+          },
+          "total_tokens": 182035
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "A taxi moving at sustained high speed should not complete an implausibly large cumulative turn in one consistent rotational direction across two short consecutive reporting intervals.",
+      "goal": "Detect anomalous direction readings that indicate rapid near-complete rotations while the taxi is reported as continuously moving fast.",
+      "design_rationale": "A taxi may make ordinary turns while moving, but a sustained high-speed movement cannot normally include an excessively large same-direction cumulative heading rotation within a very short time. Such patterns are more likely caused by heading-sensor errors, direction wraparound artifacts, or corrupted driving-state records."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, the group number of v2 is exactly one greater than that of v1, the group number of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both timestamp intervals are sufficiently short, the recorded speeds in v1, v2, and v3 are sufficiently high, and the signed circular direction changes from v1 to v2 and from v2 to v3 have the same rotational sign, then the sum of the absolute circular direction changes across the two intervals does not exceed a certain maximum plausible cumulative turning angle.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and (bfunc2(v1, v2, v3) and (bfunc3(v1, v2, v3) and (bfunc4(v1, v2, v3) and (bfunc5(v1, v2, v3) and (bfunc6(v1, v2, v3) and bfunc7(v1, v2, v3))))))) implies bfunc8(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the group number of v2 is exactly one greater than that of v1, and the group number of v3 is exactly one greater than that of v2",
+        "implementation": "v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the timestamps are strictly increasing from v1 to v2 to v3",
+        "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "both timestamp intervals from v1 to v2 and from v2 to v3 are sufficiently short",
+        "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v3.timestamp - v2.timestamp <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the recorded speeds in v1, v2, and v3 are sufficiently high",
+        "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2 && v3.speed >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the signed circular direction changes from v1 to v2 and from v2 to v3 have the same rotational sign",
+        "implementation": "((((v2.direction - v1.direction + 540) % 360) - 180) × (((v3.direction - v2.direction + 540) % 360) - 180)) > 0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "both signed circular direction changes from v1 to v2 and from v2 to v3 are nonzero",
+        "implementation": "abs(((v2.direction - v1.direction + 540) % 360) - 180) > 0 && abs(((v3.direction - v2.direction + 540) % 360) - 180) > 0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc8",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the sum of the absolute circular direction changes from v1 to v2 and from v2 to v3 does not exceed a certain maximum plausible cumulative turning angle",
+        "implementation": "abs(((v2.direction - v1.direction + 540) % 360) - 180) + abs(((v3.direction - v2.direction + 540) % 360) - 180) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 40.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 90.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "A taxi moving at sustained high speed should not complete an implausibly large cumulative turn in one consistent rotational direction across two short consecutive reporting intervals.",
+      "goal": "Detect anomalous direction readings that indicate rapid near-complete rotations while the taxi is reported as continuously moving fast.",
+      "design_rationale": "A taxi may make ordinary turns while moving, but a sustained high-speed movement cannot normally include an excessively large same-direction cumulative heading rotation within a very short time. Such patterns are more likely caused by heading-sensor errors, direction wraparound artifacts, or corrupted driving-state records."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, the group number of v2 is exactly one greater than that of v1, the group number of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both timestamp intervals are sufficiently short, the recorded speeds in v1, v2, and v3 are sufficiently high, and the signed circular direction changes from v1 to v2 and from v2 to v3 have the same rotational sign, then the sum of the absolute circular direction changes across the two intervals does not exceed a certain maximum plausible cumulative turning angle.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and (bfunc2(v1, v2, v3) and (bfunc3(v1, v2, v3) and (bfunc4(v1, v2, v3) and (bfunc5(v1, v2, v3) and (bfunc6(v1, v2, v3) and bfunc7(v1, v2, v3))))))) implies bfunc8(v1, v2, v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the group number of v2 is exactly one greater than that of v1, and the group number of v3 is exactly one greater than that of v2",
+        "implementation": "v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the timestamps are strictly increasing from v1 to v2 to v3",
+        "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "both timestamp intervals from v1 to v2 and from v2 to v3 are sufficiently short",
+        "implementation": "v2.timestamp - v1.timestamp <= 30.0 && v3.timestamp - v2.timestamp <= 30.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the recorded speeds in v1, v2, and v3 are sufficiently high",
+        "implementation": "v1.speed >= 40.0 && v2.speed >= 40.0 && v3.speed >= 40.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the signed circular direction changes from v1 to v2 and from v2 to v3 have the same rotational sign",
+        "implementation": "((((v2.direction - v1.direction + 540) % 360) - 180) × (((v3.direction - v2.direction + 540) % 360) - 180)) > 0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "both signed circular direction changes from v1 to v2 and from v2 to v3 are nonzero",
+        "implementation": "abs(((v2.direction - v1.direction + 540) % 360) - 180) > 0 && abs(((v3.direction - v2.direction + 540) % 360) - 180) > 0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc8",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the sum of the absolute circular direction changes from v1 to v2 and from v2 to v3 does not exceed a certain maximum plausible cumulative turning angle",
+        "implementation": "abs(((v2.direction - v1.direction + 540) % 360) - 180) + abs(((v3.direction - v2.direction + 540) % 360) - 180) <= 90.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

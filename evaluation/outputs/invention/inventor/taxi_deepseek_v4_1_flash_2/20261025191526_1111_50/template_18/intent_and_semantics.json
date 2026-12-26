@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The implied average speed between any two temporally close contexts of the same taxi must not exceed a plausible maximum.",
+    "goal": "Detect GPS jumps or timestamp inconsistencies that would imply physically impossible travel speeds between records of the same taxi within a short time interval, even if the recorded instantaneous speeds appear normal.",
+    "design_rationale": "Taxis have a finite maximum speed. If two records of the same taxi are close in time, the straight-line distance between their positions divided by the time difference gives a lower bound on the average speed over that interval. Exceeding the maximum plausible speed indicates a GPS error, data corruption, or timestamp error rather than actual vehicle movement."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the absolute difference between their timestamps is positive and within a certain small range, the geographic distance between the positions recorded in v1 and v2 divided by the absolute difference between their timestamps does not exceed a certain maximum plausible speed."
+}

@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The sequence number (grpid) recorded in each individual taxi context is a non-negative value.",
+    "goal": "Detect contexts whose grpid field has been corrupted or malformed, which would break the assumption that each taxi's contexts are consecutively and validly numbered starting from a non-negative baseline.",
+    "design_rationale": "The grpid field represents the position of a context within the continuous reporting sequence of a single taxi. Since this is fundamentally a counting index, it can never logically be negative. A negative grpid value signals a data integrity problem (e.g., corrupted record, transmission error, or faulty counter reset) that would compromise the SmartCity system's ability to correctly reconstruct a taxi's trajectory or order its historical driving states for dispatching and route planning."
+  },
+  "semantics": "For any context v1, the grpid recorded in v1 is not less than zero.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The grpid recorded in context v1 is not less than zero.",
+      "implementation": "v1.grpid >= 0",
+      "restrictions": []
+    }
+  ]
+}

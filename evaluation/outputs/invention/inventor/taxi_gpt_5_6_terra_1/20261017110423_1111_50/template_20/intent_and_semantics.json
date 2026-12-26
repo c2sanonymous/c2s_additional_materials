@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that a consecutive pair of contexts in which a taxi transitions between a sufficiently high speed and a sufficiently low speed records a geographic displacement that is consistent with the pair's average speed and elapsed time.",
+    "goal": "Detect stale or incorrect GPS positions and inconsistent speed measurements during rapid braking or acceleration transitions.",
+    "design_rationale": "Existing checks cover displacement consistency when both consecutive speeds are high or both are low, but a high-to-low or low-to-high transition can still produce an implausibly small displacement. Requiring a conservative minimum displacement for these mixed-speed transitions uses the two speed readings and the reporting interval to identify positional or measurement anomalies without assuming that the taxi maintains a constant speed."
+  },
+  "semantics": "For any two contexts v1 and v2 in the context sequence, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is exactly one greater than the grpid recorded in v1, the timestamp difference between v2 and v1 is within a relatively short reporting interval, and exactly one of the speeds recorded in v1 and v2 is sufficiently high while the other is sufficiently low, the geographic displacement from the longitude and latitude of v1 to those of v2 is not significantly lower than a conservative distance expected from the average of the two recorded speeds and the timestamp difference."
+}

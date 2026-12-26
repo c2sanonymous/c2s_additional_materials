@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For two consecutive contexts of the same vehicle, when the vehicle is in motion in the first context (speed above a threshold), the heading recorded in the first context should be consistent with the initial bearing of the displacement from the first context's position to the second context's position.",
+    "goal": "Detect inconsistencies between the reported heading and the actual movement direction of a taxi, which may indicate direction sensor errors or GPS position anomalies that would compromise route planning and vehicle dispatching services.",
+    "design_rationale": "In the SmartCity system, accurate heading data is essential for smart services such as route planning and vehicle dispatching. When a taxi is moving at a meaningful speed, its recorded direction should align with the actual bearing of its displacement to the next recorded position. A large discrepancy between the recorded heading and the displacement bearing suggests a malfunctioning direction sensor or a GPS jump. This constraint uses the speed of the first context as the precondition because a stationary vehicle's heading is not expected to correlate with any displacement, whereas a moving vehicle's heading should match its direction of travel."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, and the speed recorded in v1 exceeds a certain threshold indicating the vehicle is in motion, then the minimum angular difference between the direction recorded in v1 and the initial bearing computed from the geographic position of v1 to the geographic position of v2 does not exceed a certain upper bound."
+}

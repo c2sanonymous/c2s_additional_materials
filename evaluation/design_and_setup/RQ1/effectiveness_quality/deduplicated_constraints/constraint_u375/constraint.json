@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "For any two contexts that represent consecutive records of the same taxi, the constraint checks that the gap between their globally assigned record ids does not exceed a reasonable upper bound.",
+    "goal": "Detect abnormal data ingestion behavior, such as processing backlogs, buffering delays, or silently dropped intervening records, that would cause the SmartCity system to work with stale or irregularly updated location data for a given taxi when making dispatching or routing decisions.",
+    "design_rationale": "The id field reflects the order in which contexts are received or processed by the system across the entire taxi fleet, while grpid reflects the logical reporting order for a single taxi. Under normal operation, two logically consecutive reports from the same taxi should be separated in the global id sequence by only a bounded number of records contributed by other taxis reporting in between. An excessively large id gap between two consecutive records of the same taxi, even though each id individually satisfies non-negativity and strict monotonicity, signals that this taxi's data stream was delayed, buffered abnormally, or that intervening records were lost, which undermines the timeliness guarantees the dispatching and route-planning services depend on."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 immediately follows the grpid recorded in v1, then the difference between the id recorded in v2 and the id recorded in v1 does not exceed a certain reasonable upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 immediately follows the grpid recorded in v1",
+      "implementation": "v2.grpid - v1.grpid == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference between the id recorded in v2 and the id recorded in v1 does not exceed a certain reasonable upper bound",
+      "implementation": "v2.id - v1.id <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

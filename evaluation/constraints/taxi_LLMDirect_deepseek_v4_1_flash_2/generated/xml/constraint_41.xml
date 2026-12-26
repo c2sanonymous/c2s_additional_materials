@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1.carid = v2.carid, v2.grpid is at least 2 greater than v1.grpid, v1.speed and v2.speed are both above a certain moving-speed threshold, and for every context v3 of the same taxi with v1.grpid < v3.grpid < v2.grpid, v3.speed is above that same moving-speed threshold; and if v2.timestamp - v1.timestamp is no greater than a certain maximum straight-driving duration and the smaller angular difference between v1.direction and v2.direction is no greater than a certain near-straight angular threshold, then the absolute difference between the average GPS-derived speed from v1 to v2 (the haversine distance between the GPS position (longitude, latitude) of v1 and the GPS position (longitude, latitude) of v2 divided by (v2.timestamp - v1.timestamp)) and the arithmetic mean of v1.speed and v2.speed does not exceed a certain tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <and>
+                <bfunc id="4"/>
+                <and>
+                  <bfunc id="5"/>
+                  <bfunc id="6"/>
+                </and>
+              </and>
+            </and>
+          </and>
+        </and>
+        <bfunc id="7"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "When two consecutive contexts of the same vehicle both record a speed below a sufficiently low threshold, the haversine distance between their GPS positions does not exceed a certain small upper bound.",
+    "goal": "Detect GPS anomalies or phantom position jumps that occur when a vehicle is essentially stationary across two consecutive records.",
+    "design_rationale": "A taxi that is at or near rest in two consecutive records should exhibit negligible positional displacement. A large GPS displacement under near-zero reported speeds is physically impossible for an urban taxi and indicates sensor malfunction, GPS noise, or erroneous data association — anomalies that cannot be caught by checking individual speed bounds or individual position validity in isolation."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, and both the speed recorded in v1 and the speed recorded in v2 are below a certain sufficiently low threshold, the haversine distance computed from the longitude and latitude of v1 and the longitude and latitude of v2 does not exceed a certain small upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2, i.e., v1 and v2 belong to the same vehicle",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v2 equals the grpid of v1 plus one, i.e., v2 is the immediate consecutive successor of v1 within the same vehicle's context sequence",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both the speed recorded in v1 and the speed recorded in v2 are below a certain sufficiently low threshold, indicating that the vehicle is essentially stationary across both records",
+      "implementation": "v1.speed < NTHRESHOLD1 && v2.speed < NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude of v1 and the longitude and latitude of v2 does not exceed a certain small upper bound",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

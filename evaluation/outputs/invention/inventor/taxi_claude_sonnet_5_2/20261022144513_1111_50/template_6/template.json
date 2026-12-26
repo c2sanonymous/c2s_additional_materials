@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The constraint checks that the carid field recorded in each individual taxi driving context is a well-formed, non-empty identifier rather than being empty, blank, or set to a placeholder value indicating missing or corrupted data.",
+    "goal": "Detect contexts whose taxi identifier is missing, blank, or otherwise invalid, which would make it impossible for the SmartCity system to correctly associate a reported driving state (position, speed, direction) with a specific taxi for dispatching, tracking, or route planning.",
+    "design_rationale": "In the SmartCity scenario, carid is the key used to link every reported driving state back to a physical vehicle. Because vehicle dispatching and route planning operate per-taxi, a context whose carid is empty, blank, or a placeholder (e.g., due to a collector malfunction or transmission error) is effectively orphaned and unusable, even if its other fields (location, speed, direction) are otherwise plausible. This constraint targets a property of the carid field alone, independent of other fields, which has not been covered by the existing constraints."
+  },
+  "semantics": "For any context v1, the carid recorded in v1 is not empty, and the carid recorded in v1 is not composed solely of whitespace characters, and the carid recorded in v1 is not a placeholder value indicating missing or invalid data.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The carid recorded in v1 is not empty, is not composed solely of whitespace characters, and is not a placeholder value indicating missing or invalid data.",
+      "implementation": "v1.carid != '' && v1.carid != STHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

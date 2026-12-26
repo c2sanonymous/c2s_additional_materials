@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The recorded direction of every taxi context lies within the valid azimuth range from 0 degrees inclusive to 360 degrees exclusive.",
+    "goal": "Detect invalid direction measurements that may result from sensor faults, data corruption, or transmission errors and could impair route planning or other SmartCity services.",
+    "design_rationale": "Direction is defined as a clockwise azimuth referenced from true north, so values outside the standard circular range cannot represent a physical taxi heading. Checking this property for each context is appropriate because it concerns the validity of an individual driving-state record."
+  },
+  "semantics": "For any context v1, the direction recorded in v1 is greater than or equal to 0 degrees and less than 360 degrees.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The direction value recorded in context v1 is greater than or equal to 0 degrees and less than 360 degrees.",
+      "implementation": "v1.direction >= 0 && v1.direction < 360",
+      "restrictions": []
+    }
+  ]
+}

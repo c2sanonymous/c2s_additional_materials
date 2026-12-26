@@ -1,0 +1,43 @@
+{
+  "intent": {
+    "content": "For consecutive contexts of the same taxi, if the speed recorded in the later context exceeds the speed recorded in the earlier context by more than a certain significant threshold indicating hard acceleration, the minimum angular difference between the two recorded directions does not exceed a certain moderate upper bound.",
+    "goal": "Detect physically implausible combinations of hard acceleration and sharp direction change in consecutive records of the same taxi, which would indicate sensor errors, GPS anomalies, or data corruption.",
+    "design_rationale": "Hard acceleration demands that the driving wheels transmit large longitudinal forces to the road surface. Simultaneously executing a sharp turn while accelerating aggressively pushes the combined traction demand beyond the tire friction envelope, making such a maneuver physically unrealistic for a city taxi under normal operating conditions. This constraint is the acceleration-side counterpart of the existing hard-deceleration constraint: the same frictional physics that prevent a taxi from braking sharply while turning also prevent it from accelerating sharply while turning. Flagging records that violate this relationship helps surface GPS coordinate jumps, direction-field corruption, or timing errors that artificially produce the appearance of simultaneous hard acceleration and large heading change."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, and the difference obtained by subtracting the speed recorded in v1 from the speed recorded in v2 exceeds a certain significant threshold indicating hard acceleration, the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain moderate upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and v2 is the consecutive context immediately after v1 (carid of v1 equals carid of v2, and grpid of v2 equals grpid of v1 plus one)",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference obtained by subtracting the speed recorded in v1 from the speed recorded in v2 exceeds a certain significant threshold indicating hard acceleration",
+      "implementation": "v2.speed - v1.speed > NTHRESHOLD1",
+      "restrictions": [
+        "15 <= NTHRESHOLD1 <= 35"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain moderate upper bound",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "Nearby, near-simultaneous taxis that are both moving quickly at similar speeds should report compatible travel directions.",
+    "goal": "Detect anomalous heading measurements that conflict with the local traffic flow represented by nearby taxis.",
+    "design_rationale": "When two distinct taxis are sufficiently close, observed at nearly the same time, and traveling at similarly high speeds, they are likely using the same road segment or traffic stream. Their headings should therefore be broadly aligned; a large directional discrepancy can indicate a corrupted direction reading or an inaccurate position record. Restricting the constraint to high-speed, speed-compatible pairs avoids imposing this expectation on taxis stopped near intersections or moving through complex low-speed maneuvers."
+  },
+  "semantics": "For any two contexts v1 and v2 with different carid values, where v1.timestamp and v2.timestamp are within the same sufficiently short time period, the haversine distance between the positions recorded in v1 and v2 is sufficiently small to indicate the same local traffic stream, v1.speed and v2.speed are both sufficiently high, and the absolute difference between v1.speed and v2.speed is within a traffic-consistent range, the circular absolute difference between v1.direction and v2.direction is within a certain traffic-consistent angular range.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid values of v1 and v2 are different.",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the timestamps of v1 and v2 is within the same sufficiently short time period.",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "5 <= NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the longitude-latitude positions recorded in v1 and v2 is sufficiently small to indicate the same local traffic stream.",
+      "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0.05 <= NTHRESHOLD2 <= 0.5"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in both v1 and v2 are sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD3 && v2.speed >= NTHRESHOLD3",
+      "restrictions": [
+        "20 <= NTHRESHOLD3 <= 50"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the speeds recorded in v1 and v2 is within a traffic-consistent range.",
+      "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD4",
+      "restrictions": [
+        "2 <= NTHRESHOLD4 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The circular absolute difference between the directions recorded in v1 and v2 is within a certain traffic-consistent angular range.",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

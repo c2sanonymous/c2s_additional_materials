@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, where the carid of v1 equals the carid of v2 and the grpid of v2 is exactly one greater than the grpid of v1, the absolute difference between the speeds recorded in v1 and v2 divided by the difference between the timestamps of v2 and v1 does not exceed a certain physically reasonable upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </and>
+        <bfunc id="3"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

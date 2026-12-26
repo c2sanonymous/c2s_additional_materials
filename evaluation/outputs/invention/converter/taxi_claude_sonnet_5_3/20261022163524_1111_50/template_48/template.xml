@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if the carid recorded in v1 equals the carid recorded in v2 and equals the carid recorded in v3, and the grpid recorded in v2 equals the grpid recorded in v1 plus one, and the grpid recorded in v3 equals the grpid recorded in v2 plus one, then the haversine distance between the longitude and latitude recorded in v2 and the longitude and latitude obtained by linearly interpolating between the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3, using the fraction of elapsed time from v1 to v2 relative to the elapsed time from v1 to v3, does not exceed a certain upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Contexts from the same taxi with a later group position should have a later timestamp, including nonconsecutive records.",
+    "goal": "Detect records whose timestamps are out of chronological order relative to the taxi's recorded context sequence, which may indicate delayed, reordered, or corrupted telemetry.",
+    "design_rationale": "The group identifier represents the sequence position of contexts within a taxi's driving history. Even when intermediate contexts are missing or not being compared, a context with a larger group identifier should describe a later driving state and therefore have a later timestamp."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same taxi and the group identifier of v2 is greater than the group identifier of v1 by more than one, then the timestamp recorded in v2 is later than the timestamp recorded in v1.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the group identifier of v2 is greater than the group identifier of v1 by more than one",
+      "implementation": "v2.grpid - v1.grpid > 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+======================================================== 20261112135329_1111_50/template_5 (5000_11_solve) instantiation starts =======================================================
+- scenario: taxi
+- template: 20261112135329_1111_50/template_5
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+********************************************************************************** Preparation starts *********************************************************************************
+Decomposed template in 0.003321409225463867 seconds
+Constructed ctx data in 8.034706115722656e-05 seconds
+Loaded data field types in 0.0003101825714111328 seconds
+******************************************************************************** Preparation completes ********************************************************************************
+************************************************************************* Symbol basic ranges computing starts ************************************************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression Abs(v1_timestamp - 2*v2_timestamp + v3_timestamp) → range [0.0, 1997594532.7499206]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 1997594532.7499206]
+Approximate computed ranges for 1 threshold symbols in 0.47 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 3 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v3_timestamp) + I*im(v3_timestamp).
+        - field expression Abs(v1_timestamp - 2*v2_timestamp + v3_timestamp) → range [0.0, 2000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 2000000000.0]
+Theoretical computed ranges for 1 threshold symbols in 0.28 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (0.0, 2000000000.0)}
+*********************************************************************** Symbol basic ranges computing completes ***********************************************************************
+******************************************************************************** Solving process starts *******************************************************************************
+Parsed template in 0.002257823944091797 seconds
+Set solve data in 0.002696514129638672 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+Found Eformulas in 0.0007712841033935547 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 3133170.
+Solving process timeout in 3600.0 seconds
+****************************************************************************** Solving process completes ******************************************************************************
+====================================================== 20261112135329_1111_50/template_5 (5000_11_solve) instantiation completes ======================================================
+Total instantiation time: 3601.79 seconds

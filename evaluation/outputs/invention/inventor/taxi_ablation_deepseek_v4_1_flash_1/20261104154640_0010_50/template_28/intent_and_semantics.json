@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The heading at a high-speed context of a taxi is consistent with the direction of travel from its immediately preceding context.",
+    "goal": "Detect heading anomalies in consecutive contexts when the taxi is moving at high speed, ensuring that the recorded direction matches the actual displacement.",
+    "design_rationale": "When a taxi is moving fast, its heading should align with the bearing from the previous GPS point to the current point. A large discrepancy indicates a sensor error or GPS anomaly in the direction or position, even if the previous context's speed was low (e.g., during acceleration). This complements the existing check that uses the previous context's speed by focusing on the current context's speed."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 immediately follows v1 in that taxi's sequence (their grpid values differ by exactly 1), the timestamp difference from v1 to v2 is positive and within a certain short time range, and the speed recorded in v2 is sufficiently high, then the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v2 and the bearing computed from the latitude and longitude of v1 to the latitude and longitude of v2 does not exceed a certain small upper bound."
+}

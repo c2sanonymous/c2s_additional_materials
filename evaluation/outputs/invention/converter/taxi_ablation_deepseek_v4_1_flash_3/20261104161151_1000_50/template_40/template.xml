@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any context v1, there exists a context v2 such that v1 and v2 belong to different taxis and the absolute difference between the timestamp of v1 and the timestamp of v2 is within a sufficiently small time tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <exists var="v2" in="ctx1">
+      <and>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </and>
+    </exists>
+  </forall>
+</formula>

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that when two consecutive contexts of the same taxi show very little geographic movement, the reported speeds in both contexts are correspondingly low.",
+    "goal": "Detect inconsistencies where a taxi appears to be stationary or moving very slowly based on GPS displacement but reports high instantaneous speed, indicating GPS jitter, speed sensor error, or data corruption.",
+    "design_rationale": "In a SmartCity taxi monitoring system, GPS displacement between consecutive records should be consistent with the reported speeds. If a taxi has not moved significantly between two consecutive records, it cannot have been traveling at high speed. This constraint complements existing checks that detect large distances from low speeds by instead detecting high speeds from small distances, which may indicate sensor faults or GPS noise."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, and the geographic distance between the positions recorded in v1 and v2 is sufficiently small, then the speed recorded in v1 is sufficiently low and the speed recorded in v2 is sufficiently low."
+}

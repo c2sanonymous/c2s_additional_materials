@@ -1,0 +1,322 @@
+{
+  "constraint_id": 1,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 4,
+    "generation_seconds": 342.245521068573,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 96.51362887490541,
+      "structure_and_signatures": 7.860602207947522,
+      "symbolic_implementations": 116.11359029216692,
+      "symbol_instantiations": 121.55354074994102
+    },
+    "request_elapsed_seconds": 342.04136212496087,
+    "unattributed_elapsed_seconds": 0.2041589436121285,
+    "token_usage": {
+      "input": {
+        "total_tokens": 187337,
+        "details": {
+          "cached_tokens": 4864
+        }
+      },
+      "output": {
+        "total_tokens": 6776,
+        "details": {
+          "reasoning_tokens": 76
+        }
+      },
+      "total_tokens": 194113
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1608
+          },
+          "output": {
+            "total_tokens": 660
+          },
+          "total_tokens": 2268
+        },
+        "elapsed_seconds": 96.51362887490541,
+        "raw_usage": {
+          "input_tokens": 1608,
+          "output_tokens": 660,
+          "total_tokens": 2268
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2941
+          },
+          "output": {
+            "total_tokens": 284,
+            "details": {
+              "reasoning_tokens": 76
+            }
+          },
+          "total_tokens": 3225
+        },
+        "elapsed_seconds": 7.860602207947522,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_060656054996c7a3016a9d4dac920487d19086ed32fad88816": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1449,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1449,
+                "output_tokens": 0
+              },
+              "msg_060656054996c7a3016a9d4dac921c87d18dcf0a780f624bf5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 171,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 171,
+                "output_tokens": 0
+              },
+              "msg_060656054996c7a3016a9d4dac922c87d1b07cd57787817b5e": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "rs_060656054996c7a3016a9d4dad34c087d1903972696746f786": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 76
+              },
+              "msg_060656054996c7a3016a9d4daed8a087d182abd8dc2b595e09": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 208
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 208
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 2941,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 284,
+          "output_tokens_details": {
+            "reasoning_tokens": 76
+          },
+          "total_tokens": 3225
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5179
+          },
+          "output": {
+            "total_tokens": 1131
+          },
+          "total_tokens": 6310
+        },
+        "elapsed_seconds": 116.11359029216692,
+        "raw_usage": {
+          "input_tokens": 5179,
+          "output_tokens": 1131,
+          "total_tokens": 6310
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 177609,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 4701
+          },
+          "total_tokens": 182310
+        },
+        "elapsed_seconds": 121.55354074994102,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 177609,
+          "output_tokens": 4701,
+          "total_tokens": 182310,
+          "input_tokens_details": {
+            "cached_tokens": 4864
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "A taxi reporting sufficiently low speeds in consecutive driving states should remain geographically close between those states.",
+      "goal": "Detect inconsistent records in which a taxi appears nearly stationary according to its speed readings but its reported GPS position changes substantially.",
+      "design_rationale": "A taxi that is stopped or moving very slowly should not experience a large spatial displacement over consecutive observations; a substantial change suggests GPS error, incorrect speed sensing, or another data anomaly."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 has the immediately subsequent grpid after v1, v2 occurs after v1 in time, and the speed recorded in both contexts is sufficiently small, then the geographic distance between their recorded longitude and latitude positions is within a small acceptable range.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 has the immediately subsequent grpid after v1",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 occurs after v1 in time, and the speeds recorded in both v1 and v2 are sufficiently small",
+        "implementation": "v2.timestamp > v1.timestamp && v1.speed <= NTHRESHOLD1 && v2.speed <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic distance between the longitude and latitude positions recorded in v1 and v2 is within a small acceptable range",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 10.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.25
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "A taxi reporting sufficiently low speeds in consecutive driving states should remain geographically close between those states.",
+      "goal": "Detect inconsistent records in which a taxi appears nearly stationary according to its speed readings but its reported GPS position changes substantially.",
+      "design_rationale": "A taxi that is stopped or moving very slowly should not experience a large spatial displacement over consecutive observations; a substantial change suggests GPS error, incorrect speed sensing, or another data anomaly."
+    },
+    "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 has the immediately subsequent grpid after v1, v2 occurs after v1 in time, and the speed recorded in both contexts is sufficiently small, then the geographic distance between their recorded longitude and latitude positions is within a small acceptable range.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 has the immediately subsequent grpid after v1",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 occurs after v1 in time, and the speeds recorded in both v1 and v2 are sufficiently small",
+        "implementation": "v2.timestamp > v1.timestamp && v1.speed <= 10.0 && v2.speed <= 10.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the geographic distance between the longitude and latitude positions recorded in v1 and v2 is within a small acceptable range",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= 0.25",
+        "restrictions": []
+      }
+    ]
+  }
+}

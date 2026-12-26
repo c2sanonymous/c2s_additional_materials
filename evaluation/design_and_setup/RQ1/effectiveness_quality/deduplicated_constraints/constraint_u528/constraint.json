@@ -1,0 +1,59 @@
+{
+  "intent": {
+    "content": "When a taxi is moving at high speed, subsequent consecutive contexts should show continued movement rather than remaining stationary.",
+    "goal": "Detect anomalies where a vehicle transitions abruptly from high-speed motion to a stationary state without deceleration, indicating potential GPS freezing or data transmission errors.",
+    "design_rationale": "A taxi traveling at high speed cannot instantaneously stop at the same location; physical momentum requires gradual deceleration over distance. If a high-speed context is followed by a near-zero speed context at nearly the same GPS coordinates, this violates physical constraints and suggests sensor malfunction or data corruption."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and v1 reports a speed above a certain high threshold, then either the speed reported in v2 is above a certain minimum threshold or the haversine distance between their GPS locations exceeds a certain minimum distance threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) implies (bfunc4(v2) or bfunc5(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are consecutive records of that vehicle",
+      "implementation": "abs(v1.grpid - v2.grpid) == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "v1 reports a speed above a certain high threshold",
+      "implementation": "v1.speed > 70.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "v2 reports a speed above a certain minimum threshold",
+      "implementation": "v2.speed > 10.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS locations of v1 and v2 exceeds a certain minimum distance threshold",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > 0.02",
+      "restrictions": []
+    }
+  ]
+}

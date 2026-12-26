@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 with the same carid, where v2.grpid is at least 2 greater than v1.grpid, there exists a context v3 such that v3.carid equals v1.carid and v3.grpid equals v1.grpid plus 1.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <exists var="v3" in="ctx1">
+          <bfunc id="2"/>
+        </exists>
+      </implies>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,182 @@
+{
+  "success": true,
+  "total_time": 332.73208117485046,
+  "reimagine_rollback_count": 0,
+  "model": {
+    "provider": "lemon",
+    "model_id": "claude-sonnet-5",
+    "config": "lemon:claude-sonnet-5",
+    "output_mode": "json",
+    "reasoning_effort": "high",
+    "effective_reasoning_effort": "high"
+  },
+  "token_usage": {
+    "input": {
+      "total_tokens": 44788
+    },
+    "output": {
+      "total_tokens": 57751
+    },
+    "total_tokens": 102539
+  },
+  "llm_requests": [
+    {
+      "request_index": 1,
+      "response_model": "IntentAndSemantics",
+      "status": "transport_error",
+      "token_usage": {},
+      "error": "Lemon Anthropic stream failed: {'error': {'message': 'upstream stream disconnected: connection reset by peer', 'type': 'stream_read_error'}, 'type': 'error'}",
+      "transport_retry": 1,
+      "retry_delay_seconds": 2
+    },
+    {
+      "request_index": 2,
+      "response_model": "IntentAndSemantics",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 6149
+        },
+        "output": {
+          "total_tokens": 52228
+        },
+        "total_tokens": 58377
+      },
+      "raw_usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 6149,
+        "output_tokens": 52228,
+        "service_tier": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 50464
+        }
+      }
+    },
+    {
+      "request_index": 3,
+      "response_model": "StructureAndSignatures",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 9070
+        },
+        "output": {
+          "total_tokens": 1264
+        },
+        "total_tokens": 10334
+      },
+      "raw_usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 9070,
+        "output_tokens": 1264,
+        "service_tier": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 929
+        }
+      }
+    },
+    {
+      "request_index": 4,
+      "response_model": "BfuncImplementationWithCheck",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 14278
+        },
+        "output": {
+          "total_tokens": 2634
+        },
+        "total_tokens": 16912
+      },
+      "raw_usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 14278,
+        "output_tokens": 2634,
+        "service_tier": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 2501
+        }
+      }
+    },
+    {
+      "request_index": 5,
+      "response_model": "Units",
+      "status": "succeeded",
+      "token_usage": {
+        "input": {
+          "total_tokens": 15291
+        },
+        "output": {
+          "total_tokens": 1625
+        },
+        "total_tokens": 16916
+      },
+      "raw_usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "not_available",
+        "input_tokens": 15291,
+        "output_tokens": 1625,
+        "service_tier": "standard",
+        "output_tokens_details": {
+          "thinking_tokens": 1429
+        }
+      }
+    }
+  ],
+  "reimagine_attempts": [
+    {
+      "attempt_number": 1,
+      "result": "success",
+      "duplicate_with": null,
+      "time_cost": 332.731568813324,
+      "ias": {
+        "time_cost": 291.37062215805054,
+        "semantic_duplicate_count": 0,
+        "llm_call_count": 1
+      },
+      "rewrites": [
+        {
+          "attempt_number": 1,
+          "result": "success",
+          "time_cost": 41.286081075668335,
+          "sas_stats": {
+            "time_cost": 10.957569122314453,
+            "syntax_error_count": 0,
+            "semantic_error_count": 0,
+            "llm_call_count": 1
+          },
+          "impl_stats": {
+            "time_cost": 30.32844376564026,
+            "syntax_error_count": 0,
+            "consistency_error_count": 0,
+            "unit_error_count": 0,
+            "llm_call_count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

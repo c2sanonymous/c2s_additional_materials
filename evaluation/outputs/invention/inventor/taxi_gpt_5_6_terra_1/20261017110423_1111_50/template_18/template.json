@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The constraint checks that consecutive contexts identified as belonging to the same taxi are separated by at least a minimum reporting interval.",
+    "goal": "Detect duplicate, excessively bursty, or timestamp-resolved records that could distort trajectory reconstruction and downstream dispatching or route-planning analyses.",
+    "design_rationale": "The collector is expected to produce driving-state reports at a meaningful temporal resolution. Two consecutive records for the same taxi that are nearly simultaneous may reflect duplicated transmissions, timestamping problems, or sensor-processing artifacts rather than two independently useful observations. Requiring a minimum interval complements the existing upper-bound reporting-interval constraint by checking both sides of the expected sampling window."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 is exactly one greater than the grpid recorded in v1, then the timestamp difference between v2 and v1 is not less than a certain minimum reporting interval.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid recorded in v1 equals the carid recorded in v2.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid recorded in v2 is exactly one greater than the grpid recorded in v1.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp recorded in v2 minus the timestamp recorded in v1 is not less than a certain minimum reporting interval.",
+      "implementation": "v2.timestamp - v1.timestamp >= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

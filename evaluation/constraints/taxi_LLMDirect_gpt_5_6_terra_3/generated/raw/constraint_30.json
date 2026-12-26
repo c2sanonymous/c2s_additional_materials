@@ -1,0 +1,986 @@
+{
+  "constraint_id": 30,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 179.27998089790344,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 62.978057333035395,
+      "structure_and_signatures": 53.645626957993954,
+      "symbolic_implementations": 44.68399408296682,
+      "symbol_instantiations": 14.986514874966815
+    },
+    "request_elapsed_seconds": 176.29419324896298,
+    "unattributed_elapsed_seconds": 2.985787648940459,
+    "token_usage": {
+      "input": {
+        "total_tokens": 203993,
+        "details": {
+          "cached_tokens": 19456
+        }
+      },
+      "output": {
+        "total_tokens": 8417,
+        "details": {
+          "reasoning_tokens": 6294
+        }
+      },
+      "total_tokens": 212410
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3605
+          },
+          "output": {
+            "total_tokens": 1278,
+            "details": {
+              "reasoning_tokens": 1034
+            }
+          },
+          "total_tokens": 4883
+        },
+        "elapsed_seconds": 27.628774458076805,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_0afbc2146b36b95b016a9ec7c624e487d0b08b5f85156da533": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 3446,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 3446,
+                "output_tokens": 0
+              },
+              "rs_0afbc2146b36b95b016a9ec7c6efa087d081b062a472e7e72c": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_0afbc2146b36b95b016a9ec7d0fd8487d09e25fe7c1077fa7f": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "msg_0afbc2146b36b95b016a9ec7daf6a087d08e38389b87797562": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 244
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 244
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 3605,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1278,
+          "output_tokens_details": {
+            "reasoning_tokens": 1034
+          },
+          "total_tokens": 4883
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same taxi, the group number of v2 is exactly one greater than that of v1, the timestamp of v2 is later than the timestamp of v1, the timestamp interval between them is sufficiently short, and the haversine distance between their GPS positions is sufficiently small, then the recorded speeds in both v1 and v2 are sufficiently small."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4217,
+            "details": {
+              "cached_tokens": 2816
+            }
+          },
+          "output": {
+            "total_tokens": 1707,
+            "details": {
+              "reasoning_tokens": 1410
+            }
+          },
+          "total_tokens": 5924
+        },
+        "elapsed_seconds": 35.34928287495859,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_0861d19d2a47defb016a9ec7e141a087d0b7bf45f02cb85169": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 2659,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 2659,
+                    "input_tokens": 3446,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 3446,
+                "output_tokens": 0
+              },
+              "msg_0861d19d2a47defb016a9ec7e141c087d0875af775ffe8bc32": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 244,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 244,
+                "output_tokens": 0
+              },
+              "msg_0861d19d2a47defb016a9ec7e141d887d08901fea8c3bdf66b": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 368,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 368,
+                "output_tokens": 0
+              },
+              "rs_0861d19d2a47defb016a9ec7e1fd6087d0a82dfcf68e958e44": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_0861d19d2a47defb016a9ec7ebf3d487d0b769aa18df2eb900": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_0861d19d2a47defb016a9ec7f6db0487d0a55c6014d11b9f19": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 376
+              },
+              "msg_0861d19d2a47defb016a9ec7fe22f087d0a16db0d6eb366202": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 297
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 297
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 157,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 4217,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2816
+          },
+          "output_tokens": 1707,
+          "output_tokens_details": {
+            "reasoning_tokens": 1410
+          },
+          "total_tokens": 5924
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5676,
+            "details": {
+              "cached_tokens": 3840
+            }
+          },
+          "output": {
+            "total_tokens": 2730,
+            "details": {
+              "reasoning_tokens": 2282
+            }
+          },
+          "total_tokens": 8406
+        },
+        "elapsed_seconds": 53.645626957993954,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_094afccbb0cfb19a016a9ec806444087d08d9153a85611200f": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 3446,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 3446,
+                    "input_tokens": 3446,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 3446,
+                "output_tokens": 0
+              },
+              "msg_094afccbb0cfb19a016a9ec806445c87d09bc519fba3c10d8f": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 237,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 237,
+                    "input_tokens": 244,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 244,
+                "output_tokens": 0
+              },
+              "msg_094afccbb0cfb19a016a9ec806447087d08ca55a2cd3138c9a": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 368,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 368,
+                "output_tokens": 0
+              },
+              "msg_094afccbb0cfb19a016a9ec806448487d09eab16e8fdeb5745": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 297,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 297,
+                "output_tokens": 0
+              },
+              "msg_094afccbb0cfb19a016a9ec806449487d091da5efe6b572cb2": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "rs_094afccbb0cfb19a016a9ec8077bec87d094fd6f54186073f3": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_094afccbb0cfb19a016a9ec810f04087d082b575acd2d3d703": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_094afccbb0cfb19a016a9ec81a7fd487d0aee27acb66c4393a": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_094afccbb0cfb19a016a9ec8239ce087d0adf8651c39658b36": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_094afccbb0cfb19a016a9ec82cc80487d0ae6a83956e48bdd6": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 212
+              },
+              "msg_094afccbb0cfb19a016a9ec830976887d0819b34ba04cad2e6": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 448
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 448
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 157,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 5676,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 3840
+          },
+          "output_tokens": 2730,
+          "output_tokens_details": {
+            "reasoning_tokens": 2282
+          },
+          "total_tokens": 8406
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8147,
+            "details": {
+              "cached_tokens": 4864
+            }
+          },
+          "output": {
+            "total_tokens": 2140,
+            "details": {
+              "reasoning_tokens": 1089
+            }
+          },
+          "total_tokens": 10287
+        },
+        "elapsed_seconds": 44.68399408296682,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_0cdad73927b34736016a9ec83bb51087d0895f4c73700c5294": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 3446,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 3446,
+                    "input_tokens": 3446,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 3446,
+                "output_tokens": 0
+              },
+              "msg_0cdad73927b34736016a9ec83bb53c87d09a37b10d2043cd8d": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 244,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 244,
+                    "input_tokens": 244,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 244,
+                "output_tokens": 0
+              },
+              "msg_0cdad73927b34736016a9ec83bb55c87d0bcdcc3872bc6d42f": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 368,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 368,
+                    "input_tokens": 368,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 368,
+                "output_tokens": 0
+              },
+              "msg_0cdad73927b34736016a9ec83bb57487d080a8cad8ba67e8e0": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 297,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 297,
+                    "input_tokens": 297,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 297,
+                "output_tokens": 0
+              },
+              "msg_0cdad73927b34736016a9ec83bb58887d0b172325fef9ccf0b": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 352,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 352,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_0cdad73927b34736016a9ec83bb59c87d0a0158187b3a20c6c": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 448,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 448,
+                "output_tokens": 0
+              },
+              "msg_0cdad73927b34736016a9ec83bb5b487d09445725cb3c9ac32": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 2023,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2023,
+                "output_tokens": 0
+              },
+              "rs_0cdad73927b34736016a9ec83c5b4087d0aa4918f1e48bc6a5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 516
+              },
+              "rs_0cdad73927b34736016a9ec845af9c87d0990b9cbfb7fd0073": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 518
+              },
+              "rs_0cdad73927b34736016a9ec84f020c87d0bc8a3d948f3660a5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 0,
+                "output_tokens": 55
+              },
+              "msg_0cdad73927b34736016a9ec84ffe2087d0ac2cbc2a0d5ce556": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 1051
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 1051
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 157,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 8147,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 4864
+          },
+          "output_tokens": 2140,
+          "output_tokens_details": {
+            "reasoning_tokens": 1089
+          },
+          "total_tokens": 10287
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 182348,
+            "details": {
+              "cached_tokens": 7936
+            }
+          },
+          "output": {
+            "total_tokens": 562,
+            "details": {
+              "reasoning_tokens": 479
+            }
+          },
+          "total_tokens": 182910
+        },
+        "elapsed_seconds": 14.986514874966815,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "attribution": {
+            "items": {
+              "msg_0f39592b623eab07016a9ec8697ef487d0bccc0e3902855ffe": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 3446,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 3446,
+                    "input_tokens": 3446,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 3446,
+                "output_tokens": 0
+              },
+              "msg_0f39592b623eab07016a9ec8697f1087d095f81328844fc980": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 244,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 244,
+                    "input_tokens": 244,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 244,
+                "output_tokens": 0
+              },
+              "msg_0f39592b623eab07016a9ec8697f2487d0a2d0695399d5ffda": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 368,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 368,
+                    "input_tokens": 368,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 368,
+                "output_tokens": 0
+              },
+              "msg_0f39592b623eab07016a9ec8697f3487d0ba732ff63f84f7f3": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 297,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 297,
+                    "input_tokens": 297,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 297,
+                "output_tokens": 0
+              },
+              "msg_0f39592b623eab07016a9ec8697f4887d0872aa5e147849d1b": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 1162,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 1162,
+                    "input_tokens": 1162,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1162,
+                "output_tokens": 0
+              },
+              "msg_0f39592b623eab07016a9ec8697f5887d087be450ef71c6e9c": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 448,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 448,
+                    "input_tokens": 448,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 448,
+                "output_tokens": 0
+              },
+              "msg_0f39592b623eab07016a9ec8697f6c87d0baa62068fe6cbbd8": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 1814,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 1814,
+                    "input_tokens": 2023,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 2023,
+                "output_tokens": 0
+              },
+              "msg_0f39592b623eab07016a9ec8697f7c87d0b03d8084137aac10": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 1051,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 1051,
+                "output_tokens": 0
+              },
+              "msg_0f39592b623eab07016a9ec8697f9087d0bae24457122fbba5": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 173150,
+                    "output_tokens": 0
+                  }
+                ],
+                "input_tokens": 173150,
+                "output_tokens": 0
+              },
+              "rs_0f39592b623eab07016a9ec86b967087d0ad51dc643b207118": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "input_tokens": 2,
+                "output_tokens": 479
+              },
+              "msg_0f39592b623eab07016a9ec874334887d0929b44b91db8c2ec": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "content": [
+                  {
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 83
+                  }
+                ],
+                "input_tokens": 0,
+                "output_tokens": 83
+              }
+            },
+            "request_fields": {
+              "instructions": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 157,
+                "input_tokens": 157,
+                "output_tokens": 0
+              }
+            }
+          },
+          "input_tokens": 182348,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 7936
+          },
+          "output_tokens": 562,
+          "output_tokens_details": {
+            "reasoning_tokens": 479
+          },
+          "total_tokens": 182910
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The direction recorded at a taxi's middle context should agree with the net GPS travel direction across a short, nearly straight three-context trajectory.",
+      "goal": "Detect unreliable heading measurements by comparing the middle context's recorded direction with the bearing implied by positions immediately before and after it.",
+      "design_rationale": "When a taxi travels through two consecutive segments with closely aligned bearings, its net displacement provides a reliable estimate of its travel direction. If the taxi is moving sufficiently fast at the middle context, a substantial mismatch between that heading and the net GPS-derived bearing may indicate a direction-sensor error or an incorrect position report."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, the group number of v2 is exactly one greater than that of v1, the group number of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both timestamp intervals are sufficiently short, both haversine displacements between consecutive contexts are sufficiently large, the absolute circular difference between the bearing from v1 to v2 and the bearing from v2 to v3 is within a certain angular tolerance, and the recorded speed in v2 is sufficiently high, then the absolute circular difference between the bearing from the position in v1 to the position in v3 and the direction recorded in v2 is within a certain angular tolerance.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1,v2,v3) and (bfunc2(v1,v2,v3) and (bfunc3(v1,v2,v3) and (bfunc4(v1,v2,v3) and (bfunc5(v1,v2,v3) and (bfunc6(v1,v2,v3) and bfunc7(v1,v2))))))) implies bfunc8(v1,v2,v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the group number of v2 is exactly one greater than that of v1, and the group number of v3 is exactly one greater than that of v2",
+        "implementation": "v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the timestamps of v1, v2, and v3 are strictly increasing",
+        "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "both timestamp intervals between consecutive contexts are sufficiently short",
+        "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v3.timestamp - v2.timestamp <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "both haversine displacements between consecutive contexts are sufficiently large",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)),sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) >= NTHRESHOLD2 && 6371.0 × 2 × atan2(sqrt(sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2)),sqrt(1 - (sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2)))) >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the absolute circular difference between the bearing from v1 to v2 and the bearing from v2 to v3 is within a certain angular tolerance",
+        "implementation": "min(abs(((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)),cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360) - ((degrees(atan2(sin(radians(v3.longitude - v2.longitude)) × cos(radians(v3.latitude)),cos(radians(v2.latitude)) × sin(radians(v3.latitude)) - sin(radians(v2.latitude)) × cos(radians(v3.latitude)) × cos(radians(v3.longitude - v2.longitude)))) + 360) % 360)),360 - abs(((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)),cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360) - ((degrees(atan2(sin(radians(v3.longitude - v2.longitude)) × cos(radians(v3.latitude)),cos(radians(v2.latitude)) × sin(radians(v3.latitude)) - sin(radians(v2.latitude)) × cos(radians(v3.latitude)) × cos(radians(v3.longitude - v2.longitude)))) + 360) % 360))) <= NTHRESHOLD4",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the recorded speed in v2 is sufficiently high",
+        "implementation": "v2.speed >= NTHRESHOLD3",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc8",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the absolute circular difference between the bearing from the position in v1 to the position in v3 and the direction recorded in v2 is within a certain angular tolerance",
+        "implementation": "min(abs(((degrees(atan2(sin(radians(v3.longitude - v1.longitude)) × cos(radians(v3.latitude)),cos(radians(v1.latitude)) × sin(radians(v3.latitude)) - sin(radians(v1.latitude)) × cos(radians(v3.latitude)) × cos(radians(v3.longitude - v1.longitude)))) + 360) % 360) - v2.direction),360 - abs(((degrees(atan2(sin(radians(v3.longitude - v1.longitude)) × cos(radians(v3.latitude)),cos(radians(v1.latitude)) × sin(radians(v3.latitude)) - sin(radians(v1.latitude)) × cos(radians(v3.latitude)) × cos(radians(v3.longitude - v1.longitude)))) + 360) % 360) - v2.direction)) <= NTHRESHOLD5",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.1
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 40.0
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 30.0
+      },
+      {
+        "symbol": "NTHRESHOLD5",
+        "value": 45.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The direction recorded at a taxi's middle context should agree with the net GPS travel direction across a short, nearly straight three-context trajectory.",
+      "goal": "Detect unreliable heading measurements by comparing the middle context's recorded direction with the bearing implied by positions immediately before and after it.",
+      "design_rationale": "When a taxi travels through two consecutive segments with closely aligned bearings, its net displacement provides a reliable estimate of its travel direction. If the taxi is moving sufficiently fast at the middle context, a substantial mismatch between that heading and the net GPS-derived bearing may indicate a direction-sensor error or an incorrect position report."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, the group number of v2 is exactly one greater than that of v1, the group number of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both timestamp intervals are sufficiently short, both haversine displacements between consecutive contexts are sufficiently large, the absolute circular difference between the bearing from v1 to v2 and the bearing from v2 to v3 is within a certain angular tolerance, and the recorded speed in v2 is sufficiently high, then the absolute circular difference between the bearing from the position in v1 to the position in v3 and the direction recorded in v2 is within a certain angular tolerance.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1,v2,v3) and (bfunc2(v1,v2,v3) and (bfunc3(v1,v2,v3) and (bfunc4(v1,v2,v3) and (bfunc5(v1,v2,v3) and (bfunc6(v1,v2,v3) and bfunc7(v1,v2))))))) implies bfunc8(v1,v2,v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the group number of v2 is exactly one greater than that of v1, and the group number of v3 is exactly one greater than that of v2",
+        "implementation": "v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the timestamps of v1, v2, and v3 are strictly increasing",
+        "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "both timestamp intervals between consecutive contexts are sufficiently short",
+        "implementation": "v2.timestamp - v1.timestamp <= 30.0 && v3.timestamp - v2.timestamp <= 30.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "both haversine displacements between consecutive contexts are sufficiently large",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)),sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) >= 0.1 && 6371.0 × 2 × atan2(sqrt(sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2)),sqrt(1 - (sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2)))) >= 0.1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the absolute circular difference between the bearing from v1 to v2 and the bearing from v2 to v3 is within a certain angular tolerance",
+        "implementation": "min(abs(((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)),cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360) - ((degrees(atan2(sin(radians(v3.longitude - v2.longitude)) × cos(radians(v3.latitude)),cos(radians(v2.latitude)) × sin(radians(v3.latitude)) - sin(radians(v2.latitude)) × cos(radians(v3.latitude)) × cos(radians(v3.longitude - v2.longitude)))) + 360) % 360)),360 - abs(((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)),cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360) - ((degrees(atan2(sin(radians(v3.longitude - v2.longitude)) × cos(radians(v3.latitude)),cos(radians(v2.latitude)) × sin(radians(v3.latitude)) - sin(radians(v2.latitude)) × cos(radians(v3.latitude)) × cos(radians(v3.longitude - v2.longitude)))) + 360) % 360))) <= 30.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the recorded speed in v2 is sufficiently high",
+        "implementation": "v2.speed >= 40.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc8",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "the absolute circular difference between the bearing from the position in v1 to the position in v3 and the direction recorded in v2 is within a certain angular tolerance",
+        "implementation": "min(abs(((degrees(atan2(sin(radians(v3.longitude - v1.longitude)) × cos(radians(v3.latitude)),cos(radians(v1.latitude)) × sin(radians(v3.latitude)) - sin(radians(v1.latitude)) × cos(radians(v3.latitude)) × cos(radians(v3.longitude - v1.longitude)))) + 360) % 360) - v2.direction),360 - abs(((degrees(atan2(sin(radians(v3.longitude - v1.longitude)) × cos(radians(v3.latitude)),cos(radians(v1.latitude)) × sin(radians(v3.latitude)) - sin(radians(v1.latitude)) × cos(radians(v3.latitude)) × cos(radians(v3.longitude - v1.longitude)))) + 360) % 360) - v2.direction)) <= 45.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

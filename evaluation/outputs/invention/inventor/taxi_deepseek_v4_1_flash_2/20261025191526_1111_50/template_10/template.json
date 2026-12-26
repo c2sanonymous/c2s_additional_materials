@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The instantaneous speed recorded in each context is within a physically plausible range for a taxi.",
+    "goal": "Detect records with impossible or erroneous speed values, such as negative speeds or speeds exceeding a reasonable maximum, which may indicate sensor faults, unit conversion errors, or data corruption.",
+    "design_rationale": "A taxi's speed cannot be negative, and in urban driving it should not exceed a plausible upper bound (e.g., legal speed limit plus tolerance). Validating this basic physical range ensures data sanity before more complex kinematic checks and prevents faulty speed values from propagating into downstream services like dispatching and route planning."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is non-negative and does not exceed a certain plausible maximum.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed recorded in context v1 is non-negative and does not exceed a certain plausible maximum.",
+      "implementation": "v1.speed >= NTHRESHOLD1 && v1.speed <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

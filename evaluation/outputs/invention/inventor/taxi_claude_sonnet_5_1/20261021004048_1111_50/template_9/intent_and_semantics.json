@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "When two consecutive contexts of the same vehicle both record a speed below a sufficiently low threshold, the haversine distance between their GPS positions does not exceed a certain small upper bound.",
+    "goal": "Detect GPS anomalies or phantom position jumps that occur when a vehicle is essentially stationary across two consecutive records.",
+    "design_rationale": "A taxi that is at or near rest in two consecutive records should exhibit negligible positional displacement. A large GPS displacement under near-zero reported speeds is physically impossible for an urban taxi and indicates sensor malfunction, GPS noise, or erroneous data association — anomalies that cannot be caught by checking individual speed bounds or individual position validity in isolation."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, and both the speed recorded in v1 and the speed recorded in v2 are below a certain sufficiently low threshold, the haversine distance computed from the longitude and latitude of v1 and the longitude and latitude of v2 does not exceed a certain small upper bound."
+}

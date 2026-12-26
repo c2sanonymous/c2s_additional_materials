@@ -1,0 +1,50 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (not (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3) and bfunc5(v1, v2, v3)))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 have pairwise different carid (they belong to three different taxis)."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 are pairwise within the same time period (the timestamp difference between any pair among them does not exceed a certain value)."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the distance between any two of v1, v2, and v3 does not exceed a certain value."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute angular difference between the directions of any two of v1, v2, and v3 does not exceed a certain small value."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the instantaneous speeds of at least one pair among v1, v2, and v3 exceeds a certain value (i.e., the maximum pairwise speed difference exceeds a threshold)."
+    }
+  ]
+}

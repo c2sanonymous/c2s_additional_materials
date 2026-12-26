@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that when two contexts from the same taxi are recorded within a short time interval and both indicate a high speed, the geographic distance between the two contexts must exceed a certain lower bound.",
+    "goal": "Detect anomalies where a taxi's reported speed is high but its position barely changes over a short time period, which may indicate GPS drift, speed sensor errors, or data corruption.",
+    "design_rationale": "For a moving vehicle, a high instantaneous speed over a sufficiently long time interval implies a non-negligible displacement. If the recorded positions are too close despite high speeds, the data is physically inconsistent and should be flagged."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the absolute difference between their timestamps is positive and within a certain range, and both the speed recorded in v1 and the speed recorded in v2 are above a certain threshold, the geographic distance between v1 and v2 computed from their longitude and latitude exceeds a certain lower bound."
+}

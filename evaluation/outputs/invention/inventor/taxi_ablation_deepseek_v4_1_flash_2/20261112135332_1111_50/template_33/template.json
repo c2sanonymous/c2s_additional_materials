@@ -1,0 +1,59 @@
+{
+  "intent": {
+    "content": "The change in angular rate (heading change rate) between two consecutive short intervals of the same taxi is bounded when the taxi is traveling at sufficiently high speed.",
+    "goal": "Detect physically implausible abrupt changes in the rate of heading change across consecutive contexts, which may indicate GPS heading noise, sensor error, or timestamp misalignment.",
+    "design_rationale": "At high speed, a taxi's steering and yaw dynamics prevent the angular velocity from changing sharply over a short time; comparing the heading change rate of two adjacent intervals provides a robust check on directional continuity without relying on a single direction reading."
+  },
+  "semantics": "For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2's grpid equals v1's grpid plus one, v3's grpid equals v2's grpid plus one, both timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are positive and within a certain short time window, and the speeds recorded in v1, v2, and v3 are sufficiently high, the absolute difference between the angular rate from v1 to v2, computed as the smaller angular difference between v1's direction and v2's direction divided by (v2.timestamp - v1.timestamp), and the angular rate from v2 to v3, computed as the smaller angular difference between v2's direction and v3's direction divided by (v3.timestamp - v2.timestamp), divided by the average of the two timestamp differences, does not exceed a certain maximum angular acceleration bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3)) implies bfunc4(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi, v2's grpid equals v1's grpid plus one, and v3's grpid equals v2's grpid plus one",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "both timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are positive and within a certain short time window",
+      "implementation": "(v2.timestamp - v1.timestamp) > 0 && (v3.timestamp - v2.timestamp) > 0 && (v2.timestamp - v1.timestamp) <= NTHRESHOLD1 && (v3.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speeds recorded in v1, v2, and v3 are sufficiently high",
+      "implementation": "v1.speed > NTHRESHOLD2 && v2.speed > NTHRESHOLD2 && v3.speed > NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 >= 30"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the angular rate from v1 to v2, computed as the smaller angular difference between v1's direction and v2's direction divided by (v2.timestamp - v1.timestamp), and the angular rate from v2 to v3, computed as the smaller angular difference between v2's direction and v3's direction divided by (v3.timestamp - v2.timestamp), divided by the average of the two timestamp differences, does not exceed a certain maximum angular acceleration bound",
+      "implementation": "abs(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) ÷ (v2.timestamp - v1.timestamp) - min(abs(v2.direction - v3.direction), 360 - abs(v2.direction - v3.direction)) ÷ (v3.timestamp - v2.timestamp)) ÷ (((v2.timestamp - v1.timestamp) + (v3.timestamp - v2.timestamp)) ÷ 2) <= NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

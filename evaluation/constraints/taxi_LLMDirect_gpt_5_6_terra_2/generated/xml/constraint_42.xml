@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if they belong to the same taxi, each context has the immediately subsequent grpid after the preceding context, and each timestamp occurs after the preceding timestamp, then the recorded speeds must not alternate between significantly higher and significantly lower values across all three successive transitions; that is, it is not the case that either (the speed in v1 is significantly greater than the speed in v2, the speed in v3 is significantly greater than the speed in v2, and the speed in v3 is significantly greater than the speed in v4) or (the speed in v1 is significantly lower than the speed in v2, the speed in v3 is significantly lower than the speed in v2, and the speed in v3 is significantly lower than the speed in v4).
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <not>
+          <bfunc id="2"/>
+        </not>
+      </implies>
+    </forall>
+  </forall>
+</formula>

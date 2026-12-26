@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "The heading change between two consecutive contexts of the same taxi is consistent with its speed, such that a sharp turn is only allowed when the taxi is moving slowly.",
+    "goal": "Detect unrealistic sharp turns at high speed, which may indicate errors in direction or speed sensors.",
+    "design_rationale": "In urban driving, a taxi cannot undergo a very large orientation change within a very short time while maintaining high speed; physically, sharp maneuvers require low speeds. Therefore, if consecutive records show a large direction change over a short interval, the reported speed should be low."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid, v2.grpid equals v1.grpid plus 1, the timestamp of v2 is later than the timestamp of v1, the time difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the absolute angular difference between the direction reported in v1 and the direction reported in v2 is significantly large, then the speed reported in v1 is sufficiently low.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus 1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is later than v1.timestamp",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the time difference between v2.timestamp and v1.timestamp is positive and sufficiently small",
+      "implementation": "(v2.timestamp - v1.timestamp) > 0 && (v2.timestamp - v1.timestamp) <= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the direction reported in v1 and the direction reported in v2 is significantly large",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) >= 90.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed reported in v1 is sufficiently low",
+      "implementation": "v1.speed <= 10.0",
+      "restrictions": []
+    }
+  ]
+}

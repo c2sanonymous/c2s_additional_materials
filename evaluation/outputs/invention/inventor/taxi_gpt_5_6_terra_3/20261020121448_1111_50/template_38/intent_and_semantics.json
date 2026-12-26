@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that the elapsed time between two non-consecutive reports from the same taxi is long enough to accommodate the change in their recorded speeds.",
+    "goal": "Detect implausible speed changes or timestamp inconsistencies across several reports.",
+    "design_rationale": "A taxi's speed cannot increase or decrease instantaneously. Comparing reports three sequence numbers apart checks a wider span than adjacent-report checks without assuming how the taxi moved between the endpoints. Separate acceleration and deceleration bounds allow for their differing physical limits."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly three greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, and both recorded speeds are nonnegative, then the speed of v2 minus the speed of v1, converted to meters per second, does not exceed a plausible upper bound on acceleration multiplied by the elapsed time, and the speed of v1 minus the speed of v2, converted to meters per second, does not exceed a plausible upper bound on deceleration multiplied by the elapsed time. Elapsed time is measured in seconds and the acceleration and deceleration bounds in meters per second squared."
+}

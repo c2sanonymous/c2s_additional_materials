@@ -1,0 +1,45 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2, and the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 exceeds a certain sufficiently low threshold indicating the vehicle is in motion, and the speed recorded in v2 exceeds that same threshold"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain small threshold indicating a consistent heading across the span"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the geographic coordinates of v1 and v2 exceeds a certain minimum displacement threshold sufficient to compute a reliable initial bearing"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimum angular difference between the initial bearing from the geographic position of v1 to the geographic position of v2 and the direction recorded in v1 does not exceed a certain moderate upper bound, and the minimum angular difference between that same initial bearing and the direction recorded in v2 does not exceed a certain moderate upper bound"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "intent": {
+    "content": "The constraint checks that a fast-moving taxi following closely behind another taxi has a heading consistent with the taxi ahead.",
+    "goal": "Detect implausible direction readings for taxis that appear to be in a car-following configuration, which may indicate compass, GPS, or data-association errors.",
+    "design_rationale": "When two different taxis are observed nearly simultaneously at short following distance and the bearing from the trailing taxi to the leading taxi aligns with the trailing taxi's travel direction, they are likely traveling along the same road or lane. At sufficiently high speeds, their headings should be similar; substantially different headings would be physically inconsistent with this apparent following relationship."
+  },
+  "semantics": "For any two contexts v1 and v2 from different taxis, with timestamps within the same short time period, sufficiently high recorded speeds, geographic distance within a short car-following range but not below a safe separation distance, and a geographic bearing from the position recorded in v1 to the position recorded in v2 within a small angular tolerance of the direction recorded in v1, the smallest circular angular difference between the directions recorded in v1 and v2 is within a reasonable lane-following tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carids recorded in v1 and v2 are different.",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamps recorded in v1 and v2 are within the same short time period.",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in both v1 and v2 are sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "30 <= NTHRESHOLD2 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic distance from the position recorded in v1 to the position recorded in v2 is within a short car-following range but is not below a safe separation distance, and the geographic bearing from the position recorded in v1 to the position recorded in v2 is within a small angular tolerance of the direction recorded in v1.",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) >= NTHRESHOLD3 && (6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD4 && abs((((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360) - v1.direction + 180) % 360 - 180) <= NTHRESHOLD5",
+      "restrictions": [
+        "0.005 <= NTHRESHOLD3 <= 0.02",
+        "0.03 <= NTHRESHOLD4 <= 0.15",
+        "0 < NTHRESHOLD5 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smallest circular angular difference between the directions recorded in v1 and v2 is within a reasonable lane-following tolerance.",
+      "implementation": "abs(((v1.direction - v2.direction + 180) % 360) - 180) <= NTHRESHOLD6",
+      "restrictions": []
+    }
+  ]
+}

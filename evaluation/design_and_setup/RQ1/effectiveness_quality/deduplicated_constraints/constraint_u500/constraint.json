@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "A taxi that reverses its recorded heading over a short sequence of consecutive contexts must slow down at the intermediate context.",
+    "goal": "Detect implausible abrupt heading reversals occurring while the taxi is reported to remain at high speed.",
+    "design_rationale": "A near-opposite change in vehicle heading usually represents a U-turn or reversal maneuver, which requires a taxi to reduce speed. A sustained high-speed reversal across closely spaced reports can indicate erroneous direction readings or mismatched contexts."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if v1, v2, and v3 belong to the same taxi, the group number of v2 is exactly one greater than that of v1, the group number of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, both timestamp intervals are sufficiently short, the recorded speeds in v1 and v3 are sufficiently high, and the absolute circular difference between the directions recorded in v1 and v3 is sufficiently close to 180 degrees, then the recorded speed in v2 is sufficiently low.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, and v2 is the consecutive context immediately after v1 for that taxi",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v2 is later than the timestamp of v1, and the timestamp interval between v1 and v2 is sufficiently short",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= 30.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the recorded speed in v1 is sufficiently high",
+      "implementation": "v1.speed >= 50.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the recorded speed in v2 is sufficiently low",
+      "implementation": "v2.speed <= 10.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "there exists a context immediately after v2 for the same taxi whose timestamp is later than that of v2 by a sufficiently short interval, whose recorded speed is sufficiently high, and whose recorded direction has an absolute circular difference from the direction in v1 that is sufficiently close to 180 degrees",
+      "implementation": "v2.speed >= 50.0 && abs(((v2.direction - v1.direction + 540) % 360) - 180) <= 45.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the recorded speed in v2 is sufficiently low",
+      "implementation": "v2.speed <= 10.0",
+      "restrictions": []
+    }
+  ]
+}

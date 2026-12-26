@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The constraint checks that two different taxis recorded at the exact same timestamp are not located too close to each other. Specifically, the geographic distance between their positions must exceed a certain minimum lower bound.",
+    "goal": "To detect potential GPS errors or sensor anomalies where two different taxis appear to be at nearly the same location at the same instant, which is physically improbable given vehicle dimensions and urban road layouts.",
+    "design_rationale": "In a city, taxis operate on roads and cannot occupy the same point at the same time. Even in dense traffic, there is a minimum physical separation between vehicles (e.g., due to vehicle length and safety distance). A very small distance between two taxis at the same timestamp likely indicates a data error, such as duplicate GPS readings or incorrect taxi identification."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis and the timestamp of v1 equals the timestamp of v2, the geographic distance between v1 and v2 computed from their longitude and latitude is greater than a certain lower bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v1 equals the timestamp of v2",
+      "implementation": "v1.timestamp == v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between v1 and v2 computed from their longitude and latitude is greater than a certain lower bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) > NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The grpid sequence number of a taxi is unique among all contexts belonging to that taxi.",
+    "goal": "Detect duplicate grpid values within the same taxi, which would make the ordering of contexts ambiguous and corrupt any analysis based on consecutive or non-consecutive contexts.",
+    "design_rationale": "The grpid field is defined as the sequence number of contexts within the same taxi, with consecutive contexts differing by one. Therefore, each grpid value should identify exactly one context for a given taxi. Duplicate grpid values indicate a data integrity error such as a duplicated record or a collection bug and must be flagged before grpid is used to establish temporal order or adjacency."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the grpid of v1 is equal to the grpid of v2, then the id of v1 is equal to the id of v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v1 is equal to the grpid of v2",
+      "implementation": "v1.grpid == v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the id of v1 is equal to the id of v2",
+      "implementation": "v1.id == v2.id",
+      "restrictions": []
+    }
+  ]
+}

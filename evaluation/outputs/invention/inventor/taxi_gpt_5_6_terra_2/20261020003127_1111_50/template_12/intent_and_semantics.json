@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that the rate of change in travel direction between consecutive driving-state contexts remains within a physically plausible bound while the taxi is moving at sufficiently high speeds.",
+    "goal": "Detect inconsistent heading measurements or implausible sharp turns that could degrade route planning, dispatch decisions, and traffic-state analysis.",
+    "design_rationale": "A moving taxi cannot rotate its direction arbitrarily quickly at substantial speed. Restricting the check to consecutive contexts of the same taxi and to intervals in which both reported speeds are sufficiently high avoids treating unstable headings during stopping or very slow maneuvers as errors."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, and where the speeds recorded in both v1 and v2 are sufficiently high, the circular absolute difference between the directions recorded in v1 and v2, divided by the difference between the timestamps recorded in v2 and v1, does not exceed a certain physically plausible upper bound."
+}

@@ -1,0 +1,85 @@
+{
+  "intent": {
+    "content": "Check that the separation between two taxis does not change faster than a plausible bound on their combined travel over a short, synchronized interval.",
+    "goal": "Detect cross-vehicle position or timing anomalies that would imply an implausibly large change in separation.",
+    "design_rationale": "The distance between two taxis can change by no more than the sum of the distances they travel. A bound on their combined travel, with an allowance for GPS error, therefore provides a physically meaningful collective check without assuming that the taxis follow the same road or travel in the same direction."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if v1 and v2 have the same carid, v3 and v4 have the same carid, the carid of v1 differs from that of v3, the grpid of v2 is exactly one greater than that of v1, the grpid of v4 is exactly one greater than that of v3, the timestamps of v1 and v3 are equal, and the timestamps of v2 and v4 are equal and later than those of v1 and v3 by a sufficiently short interval, then the absolute difference between the haversine distances from v1 to v3 and from v2 to v4 does not exceed a plausible upper bound on the taxis' combined travel speed multiplied by the elapsed time, plus an allowance for GPS position error. Distances and the error allowance are measured in meters, elapsed time in seconds, and the combined speed bound in meters per second.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((bfunc1(v1, v2) and bfunc2(v3, v4) and bfunc3(v1, v3) and bfunc4(v1, v3) and bfunc5(v2, v4) and bfunc6(v1, v2)) implies bfunc7(v1, v2, v3, v4)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, and the grpid of v2 is exactly one greater than that of v1.",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3 and v4 have the same carid, and the grpid of v4 is exactly one greater than that of v3.",
+      "implementation": "v3.carid == v4.carid && v4.grpid == v3.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "The carid of v1 differs from the carid of v3.",
+      "implementation": "v1.carid != v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "The timestamps of v1 and v3 are equal.",
+      "implementation": "v1.timestamp == v3.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "The timestamps of v2 and v4 are equal.",
+      "implementation": "v2.timestamp == v4.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is later than the timestamp of v1 by a sufficiently short interval.",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "The absolute difference between the haversine distances from v1 to v3 and from v2 to v4 does not exceed a plausible upper bound on the taxis' combined travel speed multiplied by the elapsed time between v1 and v2, plus an allowance for GPS position error. Distances and the allowance are in meters, elapsed time is in seconds, and the combined speed bound is in meters per second.",
+      "implementation": "6371000 × abs(2 × asin(sqrt(min(1, max(0, pow(sin(radians(v3.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians(v3.longitude - v1.longitude) ÷ 2), 2))))) - 2 × asin(sqrt(min(1, max(0, pow(sin(radians(v4.latitude - v2.latitude) ÷ 2), 2) + cos(radians(v2.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians(v4.longitude - v2.longitude) ÷ 2), 2)))))) <= NTHRESHOLD2 × (v2.timestamp - v1.timestamp) + NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "intent": {
+    "content": "For any two non-consecutive contexts of the same taxi, if both contexts exhibit sufficiently high speed and the smaller angular difference between their directions modulo 360 degrees is sufficiently large, then the straight-line distance between their positions divided by their elapsed time does not exceed a certain upper bound that is sufficiently lower than the average of their speeds.",
+    "goal": "Detect implausible combinations of high speed and large direction change that would imply an unrealistically straight or fast net displacement, thereby helping identify sensor errors, GPS jumps, or direction misclassifications.",
+    "design_rationale": "Physically, a vehicle undergoing a sharp turn cannot maintain a net displacement rate close to its instantaneous speed; the straight-line chord over a curved path is shorter than the arc length. This constraint captures that kinematic limitation using only two non-consecutive contexts within a limited time window, without requiring intermediate contexts or assuming a specific turn model."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1.carid = v2.carid and v2.grpid - v1.grpid >= 2 (i.e., v2 is non-consecutive after v1), whenever v2.timestamp - v1.timestamp is positive and within a certain time window, and v1.speed is sufficiently high and v2.speed is sufficiently high, and the smaller angular difference between v1.direction and v2.direction modulo 360 degrees is sufficiently large, the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) divided by v2.timestamp - v1.timestamp does not exceed a certain upper bound that is sufficiently lower than the average of v1.speed and v2.speed.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (v1.carid = v2.carid), v2 is non-consecutive after v1 (v2.grpid - v1.grpid >= 2), v2.timestamp - v1.timestamp is positive and within a certain time window, v1.speed is sufficiently high, v2.speed is sufficiently high, and the smaller angular difference between v1.direction and v2.direction modulo 360 degrees is sufficiently large",
+      "implementation": "v1.carid == v2.carid && v2.grpid - v1.grpid >= 2 && v2.timestamp - v1.timestamp > 0 && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD3 && min(abs(v1.direction - v2.direction) % 360, 360 - abs(v1.direction - v2.direction) % 360) >= NTHRESHOLD4",
+      "restrictions": [
+        "5 <= NTHRESHOLD1 <= 1800",
+        "20 <= NTHRESHOLD2 <= 60",
+        "20 <= NTHRESHOLD3 <= 60",
+        "30 <= NTHRESHOLD4 <= 180"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the straight-line distance between v1's position (computed from v1.longitude and v1.latitude) and v2's position (computed from v2.longitude and v2.latitude) divided by v2.timestamp - v1.timestamp does not exceed a certain upper bound that is sufficiently lower than the average of v1.speed and v2.speed",
+      "implementation": "sqrt(pow((v2.longitude - v1.longitude) × cos(radians((v1.latitude + v2.latitude) ÷ 2)) × 111.32, 2) + pow((v2.latitude - v1.latitude) × 111.32, 2)) ÷ (v2.timestamp - v1.timestamp) <= (((v1.speed + v2.speed) ÷ 2) ÷ 3600) × NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

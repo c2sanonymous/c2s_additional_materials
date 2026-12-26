@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if the carid recorded in v1, the carid recorded in v2, and the carid recorded in v3 are all the same, and the grpid recorded in v2 immediately follows the grpid recorded in v1, and the grpid recorded in v3 immediately follows the grpid recorded in v2, then the absolute difference between (the ratio of the circular difference between the direction recorded in v2 and the direction recorded in v1 to the timestamp difference between v2 and v1) and (the ratio of the circular difference between the direction recorded in v3 and the direction recorded in v2 to the timestamp difference between v3 and v2) does not exceed a certain reasonable upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <bfunc id="1"/>
+          <bfunc id="2"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,13 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 2 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v2.speed >= 0 && v2.direction >= 0 && v2.direction < 360 && sqrt(pow(6371000 × cos(radians((v1.latitude + v2.latitude) ÷ 2)) × atan2(sin(radians(v2.longitude - v1.longitude)), cos(radians(v2.longitude - v1.longitude))), 2) + pow(6371000 × radians(v2.latitude - v1.latitude), 2)) <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "sqrt(pow(6371000 × cos(radians((v1.latitude + v2.latitude) ÷ 2)) × atan2(sin(radians(v2.longitude - v1.longitude)), cos(radians(v2.longitude - v1.longitude))) - (v2.speed ÷ 3.6) × sin(radians(v2.direction)) × (v2.timestamp - v1.timestamp), 2) + pow(6371000 × radians(v2.latitude - v1.latitude) - (v2.speed ÷ 3.6) × cos(radians(v2.direction)) × (v2.timestamp - v1.timestamp), 2)) <= 0.5 × NTHRESHOLD3 × pow(v2.timestamp - v1.timestamp, 2) + NTHRESHOLD4"
+    }
+  ],
+  "reason": null
+}

@@ -1,0 +1,278 @@
+{
+  "constraint_id": 36,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 140.92797684669495,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 90.52010854193941,
+      "structure_and_signatures": 12.962976000737399,
+      "symbolic_implementations": 7.404991166898981,
+      "symbol_instantiations": 27.128902582917362
+    },
+    "request_elapsed_seconds": 138.01697829249315,
+    "unattributed_elapsed_seconds": 2.9109985542017967,
+    "token_usage": {
+      "input": {
+        "total_tokens": 3768,
+        "details": {
+          "cache_creation_input_tokens": 212711,
+          "cache_read_input_tokens": 11970
+        }
+      },
+      "output": {
+        "total_tokens": 7072
+      },
+      "total_tokens": 10840
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 6097
+            }
+          },
+          "output": {
+            "total_tokens": 5808
+          },
+          "total_tokens": 5810
+        },
+        "elapsed_seconds": 90.52010854193941,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6097,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6097
+          },
+          "output_tokens": 5808,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 5499
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "request_failed",
+        "token_usage": {},
+        "elapsed_seconds": 5.008795958943665,
+        "error": "LLM request failed: Lemon Anthropic API request failed: <urlopen error EOF occurred in violation of protocol (_ssl.c:1007)>"
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 4511,
+              "cache_read_input_tokens": 71
+            }
+          },
+          "output": {
+            "total_tokens": 289
+          },
+          "total_tokens": 1570
+        },
+        "elapsed_seconds": 7.954180041793734,
+        "raw_usage": {
+          "cache_creation_input_tokens": 4511,
+          "cache_read_input_tokens": 71,
+          "input_tokens": 1281,
+          "output_tokens": 289
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 276,
+              "cache_read_input_tokens": 5802
+            }
+          },
+          "output": {
+            "total_tokens": 303
+          },
+          "total_tokens": 2786
+        },
+        "elapsed_seconds": 7.404991166898981,
+        "raw_usage": {
+          "cache_creation_input_tokens": 276,
+          "cache_read_input_tokens": 5802,
+          "input_tokens": 2483,
+          "output_tokens": 303
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 201827,
+              "cache_read_input_tokens": 6097
+            }
+          },
+          "output": {
+            "total_tokens": 672
+          },
+          "total_tokens": 674
+        },
+        "elapsed_seconds": 27.128902582917362,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 201827,
+          "cache_read_input_tokens": 6097,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 201827
+          },
+          "output_tokens": 672,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "Different vehicles that are spatially proximate and temporally close should exhibit similar instantaneous speeds.",
+      "goal": "Detect speed outliers by leveraging spatial traffic correlation; vehicles near each other at the same time typically experience similar traffic conditions and should travel at comparable speeds.",
+      "design_rationale": "Urban traffic patterns create localized speed correlations - vehicles within a small area at the same moment are subject to the same congestion levels, speed limits, and traffic signals. A significant speed discrepancy between nearby, simultaneous vehicle records likely indicates a sensor malfunction or data anomaly in one of the records."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to different vehicles, the absolute difference between their timestamps is below a certain small time window threshold, and the haversine distance between their GPS locations is below a certain proximity threshold, then the absolute difference between their speeds does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to different vehicles",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the timestamps of v1 and v2 is below a certain small time window threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 is below a certain proximity threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the speeds of v1 and v2 does not exceed a certain threshold",
+        "implementation": "abs(v1.speed - v2.speed) <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 5.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.5
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 20.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "Different vehicles that are spatially proximate and temporally close should exhibit similar instantaneous speeds.",
+      "goal": "Detect speed outliers by leveraging spatial traffic correlation; vehicles near each other at the same time typically experience similar traffic conditions and should travel at comparable speeds.",
+      "design_rationale": "Urban traffic patterns create localized speed correlations - vehicles within a small area at the same moment are subject to the same congestion levels, speed limits, and traffic signals. A significant speed discrepancy between nearby, simultaneous vehicle records likely indicates a sensor malfunction or data anomaly in one of the records."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to different vehicles, the absolute difference between their timestamps is below a certain small time window threshold, and the haversine distance between their GPS locations is below a certain proximity threshold, then the absolute difference between their speeds does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to different vehicles",
+        "implementation": "v1.carid != v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the timestamps of v1 and v2 is below a certain small time window threshold",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= 5.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 is below a certain proximity threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) <= 0.5",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the speeds of v1 and v2 does not exceed a certain threshold",
+        "implementation": "abs(v1.speed - v2.speed) <= 20.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

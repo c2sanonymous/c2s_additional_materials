@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The instantaneous speed reported by each taxi should not exceed a plausible maximum driving speed for an urban taxi.",
+    "goal": "To identify contexts with speed readings that are physically impossible or indicate severe sensor malfunction, ensuring that speed data used in dispatching and route planning is trustworthy.",
+    "design_rationale": "Taxis operate within city streets and are subject to physical and legal speed limits; a reported speed above a realistic upper bound cannot correspond to actual vehicle motion and therefore signals a corrupted or erroneous context."
+  },
+  "semantics": "For any context v1, the speed reported in v1 does not exceed a certain maximum speed.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the instantaneous speed reported in v1 does not exceed a certain maximum speed",
+      "implementation": "v1.speed <= 114.0",
+      "restrictions": []
+    }
+  ]
+}

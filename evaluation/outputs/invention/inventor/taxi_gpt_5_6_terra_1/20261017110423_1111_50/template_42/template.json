@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Contexts from the same taxi must not assign the same group sequence number to different context records.",
+    "goal": "Detect duplicate, overwritten, or inconsistently indexed driving-state reports within an individual taxi's context sequence.",
+    "design_rationale": "The grpid field is defined as a continuous sequence number within each taxi. Reusing one grpid for different record identifiers would make the temporal ordering of that taxi's observations ambiguous and could corrupt downstream dispatching, route-planning, and trajectory-analysis services."
+  },
+  "semantics": "For any two contexts v1 and v2, when the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v1 equals the grpid recorded in v2, the id recorded in v1 equals the id recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid recorded in v1 equals the carid recorded in v2, and the grpid recorded in v1 equals the grpid recorded in v2.",
+      "implementation": "v1.carid == v2.carid && v1.grpid == v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The id recorded in v1 equals the id recorded in v2.",
+      "implementation": "v1.id == v2.id",
+      "restrictions": []
+    }
+  ]
+}

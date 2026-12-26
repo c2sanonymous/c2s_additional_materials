@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "A high-speed taxi's recorded heading should be consistent with the bearing from its current position to its position a few contexts later.",
+    "goal": "Detect short multi-record inconsistencies between a taxi's heading and its actual displacement direction, which may indicate GPS, direction-sensor, or timestamp errors.",
+    "design_rationale": "At high speed, over a short interval spanning several consecutive contexts, a taxi cannot ordinarily deviate drastically from its initial heading. Comparing the initial direction with the direct bearing to a later context gives a robust cross-check of heading and location without relying only on adjacent records."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid value of v2 is 2 to 4 greater than the grpid value of v1, the timestamp of v2 is later than the timestamp of v1 by a positive amount within a certain short time range, and the speed recorded in v1 is sufficiently high, the smaller angle between the heading at the starting observation v1 and the geographic bearing from v1 to v2 does not exceed a certain small upper bound."
+}

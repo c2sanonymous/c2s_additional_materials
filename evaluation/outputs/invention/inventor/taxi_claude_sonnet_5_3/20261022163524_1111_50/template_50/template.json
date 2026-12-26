@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "Checks that whenever two contexts from two different taxis report (nearly) the same GPS location, and both taxis are actively moving at that moment, the two recorded travel directions are either nearly identical or nearly opposite to each other, reflecting the fixed orientation of the road segment at that location (one-way alignment or the two opposing lanes of a two-way road).",
+    "goal": "Detect direction readings that are inconsistent with the fixed geometry of the road at a given point, which indicates a faulty compass/heading sensor, a calibration offset, or corrupted direction data, independent of when each taxi actually passed through that point.",
+    "design_rationale": "Road orientation at a fixed location is a static physical property that does not change over time, unlike traffic conditions. Two taxis that pass through essentially the same point, even at completely different times, must be traveling along that road's orientation or its reverse (opposite lane); any other heading combination is physically implausible for vehicles confined to the road network. Requiring only spatial closeness (not temporal closeness) distinguishes this constraint from existing collision/congestion-style constraints, which demand both spatial and temporal proximity; here the invariant being checked is the geometry of the road itself rather than instantaneous traffic interaction. The non-zero speed condition excludes parked or stationary vehicles, whose direction readings may be noisy or meaningless."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small, and the speed recorded in v1 is significantly greater than zero, and the speed recorded in v2 is significantly greater than zero, then the circular angular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently small or the circular angular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to the maximum possible angular difference of 180 degrees.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies (bfunc5(v1, v2) or bfunc6(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD1",
+      "restrictions": [
+        "0.01 <= NTHRESHOLD1 <= 0.05"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is significantly greater than zero",
+      "implementation": "v1.speed > NTHRESHOLD2",
+      "restrictions": [
+        "5 <= NTHRESHOLD2 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly greater than zero",
+      "implementation": "v2.speed > NTHRESHOLD3",
+      "restrictions": [
+        "5 <= NTHRESHOLD3 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular angular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently small",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD4",
+      "restrictions": [
+        "10 <= NTHRESHOLD4 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular angular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to 180 degrees",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) >= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

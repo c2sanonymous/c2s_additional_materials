@@ -1,0 +1,81 @@
+{
+  "intent": {
+    "content": "A taxi that slows from a sufficiently high recorded speed to a sufficiently low recorded speed over a short consecutive reporting interval should not exhibit a GPS displacement substantially greater than the distance attainable by maintaining its initial speed throughout that interval.",
+    "goal": "Detect GPS jumps or inconsistent speed readings during apparent deceleration events.",
+    "design_rationale": "When a taxi transitions from fast motion to slow motion between consecutive observations, its travel distance should be bounded by its initial high speed over the elapsed time, allowing a tolerance for measurement noise. A much larger displacement is inconsistent with the reported slowdown and may indicate erroneous positioning, timestamps, or speed measurements."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, the group number of v2 is exactly one greater than that of v1, the timestamp of v2 is later than the timestamp of v1, the timestamp interval between them is sufficiently short, the recorded speed in v1 is sufficiently high, and the recorded speed in v2 is sufficiently low, then the haversine distance between their GPS positions does not substantially exceed the distance implied by the recorded speed in v1 over the timestamp interval, within a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) and bfunc6(v1, v2) implies bfunc7(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the group number of v2 is exactly one greater than that of v1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v2 is later than the timestamp of v1",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp interval between v1 and v2 is sufficiently short",
+      "implementation": "v2.timestamp - v1.timestamp <= 30.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the recorded speed in v1 is sufficiently high",
+      "implementation": "v1.speed >= 50.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the recorded speed in v2 is sufficiently low",
+      "implementation": "v2.speed <= 10.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS positions of v1 and v2 does not substantially exceed the distance implied by the recorded speed in v1 over the timestamp interval, within a certain tolerance",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= v1.speed × (v2.timestamp - v1.timestamp) ÷ 3600 + 0.1",
+      "restrictions": []
+    }
+  ]
+}

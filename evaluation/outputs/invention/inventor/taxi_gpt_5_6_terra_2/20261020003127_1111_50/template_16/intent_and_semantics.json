@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Consecutive contexts for the same taxi that both report the taxi as effectively stationary must have geographically nearby positions.",
+    "goal": "Detect GPS position jumps or mismatched records that occur while the taxi's speed measurements indicate that it is not moving.",
+    "design_rationale": "A taxi whose reported speeds are both close to zero should remain at essentially the same physical location between consecutive collector reports. Small coordinate variation is expected from GPS noise, but a large displacement is inconsistent with stationary operation and can corrupt dispatching and route-planning decisions."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, and where the speeds recorded in v1 and v2 are both sufficiently close to zero, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is within a configured tolerance for stationary GPS-position drift."
+}

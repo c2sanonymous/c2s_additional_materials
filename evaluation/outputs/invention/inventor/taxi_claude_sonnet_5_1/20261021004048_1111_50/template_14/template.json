@@ -1,0 +1,63 @@
+{
+  "intent": {
+    "content": "When both consecutive contexts of the same vehicle record speeds above a certain threshold, the ratio of the haversine distance between their GPS positions to the elapsed time between them does not fall below a certain minimum bound.",
+    "goal": "Detect GPS freeze anomalies where the recorded position is stuck while the vehicle is actually moving at speed.",
+    "design_rationale": "A taxi that consistently reports high speed in two consecutive readings must have physically traveled a corresponding distance, which should be reflected in the GPS coordinates. A haversine-implied speed near zero while both recorded speeds are high indicates a GPS freeze or position reporting failure. Detecting this class of error is important for the SmartCity system, since stale position data directly degrades dispatching accuracy and route planning quality."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, both the speed recorded in v1 and the speed recorded in v2 exceed a certain sufficiently high threshold, the ratio of the haversine distance computed from the longitude and latitude of v1 and the longitude and latitude of v2 to the difference between the timestamp of v2 and the timestamp of v1 is not below a certain minimum bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid of v2 equals the grpid of v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 exceeds a certain sufficiently high threshold",
+      "implementation": "v1.speed > NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 30"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 exceeds a certain sufficiently high threshold",
+      "implementation": "v2.speed > NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 30"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the haversine distance computed from the longitude and latitude of v1 and the longitude and latitude of v2 to the difference between the timestamp of v2 and the timestamp of v1 is not below a certain minimum bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) ÷ ((v2.timestamp - v1.timestamp) ÷ 3600) >= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

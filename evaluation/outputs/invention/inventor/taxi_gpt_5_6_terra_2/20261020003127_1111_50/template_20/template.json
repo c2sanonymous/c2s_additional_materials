@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "Check that two consecutive records for the same taxi do not report a nearly unchanged position while both records indicate sustained high-speed travel over a short reporting interval.",
+    "goal": "Detect frozen, duplicated, or stale GPS-position readings that are inconsistent with the taxi's reported motion state.",
+    "design_rationale": "A taxi that is moving at high speed cannot realistically remain within a small GPS-position tolerance between closely spaced consecutive reports, even when allowing for ordinary GPS jitter and feasible vehicle turning. Such a mismatch is more likely to indicate a collector, GPS, or record-duplication error than genuine taxi behavior."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, where the speeds recorded in both v1 and v2 are sufficiently high, and where v2.timestamp minus v1.timestamp is within a sufficiently short reporting duration relative to feasible taxi turning and reversal behavior, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is greater than a configured tolerance for nearly unchanged GPS positions.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speeds recorded in both v1 and v2 are sufficiently high",
+      "implementation": "(v1.speed > NTHRESHOLD1) && (v2.speed > NTHRESHOLD1)",
+      "restrictions": [
+        "NTHRESHOLD1 >= 40"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp minus v1.timestamp is within a sufficiently short reporting duration relative to feasible taxi turning and reversal behavior",
+      "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the longitude-latitude positions recorded in v1 and v2 is greater than a configured tolerance for nearly unchanged GPS positions",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)),sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) > NTHRESHOLD3",
+      "restrictions": []
+    }
+  ]
+}

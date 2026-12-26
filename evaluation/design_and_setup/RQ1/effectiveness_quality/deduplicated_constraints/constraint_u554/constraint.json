@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "For consecutive high-speed records of the same taxi, the reported heading at the later record must align with the bearing from the earlier GPS location to the later GPS location.",
+    "goal": "Detect heading sensor errors or GPS location inconsistencies where a taxi moving quickly is reported to face a direction that is not supported by the observed displacement from the previous record.",
+    "design_rationale": "At high speeds and short sampling intervals, vehicle motion is nearly rectilinear; therefore, the direction reported at the end of a segment should be consistent with the chord direction between the two sampled locations. This check complements the existing forward-alignment constraint and catches cases where the direction sensor is corrupted or the GPS location is noisy."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, the difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the speed reported in v2 is sufficiently high, then the absolute angular difference between the direction reported in v2 and the bearing angle from the location (longitude and latitude) reported in v1 to the location (longitude and latitude) reported in v2 does not exceed a certain angular threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 refer to different taxis (v1.carid != v2.carid)",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between v1.timestamp and v2.timestamp is within a certain small time threshold",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the GPS location (longitude, latitude) of v1 and the GPS location of v2 is within a certain small distance threshold",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= 0.1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speed reported in v1 and the speed reported in v2 are both above a certain sufficiently high speed threshold",
+      "implementation": "v1.speed >= 40.0 && v2.speed >= 40.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute angular difference between v1.direction and v2.direction is within a certain small angular threshold",
+      "implementation": "min(abs(v1.direction - v2.direction), 360.0 - abs(v1.direction - v2.direction)) <= 45.0",
+      "restrictions": []
+    }
+  ]
+}

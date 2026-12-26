@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The recorded direction in each taxi driving context is a valid azimuth angle.",
+    "goal": "Detect contexts containing invalid heading values that could impair route planning, vehicle dispatching, and driving-state analysis.",
+    "design_rationale": "A taxi's direction is represented as an azimuth measured clockwise from true north, so it must fall within the defined circular angular domain. Values outside that domain indicate malformed, corrupted, or improperly calibrated data."
+  },
+  "semantics": "For any context v1, the direction recorded in v1 is greater than or equal to 0 degrees and less than 360 degrees.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The direction recorded in context v1 is greater than or equal to 0 degrees and less than 360 degrees.",
+      "implementation": "v1.direction >= 0 && v1.direction < 360",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+============================== 20261017110423_1111_50/template_48 (5000_11_solve) instantiation starts ===============================
+- scenario: taxi
+- template: 20261017110423_1111_50/template_48
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+******************************************************* Preparation starts *******************************************************
+Decomposed template in 0.0021109580993652344 seconds
+Constructed ctx data in 4.553794860839844e-05 seconds
+Loaded data field types in 0.00023508071899414062 seconds
+***************************************************** Preparation completes ******************************************************
+********************************************** Symbol basic ranges computing starts **********************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 2 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression Abs(v1_timestamp - 2*v2_timestamp + v3_timestamp) → range [0.0, 1996586099.860973]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 1996586099.860973]
+Approximate computed ranges for 1 threshold symbols in 0.31 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 2 bfunc implementations
+    - processed comparison expressions for 1 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - try to use level1_calculus_analysis failed: 
+Can't calculate derivative wrt re(v2_timestamp) + I*im(v2_timestamp).
+        - field expression Abs(v1_timestamp - 2*v2_timestamp + v3_timestamp) → range [0.0, 2000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [0.0, 2000000000.0]
+Theoretical computed ranges for 1 threshold symbols in 0.19 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (0.0, 2000000000.0)}
+******************************************** Symbol basic ranges computing completes *********************************************
+***************************************************** Solving process starts *****************************************************
+Parsed template in 0.0018439292907714844 seconds
+Set solve data in 0.0021207332611083984 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+Found Eformulas in 0.0005118846893310547 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 3521869.
+Solving process timeout in 3600.0 seconds
+*************************************************** Solving process completes ****************************************************
+============================= 20261017110423_1111_50/template_48 (5000_11_solve) instantiation completes =============================
+Total instantiation time: 3601.53 seconds

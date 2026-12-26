@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that any two contexts originating from two different taxis, recorded at timestamps close enough to be considered simultaneous, do not report GPS positions that are implausibly close to (nearly coincident with) each other.",
+    "goal": "Detect anomalous data records where two distinct taxis appear to occupy the same physical location at nearly the same time, which would indicate a data quality issue rather than a genuine traffic scenario.",
+    "design_rationale": "Two distinct vehicles cannot physically occupy the same point in space at the same instant; each taxi has a physical footprint and must maintain some minimal separation from other vehicles even in dense traffic. If the recorded positions of two different taxis converge to a distance far smaller than physically possible at nearly the same timestamp, this strongly suggests a data error such as duplicated vehicle identifiers, GPS spoofing, sensor drift, or erroneous merging of data streams, rather than a real collision-free traffic situation."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small, then the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is not sufficiently small."
+}

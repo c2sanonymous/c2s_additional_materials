@@ -1,0 +1,36 @@
+{
+  "intent": {
+    "content": "A taxi reporting a sufficiently high speed should not remain at essentially the same GPS position in the immediately following context within a short time window.",
+    "goal": "Detect stale GPS readings or speed-sensor inconsistencies where a high-speed taxi appears stationary between consecutive records.",
+    "design_rationale": "For a moving taxi, a high instantaneous speed implies measurable displacement over even a short sampling interval; if the next context is at nearly the same location, either the speed value or the position record is unreliable. This complements low-speed clustering checks by enforcing non-zero movement at high speed."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2 is the context immediately following v1 (equivalently, v2's grpid equals v1's grpid plus one), the timestamp difference between v2 and v1 is positive and within a certain short time window, and the speed recorded in v1 is sufficiently high, the haversine distance computed from v1's and v2's longitudes and latitudes is greater than a certain small positive lower bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2 is the context immediately following v1 (grpid of v2 equals grpid of v1 plus one), the timestamp difference between v2 and v1 is positive and within a certain short time window, and the speed recorded in v1 is sufficiently high",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1 && v1.speed > NTHRESHOLD2",
+      "restrictions": [
+        "5 <= NTHRESHOLD1 <= 60",
+        "40 <= NTHRESHOLD2 <= 100"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from v1's and v2's longitudes and latitudes is greater than a certain small positive lower bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) > NTHRESHOLD1",
+      "restrictions": [
+        "5 <= NTHRESHOLD1 <= 60"
+      ]
+    }
+  ]
+}

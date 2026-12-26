@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The recorded longitude of each taxi context must fall within the physically valid geographic range for Earth coordinates.",
+    "goal": "Detect contexts with longitude values outside the valid geographic range, which may indicate GPS sensor malfunction, data corruption, or transmission errors in the taxi's onboard collector.",
+    "design_rationale": "Longitude is bounded by a physically defined range on Earth. Values outside this range are geographically impossible and cannot correspond to any real-world location. In the SmartCity scenario, valid longitude is essential for accurate vehicle positioning, which underpins core services such as vehicle dispatching and route planning."
+  },
+  "semantics": "For any context v1, the longitude recorded in v1 lies within the physically valid geographic range for Earth coordinates.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The longitude value of context v1 lies within the physically valid geographic range for Earth coordinates.",
+      "implementation": "v1.longitude >= -180.0 && v1.longitude <= 180.0",
+      "restrictions": []
+    }
+  ]
+}

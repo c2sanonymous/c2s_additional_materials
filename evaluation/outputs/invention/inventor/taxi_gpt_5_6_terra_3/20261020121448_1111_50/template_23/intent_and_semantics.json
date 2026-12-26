@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that the separation between two taxis does not change faster than a plausible bound on their combined travel over a short, synchronized interval.",
+    "goal": "Detect cross-vehicle position or timing anomalies that would imply an implausibly large change in separation.",
+    "design_rationale": "The distance between two taxis can change by no more than the sum of the distances they travel. A bound on their combined travel, with an allowance for GPS error, therefore provides a physically meaningful collective check without assuming that the taxis follow the same road or travel in the same direction."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if v1 and v2 have the same carid, v3 and v4 have the same carid, the carid of v1 differs from that of v3, the grpid of v2 is exactly one greater than that of v1, the grpid of v4 is exactly one greater than that of v3, the timestamps of v1 and v3 are equal, and the timestamps of v2 and v4 are equal and later than those of v1 and v3 by a sufficiently short interval, then the absolute difference between the haversine distances from v1 to v3 and from v2 to v4 does not exceed a plausible upper bound on the taxis' combined travel speed multiplied by the elapsed time, plus an allowance for GPS position error. Distances and the error allowance are measured in meters, elapsed time in seconds, and the combined speed bound in meters per second."
+}

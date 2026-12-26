@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Each taxi driving context must have a nonnegative group sequence number.",
+    "goal": "Detect contexts with invalid sequence positions that could disrupt reconstruction of the ordered driving-state history for an individual taxi.",
+    "design_rationale": "The grpid field represents the position of a context within its taxi's continuous context sequence. A negative position has no meaningful interpretation as a sequence number and may indicate corrupted or incorrectly generated context metadata."
+  },
+  "semantics": "For any context v1, the grpid recorded in v1 is greater than or equal to zero.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The grpid recorded in context v1 is greater than or equal to zero.",
+      "implementation": "v1.grpid >= 0",
+      "restrictions": []
+    }
+  ]
+}

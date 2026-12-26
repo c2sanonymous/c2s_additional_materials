@@ -1,0 +1,77 @@
+{
+  "intent": {
+    "content": "Check that the displacement between consecutive observations of the same taxi is consistent with the distance estimated from their recorded speeds when the interval is short and their headings are similar.",
+    "goal": "Detect discrepancies between GPS positions and reported speeds that could impair route planning or dispatching.",
+    "design_rationale": "Over a sufficiently short interval with substantial speeds and similar endpoint headings, a taxi's displacement should generally be close to the distance estimated from its endpoint speeds. A tolerance accommodates GPS error, speed variation and modest changes in the route between observations."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid, the grpid of v2 is exactly one greater than the grpid of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, both recorded speeds are sufficiently high, and the smaller circular difference between their recorded directions is sufficiently small, then the absolute difference between the haversine distance from v1's position to v2's position and the distance estimated by multiplying their average recorded speed by the elapsed time, with units converted consistently, is within a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid of v2 is exactly one greater than the grpid of v1.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is later than that of v1 by a sufficiently short interval.",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "1 <= NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in both v1 and v2 are sufficiently high.",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2",
+      "restrictions": [
+        "20 <= NTHRESHOLD2 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smaller circular difference between the directions recorded in v1 and v2 is sufficiently small.",
+      "implementation": "min(abs(v1.direction - v2.direction) % 360, 360 - (abs(v1.direction - v2.direction) % 360)) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 20"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the haversine distance from v1's position to v2's position and the distance estimated by multiplying their average recorded speed by the elapsed time, with units converted consistently, is within a certain tolerance.",
+      "implementation": "abs(12742000 × asin(sqrt(min(1, max(0, pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) - ((v1.speed + v2.speed) ÷ 2) × (v2.timestamp - v1.timestamp) ÷ 3.6) <= NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

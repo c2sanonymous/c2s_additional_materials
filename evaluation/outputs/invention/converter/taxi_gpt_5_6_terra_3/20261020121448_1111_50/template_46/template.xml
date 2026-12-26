@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if their carid values are equal, the grpid of v2 is exactly one greater than that of v1, the grpid of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, each elapsed interval is within a configured short-time range, and all three recorded speeds are nonnegative, then the absolute difference between the estimated speed-change rates over the two intervals does not exceed a plausible upper bound on the rate of change of longitudinal acceleration multiplied by the time between the intervals' midpoints, plus an allowance for measurement error. Each speed-change rate is the difference between the interval's endpoint speeds, converted to meters per second, divided by the elapsed time in seconds. The midpoint separation is half the elapsed time from v1 to v3; the rate-of-change bound is measured in meters per second cubed and the error allowance in meters per second squared.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <bfunc id="3"/>
+            </and>
+          </and>
+          <bfunc id="4"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

@@ -1,0 +1,377 @@
+{
+  "constraint_id": 39,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 102.44181180000305,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 55.10604216600768,
+      "structure_and_signatures": 9.851207999978215,
+      "symbolic_implementations": 9.663521999958903,
+      "symbol_instantiations": 22.632663042051718
+    },
+    "request_elapsed_seconds": 97.25343520799652,
+    "unattributed_elapsed_seconds": 5.188376592006534,
+    "token_usage": {
+      "input": {
+        "total_tokens": 12,
+        "details": {
+          "cache_creation_input_tokens": 209496,
+          "cache_read_input_tokens": 45614
+        }
+      },
+      "output": {
+        "total_tokens": 3247
+      },
+      "total_tokens": 3259
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 6353
+            }
+          },
+          "output": {
+            "total_tokens": 1775
+          },
+          "total_tokens": 1777
+        },
+        "elapsed_seconds": 33.98864116705954,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6353,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6353,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1775,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 1491
+          }
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v2 exceeds the speed in v1 by more than a certain threshold, then the spatial distance between the GPS locations of v1 and v2 exceeds a certain lower bound."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 840,
+              "cache_read_input_tokens": 6353
+            }
+          },
+          "output": {
+            "total_tokens": 305
+          },
+          "total_tokens": 307
+        },
+        "elapsed_seconds": 10.349765040911734,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 840,
+          "cache_read_input_tokens": 6353,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 840,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 305,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v2 is above a certain threshold, and the spatial distance between the GPS locations of v1 and v2 is above a certain threshold, then the angular difference between the direction reported in v2 and the bearing from v1 to v2 computed from their GPS coordinates does not exceed a certain upper bound."
+      },
+      {
+        "request_index": 3,
+        "phase": "intent_and_semantics",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 844,
+              "cache_read_input_tokens": 7193
+            }
+          },
+          "output": {
+            "total_tokens": 282
+          },
+          "total_tokens": 284
+        },
+        "elapsed_seconds": 10.767635958036408,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 844,
+          "cache_read_input_tokens": 7193,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 844,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 282,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 2008,
+              "cache_read_input_tokens": 8037
+            }
+          },
+          "output": {
+            "total_tokens": 465
+          },
+          "total_tokens": 467
+        },
+        "elapsed_seconds": 9.851207999978215,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2008,
+          "cache_read_input_tokens": 8037,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 2008,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 465,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 3941,
+              "cache_read_input_tokens": 10045
+            }
+          },
+          "output": {
+            "total_tokens": 282
+          },
+          "total_tokens": 284
+        },
+        "elapsed_seconds": 9.663521999958903,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3941,
+          "cache_read_input_tokens": 10045,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3941,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 282,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 195510,
+              "cache_read_input_tokens": 13986
+            }
+          },
+          "output": {
+            "total_tokens": 138
+          },
+          "total_tokens": 140
+        },
+        "elapsed_seconds": 22.632663042051718,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 195510,
+          "cache_read_input_tokens": 13986,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 195510,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 138,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi maintains high speed across consecutive contexts, the time difference between those contexts should not be excessively large.",
+      "goal": "Detect missing intermediate records or delayed transmission when a vehicle is continuously traveling at high speed.",
+      "design_rationale": "Taxis traveling at high speeds should report their status at regular intervals to enable real-time tracking and dispatching. An unusually long time gap between consecutive high-speed contexts suggests data loss, transmission failure, or collector malfunction, which compromises the system's ability to track the vehicle accurately."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is above a certain threshold and the speed in v2 is above a certain threshold, then the time difference between the timestamps of v2 and v1 does not exceed a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v2) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is above a certain threshold",
+        "implementation": "v1.speed > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is above a certain threshold",
+        "implementation": "v2.speed > NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between the timestamps of v2 and v1 does not exceed a certain upper bound",
+        "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 50.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 50.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 5.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi maintains high speed across consecutive contexts, the time difference between those contexts should not be excessively large.",
+      "goal": "Detect missing intermediate records or delayed transmission when a vehicle is continuously traveling at high speed.",
+      "design_rationale": "Taxis traveling at high speeds should report their status at regular intervals to enable real-time tracking and dispatching. An unusually long time gap between consecutive high-speed contexts suggests data loss, transmission failure, or collector malfunction, which compromises the system's ability to track the vehicle accurately."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is above a certain threshold and the speed in v2 is above a certain threshold, then the time difference between the timestamps of v2 and v1 does not exceed a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v2) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is above a certain threshold",
+        "implementation": "v1.speed > 50.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is above a certain threshold",
+        "implementation": "v2.speed > 50.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time difference between the timestamps of v2 and v1 does not exceed a certain upper bound",
+        "implementation": "v2.timestamp - v1.timestamp <= 5.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

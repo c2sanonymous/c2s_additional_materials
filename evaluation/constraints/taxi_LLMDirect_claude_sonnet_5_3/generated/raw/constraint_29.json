@@ -1,0 +1,337 @@
+{
+  "constraint_id": 29,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 113.76620221138,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 14.997070957906544,
+      "structure_and_signatures": 11.92362341703847,
+      "symbolic_implementations": 11.55018866690807,
+      "symbol_instantiations": 72.9914895419497
+    },
+    "request_elapsed_seconds": 111.46237258380279,
+    "unattributed_elapsed_seconds": 2.3038296275772154,
+    "token_usage": {
+      "input": {
+        "total_tokens": 199988,
+        "details": {
+          "cache_creation_input_tokens": 401431,
+          "cache_read_input_tokens": 242
+        }
+      },
+      "output": {
+        "total_tokens": 1344
+      },
+      "total_tokens": 201332
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3610,
+            "details": {
+              "cache_creation_input_tokens": 386,
+              "cache_read_input_tokens": 16
+            }
+          },
+          "output": {
+            "total_tokens": 230
+          },
+          "total_tokens": 3840
+        },
+        "elapsed_seconds": 14.997070957906544,
+        "raw_usage": {
+          "cache_creation_input_tokens": 386,
+          "cache_read_input_tokens": 16,
+          "input_tokens": 3610,
+          "output_tokens": 230
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 4093,
+              "cache_read_input_tokens": 16
+            }
+          },
+          "output": {
+            "total_tokens": 324
+          },
+          "total_tokens": 1605
+        },
+        "elapsed_seconds": 11.92362341703847,
+        "raw_usage": {
+          "cache_creation_input_tokens": 4093,
+          "cache_read_input_tokens": 16,
+          "input_tokens": 1281,
+          "output_tokens": 324,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4093
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 5589,
+              "cache_read_input_tokens": 48
+            }
+          },
+          "output": {
+            "total_tokens": 195
+          },
+          "total_tokens": 2678
+        },
+        "elapsed_seconds": 11.55018866690807,
+        "raw_usage": {
+          "cache_creation_input_tokens": 5589,
+          "cache_read_input_tokens": 48,
+          "input_tokens": 2483,
+          "output_tokens": 195,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 5589
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192084,
+            "details": {
+              "cache_creation_input_tokens": 8166,
+              "cache_read_input_tokens": 24
+            }
+          },
+          "output": {
+            "total_tokens": 505
+          },
+          "total_tokens": 192589
+        },
+        "elapsed_seconds": 42.115487875184044,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 8166,
+          "cache_read_input_tokens": 24,
+          "input_tokens": 192084,
+          "output_tokens": 505,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 8166
+          }
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 259,
+            "details": {
+              "cache_creation_input_tokens": 191444,
+              "cache_read_input_tokens": 91
+            }
+          },
+          "output": {
+            "total_tokens": 15
+          },
+          "total_tokens": 274
+        },
+        "elapsed_seconds": 17.300947916926816,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 191444,
+          "cache_read_input_tokens": 91,
+          "input_tokens": 259,
+          "output_tokens": 15
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2', 'NTHRESHOLD3'], got []."
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 271,
+            "details": {
+              "cache_creation_input_tokens": 191753,
+              "cache_read_input_tokens": 47
+            }
+          },
+          "output": {
+            "total_tokens": 75
+          },
+          "total_tokens": 346
+        },
+        "elapsed_seconds": 13.575053749838844,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 191753,
+          "cache_read_input_tokens": 47,
+          "input_tokens": 271,
+          "output_tokens": 75
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi changes from high speed to near zero speed across consecutive contexts, the subsequent context after stopping should remain near zero speed or show only gradual acceleration.",
+      "goal": "Detect anomalous sequences where a vehicle stops abruptly and then immediately resumes high speed, which is physically implausible without sufficient acceleration time.",
+      "design_rationale": "Real vehicles require time to accelerate from a stopped or near-stopped state; an immediate transition from near zero to high speed in consecutive records indicates sensor malfunction, GPS errors, or data corruption in the speed readings."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if they belong to the same vehicle and v1, v2, v3 are consecutive records of that vehicle in sequence, and the speed in v1 is sufficiently high and the speed in v2 is near zero, then the speed in v3 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1) and bfunc4(v2) implies bfunc5(v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 are consecutive records of that vehicle in sequence",
+        "implementation": "v2.grpid - v1.grpid == 1 && v3.grpid - v2.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently high",
+        "implementation": "v1.speed >= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is near zero",
+        "implementation": "v2.speed <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v3"
+        ],
+        "semantics": "the speed in v3 does not exceed a certain threshold",
+        "implementation": "v3.speed <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 0.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi changes from high speed to near zero speed across consecutive contexts, the subsequent context after stopping should remain near zero speed or show only gradual acceleration.",
+      "goal": "Detect anomalous sequences where a vehicle stops abruptly and then immediately resumes high speed, which is physically implausible without sufficient acceleration time.",
+      "design_rationale": "Real vehicles require time to accelerate from a stopped or near-stopped state; an immediate transition from near zero to high speed in consecutive records indicates sensor malfunction, GPS errors, or data corruption in the speed readings."
+    },
+    "semantics": "For any three contexts v1, v2, and v3, if they belong to the same vehicle and v1, v2, v3 are consecutive records of that vehicle in sequence, and the speed in v1 is sufficiently high and the speed in v2 is near zero, then the speed in v3 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1) and bfunc4(v2) implies bfunc5(v3))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "semantics": "v1, v2, and v3 are consecutive records of that vehicle in sequence",
+        "implementation": "v2.grpid - v1.grpid == 1 && v3.grpid - v2.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently high",
+        "implementation": "v1.speed >= 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is near zero",
+        "implementation": "v2.speed <= 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v3"
+        ],
+        "semantics": "the speed in v3 does not exceed a certain threshold",
+        "implementation": "v3.speed <= 0.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

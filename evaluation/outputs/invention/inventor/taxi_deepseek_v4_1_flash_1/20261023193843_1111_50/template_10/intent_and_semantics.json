@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Consecutive driving state records of the same taxi are separated by at least a minimum time interval.",
+    "goal": "Detect duplicate or excessively frequent records that violate the expected sampling interval of the taxi's collector.",
+    "design_rationale": "Each taxi's collector samples driving states at a fixed or bounded rate, so two consecutive contexts of the same taxi should not have nearly identical timestamps; a timestamp difference below the minimum sampling interval indicates duplicated transmissions, clock jitter, or data corruption."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is exactly one greater than the grpid of v1, the difference between the timestamp of v2 and the timestamp of v1 is at least a certain lower bound."
+}

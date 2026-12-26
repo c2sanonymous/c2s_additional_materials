@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The instantaneous speed recorded for every taxi context is nonnegative.",
+    "goal": "Detect driving-state records containing physically impossible negative taxi speeds, which may indicate sensor malfunction, sign errors, or corrupted telemetry.",
+    "design_rationale": "Speed is a scalar rate describing the magnitude of a taxi's motion and therefore cannot be negative; unlike direction, it does not encode travel orientation."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is greater than or equal to zero.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is greater than or equal to zero",
+      "implementation": "v1.speed >= 0",
+      "restrictions": []
+    }
+  ]
+}

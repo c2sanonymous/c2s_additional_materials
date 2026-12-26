@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Checks that within the same taxi, no two distinct context records share the same grpid value; that is, the grpid field uniquely identifies a context's position in that taxi's sequence.",
+    "goal": "Detect duplicate, re-transmitted, or corrupted context records that violate the expected one-to-one correspondence between a taxi's sequence number and its actual driving state record.",
+    "design_rationale": "The grpid field is defined as a continuous sequence number within a single taxi's context stream, meaning each position in the sequence should correspond to exactly one physical driving state. If two different context records (different ids) report the same carid and the same grpid, this signals a logical contradiction such as a duplicated upload, a collector malfunction, or a backend data corruption issue, all of which undermine the SmartCity system's ability to reconstruct a consistent trajectory for dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2, and the grpid recorded in v1 equals the grpid recorded in v2, then the id recorded in v1 equals the id recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v1 equals the grpid recorded in v2",
+      "implementation": "v1.grpid == v2.grpid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the id recorded in v1 equals the id recorded in v2",
+      "implementation": "v1.id == v2.id",
+      "restrictions": []
+    }
+  ]
+}

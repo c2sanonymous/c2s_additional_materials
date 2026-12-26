@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid, v2.carid, and v3.carid are pairwise different, the absolute differences between v1.timestamp and v2.timestamp, between v1.timestamp and v3.timestamp, and between v2.timestamp and v3.timestamp are all within a certain small time tolerance, and the haversine distances between the GPS locations reported in v1 and v2, between v1 and v3, and between v2 and v3 are all below a certain small spatial radius, then the absolute difference between v1.speed and v2.speed, the absolute difference between v1.speed and v3.speed, and the absolute difference between v2.speed and v3.speed each do not exceed a certain congestion-consistent speed-difference threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <bfunc id="4"/>
+            </and>
+          </and>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

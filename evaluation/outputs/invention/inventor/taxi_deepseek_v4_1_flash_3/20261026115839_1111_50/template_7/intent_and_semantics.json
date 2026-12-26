@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For consecutive contexts of the same taxi, when the taxi is moving at a sufficiently high speed, its reported heading should be consistent with the direction of displacement to the next context.",
+    "goal": "Detect heading anomalies, GPS jumps, or mismatched direction data when the taxi is moving fast.",
+    "design_rationale": "A fast-moving taxi's heading (azimuth) should approximate the bearing from its current GPS point to the next GPS point. A large mismatch indicates unreliable heading or position data, which could mislead routing or dispatching services."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid = v2.carid and v2.grpid = v1.grpid + 1, and the speed recorded in v1 is significantly high, then the absolute difference between the direction recorded in v1 and the geographic bearing from v1.longitude/v1.latitude to v2.longitude/v2.latitude is within a certain upper bound."
+}

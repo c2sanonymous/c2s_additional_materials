@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average speed implied by the spatial displacement between two non-consecutive contexts of the same taxi is consistent with the recorded instantaneous speeds.",
+    "goal": "Detect GPS jumps, missing route distance, or speed-sensor inconsistencies over a short multi-context span for a single taxi.",
+    "design_rationale": "Over a small number of records (2 to 4 contexts apart), the straight-line displacement divided by elapsed time should not be much larger than the taxi's reported speeds. If it is, the positions or timestamps likely contain an error. Using non-consecutive contexts broadens the check beyond adjacent records while keeping the comparison focused on a short interval."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the difference between their grpid values is between 2 and 4, and the timestamp difference between v2 and v1 is positive and within a certain time window, the average speed computed from the haversine distance between v1's and v2's longitude and latitude and the elapsed time does not significantly exceed the larger of the speeds recorded in v1 and v2 by more than a certain tolerance."
+}

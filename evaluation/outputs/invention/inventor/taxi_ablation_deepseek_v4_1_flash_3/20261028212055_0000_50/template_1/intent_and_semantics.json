@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For a moving taxi, the recorded heading should be consistent with the actual displacement direction to its immediately following context.",
+    "goal": "Detect contexts where the direction field disagrees with the GPS-derived movement bearing between consecutive records of the same taxi, indicating heading sensor errors, GPS jumps, or timestamp inconsistencies.",
+    "design_rationale": "When a taxi is traveling at sufficiently high speed over a short interval, its instantaneous heading should approximately match the bearing from its current location to its next recorded location; a large discrepancy is physically implausible for normal movement and signals a data anomaly."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is the immediately following context of v1 (their grpid values differ by 1), v1's timestamp is earlier than v2's timestamp with a positive elapsed time within a sufficiently short interval, the speed recorded in v1 is sufficiently high, and the GPS locations of v1 and v2 are distinct, then the circular absolute difference between the taxi's recorded heading at the start of the interval (v1) and the bearing from v1 to v2 does not exceed a certain angular bound."
+}

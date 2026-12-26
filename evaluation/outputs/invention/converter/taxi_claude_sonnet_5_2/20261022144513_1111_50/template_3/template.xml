@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any context v1, the latitude recorded in v1 lies within a valid and reasonable range for geographic latitude, and the longitude recorded in v1 lies within a valid and reasonable range for geographic longitude, and it is not the case that the latitude recorded in v1 is sufficiently close to zero and the longitude recorded in v1 is sufficiently close to zero.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <and>
+      <bfunc id="1"/>
+      <and>
+        <bfunc id="2"/>
+        <not>
+          <bfunc id="3"/>
+        </not>
+      </and>
+    </and>
+  </forall>
+</formula>

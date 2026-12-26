@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Successive observations of one taxi should not show an excessive jump in either geographic coordinate.",
+    "goal": "Identify abrupt latitude or longitude changes between neighboring observations of the same taxi.",
+    "design_rationale": "Bounding each coordinate change for adjacent observations exposes discontinuities in a taxi trajectory without assuming a particular travel direction or speed."
+  },
+  "semantics": "For any two contexts belonging to the same taxi whose grpid values differ by exactly one, the absolute longitude difference and the absolute latitude difference must each stay within their respective bounds.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The two contexts refer to the same taxi.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "Their grpid values differ by exactly one.",
+      "implementation": "abs(v1.grpid - v2.grpid) == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "Both the absolute longitude difference and the absolute latitude difference are bounded.",
+      "implementation": "abs(v1.longitude - v2.longitude) <= NTHRESHOLD1 && abs(v1.latitude - v2.latitude) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

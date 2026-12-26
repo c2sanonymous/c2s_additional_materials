@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The latitude and longitude recorded in each taxi driving context must lie within the valid geographic coordinate domains.",
+    "goal": "Detect malformed or corrupted GPS measurements that cannot represent a real position on Earth.",
+    "design_rationale": "SmartCity services rely on taxi locations for dispatching and route planning. Latitude and longitude values outside their physical geographic ranges are invalid regardless of the taxi's location and would undermine downstream spatial analysis."
+  },
+  "semantics": "For any context v1, the latitude recorded in v1 is between -90 and 90 degrees, and the longitude recorded in v1 is between -180 and 180 degrees."
+}

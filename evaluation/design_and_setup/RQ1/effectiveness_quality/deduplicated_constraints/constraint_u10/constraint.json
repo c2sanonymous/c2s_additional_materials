@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The constraint checks that the direction (azimuth heading) recorded in each individual taxi context falls within the valid range of a compass bearing, i.e., representing a value that corresponds to a real, interpretable heading on a 360-degree circle.",
+    "goal": "To detect contexts where the reported direction value is physically meaningless (e.g., negative angles, or angles exceeding a full circle), which would indicate sensor malfunction, data corruption, unit mismatches, or transmission errors in the GPS/compass module of the taxi's collector.",
+    "design_rationale": "Since direction is defined as an azimuth angle measured clockwise from true north, it is a cyclic quantity that must always lie within a single, well-defined range representing one full rotation. Any value outside this range cannot correspond to an actual physical heading, so it is a strong and scenario-appropriate indicator of a data quality problem that is independent of, and not redundant with, the existing checks on speed, position, and timestamp validity."
+  },
+  "semantics": "For any context v1, the direction recorded in v1 is not less than the minimum valid azimuth value and the direction recorded in v1 is not greater than the maximum valid azimuth value representing a full compass circle.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The direction value recorded in v1 is not less than the minimum valid azimuth value and not greater than the maximum valid azimuth value representing a full compass circle.",
+      "implementation": "v1.direction >= NTHRESHOLD1 && v1.direction <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that two non-consecutive reports from the same taxi do not have the same context identifier.",
+    "goal": "Detect reused record identifiers that could cause driving states to be overwritten, deduplicated incorrectly, or misidentified.",
+    "design_rationale": "The context id is intended to identify each record uniquely. Reports separated by multiple sequence numbers represent distinct records, even if their measured driving states happen to be identical."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal and the grpid of v2 is exactly two greater than the grpid of v1, then their id values are different."
+}

@@ -1,0 +1,68 @@
+{
+  "intent": {
+    "content": "This constraint checks, for any two contexts from different taxis that occur at sufficiently close timestamps, whose directions are approximately opposite (indicating the two vehicles are heading toward each other), and whose speeds are both sufficiently high, that the spatial distance between their positions relative to the sum of their speeds (i.e., their closing speed) is not sufficiently small.",
+    "goal": "To detect anomalous or physically implausible head-on proximity configurations between two fast-moving taxis, which would indicate a GPS positioning error or a speed/direction sensor malfunction, since a continuously-tracked fleet data stream is unlikely to capture two vehicles with near-zero time-to-collision without any evidence of deceleration, rerouting, or an actual collision event.",
+    "design_rationale": "When two vehicles travel at high speed directly toward one another, the time remaining before they would meet is approximately the distance between them divided by the sum of their speeds (their closing speed). A very small value of this ratio implies an imminent head-on encounter, which real-world traffic naturally avoids through driver reaction, deceleration, or lane separation. Because GPS sampling of taxi contexts is discrete and relatively sparse, observing such an extreme closing configuration in the data is far more likely to result from position noise, speed sensor errors, or direction misreadings than from an actual recorded near head-on collision, making this ratio a useful anomaly indicator for cross-vehicle sensor consistency."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2, and the circular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to one hundred eighty degrees, and the speed recorded in v1 is sufficiently high, and the speed recorded in v2 is sufficiently high, then the ratio of the spatial distance between the position (longitude and latitude) recorded in v1 and the position recorded in v2 to the sum of the speed recorded in v1 and the speed recorded in v2 is not sufficiently small.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) implies (not bfunc5(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to one hundred eighty degrees",
+      "implementation": "180 - min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently high and the speed recorded in v2 is sufficiently high",
+      "implementation": "v1.speed >= NTHRESHOLD3 && v2.speed >= NTHRESHOLD4",
+      "restrictions": [
+        "40 <= NTHRESHOLD3 <= 80",
+        "40 <= NTHRESHOLD4 <= 80"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the spatial distance between the position (longitude and latitude) recorded in v1 and the position recorded in v2 to the sum of the speed recorded in v1 and the speed recorded in v2 is sufficiently small",
+      "implementation": "(2 × 6371 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + (cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))))) ÷ (v1.speed + v2.speed) <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

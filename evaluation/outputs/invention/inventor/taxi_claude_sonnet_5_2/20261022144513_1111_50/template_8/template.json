@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The constraint checks that the id value recorded in each context is non-negative, ensuring that every context record carries a structurally valid unique identifier.",
+    "goal": "Detect contexts whose id field has been corrupted, mis-parsed, or assigned an invalid sentinel value (e.g., a negative placeholder), which would compromise the SmartCity system's ability to uniquely reference, index, audit, or retrieve individual driving-state records.",
+    "design_rationale": "The id field serves purely as a bookkeeping identifier that the SmartCity platform relies on to distinguish and locate individual context records among the massive stream of taxi data it ingests. Since ids are meant to be well-defined, non-negative record identifiers (analogous in nature to how grpid must also be non-negative within a taxi's sequence), a negative id has no legitimate interpretation and signals that the record was corrupted during transmission, storage, or generation, which should be flagged before the record is trusted for downstream services like dispatching or route planning."
+  },
+  "semantics": "For any context v1, the id recorded in v1 is not negative.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The id recorded in v1 is not negative.",
+      "implementation": "v1.id >= 0",
+      "restrictions": []
+    }
+  ]
+}

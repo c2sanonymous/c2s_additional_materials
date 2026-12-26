@@ -1,0 +1,47 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v3)) implies (bfunc4(v1, v2) and bfunc5(v2, v3)))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The carid values of v1, v2, and v3 are equal, the grpid of v2 is exactly two greater than that of v1, and the grpid of v3 is exactly two greater than that of v2."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The timestamps of v1, v2, and v3 are strictly increasing, and the elapsed time from v1 to v3 is within a configured sufficiently short interval."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "The speeds recorded in both v1 and v3 are zero."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speed recorded in v2, converted to meters per second, does not exceed a configured plausible upper bound on acceleration in meters per second squared multiplied by the elapsed time from v1 to v2 in seconds."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2",
+        "v3"
+      ],
+      "semantics": "The speed recorded in v2, converted to meters per second, does not exceed a configured plausible upper bound on deceleration in meters per second squared multiplied by the elapsed time from v2 to v3 in seconds."
+    }
+  ]
+}

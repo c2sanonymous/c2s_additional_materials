@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if they belong to different vehicles, the spatial distance between their GPS locations is below a certain threshold, the absolute difference between their timestamps is below a certain threshold, the angular difference in direction between v1 and v2 is below a certain threshold, and the speed in v1 is above a certain threshold and the speed in v2 is above a certain threshold, then the absolute difference between the speed in v1 and the speed in v2 does not exceed a certain upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <and>
+              <and>
+                <bfunc id="1"/>
+                <bfunc id="2"/>
+              </and>
+              <bfunc id="3"/>
+            </and>
+            <bfunc id="4"/>
+          </and>
+          <and>
+            <bfunc id="5"/>
+            <bfunc id="6"/>
+          </and>
+        </and>
+        <bfunc id="7"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

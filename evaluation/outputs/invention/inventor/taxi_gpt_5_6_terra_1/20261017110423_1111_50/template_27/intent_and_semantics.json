@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that a taxi traveling at substantial speed along the same local road corridor as a coherent group of nearby, similarly directed taxis does not report a substantially different direction.",
+    "goal": "Detect anomalous heading records that could impair traffic-flow analysis, route planning, and vehicle dispatching decisions.",
+    "design_rationale": "When several nearby taxis observed at nearly the same time are moving quickly in a common direction and are longitudinally arranged along that direction, they provide corroborating evidence of the road corridor's travel direction. A sharply inconsistent direction from another taxi in that same corridor is likely caused by a heading-sensor, coordinate, or data-association error."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if v1, v2, v3, and v4 belong to four different vehicles, v2, v3, and v4 are each within the same short time period as v1, the geographic locations of v2, v3, and v4 are each within a certain local traffic range of the geographic location of v1, all four recorded speeds are sufficiently high, the directions recorded in v2, v3, and v4 are pairwise within a small circular angular tolerance, and the geographic bearing from v1 to each of v2, v3, and v4 is within a reasonable angular tolerance of either the common peer direction or its opposite direction, then the direction recorded in v1 is within a reasonable circular angular tolerance of the directions recorded in v2, v3, and v4."
+}

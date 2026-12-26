@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check whether the change in separation between two taxis is consistent with their recorded speeds at both ends of a shared observation interval.",
+    "goal": "Detect collective position or speed inconsistencies that could distort fleet monitoring and route planning.",
+    "design_rationale": "The change in distance between two taxis cannot exceed their combined travel distance. Endpoint speeds, a plausible bound on speed change, and an allowance for GPS error provide a physically motivated upper bound on that combined distance over a short interval."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if v1 and v2 have the same carid, v3 and v4 have the same carid, v1 and v3 have different carid values, v2 has the next grpid after v1, v4 has the next grpid after v3, v1 and v3 have the same timestamp, v2 and v4 have the same timestamp, the later timestamp is greater than the earlier timestamp by a sufficiently short interval, and all four recorded speeds are nonnegative, then the absolute difference between the haversine distances from v1 to v3 and from v2 to v4 does not exceed the sum of the two taxis' average endpoint speeds multiplied by the elapsed time, plus one quarter of a plausible upper bound on the sum of their speed-change magnitudes multiplied by the square of the elapsed time, plus an allowance for GPS position error. Each taxi's average endpoint speed is the arithmetic mean of its two recorded speeds. Speeds are converted to meters per second, elapsed time is measured in seconds, the speed-change bound is measured in meters per second squared, and distances and the error allowance are measured in meters."
+}

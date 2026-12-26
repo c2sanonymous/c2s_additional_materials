@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, v2.grpid is from 2 to 4 greater than v1.grpid, v2.timestamp minus v1.timestamp is positive and within a certain short time window, the speeds in v1 and v2 are both sufficiently high, the circular absolute difference between v1.direction and v2.direction is sufficiently small, and the haversine distance from the position in v1 to the position in v2 is sufficiently large for an initial geodesic bearing to be reliable"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute difference between the initial geodesic bearing from v1's position to v2's position and v1.direction is within a certain tolerance, and the circular absolute difference between that bearing and v2.direction is within the same tolerance"
+    }
+  ]
+}

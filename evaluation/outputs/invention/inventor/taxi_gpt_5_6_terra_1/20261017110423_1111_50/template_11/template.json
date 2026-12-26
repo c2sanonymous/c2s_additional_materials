@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Checks that the magnitude of the speed change between two consecutive contexts recorded for the same taxi is not excessively large relative to the elapsed time.",
+    "goal": "Detect implausible acceleration or braking transitions and identify potentially erroneous speed readings, timestamps, or context ordering.",
+    "design_rationale": "A taxi operating on city roads has finite acceleration and deceleration capabilities. Although each individual speed value may be valid, consecutive records for the same taxi should not indicate an unrealistically abrupt speed change over their recorded time interval."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid of v1 equals the carid of v2 and the grpid of v2 is exactly one greater than the grpid of v1, the absolute difference between the speeds recorded in v1 and v2 divided by the difference between the timestamps of v2 and v1 does not exceed a certain physically reasonable upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid recorded in v1 equals the carid recorded in v2.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The grpid recorded in v2 is exactly one greater than the grpid recorded in v1.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the speeds recorded in v1 and v2 divided by the timestamp of v2 minus the timestamp of v1 does not exceed a certain physically reasonable upper bound.",
+      "implementation": "(abs(v1.speed - v2.speed) ÷ (v2.timestamp - v1.timestamp)) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

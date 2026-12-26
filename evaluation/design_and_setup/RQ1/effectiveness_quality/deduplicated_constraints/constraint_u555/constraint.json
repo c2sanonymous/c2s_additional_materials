@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "For a moving taxi, a subsequent GPS fix should be consistent with the position predicted from the previous context's reported speed and direction over the short sampling interval.",
+    "goal": "Flag combinations of speed, direction, and GPS location that are physically inconsistent between two closely spaced updates of the same taxi.",
+    "design_rationale": "At high speed and short time gaps, a taxi cannot teleport; its next reported position must approximately match dead reckoning from its prior reported motion. Large deviations indicate GPS jumps, timestamp errors, or corrupted speed/direction readings, which would corrupt dispatching and routing decisions."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, the time difference between v2.timestamp and v1.timestamp is positive and sufficiently small, and the speed reported in v1 is sufficiently high, then the haversine distance between the location reported in v2 and the location obtained by moving from the location reported in v1 at the speed reported in v1 in the direction reported in v1 for the duration of the time difference does not exceed a certain distance threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid equals v2.carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus 1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is later than v1.timestamp",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the time difference between v2.timestamp and v1.timestamp is positive and sufficiently small",
+      "implementation": "(v2.timestamp - v1.timestamp) > 0 && (v2.timestamp - v1.timestamp) <= 2.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed reported in v1 is sufficiently high",
+      "implementation": "v1.speed >= 50.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS location reported in v2 and the location obtained by moving from the GPS location reported in v1 at the speed reported in v1 in the direction reported in v1 for the duration equal to v2.timestamp minus v1.timestamp does not exceed a certain distance threshold",
+      "implementation": "(sqrt(pow(((radians(v2.longitude) - radians(v1.longitude)) × cos(radians(v1.latitude)) × 6371.0) - (((v1.speed × (v2.timestamp - v1.timestamp)) ÷ 3600.0) × sin(radians(v1.direction))), 2.0) + pow(((radians(v2.latitude) - radians(v1.latitude)) × 6371.0) - (((v1.speed × (v2.timestamp - v1.timestamp)) ÷ 3600.0) × cos(radians(v1.direction))), 2.0)) <= 0.05)",
+      "restrictions": []
+    }
+  ]
+}

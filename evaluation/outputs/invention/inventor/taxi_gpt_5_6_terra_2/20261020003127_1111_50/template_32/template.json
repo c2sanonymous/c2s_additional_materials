@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "Checks that the direct geographic displacement between two contexts three sequence positions apart for the same taxi is feasible within their elapsed time.",
+    "goal": "Detect timestamp-position combinations that imply a taxi teleported or traveled faster than a physically plausible maximum speed across a short multi-context span.",
+    "design_rationale": "A fixed three-context gap examines continuity beyond adjacent records while still referring to a local portion of one taxi's trajectory. Regardless of intermediate route shape, straight-line geographic displacement cannot exceed the distance the taxi could physically travel during the recorded elapsed time, with allowance for position-measurement error."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 3, v2.timestamp is greater than v1.timestamp and the haversine distance between the longitude-latitude positions in v1 and v2 does not exceed a distance physically feasible for a taxi traveling at a configured maximum operational speed during v2.timestamp minus v1.timestamp, allowing a certain tolerance for GPS-position error.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, and v2.grpid equals v1.grpid plus 3",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 3",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp, and the haversine distance between the longitude-latitude positions in v1 and v2 does not exceed a distance physically feasible for a taxi traveling at a configured maximum operational speed during v2.timestamp minus v1.timestamp, allowing a certain tolerance for GPS-position error",
+      "implementation": "v2.timestamp > v1.timestamp && 2 × 6371 × asin(sqrt(pow(sin((radians(v2.latitude) - radians(v1.latitude)) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin((radians(v2.longitude) - radians(v1.longitude)) ÷ 2), 2))) <= NTHRESHOLD1 × ((v2.timestamp - v1.timestamp) ÷ 3600) + NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is greater than the grpid of v1 by an integer from 2 to 4, and the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time, the average elapsed time per context between v1 and v2, computed as the elapsed time divided by the difference in their grpid values, lies within a certain plausible sampling-interval range (not smaller than a certain minimum positive interval and not larger than a certain maximum interval).
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <bfunc id="1"/>
+        <bfunc id="2"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

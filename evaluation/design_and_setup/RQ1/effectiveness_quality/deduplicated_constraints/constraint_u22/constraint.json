@@ -1,0 +1,29 @@
+{
+  "intent": {
+    "content": "The timestamp recorded in each context represents a plausible, valid point in real-world time: it is not sufficiently close to zero (i.e., not an epoch-adjacent or clearly corrupted value) and it does not exceed a sufficiently large value that would place it implausibly far in the future relative to realistic taxi operation.",
+    "goal": "Detect contexts whose timestamp field has been corrupted, defaulted, or mis-transmitted, which would otherwise cause incorrect chronological ordering, broken trajectory reconstruction, or faulty dispatching decisions in the SmartCity system.",
+    "design_rationale": "The SmartCity system relies on the timestamp field to order driving states chronologically and reconstruct taxi trajectories over time. A timestamp near zero typically indicates a sensor/clock initialization fault or missing data defaulting to the epoch, while an unreasonably large timestamp suggests clock drift, overflow, or data corruption. Since taxis operate in real, bounded time windows, any timestamp falling outside a physically plausible range is an anomaly that should be flagged, independent of other fields like speed, direction, or location."
+  },
+  "semantics": "For any context v1, the timestamp recorded in v1 is not sufficiently close to zero and the timestamp recorded in v1 does not exceed a sufficiently large value that represents a reasonable upper bound for plausible recording times.",
+  "structure": "forall v1 in dataset (not bfunc1(v1) and not bfunc2(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The timestamp recorded in v1 is sufficiently close to zero.",
+      "implementation": "v1.timestamp <= NTHRESHOLD1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The timestamp recorded in v1 exceeds a sufficiently large value that represents a reasonable upper bound for plausible recording times.",
+      "implementation": "v1.timestamp >= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

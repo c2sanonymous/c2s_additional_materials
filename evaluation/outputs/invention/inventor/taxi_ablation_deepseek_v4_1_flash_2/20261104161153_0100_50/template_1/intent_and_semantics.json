@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Adjacent GPS contexts for one taxi should satisfy plausible bounds on both displacement rate and change in recorded speed.",
+    "goal": "Identify neighboring observations with implausible movement or an abrupt speed transition.",
+    "design_rationale": "Position and timestamp differences provide one measure of movement, while the two recorded speeds provide another; checking both rates captures inconsistent trajectory segments."
+  },
+  "semantics": "For every pair of contexts v1 and v2 from the same taxi with adjacent grpid values, the haversine distance divided by (v2.timestamp - v1.timestamp) is bounded above, and the absolute difference in their recorded speeds divided by the same time difference is also bounded above."
+}

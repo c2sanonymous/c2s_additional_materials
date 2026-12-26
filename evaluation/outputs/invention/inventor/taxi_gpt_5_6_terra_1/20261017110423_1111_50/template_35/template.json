@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The elapsed time between two to four-step-apart contexts from the same taxi is consistent with the minimum expected reporting interval multiplied by the number of skipped context positions.",
+    "goal": "Detect timestamp compression, duplicated timing, or implausibly rapid multi-record reporting in a taxi's context sequence.",
+    "design_rationale": "A taxi collector is expected to produce contexts at no faster than a minimum reporting cadence. Checking a bounded non-consecutive span and scaling the minimum interval by the grpid difference makes the constraint sensitive to timing errors across several records while keeping the comparison focused on contexts from the same taxi."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is greater than the grpid recorded in v1 by between two and four, and the timestamp recorded in v2 is later than the timestamp recorded in v1, the timestamp difference between v2 and v1 is not less than the grpid difference multiplied by a minimum expected reporting interval.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid values of v1 and v2 are equal, the grpid of v2 exceeds the grpid of v1 by between two and four, and the timestamp of v2 is later than the timestamp of v1.",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4 && v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp difference between v2 and v1 is at least the grpid difference between v2 and v1 multiplied by a minimum expected reporting interval.",
+      "implementation": "(v2.timestamp - v1.timestamp) ÷ (v2.grpid - v1.grpid) >= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

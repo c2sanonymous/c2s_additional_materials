@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "In dense local traffic, no vehicle should be moving at an excessively high speed. Specifically, if a context has at least two other contexts from different taxis that are within the same time period and spatially close, then its instantaneous speed should not exceed a certain high-speed threshold.",
+    "goal": "Detect speed outliers in dense traffic areas where high speed is implausible due to surrounding vehicles, indicating potential sensor error or dangerous driving.",
+    "design_rationale": "In an urban taxi fleet, the presence of multiple nearby vehicles at the same time suggests a congested or shared road environment. Under such collective conditions, a vehicle's speed should be constrained by traffic density. A record showing high speed while surrounded by other vehicles likely reflects a GPS/speed sensor fault or a misinterpreted context."
+  },
+  "semantics": "For any context v1, it is not the case that there exist contexts v2 and v3 such that v1, v2, and v3 are pairwise distinct contexts, the carid of v1, v2, and v3 are pairwise different, v1 and v2 are within the same time period (their timestamps differ by no more than a certain value), v1 and v3 are within the same time period, the distance between v1 and v2 does not exceed a certain value, the distance between v1 and v3 does not exceed a certain value, and the instantaneous speed of v1 exceeds a certain high-speed threshold."
+}

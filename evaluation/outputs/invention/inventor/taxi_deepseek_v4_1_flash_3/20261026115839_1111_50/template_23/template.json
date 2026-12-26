@@ -1,0 +1,72 @@
+{
+  "intent": {
+    "content": "In a cluster of three different taxis that are spatially close and moving in similar directions within the same time period, their instantaneous speeds should be mutually similar (the maximum speed difference among them does not exceed a certain value).",
+    "goal": "Detect anomalous speed dispersion in dense, same-direction traffic where nearby vehicles are expected to travel at comparable speeds; such dispersion may indicate sensor errors, reckless driving, or inconsistent traffic states.",
+    "design_rationale": "Taxis in close spatial proximity and moving in the same direction experience similar traffic conditions, so their speeds should be comparable. A large speed spread among three such vehicles suggests that at least one record is unreliable or that a vehicle is behaving anomalously relative to the local flow, making it a useful collective anomaly indicator."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, it is not the case that v1, v2, and v3 have pairwise different carid, v1, v2, and v3 are pairwise within the same time period (their timestamps differ by no more than a certain value), the distance between any two of them does not exceed a certain value, the absolute angular difference between the directions of any two of them does not exceed a certain small value, and the absolute difference between the instantaneous speeds of at least one pair among v1, v2, and v3 exceeds a certain value.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (not (bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3) and bfunc5(v1, v2, v3)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 have pairwise different carid (they belong to three different taxis).",
+      "implementation": "v1.carid != v2.carid && v1.carid != v3.carid && v2.carid != v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 are pairwise within the same time period (the timestamp difference between any pair among them does not exceed a certain value).",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1 && abs(v1.timestamp - v3.timestamp) <= NTHRESHOLD1 && abs(v2.timestamp - v3.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the distance between any two of v1, v2, and v3 does not exceed a certain value.",
+      "implementation": "pow(abs(v1.latitude - v2.latitude), 2) + pow(abs(v1.longitude - v2.longitude), 2) <= NTHRESHOLD2 && pow(abs(v1.latitude - v3.latitude), 2) + pow(abs(v1.longitude - v3.longitude), 2) <= NTHRESHOLD2 && pow(abs(v2.latitude - v3.latitude), 2) + pow(abs(v2.longitude - v3.longitude), 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 0.0001"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute angular difference between the directions of any two of v1, v2, and v3 does not exceed a certain small value.",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3 && min(abs(v1.direction - v3.direction), 360 - abs(v1.direction - v3.direction)) <= NTHRESHOLD3 && min(abs(v2.direction - v3.direction), 360 - abs(v2.direction - v3.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "NTHRESHOLD3 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the instantaneous speeds of at least one pair among v1, v2, and v3 exceeds a certain value (i.e., the maximum pairwise speed difference exceeds a threshold).",
+      "implementation": "abs(v1.speed - v2.speed) > NTHRESHOLD4 || abs(v1.speed - v3.speed) > NTHRESHOLD4 || abs(v2.speed - v3.speed) > NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "constraint_id": 28,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 3,
+    "generation_seconds": 97.11392378807068,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 83.32459504203871,
+      "structure_and_signatures": 5.991488208062947,
+      "symbolic_implementations": 4.96048720786348
+    },
+    "request_elapsed_seconds": 94.27657045796514,
+    "unattributed_elapsed_seconds": 2.837353330105543,
+    "token_usage": {
+      "input": {
+        "total_tokens": 18785,
+        "details": {
+          "cached_tokens": 2816
+        }
+      },
+      "output": {
+        "total_tokens": 10131,
+        "details": {
+          "reasoning_tokens": 9871
+        }
+      },
+      "total_tokens": 28916
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4789,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 9315,
+            "details": {
+              "reasoning_tokens": 9152
+            }
+          },
+          "total_tokens": 14104
+        },
+        "elapsed_seconds": 83.32459504203871,
+        "raw_usage": {
+          "input_tokens": [
+            4789
+          ],
+          "output_tokens": [
+            9315
+          ],
+          "total_tokens": [
+            14104
+          ],
+          "prompt_tokens": [
+            4789
+          ],
+          "completion_tokens": [
+            9315
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 9152
+            }
+          ],
+          "time": [
+            81.59757529199123
+          ]
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5963,
+            "details": {
+              "cached_tokens": 1024
+            }
+          },
+          "output": {
+            "total_tokens": 575,
+            "details": {
+              "reasoning_tokens": 506
+            }
+          },
+          "total_tokens": 6538
+        },
+        "elapsed_seconds": 5.991488208062947,
+        "raw_usage": {
+          "input_tokens": [
+            4789,
+            5963
+          ],
+          "output_tokens": [
+            9315,
+            575
+          ],
+          "total_tokens": [
+            14104,
+            6538
+          ],
+          "prompt_tokens": [
+            4789,
+            5963
+          ],
+          "completion_tokens": [
+            9315,
+            575
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 9152
+            },
+            {
+              "reasoning_tokens": 506
+            }
+          ],
+          "time": [
+            81.59757529199123,
+            4.232335582841188
+          ]
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8033,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 241,
+            "details": {
+              "reasoning_tokens": 213
+            }
+          },
+          "total_tokens": 8274
+        },
+        "elapsed_seconds": 4.96048720786348,
+        "raw_usage": {
+          "input_tokens": [
+            4789,
+            5963,
+            8033
+          ],
+          "output_tokens": [
+            9315,
+            575,
+            241
+          ],
+          "total_tokens": [
+            14104,
+            6538,
+            8274
+          ],
+          "prompt_tokens": [
+            4789,
+            5963,
+            8033
+          ],
+          "completion_tokens": [
+            9315,
+            575,
+            241
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 9152
+            },
+            {
+              "reasoning_tokens": 506
+            },
+            {
+              "reasoning_tokens": 213
+            }
+          ],
+          "time": [
+            81.59757529199123,
+            4.232335582841188,
+            2.487842916045338
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The speed value of every context is a non-negative number; a taxi cannot have a negative scalar speed.",
+      "goal": "Detect contexts reporting negative speed values, which are physically impossible and indicate sensor malfunction or data corruption before further analysis.",
+      "design_rationale": "In this dataset speed is defined as a scalar magnitude independent of direction. Even if a taxi moves in reverse during a parking maneuver, a valid data recording should represent speed as a non-negative value while the direction field encodes orientation. Negative speed likely comes from erroneous sensor output and would improperly satisfy low-speed thresholds used by stationary-vehicle constraints."
+    },
+    "semantics": "For any context v1, v1.speed is not less than 0.",
+    "structure": "forall v1 in dataset (bfunc1(v1))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "v1.speed is greater than or equal to 0",
+        "implementation": "v1.speed >= 0",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": []
+  },
+  "constraint": {
+    "intent": {
+      "content": "The speed value of every context is a non-negative number; a taxi cannot have a negative scalar speed.",
+      "goal": "Detect contexts reporting negative speed values, which are physically impossible and indicate sensor malfunction or data corruption before further analysis.",
+      "design_rationale": "In this dataset speed is defined as a scalar magnitude independent of direction. Even if a taxi moves in reverse during a parking maneuver, a valid data recording should represent speed as a non-negative value while the direction field encodes orientation. Negative speed likely comes from erroneous sensor output and would improperly satisfy low-speed thresholds used by stationary-vehicle constraints."
+    },
+    "semantics": "For any context v1, v1.speed is not less than 0.",
+    "structure": "forall v1 in dataset (bfunc1(v1))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "v1.speed is greater than or equal to 0",
+        "implementation": "v1.speed >= 0",
+        "restrictions": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+======================== 20261020003127_1111_50/template_48 (5000_11_solve) instantiation starts ========================
+- scenario: taxi
+- template: 20261020003127_1111_50/template_48
+- data: 5000
+- concurrent: True
+- parameter domain discretization: enabled
+- solution quality optimization: enabled
+************************************************* Preparation starts ************************************************
+Decomposed template in 0.007854223251342773 seconds
+Constructed ctx data in 4.792213439941406e-05 seconds
+Loaded data field types in 0.00023674964904785156 seconds
+*********************************************** Preparation completes ***********************************************
+**************************************** Symbol basic ranges computing starts ***************************************
+Approximate computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 5 bfunc implementations
+    - processed comparison expressions for 5 threshold symbols
+    - computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v3_timestamp → range [-999344250.7834308, 999440046.2764759]
+        - final range for threshold symbol 'NTHRESHOLD1': [-999344250.7834308, 999440046.2764759]
+    - computing range for threshold symbol 'NTHRESHOLD2' with 3 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - field expression v3_speed → range [7.322591955016833e-08, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [7.322591955016833e-08, 250.0]
+    - computing range for threshold symbol 'NTHRESHOLD3' with 2 field expressions
+        - field expression Min(360.0 - Abs(v1_direction - v2_direction), Abs(v1_direction - v2_direction)) → range [0.0, 179.99999999649665]
+        - field expression Min(360.0 - Abs(v2_direction - v3_direction), Abs(v2_direction - v3_direction)) → range [0.0, 179.99999999793891]
+        - final range for threshold symbol 'NTHRESHOLD3': [0.0, 179.99999999649665]
+    - computing range for threshold symbol 'NTHRESHOLD4' with 1 field expressions
+        - field expression 12742.0*atan2(sqrt(sin(pi*(-0.00277777777777778*v1_latitude + 0.00277777777777778*v3_latitude))**2 + sin(pi*(-0.00277777777777778*v1_longitude + 0.00277777777777778*v3_longitude))**2*cos(pi*v1_latitude/180)*cos(pi*v3_latitude/180)), sqrt(-sin(pi*(-0.00277777777777778*v1_latitude + 0.00277777777777778*v3_latitude))**2 - sin(pi*(-0.00277777777777778*v1_longitude + 0.00277777777777778*v3_longitude))**2*cos(pi*v1_latitude/180)*cos(pi*v3_latitude/180) + 1.0)) → range [6.048260772383151e-09, 20015.086796020572]
+        - final range for threshold symbol 'NTHRESHOLD4': [6.048260772383151e-09, 20015.086796020572]
+    - computing range for threshold symbol 'NTHRESHOLD5' with 1 field expressions
+        - field expression 111.195*sqrt(((-v1_longitude + v2_longitude)*cos(pi*(0.00277777777777778*v1_latitude + 0.00277777777777778*v3_latitude)) - (-v1_longitude + v3_longitude)*cos(pi*(0.00277777777777778*v1_latitude + 0.00277777777777778*v3_latitude))*Min(1.0, Max(0.0, ((-v1_latitude + v2_latitude)*(-v1_latitude + v3_latitude) + (-v1_longitude + v2_longitude)*(-v1_longitude + v3_longitude)*cos(pi*(0.00277777777777778*v1_latitude + 0.00277777777777778*v3_latitude))**2)/(((-v1_longitude + v3_longitude)*cos(pi*(0.00277777777777778*v1_latitude + 0.00277777777777778*v3_latitude)))**2.0 + (-v1_latitude + v3_latitude)**2.0 + 1.0e-12))))**2.0 + (-v1_latitude + v2_latitude - (-v1_latitude + v3_latitude)*Min(1.0, Max(0.0, ((-v1_latitude + v2_latitude)*(-v1_latitude + v3_latitude) + (-v1_longitude + v2_longitude)*(-v1_longitude + v3_longitude)*cos(pi*(0.00277777777777778*v1_latitude + 0.00277777777777778*v3_latitude))**2)/(((-v1_longitude + v3_longitude)*cos(pi*(0.00277777777777778*v1_latitude + 0.00277777777777778*v3_latitude)))**2.0 + (-v1_latitude + v3_latitude)**2.0 + 1.0e-12))))**2.0) → range [0.13273947812041265, 41293.72460757182]
+        - final range for threshold symbol 'NTHRESHOLD5': [0.13273947812041265, 41293.72460757182]
+Approximate computed ranges for 5 threshold symbols in 1.95 seconds
+Theoretical computing basic ranges
+    - loaded field ranges for 5 fields
+    - loaded 5 bfunc implementations
+    - processed comparison expressions for 5 threshold symbols
+    - theoretical computing range for threshold symbol 'NTHRESHOLD1' with 1 field expressions
+        - field expression -v1_timestamp + v3_timestamp → range [-1000000000.0, 1000000000.0]
+        - final range for threshold symbol 'NTHRESHOLD1': [-1000000000.0, 1000000000.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD2' with 3 field expressions
+        - field expression v1_speed → range [0.0, 250.0]
+        - field expression v2_speed → range [0.0, 250.0]
+        - field expression v3_speed → range [0.0, 250.0]
+        - final range for threshold symbol 'NTHRESHOLD2': [0.0, 250.0]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD3' with 2 field expressions
+        - try to use level1_calculus_analysis failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - try to use level2a failed: solving Abs(v1_direction - v2_direction) when the argument is not real or imaginary.
+        - field expression Min(360.0 - Abs(v1_direction - v2_direction), Abs(v1_direction - v2_direction)) → range [0.0, 9.999894245993346e-10]
+        - try to use level1_calculus_analysis failed: solving Abs(v2_direction - v3_direction) when the argument is not real or imaginary.
+        - try to use level2a failed: solving Abs(v2_direction - v3_direction) when the argument is not real or imaginary.
+        - field expression Min(360.0 - Abs(v2_direction - v3_direction), Abs(v2_direction - v3_direction)) → range [0.0, 9.999894245993346e-10]
+        - final range for threshold symbol 'NTHRESHOLD3': [0.0, 9.999894245993346e-10]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD4' with 1 field expressions
+Function '_solve_gradient' [thread] timed out (10s), main thread has given up waiting. Background thread is still running.
+        - field expression 12742.0*atan2(sqrt(sin(pi*(-0.00277777777777778*v1_latitude + 0.00277777777777778*v3_latitude))**2 + sin(pi*(-0.00277777777777778*v1_longitude + 0.00277777777777778*v3_longitude))**2*cos(pi*v1_latitude/180)*cos(pi*v3_latitude/180)), sqrt(-sin(pi*(-0.00277777777777778*v1_latitude + 0.00277777777777778*v3_latitude))**2 - sin(pi*(-0.00277777777777778*v1_longitude + 0.00277777777777778*v3_longitude))**2*cos(pi*v1_latitude/180)*cos(pi*v3_latitude/180) + 1.0)) → range [0.0, 20015.086796020572]
+        - final range for threshold symbol 'NTHRESHOLD4': [0.0, 20015.086796020572]
+    - theoretical computing range for threshold symbol 'NTHRESHOLD5' with 1 field expressions
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_solve_single_var' [thread] timed out (3s), main thread has given up waiting. Background thread is still running.
+Function '_theoretical_compute' [process] timed out (60s), terminating the whole process group...
+Sent SIGTERM to process group 682086.
+Theoretical compute timeout in 60 seconds
+Symbol basic ranges: {'_N_THRESHOLD_1': (-999344250.7834308, 999440046.2764759), '_N_THRESHOLD_2': (7.322591955016833e-08, 250.0), '_N_THRESHOLD_3': (0.0, 179.99999999649665), '_N_THRESHOLD_4': (6.048260772383151e-09, 20015.086796020572), '_N_THRESHOLD_5': (0.13273947812041265, 41293.72460757182)}
+************************************** Symbol basic ranges computing completes **************************************
+*********************************************** Solving process starts **********************************************
+Parsed template in 0.005194425582885742 seconds
+Set solve data in 0.002162456512451172 seconds
+    - solve data num info: {'ctx1': 5042}
+    - Eformulas:
+        - ('implies_1', 3, 1): ('and_12', 'bfunc_5_c1')
+Found Eformulas in 0.0010592937469482422 seconds
+Function 'solve' [process] timed out (3600.0s), terminating the whole process group...
+Sent SIGTERM to process group 682265.
+Solving process timeout in 3600.0 seconds
+********************************************* Solving process completes *********************************************
+======================= 20261020003127_1111_50/template_48 (5000_11_solve) instantiation completes ======================
+Total instantiation time: 3663.00 seconds

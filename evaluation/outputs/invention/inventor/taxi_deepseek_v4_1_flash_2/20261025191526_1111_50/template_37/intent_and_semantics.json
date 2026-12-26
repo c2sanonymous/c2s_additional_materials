@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Every context of a taxi that is not the first recorded context for that taxi must have an immediate predecessor context of the same taxi with a grpid exactly one less than its own.",
+    "goal": "Detect gaps in the per-taxi context sequence, which indicate missing or lost driving state records.",
+    "design_rationale": "The grpid field is designed as a continuous sequence number within each taxi. A missing grpid means the collector or transmission dropped one or more contexts, compromising downstream services like route planning and dispatching that rely on complete trajectories. This constraint checks that once a taxi's sequence has started, there are no internal gaps."
+  },
+  "semantics": "For any context v1, if the grpid of v1 is greater than zero and there exists a context v2 such that v1 and v2 belong to the same taxi and the grpid of v2 is less than the grpid of v1, then there exists a context v3 such that v1 and v3 belong to the same taxi and the grpid of v3 is exactly one less than the grpid of v1."
+}

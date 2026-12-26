@@ -1,0 +1,118 @@
+{
+  "intent": {
+    "content": "Checks that when a taxi's current context shows it is situated within a locally congested cluster (i.e., at least two other distinct taxis are simultaneously present within a very small spatial and temporal neighborhood of it), the same taxi's speed recorded at its immediately following sampled context also remains low, rather than suddenly jumping back to free-flow speed.",
+    "goal": "To ensure that congestion identified through the collective spatial density of nearby vehicles is treated as a temporally persistent state rather than a single-instant anomaly, so that the SmartCity system can rely on continuity of detected congestion for stable dispatching and route-planning decisions.",
+    "design_rationale": "Traffic congestion is a collective, slowly-varying phenomenon caused by the simultaneous presence of multiple vehicles in a confined area; it cannot physically dissipate within the few seconds separating two consecutive samples from the same taxi's collector. By combining evidence from several different vehicles at one instant (to establish that congestion exists) with the subsequent state of the same vehicle (to verify persistence), this constraint captures an interaction between spatio-temporal collective dynamics and individual vehicle continuity that is not addressed by constraints checking only momentary congestion or only single-vehicle continuity."
+  },
+  "semantics": "For any two contexts v1 and v4, if the carid recorded in v4 equals the carid recorded in v1 and the grpid recorded in v4 equals the grpid recorded in v1 plus one, and there exist two contexts v2 and v3 such that the carid recorded in v2 is different from the carid recorded in v1, and the carid recorded in v3 is different from the carid recorded in v1, and the carid recorded in v2 is different from the carid recorded in v3, and the absolute difference between the timestamp recorded in v2 and the timestamp recorded in v1 is sufficiently small, and the absolute difference between the timestamp recorded in v3 and the timestamp recorded in v1 is sufficiently small, and the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small, and the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3 is sufficiently small, then the speed recorded in v4 does not exceed a certain threshold representative of congested traffic conditions.",
+  "structure": "forall v1 in dataset (forall v4 in dataset (bfunc1(v1, v4) and bfunc2(v1, v4) and exists v2 in dataset (exists v3 in dataset (bfunc3(v1, v2) and bfunc4(v1, v3) and bfunc5(v2, v3) and bfunc6(v1, v2) and bfunc7(v1, v3) and bfunc8(v1, v2) and bfunc9(v1, v3))) implies bfunc10(v4)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v4"
+      ],
+      "semantics": "the carid recorded in v4 equals the carid recorded in v1",
+      "implementation": "v4.carid == v1.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v4"
+      ],
+      "semantics": "the grpid recorded in v4 equals the grpid recorded in v1 plus one",
+      "implementation": "v4.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v2 is different from the carid recorded in v1",
+      "implementation": "v2.carid != v1.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v3 is different from the carid recorded in v1",
+      "implementation": "v3.carid != v1.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v2 is different from the carid recorded in v3",
+      "implementation": "v2.carid != v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp recorded in v2 and the timestamp recorded in v1 is sufficiently small",
+      "implementation": "abs(v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the timestamp recorded in v3 and the timestamp recorded in v1 is sufficiently small",
+      "implementation": "abs(v3.timestamp - v1.timestamp) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 <= NTHRESHOLD2 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is sufficiently small",
+      "implementation": "2 × 6371000 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))) <= NTHRESHOLD3",
+      "restrictions": [
+        "0 <= NTHRESHOLD3 <= 50"
+      ]
+    },
+    {
+      "id": "bfunc9",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v3 is sufficiently small",
+      "implementation": "2 × 6371000 × asin(sqrt(sin(radians(v3.latitude - v1.latitude) ÷ 2) × sin(radians(v3.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v1.longitude) ÷ 2) × sin(radians(v3.longitude - v1.longitude) ÷ 2))) <= NTHRESHOLD4",
+      "restrictions": [
+        "0 <= NTHRESHOLD4 <= 50"
+      ]
+    },
+    {
+      "id": "bfunc10",
+      "parameters": [
+        "v4"
+      ],
+      "semantics": "the speed recorded in v4 does not exceed a certain threshold representative of congested traffic conditions",
+      "implementation": "v4.speed <= NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

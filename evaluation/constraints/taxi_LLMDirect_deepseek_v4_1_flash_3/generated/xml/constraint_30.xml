@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, the time difference between v2.timestamp and v1.timestamp is positive and sufficiently small, the distance between the GPS location recorded in v1 and the GPS location recorded in v2 is above a certain minimum distance, and the speed recorded in v1 is above a certain low-speed threshold and below a certain high-speed threshold, then the absolute angular difference between the direction reported in v1 and the bearing angle from the GPS location recorded in v1 to the GPS location recorded in v2 does not exceed 90 degrees.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <bfunc id="3"/>
+          </and>
+        </and>
+        <not>
+          <bfunc id="4"/>
+        </not>
+      </implies>
+    </forall>
+  </forall>
+</formula>

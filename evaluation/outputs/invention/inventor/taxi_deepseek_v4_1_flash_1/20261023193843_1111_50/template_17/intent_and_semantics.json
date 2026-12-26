@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Each context's GPS coordinates (latitude and longitude) must lie within the valid geographic ranges for planet Earth.",
+    "goal": "Detect invalid GPS readings that fall outside the valid coordinate ranges, which may indicate sensor calibration errors, data corruption, or transmission errors.",
+    "design_rationale": "Latitude is bounded by -90 and 90 degrees, and longitude by -180 and 180 degrees. Any context with coordinates outside these ranges is physically impossible and should be treated as an anomaly in the SmartCity taxi monitoring system."
+  },
+  "semantics": "For any context v1, the latitude recorded in v1 is greater than or equal to -90 degrees and less than or equal to 90 degrees, and the longitude recorded in v1 is greater than or equal to -180 degrees and less than or equal to 180 degrees."
+}

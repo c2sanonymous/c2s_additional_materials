@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, the grpid of v2 exceeds the grpid of v1 by between two and four, the timestamp of v2 is later than that of v1, their elapsed time is within a short-to-moderate reporting window, both recorded speeds are sufficiently high, and the smallest circular angular difference between their recorded directions is within a small tolerance."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The geographic displacement between the positions recorded in v1 and v2 is not significantly lower than a conservative distance calculated from the average of their recorded speeds and their elapsed time, with units converted consistently."
+    }
+  ]
+}

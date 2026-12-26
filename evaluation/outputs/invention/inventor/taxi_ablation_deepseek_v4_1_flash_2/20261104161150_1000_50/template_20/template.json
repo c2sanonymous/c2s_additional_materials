@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "The displacement between consecutive contexts of the same taxi is bounded by a maximum plausible distance for the elapsed time.",
+    "goal": "Detect GPS jumps or timestamp inconsistencies that would imply the taxi moved farther than physically possible between two consecutive records.",
+    "design_rationale": "Consecutive records of one taxi should reflect a continuous trajectory, so their spatial separation must be compatible with the elapsed time and a plausible maximum vehicle speed. This complements existing lower-bound, acceleration, and non-consecutive speed checks by catching implausibly large displacements even when the reported speeds are not high, which often indicates GPS errors or corrupted timestamps."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2 is the context immediately following v1 (i.e., v2's grpid equals v1's grpid plus one), and the timestamp difference between v2 and v1 is positive and within a certain short time window, then the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain maximum plausible displacement bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the context immediately following v1, i.e., v2's grpid equals v1's grpid plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp difference between v2 and v1 is positive and within a certain short time window",
+      "implementation": "v2.timestamp - v1.timestamp > 0 && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from v1's and v2's longitudes and latitudes does not exceed a certain maximum plausible displacement bound",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

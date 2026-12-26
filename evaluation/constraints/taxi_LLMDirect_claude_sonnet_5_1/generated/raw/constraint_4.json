@@ -1,0 +1,273 @@
+{
+  "constraint_id": 4,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 87.22788095474243,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 10.420712083112448,
+      "structure_and_signatures": 8.570107624866068,
+      "symbolic_implementations": 8.876301083015278,
+      "symbol_instantiations": 58.52532720891759
+    },
+    "request_elapsed_seconds": 86.39244799991138,
+    "unattributed_elapsed_seconds": 0.8354329548310488,
+    "token_usage": {
+      "input": {
+        "total_tokens": 195092,
+        "details": {
+          "cache_creation_input_tokens": 211933,
+          "cache_read_input_tokens": 10721
+        }
+      },
+      "output": {
+        "total_tokens": 1379
+      },
+      "total_tokens": 196471
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1780,
+            "details": {
+              "cache_creation_input_tokens": 379,
+              "cache_read_input_tokens": 23
+            }
+          },
+          "output": {
+            "total_tokens": 200
+          },
+          "total_tokens": 1980
+        },
+        "elapsed_seconds": 10.420712083112448,
+        "raw_usage": {
+          "cache_creation_input_tokens": 379,
+          "cache_read_input_tokens": 23,
+          "input_tokens": 1780,
+          "output_tokens": 200
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 183,
+              "cache_read_input_tokens": 2097
+            }
+          },
+          "output": {
+            "total_tokens": 230
+          },
+          "total_tokens": 1511
+        },
+        "elapsed_seconds": 8.570107624866068,
+        "raw_usage": {
+          "cache_creation_input_tokens": 183,
+          "cache_read_input_tokens": 2097,
+          "input_tokens": 1281,
+          "output_tokens": 230
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 8572
+            }
+          },
+          "output": {
+            "total_tokens": 218
+          },
+          "total_tokens": 220
+        },
+        "elapsed_seconds": 8.876301083015278,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 8572,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 8572
+          },
+          "output_tokens": 218,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192027,
+            "details": {
+              "cache_creation_input_tokens": 6191,
+              "cache_read_input_tokens": 29
+            }
+          },
+          "output": {
+            "total_tokens": 629
+          },
+          "total_tokens": 192656
+        },
+        "elapsed_seconds": 34.84504941687919,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 6191,
+          "cache_read_input_tokens": 29,
+          "input_tokens": 192027,
+          "output_tokens": 629
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 196608,
+              "cache_read_input_tokens": 8572
+            }
+          },
+          "output": {
+            "total_tokens": 102
+          },
+          "total_tokens": 104
+        },
+        "elapsed_seconds": 23.680277792038396,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 196608,
+          "cache_read_input_tokens": 8572,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 196608
+          },
+          "output_tokens": 102,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The time interval between two consecutive contexts of the same vehicle is within a reasonable range.",
+      "goal": "Detect anomalies where consecutive records from the same taxi have abnormally large or small time gaps, indicating data transmission errors, system failures, or timestamp corruption.",
+      "design_rationale": "Taxi collectors send driving states at regular intervals; excessively long gaps suggest communication failures or device malfunctions, while excessively short gaps may indicate timestamp errors or duplicate transmissions with corrupted timestamps."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, then the time interval between their timestamps is within a certain range (not smaller than a certain minimum threshold and not larger than a certain maximum threshold).",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time interval between the timestamps of v1 and v2 is within a certain range (not smaller than a certain minimum threshold and not larger than a certain maximum threshold)",
+        "implementation": "abs(v2.timestamp - v1.timestamp) >= NTHRESHOLD1 && abs(v2.timestamp - v1.timestamp) <= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 1.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 120.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The time interval between two consecutive contexts of the same vehicle is within a reasonable range.",
+      "goal": "Detect anomalies where consecutive records from the same taxi have abnormally large or small time gaps, indicating data transmission errors, system failures, or timestamp corruption.",
+      "design_rationale": "Taxi collectors send driving states at regular intervals; excessively long gaps suggest communication failures or device malfunctions, while excessively short gaps may indicate timestamp errors or duplicate transmissions with corrupted timestamps."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, then the time interval between their timestamps is within a certain range (not smaller than a certain minimum threshold and not larger than a certain maximum threshold).",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive contexts of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the time interval between the timestamps of v1 and v2 is within a certain range (not smaller than a certain minimum threshold and not larger than a certain maximum threshold)",
+        "implementation": "abs(v2.timestamp - v1.timestamp) >= 1.0 && abs(v2.timestamp - v1.timestamp) <= 120.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

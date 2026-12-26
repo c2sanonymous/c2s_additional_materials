@@ -1,0 +1,91 @@
+{
+  "intent": {
+    "content": "The constraint checks that when two contexts from two different taxis are close in both time and space, and both taxis are moving at a sufficiently high speed, the two recorded directions are either nearly identical or nearly opposite (differing by close to 180 degrees).",
+    "goal": "Detect anomalous or erroneous direction readings (e.g., sensor miscalibration, GPS drift, or unit/encoding errors) by exploiting the fact that nearby fast-moving vehicles are constrained by shared road geometry.",
+    "design_rationale": "Taxis drive on a road network, and roads impose strong directional constraints on traffic: at any given short road segment, vehicles typically move either in the same direction (following each other) or in the opposite direction (oncoming traffic on a two-way street). When two different taxis are observed close together in space and time while both moving fast, it is very likely they occupy the same or an adjacent road segment, so their reported headings should align with one of these two principal orientations rather than diverge arbitrarily (e.g., appearing perpendicular). This is a collective, cross-vehicle pattern that cannot be captured by examining a single taxi's trajectory alone, making it well suited to flag faulty direction sensors or corrupted readings that a per-vehicle consistency check would miss."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is different from the carid recorded in v2, and the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2, and the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2, and the speed recorded in v1 is sufficiently high, and the speed recorded in v2 is sufficiently high, then the circular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to zero or sufficiently close to one hundred eighty degrees.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2)) implies (bfunc6(v1, v2) or bfunc7(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2",
+      "implementation": "pow(v1.latitude - v2.latitude, 2) + pow(v1.longitude - v2.longitude, 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 0.001"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently high",
+      "implementation": "v1.speed >= NTHRESHOLD3",
+      "restrictions": [
+        "20 <= NTHRESHOLD3 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is sufficiently high",
+      "implementation": "v2.speed >= NTHRESHOLD4",
+      "restrictions": [
+        "20 <= NTHRESHOLD4 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to zero",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD5",
+      "restrictions": [
+        "0 < NTHRESHOLD5 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular difference between the direction recorded in v1 and the direction recorded in v2 is sufficiently close to one hundred eighty degrees",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) >= 180 - NTHRESHOLD6",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "structure": "forall v1 in dataset (bfunc1(v1) implies exists v2 in dataset (bfunc2(v1, v2) and bfunc3(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the grpid recorded in v1 is greater than zero"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 is exactly one less than the grpid recorded in v1"
+    }
+  ]
+}

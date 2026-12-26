@@ -1,0 +1,50 @@
+{
+  "intent": {
+    "content": "When the spatial displacement between two consecutive contexts of the same vehicle is very small, the speed reported in the earlier context should not exceed an upper bound.",
+    "goal": "Detect inconsistencies between reported speed and actual spatial displacement, where a high speed reading is contradicted by minimal GPS movement.",
+    "design_rationale": "If a taxi reports high speed but its GPS coordinates barely change between consecutive readings, this indicates either a speed sensor malfunction or GPS error; physically, high speed should result in measurable displacement over the time interval between records."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the spatial distance between the GPS locations of v1 and v2 is below a certain threshold, then the speed in v1 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are consecutive records of that vehicle",
+      "implementation": "abs(v1.grpid - v2.grpid) == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the spatial distance between the GPS locations of v1 and v2 is below a certain threshold",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= 0.5",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed in v1 does not exceed a certain upper bound",
+      "implementation": "v1.speed <= 120.0",
+      "restrictions": []
+    }
+  ]
+}

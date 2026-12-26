@@ -1,0 +1,67 @@
+{
+  "intent": {
+    "content": "Two contexts from different taxis that are spatially close and occur within a short time window in the same direction should have similar instantaneous speeds.",
+    "goal": "Detect speed inconsistencies over time on the same road segment for different vehicles, which may indicate sensor faults or anomalous traffic conditions.",
+    "design_rationale": "In urban traffic, vehicles traversing the same location within a short interval and in the same direction should experience comparable speeds; a large speed discrepancy between such temporally-ordered contexts suggests one of the records is faulty or reflects an abnormal local traffic event."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that v1 and v2 belong to different taxis, the distance between their GPS positions does not exceed a certain value, the timestamp of v2 is later than the timestamp of v1 by a positive amount not exceeding a certain time window, the absolute angular difference between their directions does not exceed a certain small value, and the absolute difference between their instantaneous speeds exceeds a certain value.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (not (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the distance between the GPS positions of v1 and v2 does not exceed a certain value",
+      "implementation": "sqrt(pow(abs(v1.latitude - v2.latitude), 2) + pow(abs(v1.longitude - v2.longitude), 2)) <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 0.002"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp of v2 is later than the timestamp of v1 by a positive amount not exceeding a certain time window",
+      "implementation": "v2.timestamp > v1.timestamp && (v2.timestamp - v1.timestamp) <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the directions of v1 and v2 does not exceed a certain small value",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": [
+        "NTHRESHOLD3 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the instantaneous speeds of v1 and v2 exceeds a certain value",
+      "implementation": "abs(v1.speed - v2.speed) > NTHRESHOLD4",
+      "restrictions": []
+    }
+  ]
+}

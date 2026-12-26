@@ -1,0 +1,23 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1, v2, and v3 are all the same, the grpid recorded in v2 immediately follows (is exactly one greater than) the grpid recorded in v1, and the grpid recorded in v3 immediately follows (is exactly one greater than) the grpid recorded in v2"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the ratio of (the speed recorded in v2 minus the speed recorded in v1) to (the timestamp recorded in v2 minus the timestamp recorded in v1) and the ratio of (the speed recorded in v3 minus the speed recorded in v2) to (the timestamp recorded in v3 minus the timestamp recorded in v2) does not exceed a certain reasonable upper bound"
+    }
+  ]
+}

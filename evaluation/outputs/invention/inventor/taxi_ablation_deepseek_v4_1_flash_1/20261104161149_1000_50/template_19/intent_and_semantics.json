@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Every recorded instantaneous speed of a taxi is a non-negative scalar value that does not exceed a physically plausible maximum.",
+    "goal": "Detect contexts whose speed field is corrupted, mis-signed, or produced by a sensor or unit-conversion error.",
+    "design_rationale": "Speed is a magnitude and cannot be negative, and a city taxi has a finite plausible maximum speed. Out-of-range speed values would distort dispatching, route planning, and downstream distance or acceleration analysis."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is greater than or equal to zero and does not exceed a certain plausible maximum speed."
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The average speed derived from the displacement between two contexts of the same taxi separated by exactly two grpid steps is consistent with the average of the speed readings at those two contexts.",
+    "goal": "Detect inconsistencies between GPS-derived displacement and speed sensor readings over a short two-step interval, revealing sensor errors, GPS outliers, or timestamp irregularities that may not be caught by single-step checks.",
+    "design_rationale": "For a taxi over a short interval spanning two sampling steps, if acceleration is roughly constant, the distance traveled should approximately equal the average of the initial and final speeds multiplied by the elapsed time. Comparing the displacement-derived average speed with the average of the endpoint speeds provides a robust sanity check that complements the existing consecutive-context speed consistency constraint and catches errors that may cancel out or be missed in single-step checks."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, v2's grpid equals v1's grpid plus two, and the timestamp difference between v2 and v1 is positive and within a certain short time window, then the average speed computed from the haversine distance between v1's and v2's longitudes and latitudes and the timestamp difference between v2 and v1 differs from the average of the speed recorded in v1 and the speed recorded in v2 by at most a certain speed tolerance."
+}

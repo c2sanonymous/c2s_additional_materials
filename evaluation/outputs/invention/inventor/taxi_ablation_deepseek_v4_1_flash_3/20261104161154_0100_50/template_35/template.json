@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Each taxi context keeps its speed magnitude and direction magnitude within separate bounds.",
+    "goal": "Identify contexts containing unusually large recorded speed or direction values.",
+    "design_rationale": "The two recorded fields describe a taxi within one context; checking their magnitudes against separate limits provides a local consistency condition without requiring another context."
+  },
+  "semantics": "For any context v1, the absolute value of its recorded speed does not exceed a certain speed upper bound, and the absolute value of its recorded direction does not exceed a separate direction upper bound.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The absolute speed value in v1 does not exceed a certain speed upper bound, and its absolute direction value does not exceed a separate direction upper bound.",
+      "implementation": "abs(v1.speed) <= NTHRESHOLD1 && abs(v1.direction) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

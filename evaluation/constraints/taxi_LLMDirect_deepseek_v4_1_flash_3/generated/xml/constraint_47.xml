@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1.carid equals v2.carid, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, the time difference v2.timestamp - v1.timestamp is positive and sufficiently small, the speed reported in v1 is sufficiently high, the speed reported in v2 is sufficiently high, and the haversine distance between the GPS locations reported in v1 and v2 is positive, then the absolute angular difference between v1.direction and the bearing angle calculated from the GPS location reported in v1 to the GPS location reported in v2 is within a certain angular tolerance, and the absolute angular difference between v2.direction and that same bearing angle is within a certain angular tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <and>
+                <bfunc id="4"/>
+                <and>
+                  <bfunc id="5"/>
+                  <and>
+                    <bfunc id="6"/>
+                    <bfunc id="7"/>
+                  </and>
+                </and>
+              </and>
+            </and>
+          </and>
+        </and>
+        <and>
+          <bfunc id="8"/>
+          <bfunc id="9"/>
+        </and>
+      </implies>
+    </forall>
+  </forall>
+</formula>

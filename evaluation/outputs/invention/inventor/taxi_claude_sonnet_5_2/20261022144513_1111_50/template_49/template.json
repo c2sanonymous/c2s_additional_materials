@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "Checks that the time interval between two consecutive contexts of the same taxi is close to the time interval between the following pair of consecutive contexts of that same taxi, i.e., that the sampling interval stays stable across three successive records.",
+    "goal": "Detect irregular or inconsistent reporting intervals in a taxi's context stream, such as sudden gaps caused by missed uploads, buffering delays, device restarts, or timestamp corruption.",
+    "design_rationale": "The onboard collector of a taxi is expected to report its driving state at a roughly fixed sampling rate. Unlike speed or direction changes, the time gap between successive reports should stay stable regardless of how the vehicle is actually driving. If the interval between one pair of consecutive records suddenly differs greatly from the interval between the next pair, this points to a data transmission or logging anomaly rather than real-world vehicle behavior, so checking the stability of consecutive time gaps independently from speed and direction gives a purely temporal integrity signal."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if the carid recorded in v1, the carid recorded in v2, and the carid recorded in v3 are all the same, and the grpid recorded in v2 immediately follows the grpid recorded in v1, and the grpid recorded in v3 immediately follows the grpid recorded in v2, then the absolute difference between the timestamp difference between v2 and v1 and the timestamp difference between v3 and v2 does not exceed a certain reasonable upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2) and bfunc3(v2, v3)) implies bfunc4(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1, the carid recorded in v2, and the carid recorded in v3 are all the same",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 immediately follows the grpid recorded in v1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2",
+        "v3"
+      ],
+      "semantics": "the grpid recorded in v3 immediately follows the grpid recorded in v2",
+      "implementation": "v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the timestamp difference between v2 and v1 and the timestamp difference between v3 and v2 does not exceed a certain reasonable upper bound",
+      "implementation": "abs((v2.timestamp - v1.timestamp) - (v3.timestamp - v2.timestamp)) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

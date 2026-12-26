@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if v1 and v2 have the same carid, v3 and v4 have the same carid, v1 and v3 have different carid values, v2 has the next grpid after v1, v4 has the next grpid after v3, v1 and v3 have the same timestamp, v2 and v4 have the same timestamp, the later timestamp is greater than the earlier timestamp by a sufficiently short interval, and all four recorded speeds are nonnegative, then the absolute difference between the haversine distances from v1 to v3 and from v2 to v4 does not exceed the sum of the two taxis' average endpoint speeds multiplied by the elapsed time, plus one quarter of a plausible upper bound on the sum of their speed-change magnitudes multiplied by the square of the elapsed time, plus an allowance for GPS position error. Each taxi's average endpoint speed is the arithmetic mean of its two recorded speeds. Speeds are converted to meters per second, elapsed time is measured in seconds, the speed-change bound is measured in meters per second squared, and distances and the error allowance are measured in meters.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <bfunc id="1"/>
+              <and>
+                <bfunc id="2"/>
+                <and>
+                  <bfunc id="3"/>
+                  <and>
+                    <bfunc id="4"/>
+                    <bfunc id="5"/>
+                  </and>
+                </and>
+              </and>
+            </and>
+            <bfunc id="6"/>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

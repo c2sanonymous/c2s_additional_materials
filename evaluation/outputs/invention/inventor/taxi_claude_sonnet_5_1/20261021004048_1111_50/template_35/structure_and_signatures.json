@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, the speed recorded in v1 does not exceed a certain sufficiently low threshold indicating the vehicle is nearly stopped, and the speed recorded in v2 does not exceed a certain sufficiently low threshold indicating the vehicle is nearly stopped"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain small upper bound"
+    }
+  ]
+}

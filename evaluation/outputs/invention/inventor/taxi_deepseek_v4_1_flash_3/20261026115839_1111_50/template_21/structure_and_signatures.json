@@ -1,0 +1,117 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (not (bfunc1(v1, v3) and bfunc2(v2, v4) and bfunc3(v1, v2) and bfunc4(v3, v4) and bfunc5(v1, v2) and bfunc6(v3, v4) and bfunc7(v1, v3) and bfunc8(v2, v4) and bfunc9(v1, v2) and bfunc10(v3, v4) and bfunc11(v1, v2) and bfunc12(v3, v4) and bfunc13(v1, v2) and bfunc14(v4, v3))))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v1 and v3 belong to the same taxi"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "v2 and v4 belong to the same taxi"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3 and v4 belong to different taxis"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are within the same time period (their timestamps differ by no more than a certain value)"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3 and v4 are within the same time period (their timestamps differ by no more than a certain value)"
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "v3 occurs later than v1"
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "v4 occurs later than v2"
+    },
+    {
+      "id": "bfunc9",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the distance between v1 and v2 does not exceed a certain value"
+    },
+    {
+      "id": "bfunc10",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "the distance between v3 and v4 does not exceed a certain value"
+    },
+    {
+      "id": "bfunc11",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the directions of v1 and v2 does not exceed a certain small value"
+    },
+    {
+      "id": "bfunc12",
+      "parameters": [
+        "v3",
+        "v4"
+      ],
+      "semantics": "the absolute angular difference between the directions of v3 and v4 does not exceed a certain small value"
+    },
+    {
+      "id": "bfunc13",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the projection of the vector from v1 to v2 onto the direction of v1 is positive"
+    },
+    {
+      "id": "bfunc14",
+      "parameters": [
+        "v4",
+        "v3"
+      ],
+      "semantics": "the projection of the vector from v4 to v3 onto the direction of v4 is positive"
+    }
+  ]
+}

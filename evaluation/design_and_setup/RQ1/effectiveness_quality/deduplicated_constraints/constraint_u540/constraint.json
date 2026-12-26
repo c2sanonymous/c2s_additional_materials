@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "For a taxi that decelerates from a moving state to a stop between two consecutive records, its moving direction should align with the displacement from the moving record to the stopped record.",
+    "goal": "Detect anomalous braking events where a taxi reports a high speed followed immediately by a near-zero speed but its GPS displacement is inconsistent with the direction it was traveling, which may indicate sensor noise, GPS jumps, or incorrect direction values.",
+    "design_rationale": "When a vehicle brakes to a halt in normal urban traffic, the displacement during the braking interval occurs predominantly along its direction of travel. A large mismatch between the direction at the moving record and the bearing to the stopped location is physically implausible and signals a possible data quality issue."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid = v2.carid and v2.grpid = v1.grpid + 1, v1.speed is above a certain high-speed threshold, v2.speed is below a certain near-zero speed threshold, v2.timestamp is greater than v1.timestamp, and the haversine distance between the GPS positions recorded in v1 and v2 is greater than zero, then the smaller angular difference between v1.direction and the azimuth from the GPS position of v1 to the GPS position of v2 does not exceed a certain moderate angular threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi and are consecutive records of that taxi (v1.carid = v2.carid and v2.grpid = v1.grpid + 1)",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is above a certain high-speed threshold",
+      "implementation": "v1.speed > 80.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.speed is below a certain near-zero speed threshold",
+      "implementation": "v2.speed < 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS positions recorded in v1 and v2 is greater than zero",
+      "implementation": "v1.latitude != v2.latitude || v1.longitude != v2.longitude",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the smaller angular difference between v1.direction and the azimuth from the GPS position of v1 to the GPS position of v2 does not exceed a certain moderate angular threshold",
+      "implementation": "degrees(acos(cos(radians(v1.direction - degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))))))) <= 90.0",
+      "restrictions": []
+    }
+  ]
+}

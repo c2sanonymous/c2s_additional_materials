@@ -1,0 +1,54 @@
+{
+  "intent": {
+    "content": "Checks that the heading (direction) recorded in a context is consistent with the actual bearing of travel inferred from the GPS positions of two consecutive contexts of the same taxi, restricted to cases where the vehicle is moving fast enough for the displacement to reliably reflect its heading.",
+    "goal": "Detect faulty or miscalibrated direction sensor readings, or direction values that are inconsistent with the vehicle's actual observed movement, which would otherwise mislead route planning and dispatching decisions.",
+    "design_rationale": "A taxi's reported heading should match the direction it is actually traveling, which can be independently estimated from the change in its GPS coordinates between two consecutive readings. At low speed the displacement between two consecutive GPS fixes is dominated by positioning noise and does not reliably reflect the true heading, so this consistency check is only meaningful, and should only be enforced, when the vehicle's speed is sufficiently high."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 immediately follows the grpid recorded in v1, and the speed recorded in v1 is sufficiently high, then the circular difference between the direction recorded in v1 and the bearing computed from the longitude and latitude of v1 to the longitude and latitude of v2 does not exceed a certain tolerance.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 immediately follows the grpid recorded in v1",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently high",
+      "implementation": "v1.speed > NTHRESHOLD1",
+      "restrictions": [
+        "15 <= NTHRESHOLD1 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular difference between the direction recorded in v1 and the bearing computed from the longitude and latitude of v1 to the longitude and latitude of v2 does not exceed a certain tolerance",
+      "implementation": "min(abs(v1.direction - (degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) % 360 + 360) % 360), 360 - abs(v1.direction - (degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) % 360 + 360) % 360)) <= NTHRESHOLD1",
+      "restrictions": [
+        "15 <= NTHRESHOLD1 <= 30"
+      ]
+    }
+  ]
+}

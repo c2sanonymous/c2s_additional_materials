@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The heading of a taxi should remain stable across nearby non-consecutive contexts when the taxi is nearly stationary.",
+    "goal": "Detect implausible direction fluctuations at low speed, which likely indicate sensor noise or heading/GPS errors rather than real vehicle turning behavior.",
+    "design_rationale": "At very low speed, a taxi cannot execute a meaningful sharp turn over a short interval. If two contexts of the same taxi, separated by a small number of records and close in time, both show sufficiently low speed, then any large difference in their reported directions is physically implausible and should be treated as a data anomaly."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, v2's grpid is between v1's grpid plus 2 and v1's grpid plus 4, the timestamp difference between v2 and v1 is positive and within a certain short time window, and both the speed recorded in v1 and the speed recorded in v2 are sufficiently low, the smaller angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain angular bound."
+}

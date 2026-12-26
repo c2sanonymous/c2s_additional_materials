@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that the GPS coordinates (latitude and longitude) of each taxi context are not simultaneously equal to zero.",
+    "goal": "Detect contexts where both latitude and longitude are exactly zero, which typically indicates GPS sensor failure, missing data, or default placeholder values being recorded instead of genuine location measurements.",
+    "design_rationale": "The geographic point (0°, 0°) lies in the Atlantic Ocean off the coast of West Africa and is not a plausible location for any taxi operating in a city. GPS receivers commonly output (0, 0) as a default or error value when they fail to acquire a valid satellite fix, a well-known anomaly in geospatial data quality referred to as 'Null Island.' Since taxis in the SmartCity system are expected to report their actual driving positions, any context reporting this coordinate pair should be flagged as a sensor or data integrity issue. Unlike existing range-based constraints that validate individual coordinate bounds, this constraint detects a specific combination of coordinate values that is implausible for the scenario even though each value individually falls within the valid Earth range."
+  },
+  "semantics": "For any context v1, it is not the case that the latitude recorded in v1 equals zero and the longitude recorded in v1 equals zero."
+}

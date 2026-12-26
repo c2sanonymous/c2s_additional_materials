@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For two contexts of the same taxi that are two to four contexts apart, occur within a short positive time interval, and both have sufficiently high speeds, every intermediate context of that taxi whose speed is also sufficiently high should have its recorded direction approximately aligned with the bearing from the first endpoint's GPS location to the second endpoint's GPS location.",
+    "goal": "Detect anomalous heading readings in intermediate high-speed contexts that are inconsistent with the overall short-span displacement of the taxi.",
+    "design_rationale": "At high speed over a short multi-sample span, a taxi cannot follow a sharply curved path, so the heading recorded at any intermediate high-speed context should roughly match the chord direction from the span's start to its end. A large mismatch indicates a compass or GPS-related heading error rather than plausible driving behavior."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v1 is earlier than the timestamp of v2 with a positive elapsed time within a certain short interval, the speeds recorded in v1 and v2 are both sufficiently high, and the GPS locations of v1 and v2 are distinct, for any context v3 that belongs to the same taxi, has a grpid strictly between the grpids of v1 and v2, and has a sufficiently high speed, the circular absolute difference between the direction recorded in v3 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound."
+}

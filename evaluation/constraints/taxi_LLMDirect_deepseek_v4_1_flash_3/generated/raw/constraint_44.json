@@ -1,0 +1,713 @@
+{
+  "constraint_id": 44,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 521.6886506080627,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 201.863308415981,
+      "structure_and_signatures": 217.91937849973328,
+      "symbolic_implementations": 12.334779165918007,
+      "symbol_instantiations": 85.36147725000046
+    },
+    "request_elapsed_seconds": 517.4789433316328,
+    "unattributed_elapsed_seconds": 4.209707276429981,
+    "token_usage": {
+      "input": {
+        "total_tokens": 225656,
+        "details": {
+          "cached_tokens": 12672
+        }
+      },
+      "output": {
+        "total_tokens": 68058,
+        "details": {
+          "reasoning_tokens": 65297
+        }
+      },
+      "total_tokens": 293714
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 7733,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 24257,
+            "details": {
+              "reasoning_tokens": 23916
+            }
+          },
+          "total_tokens": 31990
+        },
+        "elapsed_seconds": 201.863308415981,
+        "raw_usage": {
+          "input_tokens": [
+            7733
+          ],
+          "output_tokens": [
+            24257
+          ],
+          "total_tokens": [
+            31990
+          ],
+          "prompt_tokens": [
+            7733
+          ],
+          "completion_tokens": [
+            24257
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 23916
+            }
+          ],
+          "time": [
+            200.20957091706805
+          ]
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9085,
+            "details": {
+              "cached_tokens": 1024
+            }
+          },
+          "output": {
+            "total_tokens": 12384,
+            "details": {
+              "reasoning_tokens": 11585
+            }
+          },
+          "total_tokens": 21469
+        },
+        "elapsed_seconds": 81.46544537483715,
+        "raw_usage": {
+          "input_tokens": [
+            7733,
+            9085
+          ],
+          "output_tokens": [
+            24257,
+            12384
+          ],
+          "total_tokens": [
+            31990,
+            21469
+          ],
+          "prompt_tokens": [
+            7733,
+            9085
+          ],
+          "completion_tokens": [
+            24257,
+            12384
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 23916
+            },
+            {
+              "reasoning_tokens": 11585
+            }
+          ],
+          "time": [
+            200.20957091706805,
+            79.85415112506598
+          ]
+        },
+        "error": "The structure is not valid under the required grammar: Unexpected end-of-input. Expected one of: \n\t* AND\n\t* OR\n\t* IMPLIES\n\t* RPAR\n"
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 9955,
+            "details": {
+              "cached_tokens": 8960
+            }
+          },
+          "output": {
+            "total_tokens": 19850,
+            "details": {
+              "reasoning_tokens": 19050
+            }
+          },
+          "total_tokens": 29805
+        },
+        "elapsed_seconds": 136.45393312489614,
+        "raw_usage": {
+          "input_tokens": [
+            7733,
+            9085,
+            9955
+          ],
+          "output_tokens": [
+            24257,
+            12384,
+            19850
+          ],
+          "total_tokens": [
+            31990,
+            21469,
+            29805
+          ],
+          "prompt_tokens": [
+            7733,
+            9085,
+            9955
+          ],
+          "completion_tokens": [
+            24257,
+            12384,
+            19850
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 8960
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 23916
+            },
+            {
+              "reasoning_tokens": 11585
+            },
+            {
+              "reasoning_tokens": 19050
+            }
+          ],
+          "time": [
+            200.20957091706805,
+            79.85415112506598,
+            134.81090262485668
+          ]
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 12756,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 1753,
+            "details": {
+              "reasoning_tokens": 1002
+            }
+          },
+          "total_tokens": 14509
+        },
+        "elapsed_seconds": 12.334779165918007,
+        "raw_usage": {
+          "input_tokens": [
+            7733,
+            9085,
+            9955,
+            12756
+          ],
+          "output_tokens": [
+            24257,
+            12384,
+            19850,
+            1753
+          ],
+          "total_tokens": [
+            31990,
+            21469,
+            29805,
+            14509
+          ],
+          "prompt_tokens": [
+            7733,
+            9085,
+            9955,
+            12756
+          ],
+          "completion_tokens": [
+            24257,
+            12384,
+            19850,
+            1753
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 8960
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 23916
+            },
+            {
+              "reasoning_tokens": 11585
+            },
+            {
+              "reasoning_tokens": 19050
+            },
+            {
+              "reasoning_tokens": 1002
+            }
+          ],
+          "time": [
+            200.20957091706805,
+            79.85415112506598,
+            134.81090262485668,
+            10.725359999807552
+          ]
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 186127,
+            "details": {
+              "cached_tokens": 896
+            }
+          },
+          "output": {
+            "total_tokens": 9814,
+            "details": {
+              "reasoning_tokens": 9744
+            }
+          },
+          "total_tokens": 195941
+        },
+        "elapsed_seconds": 85.36147725000046,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": [
+            7733,
+            9085,
+            9955,
+            12756,
+            186127
+          ],
+          "output_tokens": [
+            24257,
+            12384,
+            19850,
+            1753,
+            9814
+          ],
+          "total_tokens": [
+            31990,
+            21469,
+            29805,
+            14509,
+            195941
+          ],
+          "prompt_tokens": [
+            7733,
+            9085,
+            9955,
+            12756,
+            186127
+          ],
+          "completion_tokens": [
+            24257,
+            12384,
+            19850,
+            1753,
+            9814
+          ],
+          "prompt_tokens_details": [
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 1024
+            },
+            {
+              "cached_tokens": 8960
+            },
+            {
+              "cached_tokens": 896
+            },
+            {
+              "cached_tokens": 896
+            }
+          ],
+          "completion_tokens_details": [
+            {
+              "reasoning_tokens": 23916
+            },
+            {
+              "reasoning_tokens": 11585
+            },
+            {
+              "reasoning_tokens": 19050
+            },
+            {
+              "reasoning_tokens": 1002
+            },
+            {
+              "reasoning_tokens": 9744
+            }
+          ],
+          "time": [
+            200.20957091706805,
+            79.85415112506598,
+            134.81090262485668,
+            10.725359999807552,
+            83.75271945889108
+          ]
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "A taxi that remains confined to a very small geographic area for a long period, as indicated by several consecutive GPS samples, must be reported as moving at very low speed throughout that period.",
+      "goal": "Detect spurious high-speed readings that occur in the middle of an otherwise stationary GPS trace, which often indicate sensor noise or GPS drift.",
+      "design_rationale": "For city taxis, if multiple consecutive reported positions stay within a tiny circle over an extended time, the taxi cannot realistically be traveling at high speed at intermediate sample times; such a contradiction indicates unreliable telemetry."
+    },
+    "semantics": "For any four contexts v1, v2, v3, and v4, if v1.carid = v2.carid = v3.carid = v4.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v4.grpid = v3.grpid + 1, v2.timestamp is later than v1.timestamp, v3.timestamp is later than v2.timestamp, v4.timestamp is later than v3.timestamp, the total elapsed time from v1.timestamp to v4.timestamp is greater than a certain stationary-check duration, and the haversine distances between the locations reported in v1 and v2, between v2 and v3, and between v3 and v4 are all below a certain small stationary radius, then the speeds reported in v2 and v3 are both below a certain low-speed threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (bfunc1(v1, v2, v3, v4) and bfunc2(v1, v2) and bfunc3(v2, v3) and bfunc4(v3, v4) and bfunc5(v1, v2) and bfunc6(v2, v3) and bfunc7(v3, v4) and bfunc8(v1, v4) and bfunc9(v1, v2) and bfunc10(v2, v3) and bfunc11(v3, v4) implies bfunc12(v2) and bfunc13(v3)))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "v1.carid, v2.carid, v3.carid, and v4.carid are all equal",
+        "implementation": "v1.carid == v2.carid && v1.carid == v3.carid && v1.carid == v4.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.grpid equals v1.grpid plus 1",
+        "implementation": "v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "v3.grpid equals v2.grpid plus 1",
+        "implementation": "v3.grpid == v2.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v3",
+          "v4"
+        ],
+        "semantics": "v4.grpid equals v3.grpid plus 1",
+        "implementation": "v4.grpid == v3.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.timestamp is later than v1.timestamp",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "v3.timestamp is later than v2.timestamp",
+        "implementation": "v3.timestamp > v2.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v3",
+          "v4"
+        ],
+        "semantics": "v4.timestamp is later than v3.timestamp",
+        "implementation": "v4.timestamp > v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc8",
+        "parameters": [
+          "v1",
+          "v4"
+        ],
+        "semantics": "the total elapsed time from v1.timestamp to v4.timestamp is greater than a certain stationary-check duration",
+        "implementation": "v4.timestamp - v1.timestamp > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc9",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations reported in v1 and v2 is below a certain small stationary radius",
+        "implementation": "6371.0 × 2 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc10",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "the haversine distance between the GPS locations reported in v2 and v3 is below that same small stationary radius",
+        "implementation": "6371.0 × 2 × asin(sqrt(sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2))) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc11",
+        "parameters": [
+          "v3",
+          "v4"
+        ],
+        "semantics": "the haversine distance between the GPS locations reported in v3 and v4 is below that same small stationary radius",
+        "implementation": "6371.0 × 2 × asin(sqrt(sin(radians(v4.latitude - v3.latitude) ÷ 2) × sin(radians(v4.latitude - v3.latitude) ÷ 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × sin(radians(v4.longitude - v3.longitude) ÷ 2) × sin(radians(v4.longitude - v3.longitude) ÷ 2))) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc12",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed reported in v2 is below a certain low-speed threshold",
+        "implementation": "v2.speed < NTHRESHOLD3",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc13",
+        "parameters": [
+          "v3"
+        ],
+        "semantics": "the speed reported in v3 is below a certain low-speed threshold",
+        "implementation": "v3.speed < NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 60.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.005
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 5.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "A taxi that remains confined to a very small geographic area for a long period, as indicated by several consecutive GPS samples, must be reported as moving at very low speed throughout that period.",
+      "goal": "Detect spurious high-speed readings that occur in the middle of an otherwise stationary GPS trace, which often indicate sensor noise or GPS drift.",
+      "design_rationale": "For city taxis, if multiple consecutive reported positions stay within a tiny circle over an extended time, the taxi cannot realistically be traveling at high speed at intermediate sample times; such a contradiction indicates unreliable telemetry."
+    },
+    "semantics": "For any four contexts v1, v2, v3, and v4, if v1.carid = v2.carid = v3.carid = v4.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v4.grpid = v3.grpid + 1, v2.timestamp is later than v1.timestamp, v3.timestamp is later than v2.timestamp, v4.timestamp is later than v3.timestamp, the total elapsed time from v1.timestamp to v4.timestamp is greater than a certain stationary-check duration, and the haversine distances between the locations reported in v1 and v2, between v2 and v3, and between v3 and v4 are all below a certain small stationary radius, then the speeds reported in v2 and v3 are both below a certain low-speed threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (bfunc1(v1, v2, v3, v4) and bfunc2(v1, v2) and bfunc3(v2, v3) and bfunc4(v3, v4) and bfunc5(v1, v2) and bfunc6(v2, v3) and bfunc7(v3, v4) and bfunc8(v1, v4) and bfunc9(v1, v2) and bfunc10(v2, v3) and bfunc11(v3, v4) implies bfunc12(v2) and bfunc13(v3)))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "semantics": "v1.carid, v2.carid, v3.carid, and v4.carid are all equal",
+        "implementation": "v1.carid == v2.carid && v1.carid == v3.carid && v1.carid == v4.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.grpid equals v1.grpid plus 1",
+        "implementation": "v2.grpid == v1.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "v3.grpid equals v2.grpid plus 1",
+        "implementation": "v3.grpid == v2.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v3",
+          "v4"
+        ],
+        "semantics": "v4.grpid equals v3.grpid plus 1",
+        "implementation": "v4.grpid == v3.grpid + 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2.timestamp is later than v1.timestamp",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "v3.timestamp is later than v2.timestamp",
+        "implementation": "v3.timestamp > v2.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v3",
+          "v4"
+        ],
+        "semantics": "v4.timestamp is later than v3.timestamp",
+        "implementation": "v4.timestamp > v3.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc8",
+        "parameters": [
+          "v1",
+          "v4"
+        ],
+        "semantics": "the total elapsed time from v1.timestamp to v4.timestamp is greater than a certain stationary-check duration",
+        "implementation": "v4.timestamp - v1.timestamp > 60.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc9",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations reported in v1 and v2 is below a certain small stationary radius",
+        "implementation": "6371.0 × 2 × asin(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))) <= 0.005",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc10",
+        "parameters": [
+          "v2",
+          "v3"
+        ],
+        "semantics": "the haversine distance between the GPS locations reported in v2 and v3 is below that same small stationary radius",
+        "implementation": "6371.0 × 2 × asin(sqrt(sin(radians(v3.latitude - v2.latitude) ÷ 2) × sin(radians(v3.latitude - v2.latitude) ÷ 2) + cos(radians(v2.latitude)) × cos(radians(v3.latitude)) × sin(radians(v3.longitude - v2.longitude) ÷ 2) × sin(radians(v3.longitude - v2.longitude) ÷ 2))) <= 0.005",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc11",
+        "parameters": [
+          "v3",
+          "v4"
+        ],
+        "semantics": "the haversine distance between the GPS locations reported in v3 and v4 is below that same small stationary radius",
+        "implementation": "6371.0 × 2 × asin(sqrt(sin(radians(v4.latitude - v3.latitude) ÷ 2) × sin(radians(v4.latitude - v3.latitude) ÷ 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × sin(radians(v4.longitude - v3.longitude) ÷ 2) × sin(radians(v4.longitude - v3.longitude) ÷ 2))) <= 0.005",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc12",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed reported in v2 is below a certain low-speed threshold",
+        "implementation": "v2.speed < 5.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc13",
+        "parameters": [
+          "v3"
+        ],
+        "semantics": "the speed reported in v3 is below a certain low-speed threshold",
+        "implementation": "v3.speed < 5.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

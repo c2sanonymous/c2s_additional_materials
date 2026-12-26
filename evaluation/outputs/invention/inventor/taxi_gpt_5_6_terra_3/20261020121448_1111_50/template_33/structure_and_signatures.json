@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The contexts have equal carid values, v2.grpid equals v1.grpid plus two, v2.timestamp is later than v1.timestamp by a sufficiently short interval, both speeds are nonnegative, and both directions are in the range from 0 degrees inclusive to 360 degrees exclusive."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The magnitude of the difference between the velocity vectors computed from v1 and v2 does not exceed a plausible upper bound on acceleration magnitude multiplied by the elapsed time. Convert speeds from kilometers per hour to meters per second, interpret directions clockwise from true north, and use seconds for elapsed time and meters per second squared for acceleration."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2, and the grpid recorded in v2 minus the grpid recorded in v1 is between 2 and 4 inclusive"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the average speed computed from the haversine distance between the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 divided by the timestamp difference between v2 and v1, and the average of the speed recorded in v1 and the speed recorded in v2, does not exceed a tolerance that grows with the grpid difference between v2 and v1"
+    }
+  ]
+}

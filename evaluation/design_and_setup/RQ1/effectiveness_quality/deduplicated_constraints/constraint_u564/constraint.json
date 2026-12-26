@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "Two taxis from different vehicles that are temporally close and heading nearly opposite directions must maintain a minimum head-on separation that grows with the higher of their speeds.",
+    "goal": "Detect unsafe head-on encounters or GPS/sensor anomalies where two taxis appear to be approaching each other with dangerously little clearance.",
+    "design_rationale": "Taxis moving toward each other at the same time should not pass too closely, especially at higher speeds where reaction distance and collision severity are greater. This constraint focuses on near-opposite headings and complements general minimum-separation rules by requiring a speed-dependent clearance specifically for head-on encounters."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid is not equal to v2.carid, the absolute difference between v1.timestamp and v2.timestamp is sufficiently small, the circular absolute angular difference between v1.direction and v2.direction is sufficiently close to 180 degrees, and at least one of v1.speed and v2.speed is sufficiently high, then the geographic distance between the position recorded in v1 and the position recorded in v2 is at least a certain head-on clearance threshold that increases with the higher of v1.speed and v2.speed.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid is not equal to v2.carid",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between v1.timestamp and v2.timestamp is sufficiently small",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular absolute angular difference between v1.direction and v2.direction is sufficiently close to 180 degrees",
+      "implementation": "abs(min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) - 180) <= 30.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "at least one of v1.speed and v2.speed is sufficiently high",
+      "implementation": "v1.speed >= 50.0 || v2.speed >= 50.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between the position recorded in v1 and the position recorded in v2 is at least a certain head-on clearance threshold that increases with the higher of v1.speed and v2.speed",
+      "implementation": "(6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2))))) >= 0.01 + 0.0002 × max(v1.speed, v2.speed)",
+      "restrictions": []
+    }
+  ]
+}

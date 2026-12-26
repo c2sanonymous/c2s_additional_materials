@@ -1,0 +1,25 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v1.timestamp < v2.timestamp && v2.timestamp < v3.timestamp && v3.timestamp - v1.timestamp <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "v2.speed >= 0"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "v1.latitude >= -90 && v1.latitude <= 90 && v2.latitude >= -90 && v2.latitude <= 90 && v3.latitude >= -90 && v3.latitude <= 90 && v1.longitude >= -180 && v1.longitude <= 180 && v2.longitude >= -180 && v2.longitude <= 180 && v3.longitude >= -180 && v3.longitude <= 180 && abs(v2.latitude - v1.latitude) <= NTHRESHOLD2 && abs(v3.latitude - v1.latitude) <= NTHRESHOLD2 && abs(degrees(atan2(sin(radians(v2.longitude - v1.longitude)), cos(radians(v2.longitude - v1.longitude))))) <= NTHRESHOLD2 && abs(degrees(atan2(sin(radians(v3.longitude - v1.longitude)), cos(radians(v3.longitude - v1.longitude))))) <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "(v2.speed ÷ 3.6) × (v3.timestamp - v1.timestamp) <= sqrt(pow(6371000 × cos(radians(v1.latitude)) × atan2(sin(radians(v3.longitude - v1.longitude)), cos(radians(v3.longitude - v1.longitude))), 2) + pow(6371000 × radians(v3.latitude - v1.latitude), 2)) + (0.5 × NTHRESHOLD3 × (pow(v2.timestamp - v1.timestamp, 2) + pow(v3.timestamp - v2.timestamp, 2))) + NTHRESHOLD4"
+    }
+  ],
+  "reason": null
+}

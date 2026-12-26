@@ -1,0 +1,43 @@
+{
+  "intent": {
+    "content": "For any two contexts of the same taxi, if the absolute difference between their timestamps is large, then the absolute difference between their grpid values is also large.",
+    "goal": "Detect missing or irregularly sampled records by ensuring that the sequence number (grpid) increases in accordance with the elapsed time.",
+    "design_rationale": "In a continuous data collection system, records are generated at a roughly constant rate. Therefore, a long time gap between two records of the same taxi should correspond to many records being generated, hence a large grpid difference. If a long time gap is observed with only a small grpid difference, it indicates that the collector may have missed records or stopped reporting during that period, which is an anomaly."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi and the absolute difference between their timestamps is greater than a certain threshold, then the absolute difference between their grpid values is greater than a certain lower bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps of v1 and v2 is greater than a certain threshold",
+      "implementation": "abs(v1.timestamp - v2.timestamp) > NTHRESHOLD1",
+      "restrictions": [
+        "60 <= NTHRESHOLD1 <= 300"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the grpid values of v1 and v2 is greater than a certain lower bound",
+      "implementation": "abs(v1.grpid - v2.grpid) > NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

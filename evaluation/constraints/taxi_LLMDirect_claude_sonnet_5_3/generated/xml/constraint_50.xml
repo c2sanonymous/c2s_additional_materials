@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, if v1 and v3 belong to different vehicles, v2 and v4 belong to the same vehicle and are consecutive records of that vehicle, v1 and v2 are within a sufficiently small time window, v3 and v4 are within a sufficiently small time window, the haversine distance between the GPS locations of v1 and v2 is sufficiently small, the haversine distance between the GPS locations of v3 and v4 is sufficiently small, the speed in v1 is sufficiently low, the speed in v3 is sufficiently low, and the speed in v2 is sufficiently high, then the speed in v4 is not sufficiently low.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <and>
+                <and>
+                  <and>
+                    <and>
+                      <and>
+                        <and>
+                          <and>
+                            <and>
+                              <bfunc id="1"/>
+                              <bfunc id="2"/>
+                            </and>
+                            <bfunc id="3"/>
+                          </and>
+                          <bfunc id="4"/>
+                        </and>
+                        <bfunc id="5"/>
+                      </and>
+                      <bfunc id="6"/>
+                    </and>
+                    <bfunc id="7"/>
+                  </and>
+                  <bfunc id="8"/>
+                </and>
+                <bfunc id="9"/>
+              </and>
+              <bfunc id="10"/>
+            </and>
+            <not>
+              <bfunc id="11"/>
+            </not>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

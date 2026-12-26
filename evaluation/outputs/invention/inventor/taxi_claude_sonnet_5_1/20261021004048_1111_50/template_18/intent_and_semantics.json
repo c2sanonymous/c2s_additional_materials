@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "When a vehicle traveling at a moderate speed or above makes a significant turn between two consecutive contexts, the vehicle does not accelerate significantly during that turn.",
+    "goal": "Detect data anomalies where a vehicle simultaneously turns significantly and accelerates, which would violate the physical limits of lateral vehicle dynamics.",
+    "design_rationale": "In real driving, making a significant turn requires the vehicle to manage lateral forces through tire grip. Accelerating during a turn increases both the longitudinal and lateral force demand on the tires, which is constrained by the friction circle. A vehicle that significantly turns while accelerating at moderate-to-high speeds would exceed these physical limits. Such patterns in taxi trajectory data likely indicate GPS heading errors, speed sensor anomalies, or timing desynchronization between the GPS and speed sensors, which would compromise SmartCity dispatching and route planning services."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, the speed recorded in v1 exceeds a certain moderate threshold, and the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 exceeds a certain significant threshold, the speed recorded in v2 does not exceed the speed recorded in v1 by more than a certain small margin."
+}

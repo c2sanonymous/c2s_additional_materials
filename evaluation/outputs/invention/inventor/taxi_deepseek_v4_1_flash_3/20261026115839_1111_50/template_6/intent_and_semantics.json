@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For any two consecutive contexts of the same taxi, if the later context reports a significantly higher speed than the earlier context, then the implied average acceleration between them does not exceed a plausible upper bound.",
+    "goal": "Detect physically impossible speed increases between consecutive driving-state records of the same taxi, which may indicate sensor faults, timestamp errors, or data corruption.",
+    "design_rationale": "Taxis have finite acceleration capability. A large speed increase over a very short interval is physically implausible. Because exact acceleration limits vary by vehicle and driving conditions, the constraint uses descriptive thresholds for 'significantly higher' and a fuzzy upper bound for the implied acceleration, allowing later instantiation from the context sequence."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same vehicle (i.e., v1.carid = v2.carid) and v2 is the next context of v1 in that vehicle's context sequence (i.e., v2.grpid = v1.grpid + 1), and the speed recorded in v2 is significantly higher than the speed recorded in v1, then the ratio of the absolute difference between the speeds of v2 and v1 to the difference between the timestamps of v2 and v1 does not exceed a certain upper bound."
+}

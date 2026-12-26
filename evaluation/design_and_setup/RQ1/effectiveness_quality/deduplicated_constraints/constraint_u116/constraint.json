@@ -1,0 +1,43 @@
+{
+  "intent": {
+    "content": "The constraint checks that, between two consecutive contexts of the same taxi, the product of the vehicle's speed and its heading-change rate (an approximation of centripetal acceleration during a turn) does not exceed a physically reasonable bound.",
+    "goal": "Detect physically implausible combinations of speed and turning rate that, even if each quantity individually looks acceptable, together imply an unrealistic lateral (centripetal) acceleration, which usually indicates GPS noise, heading sensor drift, or a timestamp/location error.",
+    "design_rationale": "In vehicle dynamics, the centripetal acceleration experienced while turning is approximately proportional to the product of forward speed and angular (heading) velocity (a = v * omega). A taxi's tires and chassis limit this lateral acceleration regardless of whether the speed alone or the turning rate alone falls within their own normal ranges. Capturing this coupled quantity exposes anomalies that constraints bounding speed change rate or turning rate separately would miss, such as a moderate speed combined with a moderate turn that together exceed the vehicle's physical cornering capability."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 equals the grpid of v1 plus one, the timestamp of v2 is strictly greater than the timestamp of v1, and the speed recorded in v2 exceeds a certain sufficiently low threshold indicating the vehicle is in motion, the product of the speed recorded in v2 and the ratio of the minimum angular difference between the direction recorded in v2 and the direction recorded in v1 to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound representing the maximum lateral (centripetal) acceleration of a taxi during a turn.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2)) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi (same carid), the grpid of v2 equals the grpid of v1 plus one, and the timestamp of v2 is strictly greater than the timestamp of v1",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 1 && v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 exceeds a certain sufficiently low threshold indicating the vehicle is in motion",
+      "implementation": "v2.speed > NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the product of the speed recorded in v2 and the ratio of the minimum angular difference between the direction recorded in v2 and the direction recorded in v1 to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound representing the maximum lateral (centripetal) acceleration of a taxi during a turn",
+      "implementation": "v2.speed × (min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) ÷ (v2.timestamp - v1.timestamp)) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "For any two contexts of the same taxi whose grpid values differ by 2 to 4 (i.e., a small, bounded gap of intervening reports), the elapsed time between them must be at least as large as the number of intervening sampling steps multiplied by the minimal per-step sampling interval of the taxi's collector.",
+    "goal": "Detect implausible timestamp jumps or data corruption where a multi-step grpid gap is paired with an elapsed time too small to have physically accommodated that many sampling steps, which would indicate duplicated, reordered, or corrupted records.",
+    "design_rationale": "Since grpid numbering is continuous and strictly increasing for a single taxi, and the collector enforces a minimum interval between any two consecutive reports, spanning a grpid gap of n steps necessarily requires at least n such minimal intervals to have elapsed. This generalizes the single-hop minimal-interval property to non-consecutive pairs, giving a lower bound on elapsed time that scales with the size of the grpid gap rather than assuming any fixed interval."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2, and the grpid recorded in v2 minus the grpid recorded in v1 is between 2 and 4 inclusive, then the timestamp difference between v2 and v1 is not less than the product of the grpid difference between v2 and v1 and a certain minimum value representative of the minimal sampling interval of the taxi's collector.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2, and the grpid recorded in v2 minus the grpid recorded in v1 is between 2 and 4 inclusive",
+      "implementation": "v1.carid == v2.carid && v2.grpid - v1.grpid >= 2 && v2.grpid - v1.grpid <= 4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp difference between v2 and v1 is not less than the product of the grpid difference between v2 and v1 and a certain minimum value representative of the minimal sampling interval of the taxi's collector",
+      "implementation": "v2.timestamp - v1.timestamp >= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

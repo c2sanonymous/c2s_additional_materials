@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that for two non-consecutive contexts of the same taxi (with grpid difference between 2 and 4 inclusive), if both recorded speeds are significantly high, then the haversine distance between the two recorded positions is significantly greater than zero.",
+    "goal": "Detect stale, frozen, or corrupted position data that fails to reflect genuine vehicle movement despite the taxi reporting sustained high speed over several sampling intervals.",
+    "design_rationale": "A taxi that reports a significantly high speed across multiple consecutive sampling intervals must have physically traveled a non-trivial distance over that elapsed span. If the recorded positions barely change while speed readings remain high, this points to a GPS fault, a stuck location fix, or inconsistent sensor fusion. Checking this over a short span of non-consecutive contexts (grpid difference 2 to 4) rather than only adjacent contexts helps catch issues that might be masked or averaged out at the single-step level, without depending on the exact intermediate trajectory."
+  },
+  "semantics": "For any two contexts v1 and v2 belonging to the same taxi, if the grpid recorded in v2 minus the grpid recorded in v1 is between 2 and 4 inclusive, and the speed recorded in v1 is significantly high, and the speed recorded in v2 is significantly high, then the haversine distance computed from the longitude and latitude recorded in v1 and the longitude and latitude recorded in v2 is significantly greater than zero."
+}

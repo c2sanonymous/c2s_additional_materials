@@ -1,0 +1,31 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) implies bfunc3(v1, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 belong to the same taxi and are three consecutive contexts of that taxi (the carid of v1 equals the carid of v2 and the carid of v3, the grpid of v2 equals the grpid of v1 plus one, and the grpid of v3 equals the grpid of v2 plus one)"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speed recorded in v2 exceeds the speed recorded in v1 by at least a certain significant margin, and the speed recorded in v2 exceeds the speed recorded in v3 by at least a certain significant margin"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the minimum angular difference between the direction recorded in v1 and the direction recorded in v3 does not exceed a certain moderate upper bound"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that for any two contexts belonging to the same taxi, if their timestamps are exactly equal, then their recorded geographic locations (longitude and latitude) must also be exactly equal.",
+    "goal": "Detect conflicting or inconsistent position reports for the same taxi at the same timestamp, which indicate data corruption, duplicate records with divergent coordinates, or sensor malfunctions.",
+    "design_rationale": "A taxi can occupy only one geographic location at any given instant. Receiving two records for the same taxi with the same timestamp but different coordinates is physically impossible and signals an error in the data collection or transmission process."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi and the timestamp of v1 equals the timestamp of v2, the longitude of v1 equals the longitude of v2 and the latitude of v1 equals the latitude of v2."
+}

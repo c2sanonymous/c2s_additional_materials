@@ -1,0 +1,47 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v3) and bfunc3(v2, v4) and bfunc4(v1, v2)) implies bfunc5(v1, v2, v3, v4)))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v3 equals the carid recorded in v1 and the grpid recorded in v3 equals the grpid recorded in v1 plus one"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the carid recorded in v4 equals the carid recorded in v2 and the grpid recorded in v4 equals the grpid recorded in v2 plus one"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the ratio of the absolute difference between the haversine distance computed from the longitude and latitude recorded in v3 and v4 and the haversine distance computed from the longitude and latitude recorded in v1 and v2, to the average of the timestamp difference between v3 and v1 and the timestamp difference between v4 and v2, does not exceed the sum of the average of the speed recorded in v1 and the speed recorded in v3, and the average of the speed recorded in v2 and the speed recorded in v4"
+    }
+  ]
+}

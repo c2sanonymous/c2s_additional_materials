@@ -1,0 +1,19 @@
+{
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The timestamp recorded in v1 is sufficiently greater than zero."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The timestamp recorded in v1 does not exceed a sufficiently reasonable upper bound representative of the system's plausible operational timeframe."
+    }
+  ]
+}

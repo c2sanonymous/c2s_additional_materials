@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check whether two reports from different taxis at nearby but unequal times are separated consistently with a conservative minimum vehicle separation and a plausible travel-speed bound.",
+    "goal": "Flag potentially inconsistent positions across asynchronously reporting taxis without requiring their timestamps to match exactly.",
+    "design_rationale": "If the taxis maintain a conservative minimum horizontal separation, the later-reporting taxi can close only a limited amount of distance between the two timestamps. The bound includes an allowance for position uncertainty; it should be calibrated conservatively for GPS error and locations such as grade-separated roads."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values differ and the timestamp of v2 is later than that of v1 by a sufficiently short interval, then the haversine distance between their recorded positions is at least a conservative minimum horizontal separation minus the product of a plausible upper bound on taxi travel speed and the elapsed time, minus an allowance for GPS position error. Distances and the allowance are measured in meters, elapsed time in seconds, and the speed bound in meters per second."
+}

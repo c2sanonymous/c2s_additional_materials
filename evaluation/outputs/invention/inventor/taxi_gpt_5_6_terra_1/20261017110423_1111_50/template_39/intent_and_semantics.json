@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that timestamps remain strictly increasing across non-consecutive context records from the same taxi.",
+    "goal": "Detect out-of-order, duplicated, or corrupted timestamps that can undermine route planning and driving-state analysis over multiple reporting intervals.",
+    "design_rationale": "A taxi's grpid values are continuous and reflect the ordering of its collected driving states. Therefore, a record several group positions later must have been collected later in time, even when intermediate records are not directly examined."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 is greater than the grpid recorded in v1 by between two and four, the timestamp recorded in v2 is later than the timestamp recorded in v1."
+}

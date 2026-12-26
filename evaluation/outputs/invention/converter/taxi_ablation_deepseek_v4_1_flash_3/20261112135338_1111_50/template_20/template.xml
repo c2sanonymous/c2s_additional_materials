@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently low, then for any context v3 that belongs to the same taxi and whose grpid lies strictly between the grpids of v1 and v2, the speed recorded in v3 is also sufficiently low (does not exceed a certain low speed bound).
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <bfunc id="4"/>
+            </and>
+          </and>
+        </and>
+        <forall var="v3" in="ctx1">
+          <implies>
+            <and>
+              <bfunc id="5"/>
+              <bfunc id="6"/>
+            </and>
+            <bfunc id="7"/>
+          </implies>
+        </forall>
+      </implies>
+    </forall>
+  </forall>
+</formula>

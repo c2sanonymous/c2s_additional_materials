@@ -1,0 +1,29 @@
+{
+  "intent": {
+    "content": "The latitude and longitude recorded in any taxi context must lie within their respective valid geographic domains.",
+    "goal": "Detect contexts whose GPS coordinates are physically impossible, which may result from sensor faults, coordinate encoding errors (such as swapped latitude and longitude values), or corruption during transmission.",
+    "design_rationale": "Geographic coordinates have fixed valid domains: latitude within [-90°, 90°] and longitude within [-180°, 180°]. Values outside these ranges cannot represent any real position on Earth, so they cannot correspond to a taxi's true driving state. In a fleet setting, a frequently observed corruption is the swapping of latitude and longitude values; because city longitudes often exceed 90° in magnitude, such swaps push the reported latitude beyond its valid domain. Checking these domains therefore reliably flags corrupted records before they propagate into the dispatching and route-planning services of the SmartCity system."
+  },
+  "semantics": "For any context v1, the latitude recorded in v1 lies within the valid geographic range from -90 degrees to 90 degrees, and the longitude recorded in v1 lies within the valid geographic range from -180 degrees to 180 degrees.",
+  "structure": "forall v1 in dataset (bfunc1(v1) and bfunc2(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The latitude recorded in context v1 lies within the valid geographic range from -90 degrees to 90 degrees.",
+      "implementation": "v1.latitude >= -90 && v1.latitude <= 90",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The longitude recorded in context v1 lies within the valid geographic range from -180 degrees to 180 degrees.",
+      "implementation": "v1.longitude >= -180 && v1.longitude <= 180",
+      "restrictions": []
+    }
+  ]
+}

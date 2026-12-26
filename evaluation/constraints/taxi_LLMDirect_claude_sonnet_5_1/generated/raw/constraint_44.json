@@ -1,0 +1,340 @@
+{
+  "constraint_id": 44,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 134.21272492408752,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 72.33985879202373,
+      "structure_and_signatures": 8.024955917149782,
+      "symbolic_implementations": 9.271358374971896,
+      "symbol_instantiations": 40.4997137079481
+    },
+    "request_elapsed_seconds": 130.13588679209352,
+    "unattributed_elapsed_seconds": 4.076838131994009,
+    "token_usage": {
+      "input": {
+        "total_tokens": 1658,
+        "details": {
+          "cache_creation_input_tokens": 214901,
+          "cache_read_input_tokens": 26617
+        }
+      },
+      "output": {
+        "total_tokens": 7028
+      },
+      "total_tokens": 8686
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 7074
+            }
+          },
+          "output": {
+            "total_tokens": 4117
+          },
+          "total_tokens": 4119
+        },
+        "elapsed_seconds": 64.00601920904592,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7074,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 7074
+          },
+          "output_tokens": 4117,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 3850
+          }
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, v1 reports a speed above a certain high threshold, and v2 reports a speed below a certain low threshold, then the time interval between their timestamps is not smaller than a certain minimum duration threshold."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 371,
+            "details": {
+              "cache_creation_input_tokens": 5132,
+              "cache_read_input_tokens": 90
+            }
+          },
+          "output": {
+            "total_tokens": 224
+          },
+          "total_tokens": 595
+        },
+        "elapsed_seconds": 8.333839582977816,
+        "raw_usage": {
+          "cache_creation_input_tokens": 5132,
+          "cache_read_input_tokens": 90,
+          "input_tokens": 371,
+          "output_tokens": 224
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 212,
+              "cache_read_input_tokens": 5575
+            }
+          },
+          "output": {
+            "total_tokens": 393
+          },
+          "total_tokens": 1674
+        },
+        "elapsed_seconds": 8.024955917149782,
+        "raw_usage": {
+          "cache_creation_input_tokens": 212,
+          "cache_read_input_tokens": 5575,
+          "input_tokens": 1281,
+          "output_tokens": 393
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 6804,
+              "cache_read_input_tokens": 7074
+            }
+          },
+          "output": {
+            "total_tokens": 347
+          },
+          "total_tokens": 349
+        },
+        "elapsed_seconds": 9.271358374971896,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6804,
+          "cache_read_input_tokens": 7074,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 6804
+          },
+          "output_tokens": 347,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2,
+            "details": {
+              "cache_creation_input_tokens": 195679,
+              "cache_read_input_tokens": 13878
+            }
+          },
+          "output": {
+            "total_tokens": 1947
+          },
+          "total_tokens": 1949
+        },
+        "elapsed_seconds": 40.4997137079481,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 195679,
+          "cache_read_input_tokens": 13878,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 195679
+          },
+          "output_tokens": 1947,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "output_tokens_details": {
+            "thinking_tokens": 1843
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi reports a high speed in consecutive contexts, the longitude and latitude coordinates should both change by amounts consistent with significant movement.",
+      "goal": "Detect GPS freeze or coordinate staleness errors where speed is reported but location coordinates remain static or change negligibly.",
+      "design_rationale": "A taxi traveling at high speed must exhibit measurable changes in both longitude and latitude between consecutive readings. If speed is high but GPS coordinates are nearly identical, this indicates a sensor malfunction, GPS signal loss, or stale data being reported while the vehicle is actually moving."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and both v1 and v2 report speeds above a certain high threshold, then either the absolute difference between their longitude values exceeds a certain minimum threshold or the absolute difference between their latitude values exceeds a certain minimum threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies (bfunc5(v1, v2) or bfunc6(v1, v2))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 reports a speed above a certain high threshold",
+        "implementation": "v1.speed > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 reports a speed above a certain high threshold",
+        "implementation": "v2.speed > NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the longitude values of v1 and v2 exceeds a certain minimum threshold",
+        "implementation": "abs(v1.longitude - v2.longitude) > NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the latitude values of v1 and v2 exceeds a certain minimum threshold",
+        "implementation": "abs(v1.latitude - v2.latitude) > NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 50.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 0.001
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi reports a high speed in consecutive contexts, the longitude and latitude coordinates should both change by amounts consistent with significant movement.",
+      "goal": "Detect GPS freeze or coordinate staleness errors where speed is reported but location coordinates remain static or change negligibly.",
+      "design_rationale": "A taxi traveling at high speed must exhibit measurable changes in both longitude and latitude between consecutive readings. If speed is high but GPS coordinates are nearly identical, this indicates a sensor malfunction, GPS signal loss, or stale data being reported while the vehicle is actually moving."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, and both v1 and v2 report speeds above a certain high threshold, then either the absolute difference between their longitude values exceeds a certain minimum threshold or the absolute difference between their latitude values exceeds a certain minimum threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies (bfunc5(v1, v2) or bfunc6(v1, v2))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 reports a speed above a certain high threshold",
+        "implementation": "v1.speed > 50.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 reports a speed above a certain high threshold",
+        "implementation": "v2.speed > 50.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the longitude values of v1 and v2 exceeds a certain minimum threshold",
+        "implementation": "abs(v1.longitude - v2.longitude) > 0.001",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute difference between the latitude values of v1 and v2 exceeds a certain minimum threshold",
+        "implementation": "abs(v1.latitude - v2.latitude) > 0.001",
+        "restrictions": []
+      }
+    ]
+  }
+}

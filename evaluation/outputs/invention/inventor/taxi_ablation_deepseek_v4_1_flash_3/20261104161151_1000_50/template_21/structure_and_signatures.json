@@ -1,0 +1,32 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) implies bfunc3(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2 and v3 belong to the same taxi, v2 is the immediately following context of v1, and v3 is the immediately following context of v2"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the timestamp of v1 is earlier than the timestamp of v2, the timestamp of v2 is earlier than the timestamp of v3, and both elapsed times from v1 to v2 and from v2 to v3 are positive and within a certain short interval"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the elapsed time from v1 to v2 and the elapsed time from v2 to v3 does not exceed a certain small sampling-jitter bound"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks whether the heading-change rate between two non-consecutive contexts of the same taxi remains within a physically reasonable bound when the taxi is traveling at sufficiently high speeds.",
+    "goal": "Detect implausible direction measurements or abrupt heading changes that could indicate corrupted driving-state data over a short multi-record interval.",
+    "design_rationale": "A moving taxi may change direction between non-consecutive reports, but a high-speed taxi cannot rotate its travel direction arbitrarily fast without an unrealistically sharp maneuver. Selecting contexts with a grpid difference of two to four focuses the check on a short sequence span while avoiding duplication of constraints that only compare consecutive contexts."
+  },
+  "semantics": "For any two contexts v1 and v2, where the carid recorded in v1 equals the carid recorded in v2, the grpid recorded in v2 is greater than the grpid recorded in v1 by between two and four, the timestamp of v2 is later than the timestamp of v1, the elapsed time between them is within a short-to-moderate reporting window, and the speeds recorded in both contexts are sufficiently high, the smallest circular angular difference between their recorded directions divided by the elapsed time does not exceed a physically reasonable heading-change-rate upper bound."
+}

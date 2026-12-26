@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The geographic path across three consecutive high-speed contexts of the same taxi should be approximately additive when the taxi maintains a nearly constant heading.",
+    "goal": "Detect GPS position jumps, zigzag artifacts, or inconsistent intermediate records that make a taxi's measured path substantially longer than the direct displacement between its first and last context.",
+    "design_rationale": "A taxi traveling at high speed with little change in direction should follow a locally smooth trajectory, so the sum of the two consecutive segment distances should be close to the end-to-end distance. Comparing three consecutive contexts captures path-shape inconsistencies that cannot be identified from isolated pairwise speed or direction checks."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, where the three contexts belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, the grpid of v3 is exactly one greater than the grpid of v2, the timestamps are strictly increasing, the speeds recorded in all three contexts are sufficiently high, the smallest circular angular difference between the directions of v1 and v2 and between the directions of v2 and v3 is within a small tolerance, and the elapsed time from v1 to v3 is within a short observation window, the geographic distance from v1 to v3 is not substantially smaller than the sum of the geographic distances from v1 to v2 and from v2 to v3, after allowing for positional measurement uncertainty."
+}

@@ -1,0 +1,546 @@
+{
+  "metadata": {
+    "scenario": "taxi",
+    "constraint_dir": "constraints/taxi_C2S_claude_sonnet_5_1",
+    "check_dir": "outputs/check/taxi_C2S_claude_sonnet_5_1",
+    "perturbation_data_prefix": "5000_pp_0.1"
+  },
+  "overall_average_results": {
+    "total_samples": 5,
+    "involved_constraint_count": {
+      "mean": 23.6,
+      "std": 2.073644
+    },
+    "incs": {
+      "mean": 3244.4,
+      "std": 312.026121
+    },
+    "AUPRC": {
+      "mean": 0.694486,
+      "std": 0.032063
+    },
+    "perturbed_record_count": {
+      "mean": 513.2,
+      "std": 33.387123
+    },
+    "suspicious_count": {
+      "mean": 1828.4,
+      "std": 324.802709
+    }
+  },
+  "per_constraint_averages": {
+    "constraint_1": {
+      "incs": {
+        "mean": 82.6,
+        "std": 2.408319
+      },
+      "AUPRC": {
+        "mean": 0.627071,
+        "std": 0.03239
+      },
+      "perturbed_record_count": {
+        "mean": 134.2,
+        "std": 7.79102
+      },
+      "suspicious_count": {
+        "mean": 82.6,
+        "std": 2.408319
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_10": {
+      "incs": {
+        "mean": 29.8,
+        "std": 6.340347
+      },
+      "AUPRC": {
+        "mean": 0.117216,
+        "std": 0.006305
+      },
+      "perturbed_record_count": {
+        "mean": 379.0,
+        "std": 32.596012
+      },
+      "suspicious_count": {
+        "mean": 58.2,
+        "std": 13.663821
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_11": {
+      "incs": {
+        "mean": 3.2,
+        "std": 1.788854
+      },
+      "AUPRC": {
+        "mean": 0.041297,
+        "std": 0.012626
+      },
+      "perturbed_record_count": {
+        "mean": 134.2,
+        "std": 7.79102
+      },
+      "suspicious_count": {
+        "mean": 6.4,
+        "std": 3.577709
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_14": {
+      "incs": {
+        "mean": 17.6,
+        "std": 9.2358
+      },
+      "AUPRC": {
+        "mean": 0.152438,
+        "std": 0.034259
+      },
+      "perturbed_record_count": {
+        "mean": 392.8,
+        "std": 29.802684
+      },
+      "suspicious_count": {
+        "mean": 31.2,
+        "std": 15.722595
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_16": {
+      "incs": {
+        "mean": 4.6,
+        "std": 1.949359
+      },
+      "AUPRC": {
+        "mean": 0.062219,
+        "std": 0.007369
+      },
+      "perturbed_record_count": {
+        "mean": 254.6,
+        "std": 13.557286
+      },
+      "suspicious_count": {
+        "mean": 9.2,
+        "std": 3.898718
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_17": {
+      "incs": {
+        "mean": 446.0,
+        "std": 70.873126
+      },
+      "AUPRC": {
+        "mean": 0.657206,
+        "std": 0.023714
+      },
+      "perturbed_record_count": {
+        "mean": 392.8,
+        "std": 29.802684
+      },
+      "suspicious_count": {
+        "mean": 637.0,
+        "std": 114.956514
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_18": {
+      "incs": {
+        "mean": 6.8,
+        "std": 3.193744
+      },
+      "AUPRC": {
+        "mean": 0.076839,
+        "std": 0.018745
+      },
+      "perturbed_record_count": {
+        "mean": 254.6,
+        "std": 13.557286
+      },
+      "suspicious_count": {
+        "mean": 13.2,
+        "std": 6.140033
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_20": {
+      "incs": {
+        "mean": 4.0,
+        "std": 2.0
+      },
+      "AUPRC": {
+        "mean": 0.063091,
+        "std": 0.007643
+      },
+      "perturbed_record_count": {
+        "mean": 254.6,
+        "std": 13.557286
+      },
+      "suspicious_count": {
+        "mean": 8.0,
+        "std": 4.0
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_23": {
+      "incs": {
+        "mean": 15.4,
+        "std": 6.841053
+      },
+      "AUPRC": {
+        "mean": 0.085542,
+        "std": 0.007647
+      },
+      "perturbed_record_count": {
+        "mean": 392.8,
+        "std": 29.802684
+      },
+      "suspicious_count": {
+        "mean": 17.0,
+        "std": 6.442049
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_24": {
+      "incs": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "AUPRC": {
+        "mean": 0.103111,
+        "std": 0.000556
+      },
+      "perturbed_record_count": {
+        "mean": 516.0,
+        "std": 2.828427
+      },
+      "suspicious_count": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "occurrence/total_samples": "2/5"
+    },
+    "constraint_26": {
+      "incs": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "AUPRC": {
+        "mean": 0.102718,
+        "std": 0.0
+      },
+      "perturbed_record_count": {
+        "mean": 514.0,
+        "std": 0.0
+      },
+      "suspicious_count": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "occurrence/total_samples": "1/5"
+    },
+    "constraint_27": {
+      "incs": {
+        "mean": 3.0,
+        "std": 1.414214
+      },
+      "AUPRC": {
+        "mean": 0.076731,
+        "std": 0.004755
+      },
+      "perturbed_record_count": {
+        "mean": 378.5,
+        "std": 20.506097
+      },
+      "suspicious_count": {
+        "mean": 3.0,
+        "std": 1.414214
+      },
+      "occurrence/total_samples": "2/5"
+    },
+    "constraint_29": {
+      "incs": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "AUPRC": {
+        "mean": 0.098498,
+        "std": 0.005968
+      },
+      "perturbed_record_count": {
+        "mean": 492.5,
+        "std": 30.405592
+      },
+      "suspicious_count": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "occurrence/total_samples": "2/5"
+    },
+    "constraint_30": {
+      "incs": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "AUPRC": {
+        "mean": 0.102718,
+        "std": 0.0
+      },
+      "perturbed_record_count": {
+        "mean": 514.0,
+        "std": 0.0
+      },
+      "suspicious_count": {
+        "mean": 2.0,
+        "std": 0.0
+      },
+      "occurrence/total_samples": "1/5"
+    },
+    "constraint_31": {
+      "incs": {
+        "mean": 9.0,
+        "std": 5.0
+      },
+      "AUPRC": {
+        "mean": 0.108424,
+        "std": 0.008369
+      },
+      "perturbed_record_count": {
+        "mean": 513.2,
+        "std": 33.387123
+      },
+      "suspicious_count": {
+        "mean": 14.0,
+        "std": 7.745967
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_32": {
+      "incs": {
+        "mean": 3.8,
+        "std": 3.563706
+      },
+      "AUPRC": {
+        "mean": 0.113999,
+        "std": 0.013067
+      },
+      "perturbed_record_count": {
+        "mean": 513.2,
+        "std": 33.387123
+      },
+      "suspicious_count": {
+        "mean": 7.0,
+        "std": 6.324555
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_33": {
+      "incs": {
+        "mean": 61.8,
+        "std": 8.318654
+      },
+      "AUPRC": {
+        "mean": 0.149183,
+        "std": 0.006859
+      },
+      "perturbed_record_count": {
+        "mean": 513.2,
+        "std": 33.387123
+      },
+      "suspicious_count": {
+        "mean": 96.4,
+        "std": 11.502174
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_35": {
+      "incs": {
+        "mean": 415.4,
+        "std": 27.500909
+      },
+      "AUPRC": {
+        "mean": 0.286464,
+        "std": 0.018308
+      },
+      "perturbed_record_count": {
+        "mean": 392.8,
+        "std": 29.802684
+      },
+      "suspicious_count": {
+        "mean": 430.0,
+        "std": 37.416574
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_38": {
+      "incs": {
+        "mean": 1387.2,
+        "std": 155.947748
+      },
+      "AUPRC": {
+        "mean": 0.985669,
+        "std": 0.006705
+      },
+      "perturbed_record_count": {
+        "mean": 258.6,
+        "std": 29.313819
+      },
+      "suspicious_count": {
+        "mean": 1305.2,
+        "std": 219.594399
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_39": {
+      "incs": {
+        "mean": 61.6,
+        "std": 5.813777
+      },
+      "AUPRC": {
+        "mean": 0.139368,
+        "std": 0.00774
+      },
+      "perturbed_record_count": {
+        "mean": 254.6,
+        "std": 13.557286
+      },
+      "suspicious_count": {
+        "mean": 93.8,
+        "std": 8.467585
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_40": {
+      "incs": {
+        "mean": 149.8,
+        "std": 26.290683
+      },
+      "AUPRC": {
+        "mean": 0.155313,
+        "std": 0.010691
+      },
+      "perturbed_record_count": {
+        "mean": 392.8,
+        "std": 29.802684
+      },
+      "suspicious_count": {
+        "mean": 166.2,
+        "std": 33.744629
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_44": {
+      "incs": {
+        "mean": 4.4,
+        "std": 1.81659
+      },
+      "AUPRC": {
+        "mean": 0.039216,
+        "std": 0.005162
+      },
+      "perturbed_record_count": {
+        "mean": 134.2,
+        "std": 7.79102
+      },
+      "suspicious_count": {
+        "mean": 7.4,
+        "std": 2.50998
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_45": {
+      "incs": {
+        "mean": 31.6,
+        "std": 5.98331
+      },
+      "AUPRC": {
+        "mean": 0.111729,
+        "std": 0.008569
+      },
+      "perturbed_record_count": {
+        "mean": 392.8,
+        "std": 29.802684
+      },
+      "suspicious_count": {
+        "mean": 63.2,
+        "std": 11.96662
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_46": {
+      "incs": {
+        "mean": 1.2,
+        "std": 0.447214
+      },
+      "AUPRC": {
+        "mean": 0.054689,
+        "std": 0.004393
+      },
+      "perturbed_record_count": {
+        "mean": 254.6,
+        "std": 13.557286
+      },
+      "suspicious_count": {
+        "mean": 2.4,
+        "std": 0.894427
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_50": {
+      "incs": {
+        "mean": 94.6,
+        "std": 19.730687
+      },
+      "AUPRC": {
+        "mean": 0.15208,
+        "std": 0.016917
+      },
+      "perturbed_record_count": {
+        "mean": 392.8,
+        "std": 29.802684
+      },
+      "suspicious_count": {
+        "mean": 120.6,
+        "std": 29.313819
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_8": {
+      "incs": {
+        "mean": 258.6,
+        "std": 29.313819
+      },
+      "AUPRC": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "perturbed_record_count": {
+        "mean": 258.6,
+        "std": 29.313819
+      },
+      "suspicious_count": {
+        "mean": 258.6,
+        "std": 29.313819
+      },
+      "occurrence/total_samples": "5/5"
+    },
+    "constraint_9": {
+      "incs": {
+        "mean": 152.0,
+        "std": 15.524175
+      },
+      "AUPRC": {
+        "mean": 0.26805,
+        "std": 0.013045
+      },
+      "perturbed_record_count": {
+        "mean": 392.8,
+        "std": 29.802684
+      },
+      "suspicious_count": {
+        "mean": 230.6,
+        "std": 27.208455
+      },
+      "occurrence/total_samples": "5/5"
+    }
+  }
+}

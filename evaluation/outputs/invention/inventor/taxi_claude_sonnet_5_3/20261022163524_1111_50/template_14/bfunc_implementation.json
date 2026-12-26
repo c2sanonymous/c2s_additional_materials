@@ -1,0 +1,17 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v2.grpid == v1.grpid + 1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "(180 - abs(abs(v2.direction - v1.direction) - 180)) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD1"
+    }
+  ],
+  "reason": null
+}

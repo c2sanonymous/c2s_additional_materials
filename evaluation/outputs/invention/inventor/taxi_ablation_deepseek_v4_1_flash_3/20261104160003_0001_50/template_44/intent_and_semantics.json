@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "When a taxi moves from a sufficiently low speed to a sufficiently high speed over a short non-consecutive span, the reported direction at the high-speed context should agree with the bearing of the displacement from the earlier low-speed context.",
+    "goal": "Detect heading or GPS anomalies during acceleration from rest or near-rest.",
+    "design_rationale": "A taxi that starts moving should travel in the direction indicated by its later high-speed heading. Comparing a low-speed context with a high-speed context 2 to 4 records later gives enough spatial separation to compute a reliable displacement bearing while keeping the pair temporally close and within the same acceleration phase. A large disagreement indicates a direction sensor error or a GPS jump rather than normal driving."
+  },
+  "semantics": "For any two contexts v1 and v2, whenever v1 and v2 belong to the same taxi, v2 is the second, third, or fourth observation after v1 in that taxi's sequence, the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time within a certain short interval, the speed recorded in v1 is sufficiently low, the speed recorded in v2 is sufficiently high, and the haversine distance between the GPS locations of v1 and v2 is greater than a certain small distance bound, the circular absolute difference between the direction recorded in v2 and the bearing computed from the GPS location of v1 to the GPS location of v2 does not exceed a certain angular bound."
+}

@@ -1,0 +1,344 @@
+{
+  "constraint_id": 29,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 154.44689393043518,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 97.53202195791528,
+      "structure_and_signatures": 11.63520925003104,
+      "symbolic_implementations": 8.272648291895166,
+      "symbol_instantiations": 32.06954324990511
+    },
+    "request_elapsed_seconds": 149.5094227497466,
+    "unattributed_elapsed_seconds": 4.93747118068859,
+    "token_usage": {
+      "input": {
+        "total_tokens": 207452,
+        "details": {
+          "cached_tokens": 20480
+        }
+      },
+      "output": {
+        "total_tokens": 6589,
+        "details": {
+          "reasoning_tokens": 5543
+        }
+      },
+      "total_tokens": 214041
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3546
+          },
+          "output": {
+            "total_tokens": 1072,
+            "details": {
+              "reasoning_tokens": 847
+            }
+          },
+          "total_tokens": 4618
+        },
+        "elapsed_seconds": 22.297410083003342,
+        "raw_usage": {
+          "input_tokens": 3546,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1072,
+          "output_tokens_details": {
+            "reasoning_tokens": 847
+          },
+          "total_tokens": 4618
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, the timestamp of v2 is later than the timestamp of v1, the speed recorded in v1 is sufficiently low, the speed recorded in v2 is sufficiently high, and the geographic distance between their recorded locations is sufficiently substantial, then the circular difference between the direction recorded in v2 and the geographic bearing from the location in v1 to the location in v2 is within a certain range."
+      },
+      {
+        "request_index": 2,
+        "phase": "intent_and_semantics",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4158,
+            "details": {
+              "cached_tokens": 2816
+            }
+          },
+          "output": {
+            "total_tokens": 1929,
+            "details": {
+              "reasoning_tokens": 1721
+            }
+          },
+          "total_tokens": 6087
+        },
+        "elapsed_seconds": 45.21878591692075,
+        "raw_usage": {
+          "input_tokens": 4158,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2816
+          },
+          "output_tokens": 1929,
+          "output_tokens_details": {
+            "reasoning_tokens": 1721
+          },
+          "total_tokens": 6087
+        },
+        "error": "The generated semantics is too similar to an existing LLM constraint. Generate distinct semantics instead of: For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, the timestamp recorded in v2 is later than the timestamp recorded in v1, the speed recorded in v1 is sufficiently low, the speed recorded in v2 is sufficiently high, and the elapsed time between their timestamps is sufficiently long, then the geographic distance between their recorded locations is at least a certain minimum."
+      },
+      {
+        "request_index": 3,
+        "phase": "intent_and_semantics",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4736
+          },
+          "output": {
+            "total_tokens": 1488,
+            "details": {
+              "reasoning_tokens": 1272
+            }
+          },
+          "total_tokens": 6224
+        },
+        "elapsed_seconds": 30.015825957991183,
+        "raw_usage": {
+          "input_tokens": 4736,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 1488,
+          "output_tokens_details": {
+            "reasoning_tokens": 1272
+          },
+          "total_tokens": 6224
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6114,
+            "details": {
+              "cached_tokens": 3840
+            }
+          },
+          "output": {
+            "total_tokens": 391,
+            "details": {
+              "reasoning_tokens": 172
+            }
+          },
+          "total_tokens": 6505
+        },
+        "elapsed_seconds": 11.63520925003104,
+        "raw_usage": {
+          "input_tokens": 6114,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 3840
+          },
+          "output_tokens": 391,
+          "output_tokens_details": {
+            "reasoning_tokens": 172
+          },
+          "total_tokens": 6505
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 8356,
+            "details": {
+              "cached_tokens": 5888
+            }
+          },
+          "output": {
+            "total_tokens": 310,
+            "details": {
+              "reasoning_tokens": 159
+            }
+          },
+          "total_tokens": 8666
+        },
+        "elapsed_seconds": 8.272648291895166,
+        "raw_usage": {
+          "input_tokens": 8356,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5888
+          },
+          "output_tokens": 310,
+          "output_tokens_details": {
+            "reasoning_tokens": 159
+          },
+          "total_tokens": 8666
+        }
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 180542,
+            "details": {
+              "cached_tokens": 7936
+            }
+          },
+          "output": {
+            "total_tokens": 1399,
+            "details": {
+              "reasoning_tokens": 1372
+            }
+          },
+          "total_tokens": 181941
+        },
+        "elapsed_seconds": 32.06954324990511,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 180542,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 7936
+          },
+          "output_tokens": 1399,
+          "output_tokens_details": {
+            "reasoning_tokens": 1372
+          },
+          "total_tokens": 181941
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "The change in a taxi's reported velocity vector between consecutive contexts must remain within a physically plausible limit.",
+      "goal": "Detect implausible changes in combined speed and travel direction that may not be identified by checking speed change or heading change independently.",
+      "design_rationale": "A taxi's motion is determined jointly by its speed and direction. Even when the separate changes in speed and heading appear acceptable, their combination can imply an unrealistically large acceleration or abrupt change in travel vector, suggesting faulty speed, direction, timestamp, or location-related telemetry."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, and the timestamp recorded in v2 is later than the timestamp recorded in v1, then the magnitude of the difference between the velocity vector derived from the speed and direction recorded in v1 and the velocity vector derived from the speed and direction recorded in v2, divided by the elapsed time between their timestamps, does not exceed a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 within that taxi's context sequence",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the magnitude of the difference between the velocity vectors derived from the speed and direction recorded in v1 and v2, divided by the elapsed time between their timestamps, does not exceed a certain upper bound",
+        "implementation": "sqrt(pow((v2.speed × cos(radians(v2.direction)) - v1.speed × cos(radians(v1.direction))), 2) + pow((v2.speed × sin(radians(v2.direction)) - v1.speed × sin(radians(v1.direction))), 2)) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 8.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "The change in a taxi's reported velocity vector between consecutive contexts must remain within a physically plausible limit.",
+      "goal": "Detect implausible changes in combined speed and travel direction that may not be identified by checking speed change or heading change independently.",
+      "design_rationale": "A taxi's motion is determined jointly by its speed and direction. Even when the separate changes in speed and heading appear acceptable, their combination can imply an unrealistically large acceleration or abrupt change in travel vector, suggesting faulty speed, direction, timestamp, or location-related telemetry."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, and the timestamp recorded in v2 is later than the timestamp recorded in v1, then the magnitude of the difference between the velocity vector derived from the speed and direction recorded in v1 and the velocity vector derived from the speed and direction recorded in v2, divided by the elapsed time between their timestamps, does not exceed a certain upper bound.",
+    "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2)) implies bfunc4(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 within that taxi's context sequence",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the magnitude of the difference between the velocity vectors derived from the speed and direction recorded in v1 and v2, divided by the elapsed time between their timestamps, does not exceed a certain upper bound",
+        "implementation": "sqrt(pow((v2.speed × cos(radians(v2.direction)) - v1.speed × cos(radians(v1.direction))), 2) + pow((v2.speed × sin(radians(v2.direction)) - v1.speed × sin(radians(v1.direction))), 2)) ÷ (v2.timestamp - v1.timestamp) <= 8.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

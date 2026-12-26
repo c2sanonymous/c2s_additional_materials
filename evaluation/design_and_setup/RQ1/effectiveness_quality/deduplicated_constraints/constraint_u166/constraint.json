@@ -1,0 +1,53 @@
+{
+  "intent": {
+    "content": "For any two consecutive contexts of the same taxi, if the later context reports a significantly higher speed than the earlier context, then the implied average acceleration between them does not exceed a plausible upper bound.",
+    "goal": "Detect physically impossible speed increases between consecutive driving-state records of the same taxi, which may indicate sensor faults, timestamp errors, or data corruption.",
+    "design_rationale": "Taxis have finite acceleration capability. A large speed increase over a very short interval is physically implausible. Because exact acceleration limits vary by vehicle and driving conditions, the constraint uses descriptive thresholds for 'significantly higher' and a fuzzy upper bound for the implied acceleration, allowing later instantiation from the context sequence."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same vehicle (i.e., v1.carid = v2.carid) and v2 is the next context of v1 in that vehicle's context sequence (i.e., v2.grpid = v1.grpid + 1), and the speed recorded in v2 is significantly higher than the speed recorded in v1, then the ratio of the absolute difference between the speeds of v2 and v1 to the difference between the timestamps of v2 and v1 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle (v1.carid = v2.carid)",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is the next context of v1 in the same vehicle's context sequence (v2.grpid = v1.grpid + 1 and v1.timestamp < v2.timestamp)",
+      "implementation": "v2.grpid == v1.grpid + 1 && v1.timestamp < v2.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is significantly higher than the speed recorded in v1",
+      "implementation": "v2.speed - v1.speed > NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 20"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the absolute difference between the speeds of v2 and v1 to the difference between the timestamps of v2 and v1 does not exceed a certain upper bound",
+      "implementation": "abs(v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

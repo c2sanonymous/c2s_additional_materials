@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that when a taxi is recorded at a significantly high speed, its heading does not change by more than a limited amount over a short span of non-consecutive contexts (grpid difference between 2 and 4) for the same vehicle.",
+    "goal": "Detect anomalous or erroneous heading (direction) readings, or GPS/sensor glitches, by flagging cases where a vehicle reportedly traveling fast also exhibits a large cumulative heading change across several sampling intervals, which is physically implausible for safe, sustained high-speed driving.",
+    "design_rationale": "A vehicle moving at high speed cannot safely execute large, abrupt heading changes across several consecutive samples the way a slow or stopped vehicle might (e.g., during parking maneuvers or turning at an intersection). Existing constraints bound the per-step turning rate (angle change over elapsed time) uniformly regardless of speed, and separately bound heading change only for adjacent contexts when speed is low. This constraint instead ties an absolute, elapsed-time-independent heading-change bound to a precondition of significantly high speed over a short multi-step window, capturing a distinct physical implausibility not addressed by the rate-based or low-speed-specific checks."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2, and the grpid recorded in v2 minus the grpid recorded in v1 is between 2 and 4 inclusive, and the speed recorded in v1 is significantly high, then the circular angular difference between the direction recorded in v2 and the direction recorded in v1 does not exceed a certain tolerance."
+}

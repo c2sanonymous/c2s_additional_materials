@@ -1,0 +1,36 @@
+{
+  "intent": {
+    "content": "Checks that two non-consecutive reports from the same taxi do not show an essentially unchanged location while both report sustained, similarly directed high-speed travel over a short elapsed period.",
+    "goal": "Detect likely duplicated, stale, or frozen GPS-position records that could mislead dispatching and route-planning services into treating a moving taxi as stationary.",
+    "design_rationale": "A taxi that is moving quickly at both ends of a short two-report span and has not materially changed heading should normally have moved beyond ordinary GPS-position drift. Comparing non-consecutive contexts makes the check less sensitive to a single noisy report while remaining focused on a short, physically meaningful interval."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 2, v2.timestamp is greater than v1.timestamp and v2.timestamp minus v1.timestamp is within a sufficiently short duration, the speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially, and the circular absolute difference between v1.direction and v2.direction is sufficiently small, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is greater than a configured tolerance for nearly unchanged GPS positions.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, v2.grpid equals v1.grpid plus 2, v2.timestamp is greater than v1.timestamp, v2.timestamp minus v1.timestamp is within a sufficiently short duration, the speeds in v1 and v2 are both sufficiently high and do not differ substantially, and the circular absolute difference between v1.direction and v2.direction is sufficiently small",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 2 && v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD3 && v1.speed >= NTHRESHOLD1 && v2.speed >= NTHRESHOLD1 && abs(v2.speed - v1.speed) <= NTHRESHOLD2 && min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) <= NTHRESHOLD4",
+      "restrictions": [
+        "15 <= NTHRESHOLD1 <= 60",
+        "3 <= NTHRESHOLD4 <= 25",
+        "10 <= NTHRESHOLD3 <= 120",
+        "3 <= NTHRESHOLD2 <= 25"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the longitude-latitude positions recorded in v1 and v2 is greater than a configured tolerance for nearly unchanged GPS positions",
+      "implementation": "2 × 6371 × asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2))) > NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

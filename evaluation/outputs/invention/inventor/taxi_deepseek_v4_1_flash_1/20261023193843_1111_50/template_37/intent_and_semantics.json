@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Two contexts from different taxis that are spatially close within a short time window should have similar speeds.",
+    "goal": "Detect speed outliers in spatially dense traffic areas where nearby vehicles are expected to travel at comparable speeds.",
+    "design_rationale": "Vehicles in proximity under similar traffic conditions should have similar instantaneous speeds; a large speed discrepancy between nearby vehicles within a short time interval suggests a sensor error or GPS anomaly in one of the records."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to different taxis, the absolute difference between the timestamps of v1 and v2 is within a certain range, and the geographic distance between v1 and v2 computed from their longitude and latitude does not exceed a certain threshold, the absolute difference between the speed recorded in v1 and the speed recorded in v2 does not exceed a certain upper bound."
+}

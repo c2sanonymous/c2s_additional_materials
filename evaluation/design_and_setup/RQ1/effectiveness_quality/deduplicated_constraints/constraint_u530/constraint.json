@@ -1,0 +1,61 @@
+{
+  "intent": {
+    "content": "When a taxi reports near-zero speed in consecutive contexts, the geographic bearing computed from the first position to the second position should be consistent with the direction reported in the second context, or the distance traveled should be negligibly small.",
+    "goal": "Detect direction sensor errors or GPS drift when a vehicle is stationary or moving extremely slowly.",
+    "design_rationale": "When a taxi is nearly stationary, any minimal movement should align with the reported direction sensor; if the vehicle moves enough distance to compute a meaningful bearing, that bearing should match the reported direction. A mismatch suggests either direction sensor malfunction or GPS coordinate drift while the vehicle is actually stationary."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, both contexts report speeds below a certain very low threshold, and the haversine distance between their GPS locations exceeds a certain minimum measurable distance threshold, then the absolute angular difference between the geographic bearing computed from v1 to v2 and the direction reported in v2 does not exceed a certain threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and bfunc4(v1, v2))) implies bfunc5(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are consecutive records of that vehicle",
+      "implementation": "abs(v1.grpid - v2.grpid) == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "both v1 and v2 report speeds below a certain very low threshold",
+      "implementation": "v1.speed <= 0.0 && v2.speed <= 0.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance between the GPS locations of v1 and v2 exceeds a certain minimum measurable distance threshold",
+      "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) > 1.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute angular difference between the geographic bearing computed from v1 to v2 and the direction reported in v2 does not exceed a certain threshold",
+      "implementation": "abs((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360 - v2.direction) <= 100.0 || abs((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360 - v2.direction) >= 360 - 100.0",
+      "restrictions": []
+    }
+  ]
+}

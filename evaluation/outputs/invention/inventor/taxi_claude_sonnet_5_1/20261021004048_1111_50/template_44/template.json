@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The average rate of speed change between two non-consecutive contexts of the same taxi (grpid difference 2 to 4) is bounded by a physically plausible limit.",
+    "goal": "Detect implausible speed transitions over a multi-context span for the same taxi that are not caught solely by consecutive-context acceleration checks.",
+    "design_rationale": "A taxi is subject to physical limits on how quickly it can accelerate or decelerate. The existing consecutive-context constraint enforces this for adjacent records, but erroneous speed readings spread across a 2–4 step span may each individually stay within the per-step bound while the cumulative speed change relative to elapsed time still exceeds what the vehicle could physically achieve. Applying the same average rate check across 2–4 grpid steps closes this gap and provides a complementary cross-interval sanity check on speed consistency."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, and the difference between the timestamp of v2 and the timestamp of v1 is strictly greater than zero, the ratio of the absolute difference between the speed recorded in v2 and the speed recorded in v1 to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound for the average rate of speed change of a taxi.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 equals the carid of v2, the grpid of v2 exceeds the grpid of v1 by at least 2 and at most 4, and the difference between the timestamp of v2 and the timestamp of v1 is strictly greater than zero",
+      "implementation": "v1.carid == v2.carid && v2.grpid >= v1.grpid + 2 && v2.grpid <= v1.grpid + 4 && v2.timestamp - v1.timestamp > 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the ratio of the absolute difference between the speed recorded in v2 and the speed recorded in v1 to the difference between the timestamp of v2 and the timestamp of v1 does not exceed a certain physically reasonable upper bound for the average rate of speed change of a taxi",
+      "implementation": "abs(v2.speed - v1.speed) ÷ (v2.timestamp - v1.timestamp) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

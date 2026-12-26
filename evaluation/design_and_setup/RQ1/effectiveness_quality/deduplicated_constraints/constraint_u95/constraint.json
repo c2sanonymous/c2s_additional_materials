@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "For any two contexts from different vehicles that are temporally close, spatially close, and whose recorded headings indicate crossing paths (angular difference neither small enough to be same-direction nor large enough to be near-opposite), the sum of their speeds does not exceed a moderate bound.",
+    "goal": "Detect physically unsafe or anomalous records in which two nearby taxis on crossing trajectories are simultaneously reported at high speeds, which would violate intersection safety rules and physical plausibility.",
+    "design_rationale": "At urban intersections, vehicles traveling in crossing directions cannot both move at high speeds simultaneously — traffic signals and yield rules require at least one to slow or stop. In the SmartCity taxi fleet, two taxis observed at nearly the same time and location whose headings differ by an intermediate angular range (suggesting a crossing rather than a head-on or convoy configuration) should collectively exhibit bounded speed; a high combined speed in this scenario is physically unsafe and almost certainly reflects a sensor or GPS anomaly. This is structurally distinct from the existing near-opposite-direction constraint, which checks a one-sided angular threshold; here a bounded angular range is required to isolate the crossing regime from both parallel and antiparallel travel."
+  },
+  "semantics": "For any two contexts v1 and v2 such that the carid of v1 differs from the carid of v2, the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small temporal threshold, the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain small proximity threshold, the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 exceeds a certain lower bound indicating non-parallel diverging paths, and the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain upper bound distinguishing these crossing paths from near-opposite-direction travel, the sum of the speed recorded in v1 and the speed recorded in v2 does not exceed a certain moderate upper bound.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) implies (not bfunc6(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid of v1 differs from the carid of v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamp of v1 and the timestamp of v2 does not exceed a certain small temporal threshold",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 < NTHRESHOLD1 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine distance computed from the geographic coordinates of v1 and v2 does not exceed a certain small proximity threshold",
+      "implementation": "6371 × (2 × asin(sqrt(pow(sin(radians((v2.latitude - v1.latitude) ÷ 2)), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians((v2.longitude - v1.longitude) ÷ 2)), 2)))) <= NTHRESHOLD2",
+      "restrictions": [
+        "0 < NTHRESHOLD2 <= 0.1"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 exceeds a certain lower bound indicating non-parallel diverging paths",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) > NTHRESHOLD3",
+      "restrictions": [
+        "30 <= NTHRESHOLD3 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the minimum angular difference between the direction recorded in v1 and the direction recorded in v2 does not exceed a certain upper bound distinguishing crossing paths from near-opposite-direction travel",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD4",
+      "restrictions": [
+        "120 <= NTHRESHOLD4 <= 150"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the sum of the speed recorded in v1 and the speed recorded in v2 exceeds a certain moderate upper bound",
+      "implementation": "v1.speed + v2.speed > NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

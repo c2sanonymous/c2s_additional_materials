@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if the carid of v1 equals the carid of v2, and the grpid of v2 equals the grpid of v1 plus one, and the haversine distance computed from the longitude and latitude of v1 and the longitude and latitude of v2 exceeds a certain lower bound, then the absolute angular difference between the direction recorded in v2 and the initial bearing from the position of v1 to the position of v2 does not exceed a certain upper bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <bfunc id="3"/>
+          </and>
+        </and>
+        <bfunc id="4"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

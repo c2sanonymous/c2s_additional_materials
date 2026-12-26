@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that a fast-moving taxi following closely behind another taxi has a heading consistent with the taxi ahead.",
+    "goal": "Detect implausible direction readings for taxis that appear to be in a car-following configuration, which may indicate compass, GPS, or data-association errors.",
+    "design_rationale": "When two different taxis are observed nearly simultaneously at short following distance and the bearing from the trailing taxi to the leading taxi aligns with the trailing taxi's travel direction, they are likely traveling along the same road or lane. At sufficiently high speeds, their headings should be similar; substantially different headings would be physically inconsistent with this apparent following relationship."
+  },
+  "semantics": "For any two contexts v1 and v2 from different taxis, with timestamps within the same short time period, sufficiently high recorded speeds, geographic distance within a short car-following range but not below a safe separation distance, and a geographic bearing from the position recorded in v1 to the position recorded in v2 within a small angular tolerance of the direction recorded in v1, the smallest circular angular difference between the directions recorded in v1 and v2 is within a reasonable lane-following tolerance."
+}

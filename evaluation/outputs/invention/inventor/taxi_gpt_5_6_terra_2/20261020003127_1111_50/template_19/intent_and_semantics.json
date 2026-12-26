@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Checks that, during a sustained moderate turn, the geographic bearing of the taxi's displacement between two consecutive contexts is consistent with the angular sweep from its initial recorded direction to its final recorded direction.",
+    "goal": "Detect direction, position, or sequencing anomalies in which a taxi appears to turn while its observed displacement is toward a direction incompatible with that turn.",
+    "design_rationale": "For a taxi moving forward at sufficiently high speed through a moderate turn, the straight-line displacement chord between consecutive GPS positions should generally point within the sector swept by the vehicle's heading. A displacement bearing outside that sector can indicate an erroneous heading reading, swapped or corrupted position record, or an implausible transition."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, where the speeds recorded in v1 and v2 are both sufficiently high, where the haversine distance between the longitude-latitude positions recorded in v1 and v2 is sufficiently large for an initial geodesic bearing to be reliable, and where the signed circular change from v1.direction to v2.direction is appreciable but within a moderate turning range, the initial geodesic bearing from the position recorded in v1 to the position recorded in v2 lies within the circular angular arc swept by rotating v1.direction toward v2.direction along that signed change, allowing a certain tolerance for GPS-position error and nonuniform turning motion."
+}

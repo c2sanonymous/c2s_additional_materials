@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that a taxi's recorded displacement across a short span of non-consecutive contexts is compatible with its final speed and a plausible limit on acceleration.",
+    "goal": "Detect position or speed readings that imply the taxi traveled farther than physically plausible before reaching its recorded final speed.",
+    "design_rationale": "A taxi cannot have traveled arbitrarily far over a short interval ending at a given speed if its speed-change rate is bounded. Using the final speed provides a useful check even when the earlier speed is unreliable, while a position-error allowance accounts for GPS uncertainty."
+  },
+  "semantics": "For any two contexts v1 and v2, if their carid values are equal, the grpid of v2 is exactly three greater than that of v1, the timestamp of v2 is later than that of v1 by a sufficiently short interval, and the speed recorded in v2 is nonnegative, then the haversine distance between their recorded positions does not exceed the final speed multiplied by the elapsed time, plus one half of a plausible upper bound on the magnitude of the speed-change rate multiplied by the square of the elapsed time, plus an allowance for GPS position error. The final speed is converted to meters per second, elapsed time is measured in seconds, the speed-change bound in meters per second squared, and distance and the allowance in meters."
+}

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3 such that v1, v2, and v3 belong to the same taxi, v2's grpid equals v1's grpid plus one, v3's grpid equals v2's grpid plus one, both timestamp differences (v2.timestamp - v1.timestamp) and (v3.timestamp - v2.timestamp) are positive and within a certain short time window, and the speeds recorded in v1, v2, and v3 are sufficiently high, the absolute difference between the angular rate from v1 to v2, computed as the smaller angular difference between v1's direction and v2's direction divided by (v2.timestamp - v1.timestamp), and the angular rate from v2 to v3, computed as the smaller angular difference between v2's direction and v3's direction divided by (v3.timestamp - v2.timestamp), divided by the average of the two timestamp differences, does not exceed a certain maximum angular acceleration bound.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <bfunc id="3"/>
+            </and>
+          </and>
+          <bfunc id="4"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

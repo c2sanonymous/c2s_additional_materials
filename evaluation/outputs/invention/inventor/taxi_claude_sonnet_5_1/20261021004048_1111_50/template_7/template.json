@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "The grpid (intra-taxi sequence number) of any context must be a valid positive integer, meaning it is greater than or equal to 1.",
+    "goal": "Detect contexts carrying an invalid sequence number, which would indicate a recording error, data corruption, or a malfunction in the taxi's on-board collector before the context was transmitted to the SmartCity system.",
+    "design_rationale": "Each taxi's collector assigns a monotonically increasing sequence number starting from 1 to every context it emits; this is how the SmartCity system reconstructs the ordered history of each individual taxi's driving states. A grpid of zero or any negative value is structurally impossible under this 1-based sequential numbering scheme and cannot correspond to any legitimate position in the sequence, so its presence unambiguously signals a data-integrity violation at the source."
+  },
+  "semantics": "For any context v1, the grpid recorded in v1 is greater than or equal to 1.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The grpid of context v1 is greater than or equal to 1.",
+      "implementation": "v1.grpid >= 1",
+      "restrictions": []
+    }
+  ]
+}

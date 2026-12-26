@@ -1,0 +1,19 @@
+from math import *
+from typing import Any
+
+def bfunc_1(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    """The three carid values are equal, v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one."""
+    return (var_bindings["v1"]["carid"] == var_bindings["v2"]["carid"]) and ((var_bindings["v2"]["carid"] == var_bindings["v3"]["carid"]) and ((var_bindings["v2"]["grpid"] == var_bindings["v1"]["grpid"] + 1) and (var_bindings["v3"]["grpid"] == var_bindings["v2"]["grpid"] + 1)))
+
+def bfunc_2(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    """The timestamps are strictly increasing, and each of the elapsed intervals from v1 to v2 and from v2 to v3 is within a configured short-time range."""
+    return (var_bindings["v2"]["timestamp"] > var_bindings["v1"]["timestamp"]) and ((var_bindings["v3"]["timestamp"] > var_bindings["v2"]["timestamp"]) and ((var_bindings["v2"]["timestamp"] - var_bindings["v1"]["timestamp"] >= _N_THRESHOLD_1) and ((var_bindings["v2"]["timestamp"] - var_bindings["v1"]["timestamp"] <= _N_THRESHOLD_2) and ((var_bindings["v3"]["timestamp"] - var_bindings["v2"]["timestamp"] >= _N_THRESHOLD_1) and (var_bindings["v3"]["timestamp"] - var_bindings["v2"]["timestamp"] <= _N_THRESHOLD_2)))))
+
+def bfunc_3(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    """All three recorded speeds are sufficiently high, and all three directions are valid, meaning each is at least 0 degrees and less than 360 degrees."""
+    return (var_bindings["v1"]["speed"] >= _N_THRESHOLD_3) and ((var_bindings["v2"]["speed"] >= _N_THRESHOLD_3) and ((var_bindings["v3"]["speed"] >= _N_THRESHOLD_3) and ((var_bindings["v1"]["direction"] >= 0) and ((var_bindings["v1"]["direction"] < 360) and ((var_bindings["v2"]["direction"] >= 0) and ((var_bindings["v2"]["direction"] < 360) and ((var_bindings["v3"]["direction"] >= 0) and (var_bindings["v3"]["direction"] < 360))))))))
+
+def bfunc_4(var_bindings: dict[str, dict[str, Any]]) -> bool:
+    """The magnitude of the difference between the estimated acceleration vectors over the intervals v1 to v2 and v2 to v3 does not exceed a plausible upper bound on the rate of change of acceleration magnitude multiplied by the time between the intervals' midpoints, plus an allowance for measurement error. Compute each velocity vector from speed converted to meters per second and direction measured clockwise from true north. Compute each acceleration vector as the change in velocity vector divided by the interval duration in seconds. The midpoint separation is half the elapsed time from v1 to v3; the rate-of-change bound is in meters per second cubed and the error allowance is in meters per second squared."""
+    return (var_bindings["v2"]["timestamp"] > var_bindings["v1"]["timestamp"]) and ((var_bindings["v3"]["timestamp"] > var_bindings["v2"]["timestamp"]) and (sqrt(pow(((var_bindings["v3"]["speed"] / 3.6 * sin(radians(var_bindings["v3"]["direction"])) - var_bindings["v2"]["speed"] / 3.6 * sin(radians(var_bindings["v2"]["direction"]))) / (var_bindings["v3"]["timestamp"] - var_bindings["v2"]["timestamp"])) - ((var_bindings["v2"]["speed"] / 3.6 * sin(radians(var_bindings["v2"]["direction"])) - var_bindings["v1"]["speed"] / 3.6 * sin(radians(var_bindings["v1"]["direction"]))) / (var_bindings["v2"]["timestamp"] - var_bindings["v1"]["timestamp"])), 2) + pow(((var_bindings["v3"]["speed"] / 3.6 * cos(radians(var_bindings["v3"]["direction"])) - var_bindings["v2"]["speed"] / 3.6 * cos(radians(var_bindings["v2"]["direction"]))) / (var_bindings["v3"]["timestamp"] - var_bindings["v2"]["timestamp"])) - ((var_bindings["v2"]["speed"] / 3.6 * cos(radians(var_bindings["v2"]["direction"])) - var_bindings["v1"]["speed"] / 3.6 * cos(radians(var_bindings["v1"]["direction"]))) / (var_bindings["v2"]["timestamp"] - var_bindings["v1"]["timestamp"])), 2)) <= _N_THRESHOLD_4 * ((var_bindings["v3"]["timestamp"] - var_bindings["v1"]["timestamp"]) / 2) + _N_THRESHOLD_5))
+

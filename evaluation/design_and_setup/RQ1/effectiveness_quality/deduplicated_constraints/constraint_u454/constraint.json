@@ -1,0 +1,79 @@
+{
+  "intent": {
+    "content": "Any two contexts from different taxis that are spatially close within the same time period and have significantly different headings should not both report high instantaneous speeds.",
+    "goal": "Detect anomalies where two nearby vehicles traveling in divergent directions are both moving at high speed, which is physically implausible in urban traffic and may indicate sensor errors or GPS spoofing.",
+    "design_rationale": "In urban environments, vehicles in close proximity with large heading differences are typically at intersections or turning, where at least one vehicle must be slow or stopped. Thus, simultaneous high speeds for both vehicles are inconsistent with normal driving dynamics and can signal faulty data in one or both contexts."
+  },
+  "semantics": "For any two contexts v1 and v2, it is not the case that v1 and v2 belong to different taxis, v1 and v2 are within the same time period (their timestamps differ by no more than a certain value), their GPS positions are spatially close (the distance between them does not exceed a certain value), their directions differ significantly (the absolute angular difference between their directions exceeds a certain threshold), and both v1 and v2 have sufficiently high speeds (their instantaneous speeds exceed a certain high-speed threshold).",
+  "structure": "forall v1 in dataset (forall v2 in dataset (not (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1) and bfunc6(v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to different taxis",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 are within the same time period (their timestamps differ by no more than a certain value)",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 <= 10"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the GPS positions of v1 and v2 are spatially close (the distance between them does not exceed a certain value)",
+      "implementation": "pow(abs(v1.latitude - v2.latitude), 2) + pow(abs(v1.longitude - v2.longitude), 2) <= NTHRESHOLD2",
+      "restrictions": [
+        "NTHRESHOLD2 <= 0.0001"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the directions of v1 and v2 differ significantly (the absolute angular difference between their directions exceeds a certain threshold)",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) >= NTHRESHOLD3",
+      "restrictions": [
+        "45 <= NTHRESHOLD3 <= 180"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "v1 has a sufficiently high instantaneous speed (exceeds a certain high-speed threshold)",
+      "implementation": "v1.speed > NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD4 >= 60"
+      ]
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "v2 has a sufficiently high instantaneous speed (exceeds a certain high-speed threshold)",
+      "implementation": "v2.speed > NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD4 >= 60"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "constraint_id": 12,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 62.564762115478516,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 9.359123833943158,
+      "structure_and_signatures": 13.3422186661046,
+      "symbolic_implementations": 8.727826833957806,
+      "symbol_instantiations": 29.979205292183906
+    },
+    "request_elapsed_seconds": 61.40837462618947,
+    "unattributed_elapsed_seconds": 1.1563874892890453,
+    "token_usage": {
+      "input": {
+        "total_tokens": 29439,
+        "details": {
+          "cache_creation_input_tokens": 3854,
+          "cache_read_input_tokens": 147403
+        }
+      },
+      "output": {
+        "total_tokens": 561
+      },
+      "total_tokens": 30000
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2545,
+            "details": {
+              "cache_creation_input_tokens": 10,
+              "cache_read_input_tokens": 221
+            }
+          },
+          "output": {
+            "total_tokens": 197
+          },
+          "total_tokens": 2742
+        },
+        "elapsed_seconds": 9.359123833943158,
+        "raw_usage": {
+          "cache_creation_input_tokens": 10,
+          "cache_read_input_tokens": 221,
+          "input_tokens": 2545,
+          "output_tokens": 197
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "details": {
+              "cache_creation_input_tokens": 3844
+            }
+          },
+          "output": {
+            "total_tokens": 186
+          },
+          "total_tokens": 186
+        },
+        "elapsed_seconds": 13.3422186661046,
+        "raw_usage": {
+          "cache_creation_input_tokens": 3844,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 0,
+          "kiro_actual_input_tokens": 10947,
+          "kiro_billable_input_tokens": 3844,
+          "kiro_excluded_input_tokens": 7103,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 4572,
+          "kiro_total_ms": 6621,
+          "kiro_upstream_response_ms": 4571,
+          "output_tokens": 186,
+          "kiro_credits": 0.07340497968490879,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 3844
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 865,
+            "details": {
+              "cache_read_input_tokens": 5312
+            }
+          },
+          "output": {
+            "total_tokens": 104
+          },
+          "total_tokens": 969
+        },
+        "elapsed_seconds": 8.727826833957806,
+        "raw_usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 5312,
+          "input_tokens": 865,
+          "kiro_actual_input_tokens": 14636,
+          "kiro_billable_input_tokens": 6177,
+          "kiro_excluded_input_tokens": 8459,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 1815,
+          "kiro_total_ms": 3239,
+          "kiro_upstream_response_ms": 1813,
+          "output_tokens": 104,
+          "kiro_credits": 0.07000159412935322
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 11728,
+            "details": {
+              "cache_read_input_tokens": 72045
+            }
+          },
+          "output": {
+            "total_tokens": 29
+          },
+          "total_tokens": 11757
+        },
+        "elapsed_seconds": 14.232670250115916,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 72045,
+          "input_tokens": 11728,
+          "kiro_actual_input_tokens": 181539,
+          "kiro_billable_input_tokens": 83773,
+          "kiro_excluded_input_tokens": 97766,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 4909,
+          "kiro_total_ms": 5991,
+          "kiro_upstream_response_ms": 4908,
+          "output_tokens": 29,
+          "kiro_credits": 0.3124724107296849
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2'], got ['NTHRESHOLD1']."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 14301,
+            "details": {
+              "cache_read_input_tokens": 69825
+            }
+          },
+          "output": {
+            "total_tokens": 45
+          },
+          "total_tokens": 14346
+        },
+        "elapsed_seconds": 15.74653504206799,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 69825,
+          "input_tokens": 14301,
+          "kiro_actual_input_tokens": 180967,
+          "kiro_billable_input_tokens": 84126,
+          "kiro_excluded_input_tokens": 96841,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 7778,
+          "kiro_total_ms": 8070,
+          "kiro_upstream_response_ms": 7777,
+          "output_tokens": 45,
+          "kiro_credits": 0.31504544597014916
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "For consecutive contexts of the same vehicle, if the first context shows the vehicle is stationary or nearly stationary, then the second context should not show a significantly high speed.",
+      "goal": "Detect unrealistic acceleration patterns where a taxi transitions from stationary to high speed instantaneously between consecutive records.",
+      "design_rationale": "Vehicles cannot accelerate instantaneously from rest to high speeds due to physical constraints; such transitions indicate sensor errors, GPS signal recovery after dropout, or data timestamp inconsistencies that should be flagged as anomalies."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is sufficiently low, then the speed in v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) implies bfunc4(v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently low",
+        "implementation": "v1.speed <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 does not exceed a certain threshold",
+        "implementation": "v2.speed <= NTHRESHOLD2",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 50.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 30.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "For consecutive contexts of the same vehicle, if the first context shows the vehicle is stationary or nearly stationary, then the second context should not show a significantly high speed.",
+      "goal": "Detect unrealistic acceleration patterns where a taxi transitions from stationary to high speed instantaneously between consecutive records.",
+      "design_rationale": "Vehicles cannot accelerate instantaneously from rest to high speeds due to physical constraints; such transitions indicate sensor errors, GPS signal recovery after dropout, or data timestamp inconsistencies that should be flagged as anomalies."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle and are consecutive records of that vehicle, and the speed in v1 is sufficiently low, then the speed in v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) implies bfunc4(v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently low",
+        "implementation": "v1.speed <= 50.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 does not exceed a certain threshold",
+        "implementation": "v2.speed <= 30.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Each taxi context records a location within the SmartCity taxi service area.",
+    "goal": "Detect GPS locations that place a monitored taxi outside the city’s operational area, which may indicate location-sensor faults, corrupted coordinates, or records from an unintended region.",
+    "design_rationale": "The SmartCity system monitors taxis operating in its city. A location outside the defined taxi service area is inconsistent with the intended operating environment and can undermine dispatching and route-planning decisions."
+  },
+  "semantics": "For any context v1, the geographic location formed by the latitude and longitude recorded in v1 is within the defined SmartCity taxi service area, allowing a certain small boundary tolerance.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The geographic location formed by v1's latitude and longitude is within the defined SmartCity taxi service area, allowing a certain small boundary tolerance.",
+      "implementation": "v1.latitude >= 22.5 && v1.latitude <= 22.77 && v1.longitude >= 113.79 && v1.longitude <= 114.66",
+      "restrictions": []
+    }
+  ]
+}

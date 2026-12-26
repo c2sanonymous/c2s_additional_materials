@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Bound changes in the estimated rate of speed change across three consecutive contexts of the same taxi.",
+    "goal": "Flag abrupt oscillations in reported speed that may indicate sensor noise, timestamp errors, or corrupted records.",
+    "design_rationale": "A taxi's longitudinal acceleration generally cannot change arbitrarily quickly. Comparing speed-change rates across two successive intervals can reveal unstable measurements even when each individual speed change is plausible. A tolerance is needed for speed and timestamp measurement noise."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if their carid values are equal, the grpid of v2 is exactly one greater than that of v1, the grpid of v3 is exactly one greater than that of v2, their timestamps are strictly increasing, each elapsed interval is within a configured short-time range, and all three recorded speeds are nonnegative, then the absolute difference between the estimated speed-change rates over the two intervals does not exceed a plausible upper bound on the rate of change of longitudinal acceleration multiplied by the time between the intervals' midpoints, plus an allowance for measurement error. Each speed-change rate is the difference between the interval's endpoint speeds, converted to meters per second, divided by the elapsed time in seconds. The midpoint separation is half the elapsed time from v1 to v3; the rate-of-change bound is measured in meters per second cubed and the error allowance in meters per second squared."
+}

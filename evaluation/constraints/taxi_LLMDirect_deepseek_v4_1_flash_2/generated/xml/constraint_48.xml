@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid = v2.carid, v2.carid = v3.carid, v2.grpid = v1.grpid + 1, v3.grpid = v2.grpid + 1, v1.timestamp < v2.timestamp < v3.timestamp, and v1.speed, v2.speed, and v3.speed are all above a certain moving-speed threshold, then if the signed angular change from the azimuth of the segment from v1's GPS position to v2's GPS position to the azimuth of the segment from v2's GPS position to v3's GPS position (in degrees, restricted to (-180,180]) has magnitude greater than a certain small turn-discrimination threshold, and the signed angular change from v1.direction to v3.direction (also in degrees, restricted to (-180,180]) has magnitude greater than the same small turn-discrimination threshold, then these two signed angular changes must have the same sign; that is, the GPS trajectory and the reported heading sequence must not indicate opposite turning directions.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="3"/>
+                <and>
+                  <bfunc id="4"/>
+                  <and>
+                    <bfunc id="5"/>
+                    <bfunc id="6"/>
+                  </and>
+                </and>
+              </and>
+            </and>
+          </and>
+          <bfunc id="7"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

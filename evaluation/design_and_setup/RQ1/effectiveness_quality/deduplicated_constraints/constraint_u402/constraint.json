@@ -1,0 +1,31 @@
+{
+  "intent": {
+    "content": "The unique identifier (id) of a context is globally unique; if two contexts share the same id, they must be the exact same context with all fields equal.",
+    "goal": "Detect duplicate or corrupted context records that share the same id but have differing field values, which would violate the uniqueness assumption and could lead to incorrect analysis in the SmartCity system.",
+    "design_rationale": "Each context in the SmartCity context sequence represents a distinct driving state snapshot and is assigned a unique id. Duplicate ids with different field values indicate data integrity issues such as transmission errors or duplication, and must be flagged to ensure the reliability of vehicle dispatching and route planning services."
+  },
+  "semantics": "For any two contexts v1 and v2, if the id recorded in v1 equals the id recorded in v2, then the carid, grpid, timestamp, longitude, latitude, speed, and direction recorded in v1 equal those recorded in v2 respectively.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the id recorded in v1 equals the id recorded in v2",
+      "implementation": "v1.id == v2.id",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid, grpid, timestamp, longitude, latitude, speed, and direction recorded in v1 equal those recorded in v2 respectively",
+      "implementation": "v1.carid == v2.carid && v1.grpid == v2.grpid && v1.timestamp == v2.timestamp && v1.longitude == v2.longitude && v1.latitude == v2.latitude && v1.speed == v2.speed && v1.direction == v2.direction",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "During a short multi-context window in which a taxi is nearly stopped at both endpoints, no intermediate context of the same taxi may report a high speed.",
+    "goal": "Detect transient speed spikes inside an otherwise stationary or very slow segment, which are likely sensor glitches, GPS jumps, or misassociated records rather than real taxi motion.",
+    "design_rationale": "If the taxi is nearly stopped at both ends of a short window spanning only a few contexts, it cannot physically accelerate to a high speed and return to near stop within that same window. Requiring all intermediate contexts to remain low-speed preserves the continuity of vehicle motion and prevents spurious high-speed readings from misleading SmartCity dispatching or route planning."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same taxi, the grpid of v2 differs from the grpid of v1 by an integer from 2 to 4, the timestamp of v2 is later than the timestamp of v1 with a positive elapsed time within a certain short interval, and the speeds recorded in v1 and v2 are both sufficiently low, then for any context v3 that belongs to the same taxi and whose grpid lies strictly between the grpids of v1 and v2, the speed recorded in v3 is also sufficiently low (does not exceed a certain low speed bound)."
+}

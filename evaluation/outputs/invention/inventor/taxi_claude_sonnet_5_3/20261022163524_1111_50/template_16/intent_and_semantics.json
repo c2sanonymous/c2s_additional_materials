@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that the time interval between two consecutive contexts (grpid differing by one) of the same taxi is not smaller than a minimum plausible sampling interval of the onboard collector.",
+    "goal": "Detect erroneous, duplicated, or overly frequent records that violate the physically plausible minimum reporting rate of the taxi's GPS collector, which could indicate clock synchronization errors, duplicate transmissions, or data corruption in the uplink pipeline.",
+    "design_rationale": "In the SmartCity scenario, each taxi's collector reports its driving state at a bounded reporting frequency dictated by hardware sampling rate and communication bandwidth limits. Two consecutive records for the same vehicle that are timestamped too close together are not a genuine pair of distinct observations of the vehicle's state, but rather likely artifacts of duplicate transmission, clock jitter, or sensor malfunction. While existing constraints already ensure timestamps strictly increase and do not grow apart by more than an upper bound, no existing constraint enforces a minimum spacing, so overly dense (near-duplicate) records would otherwise pass undetected."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 equals the grpid recorded in v1 plus one, then the timestamp difference between v2 and v1 is not less than a certain minimum value representative of the minimal sampling interval of the taxi's collector."
+}

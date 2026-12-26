@@ -1,0 +1,73 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2, v3, v4)) and (bfunc3(v1, v2, v3, v4) and bfunc4(v1, v2, v3, v4))) implies (not (bfunc5(v1, v2, v3, v4) and (bfunc6(v1, v2, v3, v4) and bfunc7(v1, v2, v3, v4))))))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid and v2.carid are different"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "v3.carid equals v1.carid, v4.carid equals v2.carid, v3.grpid equals v1.grpid plus one, and v4.grpid equals v2.grpid plus one"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "v1 and v2 are within the same sufficiently short time period, and v3 and v4 are within the same sufficiently short time period"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the speeds recorded in v1, v2, v3, and v4 are all sufficiently high"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the haversine distance between the positions in v1 and v2 and the haversine distance between the positions in v3 and v4 are both within an unrealistically small physical separation"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the absolute speed difference between v1 and v2 and the absolute speed difference between v3 and v4 are both sufficiently small"
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the circular absolute direction difference between v1 and v2 and the circular absolute direction difference between v3 and v4 are both sufficiently small"
+    }
+  ]
+}

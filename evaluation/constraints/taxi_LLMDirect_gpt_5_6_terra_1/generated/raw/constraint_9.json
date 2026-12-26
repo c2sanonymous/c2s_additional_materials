@@ -1,0 +1,357 @@
+{
+  "constraint_id": 9,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 5,
+    "generation_seconds": 68.37929010391235,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 18.52430220786482,
+      "structure_and_signatures": 25.141888208920136,
+      "symbolic_implementations": 13.807292624842376,
+      "symbol_instantiations": 9.95066991681233
+    },
+    "request_elapsed_seconds": 67.42415295843966,
+    "unattributed_elapsed_seconds": 0.9551371454726905,
+    "token_usage": {
+      "input": {
+        "total_tokens": 195233,
+        "details": {
+          "cached_tokens": 10496
+        }
+      },
+      "output": {
+        "total_tokens": 2374,
+        "details": {
+          "reasoning_tokens": 1394
+        }
+      },
+      "total_tokens": 197607
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2174
+          },
+          "output": {
+            "total_tokens": 652,
+            "details": {
+              "reasoning_tokens": 440
+            }
+          },
+          "total_tokens": 2826
+        },
+        "elapsed_seconds": 18.52430220786482,
+        "raw_usage": {
+          "input_tokens": 2174,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 652,
+          "output_tokens_details": {
+            "reasoning_tokens": 440
+          },
+          "total_tokens": 2826
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 3548,
+            "details": {
+              "cached_tokens": 1792
+            }
+          },
+          "output": {
+            "total_tokens": 420,
+            "details": {
+              "reasoning_tokens": 135
+            }
+          },
+          "total_tokens": 3968
+        },
+        "elapsed_seconds": 10.384333583991975,
+        "raw_usage": {
+          "input_tokens": 3548,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 1792
+          },
+          "output_tokens": 420,
+          "output_tokens_details": {
+            "reasoning_tokens": 135
+          },
+          "total_tokens": 3968
+        },
+        "error": "The structure is not valid under the required grammar: No terminal matches ')' in the current parser context, at line 1 col 168\n\nbfunc5(v1, v2)) implies bfunc6(v1, v2))))\n                                        ^\nExpected one of: \n\t* IMPLIES\n\t* OR\n\t* AND\n"
+      },
+      {
+        "request_index": 3,
+        "phase": "structure_and_signatures",
+        "attempt": 2,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 4232,
+            "details": {
+              "cached_tokens": 2816
+            }
+          },
+          "output": {
+            "total_tokens": 633,
+            "details": {
+              "reasoning_tokens": 349
+            }
+          },
+          "total_tokens": 4865
+        },
+        "elapsed_seconds": 14.757554624928162,
+        "raw_usage": {
+          "input_tokens": 4232,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 2816
+          },
+          "output_tokens": 633,
+          "output_tokens_details": {
+            "reasoning_tokens": 349
+          },
+          "total_tokens": 4865
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 6539
+          },
+          "output": {
+            "total_tokens": 402,
+            "details": {
+              "reasoning_tokens": 258
+            }
+          },
+          "total_tokens": 6941
+        },
+        "elapsed_seconds": 13.807292624842376,
+        "raw_usage": {
+          "input_tokens": 6539,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 402,
+          "output_tokens_details": {
+            "reasoning_tokens": 258
+          },
+          "total_tokens": 6941
+        }
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 178740,
+            "details": {
+              "cached_tokens": 5888
+            }
+          },
+          "output": {
+            "total_tokens": 267,
+            "details": {
+              "reasoning_tokens": 212
+            }
+          },
+          "total_tokens": 179007
+        },
+        "elapsed_seconds": 9.95066991681233,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "input_tokens": 178740,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 5888
+          },
+          "output_tokens": 267,
+          "output_tokens_details": {
+            "reasoning_tokens": 212
+          },
+          "total_tokens": 179007
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "A taxi that undergoes a substantial heading change between consecutive driving contexts should reduce its speed when it was previously traveling at a sufficiently high speed.",
+      "goal": "Detect implausible high-speed sharp turns that may indicate erroneous direction readings, speed readings, or GPS positions.",
+      "design_rationale": "A substantial change in a taxi's travel direction normally requires a turning maneuver. When the taxi was moving quickly before the turn, it should generally decelerate; retaining nearly the same high speed through a sharp heading change can indicate inconsistent sensor observations."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, the timestamp of v2 is later than the timestamp of v1, the speed recorded in v1 is sufficiently high, and the circular difference between the directions recorded in v1 and v2 is sufficiently large, then the speed recorded in v2 is lower than the speed recorded in v1 by at least a certain amount.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 within that taxi's context sequence",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed recorded in v1 is sufficiently high",
+        "implementation": "v1.speed >= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the circular difference between the directions recorded in v1 and v2 is sufficiently large",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) >= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed recorded in v2 is lower than the speed recorded in v1 by at least a certain amount",
+        "implementation": "v1.speed - v2.speed >= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 60.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 90.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 10.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "A taxi that undergoes a substantial heading change between consecutive driving contexts should reduce its speed when it was previously traveling at a sufficiently high speed.",
+      "goal": "Detect implausible high-speed sharp turns that may indicate erroneous direction readings, speed readings, or GPS positions.",
+      "design_rationale": "A substantial change in a taxi's travel direction normally requires a turning maneuver. When the taxi was moving quickly before the turn, it should generally decelerate; retaining nearly the same high speed through a sharp heading change can indicate inconsistent sensor observations."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, the timestamp of v2 is later than the timestamp of v1, the speed recorded in v1 is sufficiently high, and the circular difference between the directions recorded in v1 and v2 is sufficiently large, then the speed recorded in v2 is lower than the speed recorded in v1 by at least a certain amount.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) and bfunc5(v1, v2) implies bfunc6(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same taxi",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v2 is consecutive to v1 within that taxi's context sequence",
+        "implementation": "v2.grpid - v1.grpid == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+        "implementation": "v2.timestamp > v1.timestamp",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed recorded in v1 is sufficiently high",
+        "implementation": "v1.speed >= 60.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the circular difference between the directions recorded in v1 and v2 is sufficiently large",
+        "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) >= 90.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the speed recorded in v2 is lower than the speed recorded in v1 by at least a certain amount",
+        "implementation": "v1.speed - v2.speed >= 10.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

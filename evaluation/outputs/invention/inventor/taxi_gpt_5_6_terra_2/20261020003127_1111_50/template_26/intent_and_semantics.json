@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Detect dangerously short closing headways between two different taxis traveling in the same direction, where the trailing taxi is moving substantially faster than the taxi directly ahead.",
+    "goal": "Identify potentially unsafe following configurations that SmartCity traffic-monitoring and dispatch services may need to flag for safety analysis or operational intervention.",
+    "design_rationale": "When two nearby taxis are aligned with the same travel direction and one taxi is located ahead of the other, a substantially faster trailing taxi must retain enough distance to avoid an imminent rear-end conflict. The available positions, timestamps, speeds, and directions allow this closing-time relationship to be assessed across contexts from different taxis."
+  },
+  "semantics": "For any two contexts v1 and v2, where v1.carid and v2.carid are different, v1.timestamp and v2.timestamp are within the same sufficiently short time period, the haversine distance from the position in v1 to the position in v2 is sufficiently large for an initial geodesic bearing to be reliable, v1.speed and v2.speed are both sufficiently high, v1.speed is sufficiently higher than v2.speed, and the circular absolute differences between the initial geodesic bearing from v1's position to v2's position and each of v1.direction and v2.direction are within a small heading tolerance, the haversine distance between their positions divided by v1.speed minus v2.speed is no less than a configured minimum safe closing-time headway."
+}

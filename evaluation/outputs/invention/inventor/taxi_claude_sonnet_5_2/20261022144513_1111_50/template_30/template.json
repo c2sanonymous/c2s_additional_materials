@@ -1,0 +1,113 @@
+{
+  "intent": {
+    "content": "The constraint checks that when two different taxis are observed close together in time, position, and heading (i.e., traveling in the same direction), and one taxi's speed is significantly higher than the other's, then the spatial gap between the two taxis at their respective next recorded positions is smaller than the gap observed at the current moment.",
+    "goal": "Detect inconsistencies between reported speed and reported position changes in car-following or overtaking scenarios, where the relative motion implied by speed readings should be reflected in how the gap between the two vehicles evolves over consecutive readings.",
+    "design_rationale": "In real traffic, when two vehicles are near each other, aligned in heading, and one is moving substantially faster than the other, basic kinematics dictates that the faster vehicle closes the gap with the slower one over the next short time interval. If the recorded next positions of the two taxis do not show this gap narrowing, it suggests a GPS glitch, stale position update, or an erroneous speed reading in one of the taxis' collectors. This constraint captures a collective, cross-vehicle dynamic (relative convergence) that is distinct from single-vehicle motion consistency or simple distance/direction alignment checks."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if the carid recorded in v1 is the same as the carid recorded in v3, and the grpid recorded in v3 immediately follows the grpid recorded in v1, and the carid recorded in v2 is the same as the carid recorded in v4, and the grpid recorded in v4 immediately follows the grpid recorded in v2, and the carid recorded in v1 is different from the carid recorded in v2, and the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2, and the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2, and the direction recorded in v1 is sufficiently close to the direction recorded in v2, and the speed recorded in v1 is significantly higher than the speed recorded in v2, then the spatial distance between the position recorded in v3 and the position recorded in v4 is strictly less than the spatial distance between the position recorded in v1 and the position recorded in v2.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (((bfunc1(v1, v3) and (bfunc2(v1, v3) and (bfunc3(v2, v4) and (bfunc4(v2, v4) and (bfunc5(v1, v2) and (bfunc6(v1, v2) and (bfunc7(v1, v2) and (bfunc8(v1, v2) and bfunc9(v1, v2))))))))) implies bfunc10(v1, v2, v3, v4))))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v3",
+      "implementation": "v1.carid == v3.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the grpid recorded in v3 immediately follows the grpid recorded in v1",
+      "implementation": "v3.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the carid recorded in v2 is the same as the carid recorded in v4",
+      "implementation": "v2.carid == v4.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the grpid recorded in v4 immediately follows the grpid recorded in v2",
+      "implementation": "v4.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v1 is sufficiently close to the timestamp recorded in v2",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the position (longitude and latitude) recorded in v1 is spatially close to the position recorded in v2",
+      "implementation": "pow(v1.latitude - v2.latitude, 2) + pow(v1.longitude - v2.longitude, 2) <= NTHRESHOLD2",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the direction recorded in v1 is sufficiently close to the direction recorded in v2",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD3",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc9",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is significantly higher than the speed recorded in v2",
+      "implementation": "v1.speed - v2.speed >= NTHRESHOLD4",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc10",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the spatial distance between the position recorded in v3 and the position recorded in v4 is strictly less than the spatial distance between the position recorded in v1 and the position recorded in v2",
+      "implementation": "pow(v3.latitude - v4.latitude, 2) + pow(v3.longitude - v4.longitude, 2) < pow(v1.latitude - v2.latitude, 2) + pow(v1.longitude - v2.longitude, 2)",
+      "restrictions": []
+    }
+  ]
+}

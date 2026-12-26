@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "For each context, the grpid (the sequence number of that context within its taxi's records) does not exceed a sufficiently large value that represents a reasonable upper bound on how many contexts a single taxi could plausibly accumulate during the monitored period.",
+    "goal": "Detect contexts whose grpid value is implausibly large, which may indicate sequence-number overflow, counter corruption, incorrect merging of records from multiple taxis, or a collector malfunction that keeps incrementing the counter indefinitely.",
+    "design_rationale": "In this scenario grpid is a per-taxi sequence counter that increments by one for each new context collected. Given realistic collection frequencies and monitoring durations, the number of contexts recorded for any single taxi should stay below a sensible ceiling. An excessively large grpid value is physically implausible for normal taxi operation and signals an upstream data generation or transmission defect rather than a genuine driving record."
+  },
+  "semantics": "For any context v1, the grpid recorded in v1 does not exceed a sufficiently large value that represents a reasonable upper bound for the number of contexts that can be recorded for a single taxi."
+}

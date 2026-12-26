@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1 and v2 have the same carid, v2.grpid equals v1.grpid plus 1, v2.timestamp is later than v1.timestamp, and the time difference between v2.timestamp and v1.timestamp is positive and sufficiently small, then the magnitude of the vehicle's combined acceleration estimated from these two contexts, computed as the square root of the sum of the square of the longitudinal acceleration component (v2.speed - v1.speed) / (v2.timestamp - v1.timestamp) and the square of the lateral acceleration component (((v1.speed + v2.speed) / 2) * absolute_angular_difference(v1.direction, v2.direction)) / (v2.timestamp - v1.timestamp), does not exceed a certain acceleration envelope threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <bfunc id="4"/>
+            </and>
+          </and>
+        </and>
+        <bfunc id="5"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

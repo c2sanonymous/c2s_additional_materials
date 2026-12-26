@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The constraint checks that the 'id' field, which is defined as a unique identifier for each context, never assigns the same id value to two contexts that actually represent different underlying driving-state records (i.e., different taxi, different sequence position, or different time).",
+    "goal": "Detect data integrity violations where duplicate or colliding id values are assigned to distinct context records, which would make it impossible for the SmartCity system to reliably reference, deduplicate, or trace individual driving-state observations.",
+    "design_rationale": "Since id is documented as a unique identifier for each context, any two contexts sharing the same id must correspond to the same underlying record. If two contexts carry the same id but differ in carid, grpid, or timestamp, this indicates a storage, transmission, or ingestion error (e.g., id collision or overwrite) rather than a real physical phenomenon, and such anomalies should be flagged before downstream services like dispatching or route planning consume the corrupted data."
+  },
+  "semantics": "For any two contexts v1 and v2, if the id recorded in v1 equals the id recorded in v2, then the carid recorded in v1 equals the carid recorded in v2, and the grpid recorded in v1 equals the grpid recorded in v2, and the timestamp recorded in v1 equals the timestamp recorded in v2."
+}

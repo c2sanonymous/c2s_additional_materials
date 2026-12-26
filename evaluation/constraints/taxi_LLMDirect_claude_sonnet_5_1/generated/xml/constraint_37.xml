@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, v1 reports a speed above a certain high threshold, v2 reports a speed below a certain very low threshold, and the difference between the speed in v1 and the speed in v2 exceeds a certain large deceleration magnitude threshold, then the haversine distance between their GPS locations exceeds a certain minimum braking distance threshold.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <and>
+            <bfunc id="1"/>
+            <bfunc id="2"/>
+          </and>
+          <and>
+            <bfunc id="3"/>
+            <and>
+              <bfunc id="4"/>
+              <bfunc id="5"/>
+            </and>
+          </and>
+        </and>
+        <bfunc id="6"/>
+      </implies>
+    </forall>
+  </forall>
+</formula>

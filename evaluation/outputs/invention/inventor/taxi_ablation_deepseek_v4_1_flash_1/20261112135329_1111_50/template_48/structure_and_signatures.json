@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 refer to the same taxi, v2 is three grpid steps after v1, and v2 has a later timestamp"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the haversine separation of v1 and v2 divided by their elapsed time, expressed in kilometres per hour, does not exceed a certain upper bound"
+    }
+  ]
+}

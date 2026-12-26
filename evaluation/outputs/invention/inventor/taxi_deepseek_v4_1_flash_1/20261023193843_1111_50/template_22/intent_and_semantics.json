@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "A high-speed context should have a bounded acceleration relative to its immediately preceding context.",
+    "goal": "Identify high-speed records whose transition from the previous context implies excessive acceleration.",
+    "design_rationale": "Reaching a high speed requires a plausible change over time; an excessive acceleration from the prior record can indicate an incorrect speed reading."
+  },
+  "semantics": "For any context v1, if the speed of v1 is significantly higher than a certain threshold, the ratio of the speed change from the previous context v2 to v1 to their timestamp difference (i.e., acceleration) does not exceed a certain reasonable upper bound."
+}

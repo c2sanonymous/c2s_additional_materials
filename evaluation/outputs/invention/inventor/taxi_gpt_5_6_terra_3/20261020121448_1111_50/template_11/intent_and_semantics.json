@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Check that two consecutive reports from the same taxi that both indicate the taxi is stationary and are close in time have positions within a plausible distance of each other.",
+    "goal": "Detect suspicious GPS position jumps between stationary reports.",
+    "design_rationale": "A taxi reported as stationary at both ends of a short interval should not normally exhibit a large position change. The allowed distance should account for GPS error and possible brief movement between reports."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 have the same carid, the grpid of v2 is exactly one greater than the grpid of v1, the timestamp of v2 is greater than that of v1 by a sufficiently short interval, and the speeds recorded in both contexts are zero, then the haversine distance between their recorded latitude-longitude positions does not exceed a certain plausible distance accounting for GPS error and possible movement during that interval."
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The time gap between consecutive records of the same taxi must be positive and bounded.",
+    "goal": "Detect missing data, out-of-order timestamps, or clock synchronization errors in the taxi driving state stream.",
+    "design_rationale": "Each taxi's collector periodically reports driving states. Consecutive contexts from the same taxi (identified by an immediate grpid increment) should therefore have strictly increasing timestamps with a reasonable inter-record interval. A non-positive gap indicates duplicate or out-of-order records, while an excessively large gap suggests dropped packets or collector failure."
+  },
+  "semantics": "For any two contexts v1 and v2 that belong to the same taxi and where v2 is the immediate successor of v1 (their grpid values differ by one), the timestamp of v2 is greater than the timestamp of v1 and the difference between their timestamps does not exceed a certain upper bound."
+}

@@ -1,0 +1,44 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1) and bfunc4(v1, v2) implies bfunc5(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, and the grpid of v2 is exactly three greater than that of v1."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The timestamp of v2 is later than that of v1 by a sufficiently short interval."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed in v1 is nonnegative, and its direction is at least 0 degrees and less than 360 degrees."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The positions recorded in v1 and v2 are sufficiently close for a local east-north projection."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The magnitude of the difference between the observed displacement from v1 to v2 and the displacement predicted by v1's initial velocity multiplied by elapsed time does not exceed one half of a plausible upper bound on acceleration magnitude multiplied by the squared elapsed time, plus an allowance for GPS and local projection error. Compute observed displacement from the recorded latitudes and longitudes in a common local east-north plane, and compute initial velocity from v1's speed and direction, converting speed to meters per second and interpreting direction clockwise from true north. Measure elapsed time in seconds, acceleration in meters per second squared, and displacement and the error allowance in meters."
+    }
+  ]
+}

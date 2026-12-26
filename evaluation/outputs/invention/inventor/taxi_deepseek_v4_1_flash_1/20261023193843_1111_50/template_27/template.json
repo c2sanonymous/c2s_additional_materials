@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "content": "Every context's timestamp must lie within a plausible operational time window, specifically being positive and not exceeding a reasonable upper bound for the data collection period.",
+    "goal": "To detect contexts with invalid timestamps, such as negative values caused by clock resets or integer overflow, or far-future values caused by time synchronization errors, which can corrupt temporal ordering and window-based analyses.",
+    "design_rationale": "In the SmartCity system, contexts are timestamped with UNIX time. A valid UNIX timestamp must be non-negative, and for a deployed fleet, timestamps should not be set to arbitrary far-future dates. Enforcing a plausible range ensures that temporal queries, ordering, and trajectory reconstruction remain reliable. This constraint is specific to the timestamp field, which is otherwise unchecked, and complements existing range checks on speed, direction, and location."
+  },
+  "semantics": "For any context v1, the timestamp recorded in v1 lies within a reasonable operational time window, meaning it is greater than a certain lower bound and does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (bfunc1(v1))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "the timestamp recorded in v1 lies within a reasonable operational time window, meaning it is greater than a certain lower bound and does not exceed a certain upper bound",
+      "implementation": "v1.timestamp >= NTHRESHOLD1 && v1.timestamp <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "This constraint checks that the rate of change of a taxi's turning rate (i.e., how quickly the heading's rate of change itself changes) across three consecutive contexts of the same taxi is bounded.",
+    "goal": "Detect physically implausible abrupt changes in steering behavior that likely stem from GPS noise, compass glitches, or data corruption rather than genuine vehicle maneuvers.",
+    "design_rationale": "A real vehicle's steering mechanism has mechanical limits, so the rate at which its heading changes (turning rate) cannot itself jump abruptly within a short span of consecutive readings. By comparing the turning rate observed between the first and second contexts with the turning rate observed between the second and third contexts, this constraint bounds the 'angular jerk' of the vehicle, mirroring how acceleration jerk is already bounded for speed but capturing an independent physical dimension (steering dynamics) that is not covered by existing speed-based or single-pair direction constraints."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if the carid recorded in v1, the carid recorded in v2, and the carid recorded in v3 are all the same, and the grpid recorded in v2 immediately follows the grpid recorded in v1, and the grpid recorded in v3 immediately follows the grpid recorded in v2, then the absolute difference between (the ratio of the circular difference between the direction recorded in v2 and the direction recorded in v1 to the timestamp difference between v2 and v1) and (the ratio of the circular difference between the direction recorded in v3 and the direction recorded in v2 to the timestamp difference between v3 and v2) does not exceed a certain reasonable upper bound."
+}

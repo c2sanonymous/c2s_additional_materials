@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The carid values of v1 and v2 are equal, the grpid of v2 is exactly three greater than the grpid of v1, the timestamp of v2 is later than the timestamp of v1, the speeds in v1 and v2 are sufficiently high, the smallest circular angular difference between their directions is within a moderate tolerance, and the geographic displacement between their positions is sufficiently substantial."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The smallest circular angular difference between the geographic bearing from the position in v1 to the position in v2 and the circular mean of the directions in v1 and v2 does not exceed a reasonable directional-consistency tolerance."
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "constraint_id": 49,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 93.76419997215271,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 9.608586125075817,
+      "structure_and_signatures": 9.084850499872118,
+      "symbolic_implementations": 9.970039915991947,
+      "symbol_instantiations": 61.65266624977812
+    },
+    "request_elapsed_seconds": 90.316142790718,
+    "unattributed_elapsed_seconds": 3.448057181434706,
+    "token_usage": {
+      "input": {
+        "total_tokens": 202025,
+        "details": {
+          "cache_creation_input_tokens": 205425,
+          "cache_read_input_tokens": 205924
+        }
+      },
+      "output": {
+        "total_tokens": 1777
+      },
+      "total_tokens": 203802
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5248,
+            "details": {
+              "cache_creation_input_tokens": 307,
+              "cache_read_input_tokens": 95
+            }
+          },
+          "output": {
+            "total_tokens": 261
+          },
+          "total_tokens": 5509
+        },
+        "elapsed_seconds": 9.608586125075817,
+        "raw_usage": {
+          "cache_creation_input_tokens": 307,
+          "cache_read_input_tokens": 95,
+          "input_tokens": 5248,
+          "output_tokens": 261
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 1281,
+            "details": {
+              "cache_creation_input_tokens": 247,
+              "cache_read_input_tokens": 5400
+            }
+          },
+          "output": {
+            "total_tokens": 355
+          },
+          "total_tokens": 1636
+        },
+        "elapsed_seconds": 9.084850499872118,
+        "raw_usage": {
+          "cache_creation_input_tokens": 247,
+          "cache_read_input_tokens": 5400,
+          "input_tokens": 1281,
+          "output_tokens": 355
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 337,
+              "cache_read_input_tokens": 6867
+            }
+          },
+          "output": {
+            "total_tokens": 543
+          },
+          "total_tokens": 3026
+        },
+        "elapsed_seconds": 9.970039915991947,
+        "raw_usage": {
+          "cache_creation_input_tokens": 337,
+          "cache_read_input_tokens": 6867,
+          "input_tokens": 2483,
+          "output_tokens": 543
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192483,
+            "details": {
+              "cache_creation_input_tokens": 10005,
+              "cache_read_input_tokens": 76
+            }
+          },
+          "output": {
+            "total_tokens": 528
+          },
+          "total_tokens": 193011
+        },
+        "elapsed_seconds": 35.71043995791115,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 10005,
+          "cache_read_input_tokens": 76,
+          "input_tokens": 192483,
+          "output_tokens": 528
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 259,
+            "details": {
+              "cache_creation_input_tokens": 477,
+              "cache_read_input_tokens": 193398
+            }
+          },
+          "output": {
+            "total_tokens": 15
+          },
+          "total_tokens": 274
+        },
+        "elapsed_seconds": 13.815359124913812,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 477,
+          "cache_read_input_tokens": 193398,
+          "input_tokens": 259,
+          "output_tokens": 15
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2', 'NTHRESHOLD3'], got []."
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 271,
+            "details": {
+              "cache_creation_input_tokens": 194052,
+              "cache_read_input_tokens": 88
+            }
+          },
+          "output": {
+            "total_tokens": 75
+          },
+          "total_tokens": 346
+        },
+        "elapsed_seconds": 12.126867166953161,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 194052,
+          "cache_read_input_tokens": 88,
+          "input_tokens": 271,
+          "output_tokens": 75
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When a taxi reports near-zero speed in consecutive contexts, the geographic bearing computed from the first position to the second position should be consistent with the direction reported in the second context, or the distance traveled should be negligibly small.",
+      "goal": "Detect direction sensor errors or GPS drift when a vehicle is stationary or moving extremely slowly.",
+      "design_rationale": "When a taxi is nearly stationary, any minimal movement should align with the reported direction sensor; if the vehicle moves enough distance to compute a meaningful bearing, that bearing should match the reported direction. A mismatch suggests either direction sensor malfunction or GPS coordinate drift while the vehicle is actually stationary."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, both contexts report speeds below a certain very low threshold, and the haversine distance between their GPS locations exceeds a certain minimum measurable distance threshold, then the absolute angular difference between the geographic bearing computed from v1 to v2 and the direction reported in v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and bfunc4(v1, v2))) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "both v1 and v2 report speeds below a certain very low threshold",
+        "implementation": "v1.speed <= NTHRESHOLD1 && v2.speed <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 exceeds a certain minimum measurable distance threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) > NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the geographic bearing computed from v1 to v2 and the direction reported in v2 does not exceed a certain threshold",
+        "implementation": "abs((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360 - v2.direction) <= NTHRESHOLD3 || abs((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360 - v2.direction) >= 360 - NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 1.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 100.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When a taxi reports near-zero speed in consecutive contexts, the geographic bearing computed from the first position to the second position should be consistent with the direction reported in the second context, or the distance traveled should be negligibly small.",
+      "goal": "Detect direction sensor errors or GPS drift when a vehicle is stationary or moving extremely slowly.",
+      "design_rationale": "When a taxi is nearly stationary, any minimal movement should align with the reported direction sensor; if the vehicle moves enough distance to compute a meaningful bearing, that bearing should match the reported direction. A mismatch suggests either direction sensor malfunction or GPS coordinate drift while the vehicle is actually stationary."
+    },
+    "semantics": "For any two contexts v1 and v2, if they belong to the same vehicle, are consecutive records of that vehicle, both contexts report speeds below a certain very low threshold, and the haversine distance between their GPS locations exceeds a certain minimum measurable distance threshold, then the absolute angular difference between the geographic bearing computed from v1 to v2 and the direction reported in v2 does not exceed a certain threshold.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1, v2) and bfunc2(v1, v2)) and (bfunc3(v1, v2) and bfunc4(v1, v2))) implies bfunc5(v1, v2)))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 belong to the same vehicle",
+        "implementation": "v1.carid == v2.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are consecutive records of that vehicle",
+        "implementation": "abs(v1.grpid - v2.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "both v1 and v2 report speeds below a certain very low threshold",
+        "implementation": "v1.speed <= 0.0 && v2.speed <= 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 exceeds a certain minimum measurable distance threshold",
+        "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) > 1.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the absolute angular difference between the geographic bearing computed from v1 to v2 and the direction reported in v2 does not exceed a certain threshold",
+        "implementation": "abs((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360 - v2.direction) <= 100.0 || abs((degrees(atan2(sin(radians(v2.longitude - v1.longitude)) × cos(radians(v2.latitude)), cos(radians(v1.latitude)) × sin(radians(v2.latitude)) - sin(radians(v1.latitude)) × cos(radians(v2.latitude)) × cos(radians(v2.longitude - v1.longitude)))) + 360) % 360 - v2.direction) >= 360 - 100.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

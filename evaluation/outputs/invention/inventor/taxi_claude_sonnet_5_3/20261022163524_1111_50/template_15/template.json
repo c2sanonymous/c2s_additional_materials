@@ -1,0 +1,52 @@
+{
+  "intent": {
+    "content": "When two consecutive contexts of the same taxi show a sharp change in heading direction, the constraint checks that the speed recorded in the later context remains low.",
+    "goal": "Detect physically implausible sharp turns that occur while the vehicle is still moving at high speed, which likely indicate GPS or heading sensor anomalies rather than genuine vehicle maneuvers.",
+    "design_rationale": "A vehicle's turning radius is constrained by its speed: executing a large change in heading within one reporting interval requires the vehicle to be moving slowly due to tire traction and steering limits. If a taxi's recorded direction changes drastically between two consecutive contexts while its reported speed stays high, this is kinematically implausible and signals a data quality issue. This differs from a generic rate-of-heading-change bound because it directly ties the magnitude of the turn to the magnitude of the vehicle's speed at the resulting context, rather than normalizing the heading change by elapsed time."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 equals the carid recorded in v2 and the grpid recorded in v2 equals the grpid recorded in v1 plus one and the circular angular difference between the direction recorded in v2 and the direction recorded in v1 is significantly large, then the speed recorded in v2 does not exceed a certain threshold representative of low-speed turning.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) implies bfunc4(v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 equals the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 equals the grpid recorded in v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular angular difference between the direction recorded in v2 and the direction recorded in v1 is significantly large",
+      "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) >= NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 90"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 does not exceed a certain threshold representative of low-speed turning",
+      "implementation": "v2.speed <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

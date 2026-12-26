@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "For any two consecutive contexts recorded for the same taxi, the time difference between them is not sufficiently close to zero.",
+    "goal": "Detect anomalously frequent or near-duplicate reporting events for the same vehicle, which may indicate collector malfunction, duplicate transmission, or clock synchronization errors, and avoid numerical instability (e.g., division by a near-zero time interval) in downstream kinematic computations such as speed or bearing estimation.",
+    "design_rationale": "Taxi collectors report driving states at a bounded minimum reporting interval dictated by hardware sampling rate and communication protocol. Two consecutive records for the same taxi arriving with an almost zero time gap is physically implausible under normal periodic reporting behavior and typically signals a data quality issue (e.g., duplicate record, retransmission, or faulty timestamp) rather than genuine rapid state change."
+  },
+  "semantics": "For any two contexts v1 and v2, if the carid recorded in v1 is the same as the carid recorded in v2, and the grpid recorded in v2 immediately follows the grpid recorded in v1, then the difference between the timestamp recorded in v2 and the timestamp recorded in v1 is not sufficiently close to zero.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is the same as the carid recorded in v2",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 immediately follows the grpid recorded in v1",
+      "implementation": "v2.grpid - v1.grpid == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the difference between the timestamp recorded in v2 and the timestamp recorded in v1 is not sufficiently close to zero",
+      "implementation": "abs(v2.timestamp - v1.timestamp) > NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

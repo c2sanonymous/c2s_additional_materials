@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The instantaneous speed value recorded in each context falls within a physically plausible range: it is non-negative and does not exceed a reasonably high upper bound for urban taxi travel.",
+    "goal": "Detect contexts whose speed readings are physically impossible (negative) or implausibly high for city driving, which likely indicate sensor malfunction, GPS drift-induced speed miscalculation, or data corruption.",
+    "design_rationale": "Speed is defined as a scalar magnitude, so it can never be negative in reality. Additionally, taxis operate under urban traffic conditions and legal speed limits, so their instantaneous speed should stay below a sufficiently high threshold that represents the practical upper bound of city driving; values beyond this are strong indicators of faulty measurements rather than genuine vehicle behavior."
+  },
+  "semantics": "For any context v1, the speed recorded in v1 is not negative and the speed recorded in v1 does not exceed a sufficiently high value representative of plausible urban driving speeds."
+}

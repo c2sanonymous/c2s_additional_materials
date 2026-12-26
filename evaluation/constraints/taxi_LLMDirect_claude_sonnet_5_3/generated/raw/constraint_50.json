@@ -1,0 +1,471 @@
+{
+  "constraint_id": 50,
+  "generation": {
+    "data_rows_provided": 5042,
+    "llm_attempts": 6,
+    "generation_seconds": 130.02622723579407,
+    "phase_elapsed_seconds": {
+      "intent_and_semantics": 18.88292833394371,
+      "structure_and_signatures": 13.710663208039477,
+      "symbolic_implementations": 15.785920291906223,
+      "symbol_instantiations": 77.87372295791283
+    },
+    "request_elapsed_seconds": 126.25323479180224,
+    "unattributed_elapsed_seconds": 3.772992443991825,
+    "token_usage": {
+      "input": {
+        "total_tokens": 201445,
+        "details": {
+          "cache_creation_input_tokens": 417932,
+          "cache_read_input_tokens": 374
+        }
+      },
+      "output": {
+        "total_tokens": 2514
+      },
+      "total_tokens": 203959
+    },
+    "requests": [
+      {
+        "request_index": 1,
+        "phase": "intent_and_semantics",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 5620,
+            "details": {
+              "cache_creation_input_tokens": 401,
+              "cache_read_input_tokens": 55
+            }
+          },
+          "output": {
+            "total_tokens": 449
+          },
+          "total_tokens": 6069
+        },
+        "elapsed_seconds": 18.88292833394371,
+        "raw_usage": {
+          "cache_creation_input_tokens": 401,
+          "cache_read_input_tokens": 55,
+          "input_tokens": 5620,
+          "output_tokens": 449,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 401
+          }
+        }
+      },
+      {
+        "request_index": 2,
+        "phase": "structure_and_signatures",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "details": {
+              "cache_creation_input_tokens": 7486
+            }
+          },
+          "output": {
+            "total_tokens": 508
+          },
+          "total_tokens": 508
+        },
+        "elapsed_seconds": 13.710663208039477,
+        "raw_usage": {
+          "cache_creation_input_tokens": 7486,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 0,
+          "kiro_actual_input_tokens": 16229,
+          "kiro_billable_input_tokens": 7486,
+          "kiro_excluded_input_tokens": 8743,
+          "kiro_first_thinking_ms": null,
+          "kiro_first_tool_use_ms": null,
+          "kiro_first_visible_ms": 1738,
+          "kiro_total_ms": 7623,
+          "kiro_upstream_response_ms": 1737,
+          "output_tokens": 508,
+          "kiro_credits": 0.15420983769485902,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 7486
+          }
+        }
+      },
+      {
+        "request_index": 3,
+        "phase": "symbolic_implementations",
+        "attempt": 1,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 2483,
+            "details": {
+              "cache_creation_input_tokens": 8030,
+              "cache_read_input_tokens": 41
+            }
+          },
+          "output": {
+            "total_tokens": 798
+          },
+          "total_tokens": 3281
+        },
+        "elapsed_seconds": 15.785920291906223,
+        "raw_usage": {
+          "cache_creation_input_tokens": 8030,
+          "cache_read_input_tokens": 41,
+          "input_tokens": 2483,
+          "output_tokens": 798,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 8030
+          }
+        }
+      },
+      {
+        "request_index": 4,
+        "phase": "symbol_instantiations",
+        "attempt": 1,
+        "status": "schema_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 192797,
+            "details": {
+              "cache_creation_input_tokens": 11093,
+              "cache_read_input_tokens": 95
+            }
+          },
+          "output": {
+            "total_tokens": 662
+          },
+          "total_tokens": 193459
+        },
+        "elapsed_seconds": 41.413881374988705,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 11093,
+          "cache_read_input_tokens": 95,
+          "input_tokens": 192797,
+          "output_tokens": 662,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 11093
+          }
+        },
+        "error": "The response did not match the required JSON schema. Received type: str."
+      },
+      {
+        "request_index": 5,
+        "phase": "symbol_instantiations",
+        "attempt": 2,
+        "status": "validation_failed",
+        "token_usage": {
+          "input": {
+            "total_tokens": 259,
+            "details": {
+              "cache_creation_input_tokens": 195318,
+              "cache_read_input_tokens": 93
+            }
+          },
+          "output": {
+            "total_tokens": 34
+          },
+          "total_tokens": 293
+        },
+        "elapsed_seconds": 19.041497082915157,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 195318,
+          "cache_read_input_tokens": 93,
+          "input_tokens": 259,
+          "output_tokens": 34,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 195318
+          }
+        },
+        "error": "The instantiated symbols do not match. Expected ['NTHRESHOLD1', 'NTHRESHOLD2', 'NTHRESHOLD3', 'NTHRESHOLD4'], got ['NTHRESHOLD1', 'STHRESHOLD1']."
+      },
+      {
+        "request_index": 6,
+        "phase": "symbol_instantiations",
+        "attempt": 3,
+        "status": "accepted",
+        "token_usage": {
+          "input": {
+            "total_tokens": 286,
+            "details": {
+              "cache_creation_input_tokens": 195604,
+              "cache_read_input_tokens": 90
+            }
+          },
+          "output": {
+            "total_tokens": 63
+          },
+          "total_tokens": 349
+        },
+        "elapsed_seconds": 17.41834450000897,
+        "data_rows_requested": 5042,
+        "raw_usage": {
+          "cache_creation_input_tokens": 195604,
+          "cache_read_input_tokens": 90,
+          "input_tokens": 286,
+          "output_tokens": 63,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 195604
+          }
+        }
+      }
+    ]
+  },
+  "symbolic_constraint": {
+    "intent": {
+      "content": "When multiple different vehicles report contexts from spatially close locations within a short time window, if most vehicles are moving at low speed, then any vehicle moving at high speed in that cluster should maintain that high speed in its subsequent context.",
+      "goal": "Detect spurious high-speed readings that appear isolated in both spatial and temporal dimensions, where surrounding traffic from other vehicles indicates congested or low-speed conditions.",
+      "design_rationale": "In dense traffic areas where multiple taxis are present and most are moving slowly, a single high-speed reading that immediately drops back to low speed is likely a sensor glitch rather than legitimate driving behavior, since real acceleration through congested areas would require sustained speed over multiple contexts."
+    },
+    "semantics": "For any four contexts v1, v2, v3, and v4, if v1 and v3 belong to different vehicles, v2 and v4 belong to the same vehicle and are consecutive records of that vehicle, v1 and v2 are within a sufficiently small time window, v3 and v4 are within a sufficiently small time window, the haversine distance between the GPS locations of v1 and v2 is sufficiently small, the haversine distance between the GPS locations of v3 and v4 is sufficiently small, the speed in v1 is sufficiently low, the speed in v3 is sufficiently low, and the speed in v2 is sufficiently high, then the speed in v4 is not sufficiently low.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (((((((((bfunc1(v1, v3) and bfunc2(v2, v4)) and bfunc3(v2, v4)) and bfunc4(v1, v2)) and bfunc5(v3, v4)) and bfunc6(v1, v2)) and bfunc7(v3, v4)) and bfunc8(v1)) and bfunc9(v3)) and bfunc10(v2) implies not bfunc11(v4)))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v3"
+        ],
+        "semantics": "v1 and v3 belong to different vehicles",
+        "implementation": "v1.carid != v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v2",
+          "v4"
+        ],
+        "semantics": "v2 and v4 belong to the same vehicle",
+        "implementation": "v2.carid == v4.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2",
+          "v4"
+        ],
+        "semantics": "v2 and v4 are consecutive records of that vehicle",
+        "implementation": "abs(v2.grpid - v4.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are within a sufficiently small time window",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v3",
+          "v4"
+        ],
+        "semantics": "v3 and v4 are within a sufficiently small time window",
+        "implementation": "abs(v3.timestamp - v4.timestamp) <= NTHRESHOLD1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 is sufficiently small",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v3",
+          "v4"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v3 and v4 is sufficiently small",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v4.latitude - v3.latitude) ÷ 2) × sin(radians(v4.latitude - v3.latitude) ÷ 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × sin(radians(v4.longitude - v3.longitude) ÷ 2) × sin(radians(v4.longitude - v3.longitude) ÷ 2)), sqrt(1 - (sin(radians(v4.latitude - v3.latitude) ÷ 2) × sin(radians(v4.latitude - v3.latitude) ÷ 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × sin(radians(v4.longitude - v3.longitude) ÷ 2) × sin(radians(v4.longitude - v3.longitude) ÷ 2)))) <= NTHRESHOLD2",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc8",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently low",
+        "implementation": "v1.speed <= NTHRESHOLD3",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc9",
+        "parameters": [
+          "v3"
+        ],
+        "semantics": "the speed in v3 is sufficiently low",
+        "implementation": "v3.speed <= NTHRESHOLD3",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc10",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is sufficiently high",
+        "implementation": "v2.speed >= NTHRESHOLD4",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc11",
+        "parameters": [
+          "v4"
+        ],
+        "semantics": "the speed in v4 is sufficiently low",
+        "implementation": "v4.speed <= NTHRESHOLD3",
+        "restrictions": []
+      }
+    ]
+  },
+  "instantiations": {
+    "instantiations": [
+      {
+        "symbol": "NTHRESHOLD1",
+        "value": 0.0
+      },
+      {
+        "symbol": "NTHRESHOLD2",
+        "value": 1.0
+      },
+      {
+        "symbol": "NTHRESHOLD3",
+        "value": 2.0
+      },
+      {
+        "symbol": "NTHRESHOLD4",
+        "value": 3.0
+      }
+    ]
+  },
+  "constraint": {
+    "intent": {
+      "content": "When multiple different vehicles report contexts from spatially close locations within a short time window, if most vehicles are moving at low speed, then any vehicle moving at high speed in that cluster should maintain that high speed in its subsequent context.",
+      "goal": "Detect spurious high-speed readings that appear isolated in both spatial and temporal dimensions, where surrounding traffic from other vehicles indicates congested or low-speed conditions.",
+      "design_rationale": "In dense traffic areas where multiple taxis are present and most are moving slowly, a single high-speed reading that immediately drops back to low speed is likely a sensor glitch rather than legitimate driving behavior, since real acceleration through congested areas would require sustained speed over multiple contexts."
+    },
+    "semantics": "For any four contexts v1, v2, v3, and v4, if v1 and v3 belong to different vehicles, v2 and v4 belong to the same vehicle and are consecutive records of that vehicle, v1 and v2 are within a sufficiently small time window, v3 and v4 are within a sufficiently small time window, the haversine distance between the GPS locations of v1 and v2 is sufficiently small, the haversine distance between the GPS locations of v3 and v4 is sufficiently small, the speed in v1 is sufficiently low, the speed in v3 is sufficiently low, and the speed in v2 is sufficiently high, then the speed in v4 is not sufficiently low.",
+    "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset (((((((((bfunc1(v1, v3) and bfunc2(v2, v4)) and bfunc3(v2, v4)) and bfunc4(v1, v2)) and bfunc5(v3, v4)) and bfunc6(v1, v2)) and bfunc7(v3, v4)) and bfunc8(v1)) and bfunc9(v3)) and bfunc10(v2) implies not bfunc11(v4)))))",
+    "bfuncs": [
+      {
+        "id": "bfunc1",
+        "parameters": [
+          "v1",
+          "v3"
+        ],
+        "semantics": "v1 and v3 belong to different vehicles",
+        "implementation": "v1.carid != v3.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc2",
+        "parameters": [
+          "v2",
+          "v4"
+        ],
+        "semantics": "v2 and v4 belong to the same vehicle",
+        "implementation": "v2.carid == v4.carid",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc3",
+        "parameters": [
+          "v2",
+          "v4"
+        ],
+        "semantics": "v2 and v4 are consecutive records of that vehicle",
+        "implementation": "abs(v2.grpid - v4.grpid) == 1",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc4",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "v1 and v2 are within a sufficiently small time window",
+        "implementation": "abs(v1.timestamp - v2.timestamp) <= 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc5",
+        "parameters": [
+          "v3",
+          "v4"
+        ],
+        "semantics": "v3 and v4 are within a sufficiently small time window",
+        "implementation": "abs(v3.timestamp - v4.timestamp) <= 0.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc6",
+        "parameters": [
+          "v1",
+          "v2"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v1 and v2 is sufficiently small",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= 1.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc7",
+        "parameters": [
+          "v3",
+          "v4"
+        ],
+        "semantics": "the haversine distance between the GPS locations of v3 and v4 is sufficiently small",
+        "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v4.latitude - v3.latitude) ÷ 2) × sin(radians(v4.latitude - v3.latitude) ÷ 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × sin(radians(v4.longitude - v3.longitude) ÷ 2) × sin(radians(v4.longitude - v3.longitude) ÷ 2)), sqrt(1 - (sin(radians(v4.latitude - v3.latitude) ÷ 2) × sin(radians(v4.latitude - v3.latitude) ÷ 2) + cos(radians(v3.latitude)) × cos(radians(v4.latitude)) × sin(radians(v4.longitude - v3.longitude) ÷ 2) × sin(radians(v4.longitude - v3.longitude) ÷ 2)))) <= 1.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc8",
+        "parameters": [
+          "v1"
+        ],
+        "semantics": "the speed in v1 is sufficiently low",
+        "implementation": "v1.speed <= 2.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc9",
+        "parameters": [
+          "v3"
+        ],
+        "semantics": "the speed in v3 is sufficiently low",
+        "implementation": "v3.speed <= 2.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc10",
+        "parameters": [
+          "v2"
+        ],
+        "semantics": "the speed in v2 is sufficiently high",
+        "implementation": "v2.speed >= 3.0",
+        "restrictions": []
+      },
+      {
+        "id": "bfunc11",
+        "parameters": [
+          "v4"
+        ],
+        "semantics": "the speed in v4 is sufficiently low",
+        "implementation": "v4.speed <= 2.0",
+        "restrictions": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "intent": {
+    "content": "The constraint checks that the rate at which the physical distance between two different taxis changes over a short time interval does not exceed the sum of their average speeds during that interval.",
+    "goal": "To detect physically implausible relative motion between two independently tracked vehicles, which indicates GPS glitches, speed sensor faults, or timestamp misalignment between two taxis' data streams.",
+    "design_rationale": "By basic kinematics, the rate of change of the distance between any two moving bodies can never exceed the sum of their individual speeds, regardless of their relative directions of travel (this follows from the triangle inequality applied to their velocity vectors). This is a hard physical law rather than a fuzzy heuristic, making it a reliable cross-vehicle sanity check that is independent of whether the two taxis are near each other, moving in the same direction, or in traffic congestion. Since no such rate-of-distance-change bound currently exists among the constraints, this fills a gap in verifying the collective spatio-temporal consistency of concurrently reporting taxis."
+  },
+  "semantics": "For any four contexts v1, v2, v3, and v4, if the carid recorded in v1 is different from the carid recorded in v2, and the carid recorded in v3 equals the carid recorded in v1 and the grpid recorded in v3 equals the grpid recorded in v1 plus one, and the carid recorded in v4 equals the carid recorded in v2 and the grpid recorded in v4 equals the grpid recorded in v2 plus one, and the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small, then the ratio of the absolute difference between the haversine distance computed from the longitude and latitude recorded in v3 and v4 and the haversine distance computed from the longitude and latitude recorded in v1 and v2, to the average of the timestamp difference between v3 and v1 and the timestamp difference between v4 and v2, does not exceed the sum of the average of the speed recorded in v1 and the speed recorded in v3, and the average of the speed recorded in v2 and the speed recorded in v4.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (forall v4 in dataset ((bfunc1(v1, v2) and bfunc2(v1, v3) and bfunc3(v2, v4) and bfunc4(v1, v2)) implies bfunc5(v1, v2, v3, v4)))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the carid recorded in v1 is different from the carid recorded in v2",
+      "implementation": "v1.carid != v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v3"
+      ],
+      "semantics": "the carid recorded in v3 equals the carid recorded in v1 and the grpid recorded in v3 equals the grpid recorded in v1 plus one",
+      "implementation": "v3.carid == v1.carid && v3.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2",
+        "v4"
+      ],
+      "semantics": "the carid recorded in v4 equals the carid recorded in v2 and the grpid recorded in v4 equals the grpid recorded in v2 plus one",
+      "implementation": "v4.carid == v2.carid && v4.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the absolute difference between the timestamps recorded in v1 and v2 is sufficiently small",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1",
+      "restrictions": [
+        "0 <= NTHRESHOLD1 <= 5"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "semantics": "the ratio of the absolute difference between the haversine distance computed from the longitude and latitude recorded in v3 and v4 and the haversine distance computed from the longitude and latitude recorded in v1 and v2, to the average of the timestamp difference between v3 and v1 and the timestamp difference between v4 and v2, does not exceed the sum of the average of the speed recorded in v1 and the speed recorded in v3, and the average of the speed recorded in v2 and the speed recorded in v4",
+      "implementation": "abs((2×6371×asin(sqrt(pow(sin(radians(v4.latitude - v3.latitude)÷2),2) + cos(radians(v3.latitude))×cos(radians(v4.latitude))×pow(sin(radians(v4.longitude - v3.longitude)÷2),2)))) - (2×6371×asin(sqrt(pow(sin(radians(v2.latitude - v1.latitude)÷2),2) + cos(radians(v1.latitude))×cos(radians(v2.latitude))×pow(sin(radians(v2.longitude - v1.longitude)÷2),2))))) ÷ ((((v3.timestamp - v1.timestamp) + (v4.timestamp - v2.timestamp)) ÷ 2) ÷ 3600) <= ((v1.speed + v3.speed) ÷ 2) + ((v2.speed + v4.speed) ÷ 2) + NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

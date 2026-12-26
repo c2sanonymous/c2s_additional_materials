@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, the grpid of v2 is exactly five greater than the grpid of v1, the timestamp of v2 is later than the timestamp of v1, the elapsed time between their timestamps is within a moderate reporting window, and both recorded speeds are sufficiently high"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic displacement between the recorded positions of v1 and v2 is not significantly lower than a conservative distance expected from the average of their recorded speeds multiplied by their elapsed time, with units converted consistently"
+    }
+  ]
+}

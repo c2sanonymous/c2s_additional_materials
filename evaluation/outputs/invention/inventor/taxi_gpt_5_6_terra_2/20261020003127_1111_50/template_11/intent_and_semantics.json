@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The geographic displacement between two consecutive contexts for the same taxi must be compatible with the elapsed time and the taxis' recorded speeds.",
+    "goal": "Detect GPS position jumps, swapped locations, or inconsistent driving-state records that would imply a taxi traveled substantially farther than its speed readings and reporting interval allow.",
+    "design_rationale": "A taxi's consecutive records identify its trajectory through the shared carid and continuous grpid sequence. Although GPS measurements and instantaneous speed readings contain normal uncertainty, the distance between consecutive positions should remain physically plausible relative to the time elapsed and the speeds reported at those records."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, the haversine distance between the longitude-latitude positions recorded in v1 and v2 does not exceed a distance that is physically plausible for the difference between v2.timestamp and v1.timestamp and the speeds recorded in v1 and v2, allowing a certain tolerance for GPS and speed-measurement error."
+}

@@ -1,0 +1,13 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "abs((min((abs(v2.direction - v1.direction) % 360), (360 - (abs(v2.direction - v1.direction) % 360))) ÷ (v2.timestamp - v1.timestamp)) - (min((abs(v3.direction - v2.direction) % 360), (360 - (abs(v3.direction - v2.direction) % 360))) ÷ (v3.timestamp - v2.timestamp))) <= NTHRESHOLD1"
+    }
+  ],
+  "reason": null
+}

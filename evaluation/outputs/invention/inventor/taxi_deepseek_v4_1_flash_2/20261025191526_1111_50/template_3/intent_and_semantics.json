@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The instantaneous speed reported in a taxi context is consistent with the displacement and elapsed time to the immediately following context of the same taxi.",
+    "goal": "Detect speed-sensor errors or GPS position jumps where the reported speed contradicts the actual movement between consecutive taxi records.",
+    "design_rationale": "For a taxi, the speed at a timestamp and the spatial displacement over a short following interval are physically coupled; if the reported speed differs greatly from the average speed implied by the GPS positions and timestamps, the record likely contains a faulty speed reading or a corrupted position, which harms downstream vehicle dispatching and route planning."
+  },
+  "semantics": "For any two contexts v1 and v2 such that v1 and v2 belong to the same taxi, the grpid of v2 is exactly one greater than the grpid of v1, and the absolute time difference between v1 and v2 is within a certain small range, the absolute difference between the speed recorded in v1 and the average speed computed from the geographic distance between the positions recorded in v1 and v2 divided by the timestamp difference between v1 and v2 does not exceed a certain tolerance."
+}

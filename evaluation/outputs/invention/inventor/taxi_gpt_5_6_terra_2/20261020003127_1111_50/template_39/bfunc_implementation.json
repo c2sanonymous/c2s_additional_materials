@@ -1,0 +1,17 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 2 && v3.grpid == v2.grpid + 2 && v3.timestamp - v1.timestamp > 0 && v3.timestamp - v1.timestamp <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "v2.timestamp > v1.timestamp && v3.timestamp > v2.timestamp"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "abs(((v2.timestamp - v1.timestamp) ÷ 2) - ((v3.timestamp - v2.timestamp) ÷ 2)) <= NTHRESHOLD2"
+    }
+  ],
+  "reason": null
+}

@@ -1,0 +1,33 @@
+{
+  "bodies": [
+    {
+      "id": "bfunc1",
+      "implementation": "v1.carid != v2.carid && v1.carid != v3.carid && v1.carid != v4.carid && v2.carid != v3.carid && v2.carid != v4.carid && v3.carid != v4.carid"
+    },
+    {
+      "id": "bfunc2",
+      "implementation": "abs(v1.timestamp - v2.timestamp) <= NTHRESHOLD1 && abs(v1.timestamp - v3.timestamp) <= NTHRESHOLD1 && abs(v1.timestamp - v4.timestamp) <= NTHRESHOLD1"
+    },
+    {
+      "id": "bfunc3",
+      "implementation": "6371 × 2 × asin(sqrt(pow(sin(radians((v2.latitude - v1.latitude) ÷ 2)), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians((v2.longitude - v1.longitude) ÷ 2)), 2))) <= NTHRESHOLD2 && 6371 × 2 × asin(sqrt(pow(sin(radians((v3.latitude - v1.latitude) ÷ 2)), 2) + cos(radians(v1.latitude)) × cos(radians(v3.latitude)) × pow(sin(radians((v3.longitude - v1.longitude) ÷ 2)), 2))) <= NTHRESHOLD2 && 6371 × 2 × asin(sqrt(pow(sin(radians((v4.latitude - v1.latitude) ÷ 2)), 2) + cos(radians(v1.latitude)) × cos(radians(v4.latitude)) × pow(sin(radians((v4.longitude - v1.longitude) ÷ 2)), 2))) <= NTHRESHOLD2"
+    },
+    {
+      "id": "bfunc4",
+      "implementation": "v1.speed >= NTHRESHOLD3 && v2.speed >= NTHRESHOLD3 && v3.speed >= NTHRESHOLD3 && v4.speed >= NTHRESHOLD3"
+    },
+    {
+      "id": "bfunc5",
+      "implementation": "min(abs(v2.direction - v3.direction), 360 - abs(v2.direction - v3.direction)) <= NTHRESHOLD4 && min(abs(v2.direction - v4.direction), 360 - abs(v2.direction - v4.direction)) <= NTHRESHOLD4 && min(abs(v3.direction - v4.direction), 360 - abs(v3.direction - v4.direction)) <= NTHRESHOLD4"
+    },
+    {
+      "id": "bfunc6",
+      "implementation": "abs(cos(radians(v2.direction - degrees(atan2((v2.longitude - v1.longitude) × cos((radians(v1.latitude) + radians(v2.latitude)) ÷ 2),v2.latitude - v1.latitude))))) >= NTHRESHOLD5 && abs(cos(radians(v2.direction - degrees(atan2((v3.longitude - v1.longitude) × cos((radians(v1.latitude) + radians(v3.latitude)) ÷ 2),v3.latitude - v1.latitude))))) >= NTHRESHOLD5 && abs(cos(radians(v2.direction - degrees(atan2((v4.longitude - v1.longitude) × cos((radians(v1.latitude) + radians(v4.latitude)) ÷ 2),v4.latitude - v1.latitude))))) >= NTHRESHOLD5"
+    },
+    {
+      "id": "bfunc7",
+      "implementation": "min(abs(v1.direction - v2.direction), 360 - abs(v1.direction - v2.direction)) <= NTHRESHOLD6 && min(abs(v1.direction - v3.direction), 360 - abs(v1.direction - v3.direction)) <= NTHRESHOLD6 && min(abs(v1.direction - v4.direction), 360 - abs(v1.direction - v4.direction)) <= NTHRESHOLD6"
+    }
+  ],
+  "reason": null
+}

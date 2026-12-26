@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "The direction recorded in each context is a valid azimuth angle within the half-open interval [0°, 360°).",
+    "goal": "Detect contexts with invalid or corrupted direction readings that cannot correspond to a physically meaningful heading.",
+    "design_rationale": "Direction is defined as an azimuth angle referenced from true north and measured clockwise. A valid heading must fall within [0°, 360°); values outside this range indicate sensor calibration, encoding, or transmission errors and would distort downstream direction-based checks such as turn rate and bearing consistency."
+  },
+  "semantics": "For any context v1, the direction recorded in v1 is greater than or equal to 0 degrees and strictly less than 360 degrees."
+}

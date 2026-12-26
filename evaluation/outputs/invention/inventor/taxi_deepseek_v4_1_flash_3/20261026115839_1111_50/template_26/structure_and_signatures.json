@@ -1,0 +1,21 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) implies bfunc2(v1, v2)))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi, v2 is non-consecutive after v1 (i.e., v2.grpId - v1.grpId is at least 2), and the difference of their timestamps is positive and within a certain time window"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the straight-line distance between the positions represented by v1 and v2, computed from their longitudes and latitudes, divided by their elapsed time does not exceed a sufficiently high upper bound"
+    }
+  ]
+}

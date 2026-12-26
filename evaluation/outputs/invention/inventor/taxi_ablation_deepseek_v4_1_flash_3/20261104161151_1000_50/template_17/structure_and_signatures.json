@@ -1,0 +1,59 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3)) and ((bfunc3(v1, v2, v3) and bfunc4(v1, v2, v3)) and bfunc5(v1, v2, v3))) implies bfunc6(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2 and v3 belong to the same taxi"
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the grpid of v2 is exactly one greater than the grpid of v1 and the grpid of v3 is exactly one greater than the grpid of v2"
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the timestamp of v1 is earlier than the timestamp of v2 and the timestamp of v2 is earlier than the timestamp of v3, with both elapsed times positive and within a certain short interval"
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the speeds recorded in v1, v2 and v3 are all sufficiently high"
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the GPS locations of v1, v2 and v3 are pairwise distinct"
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the circular absolute difference between the bearing from the GPS location of v1 to the GPS location of v2 and the bearing from the GPS location of v2 to the GPS location of v3 does not exceed a certain angular bound"
+    }
+  ]
+}

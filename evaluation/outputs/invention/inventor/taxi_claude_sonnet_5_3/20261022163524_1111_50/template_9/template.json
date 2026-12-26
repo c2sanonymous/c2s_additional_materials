@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "The constraint checks that for any two consecutive contexts belonging to the same taxi (identified by carid, with consecutiveness determined by grpid differing by exactly one), the timestamp of the later context is strictly greater than the timestamp of the earlier context.",
+    "goal": "Ensure chronological consistency of the per-vehicle data stream so that time-dependent computations (e.g., elapsed time, average speed, heading change rate) derived from consecutive contexts are valid and meaningful, and so that downstream services such as route reconstruction and dispatching rely on correctly ordered data.",
+    "design_rationale": "Since grpid is defined as a strictly increasing, per-vehicle sequence number with a difference of exactly one between consecutive contexts, the corresponding timestamps reported by the taxi's collector must also increase monotonically. A violation (equal or decreasing timestamps despite increasing grpid) would indicate clock skew, out-of-order transmission, duplicate records, or data corruption, any of which could silently invalidate other temporal computations in the SmartCity system."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1 and v2 belong to the same vehicle and the grpid recorded in v2 equals the grpid recorded in v1 plus one, then the timestamp recorded in v2 is strictly greater than the timestamp recorded in v1.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) implies bfunc3(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same vehicle",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the grpid recorded in v2 equals the grpid recorded in v1 plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v2 is strictly greater than the timestamp recorded in v1",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    }
+  ]
+}

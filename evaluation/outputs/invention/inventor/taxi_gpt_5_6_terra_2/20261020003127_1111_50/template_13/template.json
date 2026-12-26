@@ -1,0 +1,41 @@
+{
+  "intent": {
+    "content": "Checks that the elapsed time between consecutive driving-state contexts of the same taxi does not exceed the SmartCity collector's maximum expected reporting interval.",
+    "goal": "Detect missing, delayed, or improperly sequenced taxi-state reports that would leave an operationally significant gap in a taxi's tracked trajectory.",
+    "design_rationale": "SmartCity dispatching and route-planning services require sufficiently frequent state updates to maintain an accurate view of each taxi. Although timestamps must increase between consecutive records, an excessively large timestamp gap can indicate a collector communication failure, delayed upload, or missing contexts and can make the intervening driving state unreliable."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus one, the difference between v2.timestamp and v1.timestamp does not exceed a certain maximum reporting interval configured for taxi collectors.",
+  "structure": "forall v1 in dataset (forall v2 in dataset ((bfunc1(v1,v2) and bfunc2(v1,v2)) implies bfunc3(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid plus one",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The difference between v2.timestamp and v1.timestamp does not exceed a certain maximum reporting interval configured for taxi collectors",
+      "implementation": "v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

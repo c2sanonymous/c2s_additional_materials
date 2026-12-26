@@ -1,0 +1,48 @@
+{
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset ((bfunc1(v1, v2, v3) and bfunc2(v1, v2, v3) and bfunc3(v2) and bfunc4(v1, v2, v3)) implies bfunc5(v1, v2, v3))))",
+  "signatures": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The three contexts have the same carid, v2.grpid equals v1.grpid plus one, and v3.grpid equals v2.grpid plus one."
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The timestamps are strictly increasing from v1 to v3, and the elapsed time from v1 to v3 is within a configured short-time limit."
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v2"
+      ],
+      "semantics": "The speed recorded in v2 is nonnegative."
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "All three positions have valid latitude and longitude values and lie within a configured area sufficiently small for a common local east-north projection."
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "The speed in v2, converted to meters per second and multiplied by the elapsed time from v1 to v3, is no greater than the magnitude of the local east-north projected displacement from v1 to v3 plus one half of a configured plausible upper bound on acceleration magnitude multiplied by the sum of the squared elapsed times from v1 to v2 and from v2 to v3, plus a configured allowance for GPS and projection error. Times are in seconds, acceleration in meters per second squared, and displacement and allowance in meters."
+    }
+  ]
+}

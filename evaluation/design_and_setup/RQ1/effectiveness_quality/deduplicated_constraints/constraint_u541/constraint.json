@@ -1,0 +1,71 @@
+{
+  "intent": {
+    "content": "The temporal spacing between two consecutive high-speed records of the same taxi must be sufficiently small.",
+    "goal": "Detect under-sampled periods when a taxi is travelling at high speed and consecutive GPS/context records are separated by an unusually large time interval, which would make trajectory reconstruction unreliable.",
+    "design_rationale": "At high driving speeds, a small increase in sampling interval corresponds to a large unknown displacement and potential route change; therefore, the system should flag any high-speed consecutive records whose time gap exceeds the interval needed for dependable location tracking."
+  },
+  "semantics": "For any two contexts v1 and v2, if v1.carid = v2.carid, v2.grpid = v1.grpid + 1, v1.speed is above a certain high-speed threshold, and v2.speed is above the same high-speed threshold, then v2.timestamp - v1.timestamp is positive and does not exceed a certain maximum high-speed sampling interval threshold.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (bfunc1(v1, v2) and bfunc2(v1, v2) and bfunc3(v1, v2) and bfunc4(v1, v2) implies (bfunc5(v1, v2) and bfunc6(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.carid equals v2.carid, meaning v1 and v2 belong to the same taxi.",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.grpid equals v1.grpid + 1, meaning v2 is the immediate next context recorded for that taxi.",
+      "implementation": "v2.grpid == v1.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1.speed is above a certain high-speed threshold.",
+      "implementation": "v1.speed > 80.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.speed is above the same high-speed threshold.",
+      "implementation": "v2.speed > 80.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp - v1.timestamp is positive.",
+      "implementation": "v2.timestamp - v1.timestamp > 0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp - v1.timestamp is not larger than a certain maximum high-speed sampling interval threshold.",
+      "implementation": "v2.timestamp - v1.timestamp <= 60.0",
+      "restrictions": []
+    }
+  ]
+}

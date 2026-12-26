@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any four contexts v1, v2, v3, and v4, where the carid recorded in all four contexts is equal, the grpid recorded in v2 is exactly one greater than that in v1, the grpid recorded in v3 is exactly one greater than that in v2, the grpid recorded in v4 is exactly one greater than that in v3, the timestamps are strictly increasing, the elapsed time from v1 to v4 is within a short observation window, and the speeds recorded in all four contexts are sufficiently low, the geographic distance between every pair among v1, v2, v3, and v4 does not exceed a small stationary-position tolerance.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <forall var="v4" in="ctx1">
+          <implies>
+            <and>
+              <and>
+                <and>
+                  <bfunc id="1"/>
+                  <bfunc id="2"/>
+                </and>
+                <bfunc id="3"/>
+              </and>
+              <bfunc id="4"/>
+            </and>
+            <bfunc id="5"/>
+          </implies>
+        </forall>
+      </forall>
+    </forall>
+  </forall>
+</formula>

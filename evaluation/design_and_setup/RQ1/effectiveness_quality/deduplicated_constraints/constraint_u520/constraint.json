@@ -1,0 +1,91 @@
+{
+  "intent": {
+    "content": "A taxi that rapidly transitions from high speed to low speed while moving only a short distance should not exhibit an abrupt heading change.",
+    "goal": "Detect inconsistent direction readings or implausible motion states during short braking or deceleration events.",
+    "design_rationale": "A taxi that slows substantially over a short interval with little geographic displacement is likely braking or stopping rather than making a large turn. Therefore, its consecutive direction readings should remain reasonably consistent; a sharp change under these conditions may indicate a sensor or positioning anomaly."
+  },
+  "semantics": "For any two contexts v1 and v2, if they belong to the same taxi, v2 is consecutive to v1, the timestamp recorded in v2 is later than the timestamp recorded in v1, the speed recorded in v1 is sufficiently high, the speed recorded in v2 is sufficiently low, the elapsed time between their timestamps is sufficiently short, and the geographic distance between their recorded locations is sufficiently small, then the circular difference between the directions recorded in v1 and v2 is within a certain range.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((((((bfunc1(v1, v2) and bfunc2(v1, v2)) and bfunc3(v1, v2)) and bfunc4(v1, v2)) and bfunc5(v1, v2)) and bfunc6(v1, v2)) and bfunc7(v1, v2)) implies bfunc8(v1, v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 belong to the same taxi",
+      "implementation": "v1.carid == v2.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 is consecutive to v1 for the same taxi, with a group identifier exactly one greater than v1's",
+      "implementation": "v2.grpid - v1.grpid == 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the timestamp recorded in v2 is later than the timestamp recorded in v1",
+      "implementation": "v2.timestamp > v1.timestamp",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v1 is sufficiently high",
+      "implementation": "v1.speed >= 30.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the speed recorded in v2 is sufficiently low",
+      "implementation": "v2.speed <= 10.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc6",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the elapsed time between the timestamps recorded in v1 and v2 is sufficiently short",
+      "implementation": "v2.timestamp - v1.timestamp <= 5.0",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc7",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the geographic distance between the locations recorded in v1 and v2 is sufficiently small",
+      "implementation": "6371.0 × 2 × atan2(sqrt(sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)), sqrt(1 - (sin(radians(v2.latitude - v1.latitude) ÷ 2) × sin(radians(v2.latitude - v1.latitude) ÷ 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × sin(radians(v2.longitude - v1.longitude) ÷ 2) × sin(radians(v2.longitude - v1.longitude) ÷ 2)))) <= 0.5",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc8",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "the circular difference between the directions recorded in v1 and v2 is within a certain range",
+      "implementation": "abs(((v1.direction - v2.direction + 180) % 360) - 180) <= 90.0",
+      "restrictions": []
+    }
+  ]
+}

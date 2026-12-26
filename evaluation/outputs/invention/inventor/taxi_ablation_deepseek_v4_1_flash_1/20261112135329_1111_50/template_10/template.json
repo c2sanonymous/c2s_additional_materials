@@ -1,0 +1,42 @@
+{
+  "intent": {
+    "content": "A high-speed taxi context has a matching preceding context whose recorded direction is compatible with a bounded turning-rate estimate.",
+    "goal": "Identify high-speed contexts that lack the required preceding observation or exceed the permitted direction-difference-to-time ratio.",
+    "design_rationale": "Relating a high-speed observation to the immediately preceding group of the same taxi provides a consistency check between its direction readings and their timestamp interval."
+  },
+  "semantics": "For any context v1, if its recorded speed exceeds a certain high-speed threshold, then there exists a context v2 whose carid equals that of v1 and whose grpid is exactly one less than that of v1, such that the absolute difference between their recorded direction values divided by the timestamp of v1 minus the timestamp of v2 does not exceed a certain upper bound.",
+  "structure": "forall v1 in dataset (bfunc1(v1) implies (exists v2 in dataset (bfunc2(v1, v2) and bfunc3(v1, v2))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1"
+      ],
+      "semantics": "The speed recorded in v1 exceeds a certain high-speed threshold.",
+      "implementation": "v1.speed > NTHRESHOLD1",
+      "restrictions": [
+        "NTHRESHOLD1 >= 60"
+      ]
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2 has the same carid as v1 and a grpid exactly one less than that of v1.",
+      "implementation": "v2.grpid == v1.grpid - 1 && v2.carid == v1.carid",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The absolute difference between the direction values of v1 and v2, divided by the timestamp of v1 minus the timestamp of v2, does not exceed a certain upper bound.",
+      "implementation": "abs(v1.direction - v2.direction) ÷ (v1.timestamp - v2.timestamp) <= NTHRESHOLD2",
+      "restrictions": []
+    }
+  ]
+}

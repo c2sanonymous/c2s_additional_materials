@@ -1,0 +1,68 @@
+{
+  "intent": {
+    "content": "The net geographic displacement across a short three-record span of one taxi must not remain nearly unchanged when both endpoint contexts report sustained high speed and nearly the same heading.",
+    "goal": "Detect frozen or repeated GPS positions, or inconsistent speed records, that make a taxi appear stationary over several reports despite reporting fast, steady travel.",
+    "design_rationale": "A taxi traveling at high speed with little change in speed or direction over a duration too short to perform a reversal should produce a measurable net displacement. Requiring this across a non-consecutive span can reveal anomalies that may not be evident from a single adjacent pair."
+  },
+  "semantics": "For any two contexts v1 and v2 with the same carid, where v2.grpid equals v1.grpid plus 3, v2.timestamp is greater than v1.timestamp, v2.timestamp minus v1.timestamp is within a sufficiently short duration relative to feasible taxi reversal behavior, the speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially, and the circular absolute difference between v1.direction and v2.direction is sufficiently small, the haversine distance between the longitude-latitude positions recorded in v1 and v2 is greater than a configured tolerance for nearly unchanged GPS positions.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (((bfunc1(v1,v2) and bfunc2(v1,v2)) and bfunc3(v1,v2)) and bfunc4(v1,v2) implies bfunc5(v1,v2)))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v1 and v2 have the same carid, and v2.grpid equals v1.grpid plus 3.",
+      "implementation": "v1.carid == v2.carid && v2.grpid == v1.grpid + 3",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "v2.timestamp is greater than v1.timestamp, and v2.timestamp minus v1.timestamp is within a sufficiently short duration relative to feasible taxi reversal behavior.",
+      "implementation": "v2.timestamp > v1.timestamp && v2.timestamp - v1.timestamp <= NTHRESHOLD1",
+      "restrictions": [
+        "10 <= NTHRESHOLD1 <= 60"
+      ]
+    },
+    {
+      "id": "bfunc3",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The speeds recorded in v1 and v2 are both sufficiently high and do not differ substantially.",
+      "implementation": "v1.speed >= NTHRESHOLD2 && v2.speed >= NTHRESHOLD2 && abs(v2.speed - v1.speed) <= NTHRESHOLD3",
+      "restrictions": [
+        "NTHRESHOLD2 >= 30",
+        "NTHRESHOLD3 <= 15"
+      ]
+    },
+    {
+      "id": "bfunc4",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The circular absolute difference between the directions recorded in v1 and v2 is sufficiently small.",
+      "implementation": "min(abs(v2.direction - v1.direction), 360 - abs(v2.direction - v1.direction)) <= NTHRESHOLD4",
+      "restrictions": [
+        "NTHRESHOLD4 <= 30"
+      ]
+    },
+    {
+      "id": "bfunc5",
+      "parameters": [
+        "v1",
+        "v2"
+      ],
+      "semantics": "The haversine distance between the longitude-latitude positions recorded in v1 and v2 is greater than a configured tolerance for nearly unchanged GPS positions.",
+      "implementation": "6371.0 × 2 × atan2(sqrt(pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)), sqrt(1 - (pow(sin(radians(v2.latitude - v1.latitude) ÷ 2), 2) + cos(radians(v1.latitude)) × cos(radians(v2.latitude)) × pow(sin(radians(v2.longitude - v1.longitude) ÷ 2), 2)))) > NTHRESHOLD5",
+      "restrictions": []
+    }
+  ]
+}

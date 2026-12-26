@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any three contexts v1, v2, and v3, if v1.carid = v2.carid and v2.carid = v3.carid, v2.grpid = v1.grpid + 1 and v3.grpid = v2.grpid + 1, v1.timestamp < v2.timestamp and v2.timestamp < v3.timestamp, v1.speed, v2.speed, and v3.speed are all above a certain moving-speed threshold, and the haversine distance between the GPS positions of v1 and v3 is greater than zero, then the sum of the haversine distances between the GPS positions of v1 and v2 and between the GPS positions of v2 and v3, divided by the haversine distance between the GPS positions of v1 and v3, does not exceed a certain maximum path-detour factor.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <forall var="v3" in="ctx1">
+        <implies>
+          <and>
+            <bfunc id="1"/>
+            <and>
+              <bfunc id="2"/>
+              <and>
+                <bfunc id="3"/>
+                <and>
+                  <bfunc id="4"/>
+                  <bfunc id="5"/>
+                </and>
+              </and>
+            </and>
+          </and>
+          <bfunc id="6"/>
+        </implies>
+      </forall>
+    </forall>
+  </forall>
+</formula>

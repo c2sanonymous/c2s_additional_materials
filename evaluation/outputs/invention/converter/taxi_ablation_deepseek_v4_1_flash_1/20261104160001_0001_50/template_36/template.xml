@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+
+<!--Template semantics
+For any two contexts v1 and v2, if v1 and v2 belong to different taxis, the absolute difference between their timestamps is within a certain very short time interval, the geographic distance computed from the latitude and longitude of v1 and v2 does not exceed a certain small upper bound, and the speeds recorded in v1 and v2 are both sufficiently high, then the absolute angular difference, accounting for circular wrap-around, between the direction recorded in v1 and the direction recorded in v2 either does not exceed a certain small upper bound or is at least a certain large lower bound close to 180 degrees.
+-->
+<formula>
+  <forall var="v1" in="ctx1">
+    <forall var="v2" in="ctx1">
+      <implies>
+        <and>
+          <bfunc id="1"/>
+          <and>
+            <bfunc id="2"/>
+            <and>
+              <bfunc id="3"/>
+              <bfunc id="4"/>
+            </and>
+          </and>
+        </and>
+        <or>
+          <bfunc id="5"/>
+          <bfunc id="6"/>
+        </or>
+      </implies>
+    </forall>
+  </forall>
+</formula>

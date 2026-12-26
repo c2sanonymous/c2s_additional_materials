@@ -1,0 +1,33 @@
+{
+  "intent": {
+    "content": "This constraint checks that, across three consecutive contexts of the same taxi, the acceleration computed between the first pair (v1, v2) does not differ too much from the acceleration computed between the second pair (v2, v3).",
+    "goal": "Detect physically implausible jerk, i.e., abrupt second-order changes in motion, that pairwise speed-difference (acceleration) constraints alone cannot capture, which may indicate GPS noise, sensor glitches, or corrupted speed readings.",
+    "design_rationale": "A real taxi's acceleration is limited by engine power, braking capacity, and tire traction, so it cannot swing from one value to a very different value within two adjacent short sampling intervals. By chaining three consecutive contexts and comparing the two resulting acceleration estimates, this constraint captures a smoothness property of vehicle dynamics that is independent of, and complementary to, existing constraints that only bound speed change or heading change between two contexts."
+  },
+  "semantics": "For any three contexts v1, v2, and v3, if the carid recorded in v1 equals the carid recorded in v2 and equals the carid recorded in v3, and the grpid recorded in v2 equals the grpid recorded in v1 plus one, and the grpid recorded in v3 equals the grpid recorded in v2 plus one, then the absolute difference between the acceleration computed as the speed recorded in v2 minus the speed recorded in v1 divided by the timestamp difference between v2 and v1, and the acceleration computed as the speed recorded in v3 minus the speed recorded in v2 divided by the timestamp difference between v3 and v2, does not exceed a certain upper bound representative of the maximum plausible jerk a taxi can exhibit across two consecutive sampling intervals.",
+  "structure": "forall v1 in dataset (forall v2 in dataset (forall v3 in dataset (bfunc1(v1, v2, v3) implies bfunc2(v1, v2, v3))))",
+  "bfuncs": [
+    {
+      "id": "bfunc1",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "v1, v2, and v3 all belong to the same taxi, the grpid of v2 equals the grpid of v1 plus one, and the grpid of v3 equals the grpid of v2 plus one",
+      "implementation": "v1.carid == v2.carid && v2.carid == v3.carid && v2.grpid == v1.grpid + 1 && v3.grpid == v2.grpid + 1",
+      "restrictions": []
+    },
+    {
+      "id": "bfunc2",
+      "parameters": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "semantics": "the absolute difference between the acceleration computed from v1 to v2 (speed of v2 minus speed of v1, divided by the timestamp difference between v2 and v1) and the acceleration computed from v2 to v3 (speed of v3 minus speed of v2, divided by the timestamp difference between v3 and v2) does not exceed a certain upper bound representative of the maximum plausible jerk over two consecutive sampling intervals",
+      "implementation": "abs(((v2.speed - v1.speed) × (v3.timestamp - v2.timestamp)) - ((v3.speed - v2.speed) × (v2.timestamp - v1.timestamp))) ÷ ((v2.timestamp - v1.timestamp) × (v3.timestamp - v2.timestamp)) <= NTHRESHOLD1",
+      "restrictions": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "intent": {
+    "content": "Nearby, near-simultaneous taxis that are both moving quickly at similar speeds should report compatible travel directions.",
+    "goal": "Detect anomalous heading measurements that conflict with the local traffic flow represented by nearby taxis.",
+    "design_rationale": "When two distinct taxis are sufficiently close, observed at nearly the same time, and traveling at similarly high speeds, they are likely using the same road segment or traffic stream. Their headings should therefore be broadly aligned; a large directional discrepancy can indicate a corrupted direction reading or an inaccurate position record. Restricting the constraint to high-speed, speed-compatible pairs avoids imposing this expectation on taxis stopped near intersections or moving through complex low-speed maneuvers."
+  },
+  "semantics": "For any two contexts v1 and v2 with different carid values, where v1.timestamp and v2.timestamp are within the same sufficiently short time period, the haversine distance between the positions recorded in v1 and v2 is sufficiently small to indicate the same local traffic stream, v1.speed and v2.speed are both sufficiently high, and the absolute difference between v1.speed and v2.speed is within a traffic-consistent range, the circular absolute difference between v1.direction and v2.direction is within a certain traffic-consistent angular range."
+}
