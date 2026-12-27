@@ -13,6 +13,7 @@ from agno.models.openai.like import OpenAILike
 from agno.models.openrouter import OpenRouter
 from jinja2 import Environment
 
+from ...invention.inventor.llm_agent import OpenRouterAgent, read_openrouter_max_tokens
 from ...invention.inventor.llm_history import HistorySession
 from .llm_usage import (
     json_safe,
@@ -140,6 +141,8 @@ def _read_model_config() -> tuple[str, str]:
 
 def model_settings() -> dict[str, str]:
     provider, model_id = _read_model_config()
+    if provider == "openrouter":
+        read_openrouter_max_tokens()
     return {
         "model": f"{provider}:{model_id}",
         "reasoning_effort": REASONING_EFFORT,
@@ -169,12 +172,13 @@ def create_client(instructions: str = SYSTEM_PROMPT, *, add_history_to_messages:
             api_key=api_key,
             max_retries=0,
             temperature=1.0,
-            max_tokens=None,
+            max_tokens=read_openrouter_max_tokens(),
             request_params={"extra_body": {"reasoning": {"effort": REASONING_EFFORT}}},
         )
 
+    agent_class = OpenRouterAgent if provider == "openrouter" else Agent
     return AgnoClient(
-        Agent(
+        agent_class(
             model=model,
             instructions=instructions,
             add_history_to_messages=add_history_to_messages,

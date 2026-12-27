@@ -36,6 +36,7 @@ C2S and LLM-Direct require an API key for DeepSeek or OpenRouter. For [AR+](#ar)
 
 - For DeepSeek, replace `<model_id>` and `<api_key>` with your model ID and API key.
 - For OpenRouter, use `openrouter:<provider>/<model_id>` as the value of `C2S_MODEL` and supply your OpenRouter API key.
+  OpenRouter may reject requests if their estimated cost exceeds your available credits. **Please set `C2S_MAX_TOKENS`** according to the model's output limit and your available credits (e.g., `export C2S_MAX_TOKENS=32768`). If you encounter an HTTP 402 error due to insufficient credits, consider reducing this value or adding credits.
 
 ```sh
 export C2S_MODEL="ds:<model_id>"

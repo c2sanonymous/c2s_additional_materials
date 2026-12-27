@@ -5,12 +5,15 @@ import os
 import re
 import time
 from contextlib import contextmanager
+from dataclasses import replace
 from functools import cache
 from types import SimpleNamespace
 from typing import Any, Iterator
 
 from agno.agent import Agent
+from agno.agent.metrics import SessionMetrics
 from agno.exceptions import ModelProviderError
+from agno.models.message import Message
 from agno.models.openai.like import OpenAILike
 from agno.models.openrouter import OpenRouter
 from openai import APIConnectionError, APIStatusError
@@ -42,6 +45,27 @@ EXPERIMENT_MODELS = {
 # ---------------------------------------------------------------------------
 # Agno agent wrappers
 # ---------------------------------------------------------------------------
+
+class OpenRouterAgent(Agent):
+    def calculate_session_metrics(self, messages: list[Message]) -> SessionMetrics:
+        # Agno 1.2.16 sums token details as numbers. Preserve nested details on the original messages.
+        session_messages = []
+        for message in messages:
+            metrics = message.metrics
+            if metrics is not None:
+                updates = {}
+                for field in ("prompt_tokens_details", "completion_tokens_details"):
+                    details = getattr(metrics, field)
+                    if not details:
+                        continue
+                    numeric = {key: value for key, value in details.items() if isinstance(value, (int, float))}
+                    if len(numeric) != len(details):
+                        updates[field] = numeric
+                if updates:
+                    message = message.model_copy(update={"metrics": replace(metrics, **updates)})
+            session_messages.append(message)
+        return super().calculate_session_metrics(session_messages)
+
 
 class UsageTrackingAgent:
     def __init__(self, agent: Agent, tracker: UsageTracker) -> None:
@@ -248,12 +272,13 @@ def init_agent() -> Any | None:
             id=model.model_id,
             max_retries=0,
             temperature=1.0,
-            max_tokens=None,
+            max_tokens=read_openrouter_max_tokens(),
             request_params={"extra_body": {"reasoning": reasoning}},
         )
 
+    agent_class = OpenRouterAgent if model.provider == "openrouter" else Agent
     if model.output_mode == "json":
-        agent = Agent(
+        agent = agent_class(
             debug_mode=True,
             instructions=SYSTEM_PROMPT,
             model=llm_model,
@@ -264,7 +289,7 @@ def init_agent() -> Any | None:
         )
         return UsageTrackingAgent(agent, tracker)
 
-    base_agent = Agent(
+    base_agent = agent_class(
         debug_mode=True,
         instructions=SYSTEM_PROMPT,
         model=llm_model,
@@ -294,6 +319,13 @@ def collect_agent_usage(agent: Any) -> tuple[dict[str, Any], list[dict[str, Any]
 # ---------------------------------------------------------------------------
 # Model configuration
 # ---------------------------------------------------------------------------
+
+def read_openrouter_max_tokens() -> int:
+    value = os.getenv("C2S_MAX_TOKENS", "").strip()
+    if not value.isdecimal() or int(value) < 1:
+        raise ValueError("OpenRouter requires a positive integer for C2S_MAX_TOKENS (e.g., export C2S_MAX_TOKENS=16384).")
+    return int(value)
+
 
 @cache
 def _warn_once_about_reasoning_effort(model_id: str) -> None:

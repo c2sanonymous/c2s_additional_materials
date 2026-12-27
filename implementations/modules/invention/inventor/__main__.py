@@ -1,3 +1,4 @@
+import os
 import time
 import tomli
 import argparse
@@ -12,6 +13,7 @@ from .. import LOGGER_NAME
 from ...utils import log_info
 from .invent import invent
 from .invent_ias import get_similarity_checker
+from .llm_agent import read_openrouter_max_tokens
 from . import INVENTOR_OUTPUT_DIR
 
 
@@ -110,6 +112,8 @@ def run(args):
         raise FileNotFoundError(f"input directory {input_dir} does not exist")
 
     _check_input_files(input_dir)
+    if os.getenv("C2S_MODEL", "").lower().startswith("openrouter:"):
+        read_openrouter_max_tokens()
     output_dir = _set_output_dir(args)
     
     # Load the similarity model before timing template synthesis.
